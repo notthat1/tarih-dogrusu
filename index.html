@@ -3378,6 +3378,7 @@
       geom: null,
       subLaneMeta: {}, // Medeniyet şerit konumları
       warLaneMeta: {}, // Ana iskelet üzerindeki süregelen savaşların çakışmasız şeritleri
+      warColorMeta: {}, // Eşzamanlı savaş/muharebelere farklı renkler; tekil olanlar kırmızı
       cam: { zoom: 0.02, panX: 80, panY: 80 },
       targetCam: null,
       targetCamSpeed: 0.22,
@@ -3401,6 +3402,34 @@
     function isWarRecord(ev) { return ev && (ev.recordType === "war" || ev.recordType === "battle" || ev.category === "savas"); }
     function isOngoingWar(ev) { return ev && ev.recordType === "war" && ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== ""; }
     function isSingleBattle(ev) { return ev && ev.recordType === "battle"; }
+
+    // Tek başına gerçekleşen savaş/muharebeler kırmızı (#dc2626); aynı anda çakışanlar yüksek kontrastlı farklı renkler alır
+    const WAR_PALETTE = [
+      { main: "#dc2626", bright: "#ef4444", dark: "#991b1b" }, // 0: Kırmızı (tekil/varsayılan)
+      { main: "#7c3aed", bright: "#8b5cf6", dark: "#4c1d95" }, // 1: Mor
+      { main: "#d97706", bright: "#f59e0b", dark: "#92400e" }, // 2: Kehribar Turuncu
+      { main: "#2563eb", bright: "#3b82f6", dark: "#1e40af" }, // 3: Kobalt Mavi
+      { main: "#0d9488", bright: "#14b8a6", dark: "#115e59" }, // 4: Turkuaz
+      { main: "#db2777", bright: "#ec4899", dark: "#9d174d" }, // 5: Fuşya
+      { main: "#16a34a", bright: "#22c55e", dark: "#166534" }, // 6: Zümrüt Yeşil
+      { main: "#0891b2", bright: "#06b6d4", dark: "#155e75" }  // 7: Camgöbeği
+    ];
+
+    function getWarInterval(ev) {
+      const s = dateToDecimalYear(ev.year, ev.month, ev.day);
+      if (isOngoingWar(ev)) {
+        const ey = ev.endYear;
+        const em = ev.endMonth || (ey === ev.year && !ev.month ? 12 : (ev.month || 1));
+        const ed = ev.endDay || (ey === ev.year && !ev.day ? 28 : (ev.day || 1));
+        const e = Math.max(s, dateToDecimalYear(ey, em, ed));
+        return { s, e };
+      }
+      return { s, e: s };
+    }
+
+    function getWarColorInfo(ev) {
+      return (ev && state.warColorMeta && state.warColorMeta[ev.id]) || { ...WAR_PALETTE[0], isConcurrent: false };
+    }
 
     // Medeniyetleri ana iskeletin üstüne (3 bölge) ve altına (3 bölge) ayırıp ortada savaşlar için temiz koridor bırakır
     function computeSubLanes() {
@@ -3471,6 +3500,50 @@
         warMeta[w.id] = { slot: slotOrder(assigned) };
       }
       state.warLaneMeta = warMeta;
+
+      // Eşzamanlı savaş/muharebelere grafik boyama ile farklı renkler ver; tek başına olanlar kırmızı kalır
+      const warColorMeta = {};
+      const allWars = state.events
+        .filter(ev => isWarRecord(ev))
+        .map(ev => {
+          const iv = getWarInterval(ev);
+          return { ev, s: iv.s, e: iv.e, isBattle: isSingleBattle(ev) };
+        })
+        .sort((a, b) => (a.s - b.s) || ((b.e - b.s) - (a.e - a.s)));
+
+      const warAdj = new Map();
+      for (const item of allWars) warAdj.set(item.ev.id, new Set());
+      for (let i = 0; i < allWars.length; i++) {
+        const a = allWars[i];
+        for (let j = i + 1; j < allWars.length; j++) {
+          const b = allWars[j];
+          const tol = (a.isBattle && b.isBattle) ? 1.5 : 0.05;
+          if (b.s <= a.e + tol && a.s <= b.e + tol) {
+            warAdj.get(a.ev.id).add(b.ev.id);
+            warAdj.get(b.ev.id).add(a.ev.id);
+          }
+        }
+      }
+
+      const assignedColorIdx = new Map();
+      for (const item of allWars) {
+        const neighbors = warAdj.get(item.ev.id);
+        if (!neighbors || neighbors.size === 0) {
+          assignedColorIdx.set(item.ev.id, 0);
+          warColorMeta[item.ev.id] = { ...WAR_PALETTE[0], isConcurrent: false };
+          continue;
+        }
+        const used = new Set();
+        for (const nbId of neighbors) {
+          if (assignedColorIdx.has(nbId)) used.add(assignedColorIdx.get(nbId));
+        }
+        let cIdx = 0;
+        while (used.has(cIdx)) cIdx++;
+        assignedColorIdx.set(item.ev.id, cIdx);
+        const pal = WAR_PALETTE[cIdx % WAR_PALETTE.length];
+        warColorMeta[item.ev.id] = { ...pal, isConcurrent: true };
+      }
+      state.warColorMeta = warColorMeta;
     }
 
     function getWarLaneOffsetPx(ev) {
@@ -3947,37 +4020,121 @@
       });
     }
 
-    // Vektörel çapraz kılıç savaş sembolü (⚔)
-    function drawSwordEmblem(x, y, r, isWarLine, isFocus) {
+    // Vektörel X şeklinde iki çapraz kılıç savaş sembolü (⚔)
+    function drawSwordEmblem(x, y, r, colorInfo, isFocus) {
+      const wc = colorInfo || WAR_PALETTE[0];
+      const bladeCol = isFocus ? wc.bright : wc.main;
+      const hiltCol = wc.dark;
+      const L = r * 1.14;
+      const bw = Math.max(1.45, L * 0.155);
+      const guardY = L * 0.30;
+      const gw = Math.max(3.1, L * 0.38);
+      const gh = Math.max(1.5, L * 0.14);
+      const hiltEnd = L * 0.78;
+      const pommelR = Math.max(1.35, L * 0.13);
+      const haloW = Math.max(2.6, r * 0.30);
+
       ctx.save();
       ctx.translate(x, y);
+
       if (isFocus) {
+        ctx.save();
         ctx.beginPath();
-        ctx.arc(0, 0, r + 4.5, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(239, 68, 68, 0.30)";
+        ctx.arc(0, 0, r * 1.48, 0, Math.PI * 2);
+        ctx.fillStyle = wc.bright;
+        ctx.globalAlpha = 0.22;
         ctx.fill();
+        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = wc.bright;
+        ctx.globalAlpha = 0.55;
+        ctx.stroke();
+        ctx.restore();
       }
-      ctx.beginPath();
-      ctx.arc(0, 0, r, 0, Math.PI * 2);
-      ctx.fillStyle = isWarLine ? "#b91c1c" : "#dc2626";
-      ctx.fill();
-      ctx.lineWidth = isFocus ? 2.2 : 1.5;
-      ctx.strokeStyle = theme.card;
-      ctx.stroke();
 
-      // Çapraz kılıçlar
-      const s = r * 0.56;
-      ctx.strokeStyle = "#ffffff";
-      ctx.lineWidth = Math.max(1.3, r * 0.17);
-      ctx.lineCap = "round";
-      ctx.beginPath(); ctx.moveTo(-s, s); ctx.lineTo(s, -s); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(s, s); ctx.lineTo(-s, -s); ctx.stroke();
+      function drawSingleSword(angle) {
+        ctx.save();
+        ctx.rotate(angle);
+        ctx.lineJoin = "round";
+        ctx.lineCap = "round";
 
-      // Kabza siperleri
-      ctx.lineWidth = Math.max(1.1, r * 0.14);
-      const o = s * 0.48, g = s * 0.44;
-      ctx.beginPath(); ctx.moveTo(-o - g * 0.55, o - g * 0.55); ctx.lineTo(-o + g * 0.55, o + g * 0.55); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(o - g * 0.55, o + g * 0.55); ctx.lineTo(o + g * 0.55, o - g * 0.55); ctx.stroke();
+        // 1) Kontrast dış hat (arka plandan ve diğer kılıçtan net ayrım)
+        ctx.strokeStyle = theme.card;
+        ctx.lineWidth = haloW;
+        ctx.beginPath();
+        ctx.moveTo(-bw, guardY);
+        ctx.lineTo(-bw * 0.85, -L * 0.64);
+        ctx.lineTo(0, -L * 1.06);
+        ctx.lineTo(bw * 0.85, -L * 0.64);
+        ctx.lineTo(bw, guardY);
+        ctx.closePath();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(-gw, guardY);
+        ctx.lineTo(gw, guardY);
+        ctx.lineWidth = gh + haloW * 0.85;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(0, guardY);
+        ctx.lineTo(0, hiltEnd);
+        ctx.lineWidth = Math.max(1.5, L * 0.14) + haloW * 0.85;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, hiltEnd + pommelR * 0.45, pommelR + haloW * 0.38, 0, Math.PI * 2);
+        ctx.fillStyle = theme.card;
+        ctx.fill();
+
+        // 2) Kılıç namlusu (blade)
+        ctx.beginPath();
+        ctx.moveTo(-bw, guardY);
+        ctx.lineTo(-bw * 0.85, -L * 0.64);
+        ctx.lineTo(0, -L * 1.06);
+        ctx.lineTo(bw * 0.85, -L * 0.64);
+        ctx.lineTo(bw, guardY);
+        ctx.closePath();
+        ctx.fillStyle = bladeCol;
+        ctx.fill();
+
+        // Namlu orta parlama çizgisi (çelik efekti)
+        ctx.beginPath();
+        ctx.moveTo(0, guardY - 0.6);
+        ctx.lineTo(0, -L * 0.82);
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.58)";
+        ctx.lineWidth = Math.max(0.75, L * 0.06);
+        ctx.stroke();
+
+        // 3) Balçak (crossguard)
+        ctx.beginPath();
+        ctx.moveTo(-gw, guardY);
+        ctx.lineTo(gw, guardY);
+        ctx.strokeStyle = hiltCol;
+        ctx.lineWidth = gh;
+        ctx.stroke();
+
+        // 4) Kabza (grip) ve topuz (pommel)
+        ctx.beginPath();
+        ctx.moveTo(0, guardY);
+        ctx.lineTo(0, hiltEnd);
+        ctx.strokeStyle = hiltCol;
+        ctx.lineWidth = Math.max(1.5, L * 0.14);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, hiltEnd + pommelR * 0.45, pommelR, 0, Math.PI * 2);
+        ctx.fillStyle = bladeCol;
+        ctx.fill();
+        ctx.lineWidth = 0.9;
+        ctx.strokeStyle = hiltCol;
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      // X şeklinde kesişen iki kılıç (-45° ve +45°)
+      drawSingleSword(-Math.PI / 4);
+      drawSingleSword(Math.PI / 4);
       ctx.restore();
     }
 
@@ -4019,11 +4176,9 @@
         return (isSingleBattle(a) ? 1 : 0) - (isSingleBattle(b) ? 1 : 0);
       });
 
-      const warColor = "#ef4444";
-      const warDark = "#dc2626";
-
       for (const ev of ordered) {
         const isFocus = ev.id === state.selectedEventId || ev.id === state.hoveredEventId;
+        const wc = getWarColorInfo(ev);
         const s0 = yearToArcCm(dateToDecimalYear(ev.year, ev.month, ev.day));
 
         if (isOngoingWar(ev)) {
@@ -4037,16 +4192,16 @@
           ctx.lineCap = "round";
           ctx.lineJoin = "round";
 
-          // Kırmızı savaş şeridi parıltısı
+          // Savaş şeridi parıltısı
           ctx.lineWidth = isFocus ? 11 : 7;
-          ctx.strokeStyle = warColor;
+          ctx.strokeStyle = wc.bright;
           ctx.globalAlpha = isFocus ? 0.34 : 0.22;
           ctx.stroke();
 
           // Ana savaş çizgisi
           ctx.lineWidth = isFocus ? 4.4 : 3.0;
-          ctx.strokeStyle = isFocus ? warColor : warDark;
-          ctx.globalAlpha = isFocus ? 1 : 0.92;
+          ctx.strokeStyle = isFocus ? wc.bright : wc.main;
+          ctx.globalAlpha = isFocus ? 1 : 0.94;
           ctx.stroke();
 
           // Bitiş ucu işareti
@@ -4059,16 +4214,17 @@
             ctx.globalAlpha = 1;
             ctx.fill();
             ctx.lineWidth = 2;
-            ctx.strokeStyle = warColor;
+            ctx.strokeStyle = wc.bright;
             ctx.stroke();
           }
 
-          // Başlangıçta aynı özel çapraz kılıç (⚔) sembolü!
+          // Başlangıçta X şeklinde iki çapraz kılıç (⚔) sembolü
           const ptStart = evalCurveAtCm(state.geom, s0);
           const spStart = worldToScreen(ptStart.x + ptStart.ty * (offsetPx / k), ptStart.y - ptStart.tx * (offsetPx / k));
-          if (spStart.x >= -24 && spStart.x <= canvasW + 24 && spStart.y >= -24 && spStart.y <= canvasH + 24) {
-            const rad = isFocus ? 9.5 : (state.cam.zoom < 0.01 ? 5.5 : 7.2);
-            drawSwordEmblem(spStart.x, spStart.y, rad, true, isFocus);
+          if (spStart.x >= -28 && spStart.x <= canvasW + 28 && spStart.y >= -28 && spStart.y <= canvasH + 28) {
+            const rad = isFocus ? 13 : (state.cam.zoom < 0.01 ? 7.8 : 10.2);
+            ctx.globalAlpha = 1;
+            drawSwordEmblem(spStart.x, spStart.y, rad, wc, isFocus);
             state.hitTargets.push({ id: ev.id, box: null, dotX: spStart.x, dotY: spStart.y, dotR: rad + 4 });
           }
 
@@ -4093,7 +4249,7 @@
                 ctx.fillRect(leftX - 5, spMid.y - 20, totalW + 10, 17);
                 ctx.textAlign = "left";
                 ctx.textBaseline = "middle";
-                ctx.fillStyle = isFocus ? warColor : theme.fg;
+                ctx.fillStyle = isFocus ? wc.main : theme.fg;
                 ctx.globalAlpha = 1;
                 ctx.fillText(shortLbl, leftX, spMid.y - 11.5);
                 if (ev.wiki) drawWikiPill(leftX + tw + 5, spMid.y - 19.5, ev);
@@ -4102,13 +4258,13 @@
           }
           ctx.restore();
         } else {
-          // Tek seferlik muharebe (battle): ana iskelet üzerinde doğrudan çapraz kılıç sembolü (⚔)
+          // Tek seferlik muharebe (battle): ana iskelet üzerinde X şeklinde iki çapraz kılıç sembolü
           if (s0 < visMinS - 5 || s0 > visMaxS + 5) continue;
           const pt = evalCurveAtCm(state.geom, s0);
           const sp = worldToScreen(pt.x, pt.y);
-          if (sp.x < -24 || sp.x > canvasW + 24 || sp.y < -24 || sp.y > canvasH + 24) continue;
-          const rad = isFocus ? 10.5 : (state.cam.zoom < 0.01 ? 5.8 : 8.0);
-          drawSwordEmblem(sp.x, sp.y, rad, false, isFocus);
+          if (sp.x < -28 || sp.x > canvasW + 28 || sp.y < -28 || sp.y > canvasH + 28) continue;
+          const rad = isFocus ? 13.5 : (state.cam.zoom < 0.01 ? 8.2 : 10.8);
+          drawSwordEmblem(sp.x, sp.y, rad, wc, isFocus);
           state.hitTargets.push({ id: ev.id, box: null, dotX: sp.x, dotY: sp.y, dotR: rad + 5 });
         }
       }
@@ -4294,7 +4450,8 @@
         const sp = worldToScreen(pt.x + pt.ty * (offsetPx / k), pt.y - pt.tx * (offsetPx / k));
         if (sp.x < -220 || sp.x > canvasW + 220 || sp.y < -160 || sp.y > canvasH + 160) continue;
 
-        const col = isWar ? "#ef4444" : (theme.catColors[ev.category] || theme.primary);
+        const wc = isWar ? getWarColorInfo(ev) : null;
+        const col = isWar ? wc.main : (theme.catColors[ev.category] || theme.primary);
         const isSelected = ev.id === state.selectedEventId;
         const isHovered = ev.id === state.hoveredEventId;
         const badge = isWar ? { symbol: "⚔" } : statusBadgeInfo(ev.status);
@@ -4368,7 +4525,8 @@
         ctx.stroke();
 
         if (isWar) {
-          drawSwordEmblem(sp.x, sp.y, isSelected || isHovered ? 10 : 8, isOngoingWar(ev), isSelected || isHovered);
+          ctx.globalAlpha = 1;
+          drawSwordEmblem(sp.x, sp.y, isSelected || isHovered ? 13.5 : 10.5, wc, isSelected || isHovered);
         } else {
           ctx.beginPath(); ctx.arc(sp.x, sp.y, isSelected || isHovered ? 5.5 : 4, 0, Math.PI * 2);
           ctx.fillStyle = col; ctx.globalAlpha = 1; ctx.fill();
@@ -4589,7 +4747,7 @@
       if (!ev) { tip.classList.add("hidden"); return; }
 
       const isWar = isWarRecord(ev);
-      const col = isWar ? "#ef4444" : (theme.catColors[ev.category] || theme.primary);
+      const col = isWar ? getWarColorInfo(ev).main : (theme.catColors[ev.category] || theme.primary);
       const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
       const durYears = hasEnd ? Math.abs(dateToDecimalYear(ev.endYear, ev.endMonth, ev.endDay) - dateToDecimalYear(ev.year, ev.month, ev.day)) : 0;
 
@@ -4957,7 +5115,7 @@
 
       containerEl.innerHTML = filtered.map(ev => {
         const isWar = isWarRecord(ev);
-        const col = isWar ? "#ef4444" : (theme.catColors[ev.category] || theme.primary);
+        const col = isWar ? getWarColorInfo(ev).main : (theme.catColors[ev.category] || theme.primary);
         const active = ev.id === state.selectedEventId;
         const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
         const dateText = hasEnd ? `${formatEventDate(ev)} – ${formatEventDate(ev, true)}` : formatEventDate(ev);
@@ -5003,7 +5161,7 @@
       const cat = isWar
         ? { label: isSingleBattle(ev) ? "Tekil Muharebe (Battle)" : "Süregelen Savaş (War)" }
         : (CATEGORY_MAP[ev.category] || CATEGORIES[0]);
-      const col = isWar ? "#ef4444" : (theme.catColors[ev.category] || theme.primary);
+      const col = isWar ? getWarColorInfo(ev).main : (theme.catColors[ev.category] || theme.primary);
       const badge = isWar
         ? (isSingleBattle(ev) ? { symbol: "⚔", text: "Muharebe" } : { symbol: "⚔━━", text: "Savaş Dönemi" })
         : statusBadgeInfo(ev.status);
