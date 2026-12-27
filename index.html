@@ -4363,6 +4363,12 @@
       }
     ];
 
+    // =========================================================================
+    // 2. FİZİKSEL ÖLÇEK VE TARİH MATEMATİĞİ
+    // =========================================================================
+    const PX_PER_CM = 96 / 2.54;
+    const MONTHS_TR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+    const MONTHS_SHORT_TR = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
     const CATEGORY_MAP = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
 
     function isLeapYear(y) { return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0); }
@@ -7059,14 +7065,13 @@
       if (!mapState.map || typeof L === "undefined") return;
       const isDark = document.documentElement.classList.contains("dark");
       const tileUrl = isDark
-        ? "https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png"
-        : "https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png";
+        ? "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+        : "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}";
       if (mapState.tileLayer) mapState.map.removeLayer(mapState.tileLayer);
       mapState.tileLayer = L.tileLayer(tileUrl, {
-        subdomains: "abcd",
         maxZoom: 10,
         minZoom: 2,
-        attribution: "&copy; OpenStreetMap &copy; CARTO"
+        attribution: "Tiles &copy; Esri"
       }).addTo(mapState.map);
     }
 
