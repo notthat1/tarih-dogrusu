@@ -9,6 +9,9 @@
   <meta property="og:description" content="Tarım Devrimi'nden günümüze birebir orantılı (2 cm = 1 yıl), S-kıvrımlı, gün numaralarına kadar yakınlaştırılabilir etkileşimli tarih doğrusu." />
   <meta property="og:type" content="website" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="./data/territories.js"></script>
   <style>
     :root {
       --background: #f8fafc;
@@ -85,6 +88,30 @@
     }
     body.zen-mode #zenFloatingBar {
       display: flex !important;
+    }
+
+    /* Harita (Leaflet) tema entegrasyonu */
+    #historyMapContainer {
+      background: var(--background);
+    }
+    .leaflet-container {
+      background: var(--background) !important;
+      font-family: inherit !important;
+    }
+    .map-civ-tooltip {
+      background: var(--card) !important;
+      color: var(--foreground) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 8px !important;
+      padding: 4px 8px !important;
+      font-size: 12px !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+    }
+    .map-civ-tooltip::before { display: none !important; }
+    .map-focus-badge {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
     }
   </style>
 </head>
@@ -163,6 +190,36 @@
       </button>
 
       <button
+        id="btnToggleWorksHeader"
+        type="button"
+        aria-pressed="true"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/40 hover:bg-amber-500/25"
+        title="Tarih doğrusu üzerindeki yazılı eserleri (kil tabletler, papirüsler, klasikler) göster veya gizle (Y)"
+      >
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4" />
+          <path d="M19 17V5a2 2 0 0 0-2-2H4" />
+          <path d="M15 8h-5" />
+          <path d="M15 12h-5" />
+        </svg>
+        <span id="btnToggleWorksLabel" class="whitespace-nowrap">Eserler: Açık</span>
+      </button>
+
+      <button
+        id="btnOpenMapHeader"
+        type="button"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] hover:bg-[var(--accent)] transition cursor-pointer"
+        title="Tarihsel Dünya Haritası (H)"
+      >
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
+          <line x1="9" y1="3" x2="9" y2="18" />
+          <line x1="15" y1="6" x2="15" y2="21" />
+        </svg>
+        <span class="hidden xl:inline">Harita</span>
+      </button>
+
+      <button
         id="btnMeasure"
         type="button"
         class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] hover:bg-[var(--accent)] transition cursor-pointer"
@@ -172,7 +229,7 @@
           <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" />
           <path d="m14.5 12.5 2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2" />
         </svg>
-        <span class="hidden lg:inline">Ölçüm</span>
+        <span class="hidden xl:inline">Ölçüm</span>
       </button>
 
       <button
@@ -184,7 +241,7 @@
         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
         </svg>
-        <span class="hidden md:inline">Kayıtlar</span>
+        <span class="hidden lg:inline">Kayıtlar</span>
         <span id="eventCountBadge" class="px-1.5 py-0.2 rounded-full text-xs font-mono bg-[var(--accent)] text-[var(--foreground)]">0</span>
       </button>
 
@@ -197,7 +254,7 @@
         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
         </svg>
-        <span class="hidden sm:inline">Tam Ekran</span>
+        <span class="hidden md:inline">Tam Ekran</span>
       </button>
 
       <button
@@ -241,6 +298,9 @@
       <div id="zenFloatingBar" class="hidden absolute top-3 right-3 z-20 items-center gap-1.5 bg-[var(--card)]/95 backdrop-blur border border-[var(--border)] shadow-lg rounded-xl p-1.5 text-xs">
         <button id="btnZenWars" type="button" class="px-2.5 py-1 rounded-lg border border-red-500/40 bg-red-600/15 text-red-500 font-medium hover:bg-red-600/25 cursor-pointer" title="Savaşları göster/gizle (S)">
           ⚔ Savaşlar: Açık
+        </button>
+        <button id="btnZenWorks" type="button" class="px-2.5 py-1 rounded-lg border border-amber-500/40 bg-amber-500/15 text-amber-600 dark:text-amber-400 font-medium hover:bg-amber-500/25 cursor-pointer" title="Yazılı eserleri göster/gizle (Y)">
+          📜 Eserler: Açık
         </button>
         <button id="btnZenRegions" type="button" class="px-2.5 py-1 rounded-lg hover:bg-[var(--accent)] text-[var(--foreground)] cursor-pointer">
           Medeniyetler
@@ -474,6 +534,7 @@
               <option value="civilization">Medeniyet / Tarih</option>
               <option value="battle">⚔ Tekil Muharebe (Battle)</option>
               <option value="war">⚔ Süregelen Savaş (War)</option>
+              <option value="work">📜 Yazılı Eser (Work)</option>
             </select>
           </div>
           <div>
@@ -585,11 +646,78 @@
     </div>
   </div>
 
+  <!-- Etkileşimli Tarihsel Dünya Haritası Modalı -->
+  <div id="mapModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-2xl w-full h-full max-w-[1440px] max-h-[94vh] flex flex-col overflow-hidden">
+      <!-- Harita Üst Bar -->
+      <div class="shrink-0 px-4 py-2.5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2 bg-[var(--card)]">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img id="mapFocusFlag" src="" alt="" class="hidden h-7 w-auto max-w-[46px] rounded border border-[var(--border)] object-contain bg-[var(--background)] p-0.5 shrink-0" />
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h2 id="mapModalTitle" class="text-sm font-semibold truncate">Tarihsel Dünya Haritası</h2>
+              <span id="mapYearBadge" class="px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] whitespace-nowrap">MÖ 4500</span>
+            </div>
+            <p id="mapStageCaption" class="text-xs text-[var(--muted-foreground)] truncate">Zaman kaydırıcısı ile herhangi bir yıldaki sınırları inceleyin.</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5 text-xs">
+            <button id="btnMapRangeCiv" type="button" class="px-2.5 py-1 rounded-md font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer transition">Medeniyet Dönemi</button>
+            <button id="btnMapRangeAll" type="button" class="px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer transition">Tüm Tarih</button>
+          </div>
+          <button id="btnMapJumpTimeline" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] text-xs font-medium cursor-pointer" title="Ana tarih doğrusunda bu yıla git">
+            Doğruda Bu Yıla Git
+          </button>
+          <button id="btnCloseMapModal" type="button" class="p-1.5 rounded-lg hover:bg-[var(--accent)] text-[var(--muted-foreground)] cursor-pointer" aria-label="Haritayı Kapat" title="Kapat (Esc)">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Harita Tuvali -->
+      <div class="relative flex-1 min-h-0">
+        <div id="historyMapContainer" class="w-full h-full"></div>
+
+        <!-- Seçili Medeniyet Dönem Dışı Uyarısı -->
+        <div id="mapOutsideNotice" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-[500] px-3 py-1.5 rounded-xl bg-[var(--card)]/95 border border-[var(--border)] shadow-lg text-xs flex items-center gap-2">
+          <span id="mapOutsideText" class="text-[var(--muted-foreground)]"></span>
+          <button id="btnMapReturnFocus" type="button" class="px-2 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-medium cursor-pointer">Dönemine Dön</button>
+        </div>
+
+        <!-- Sağ Üst: Harita Gösterge Özeti -->
+        <div class="hidden sm:flex absolute top-3 right-3 z-[450] flex-col gap-1 px-3 py-2 rounded-xl bg-[var(--card)]/92 backdrop-blur border border-[var(--border)] shadow text-xs pointer-events-none">
+          <div class="flex items-center gap-2"><span id="mapLegendFocusDot" class="w-3 h-3 rounded-sm border-2"></span><span>Seçili medeniyet hakimiyet alanı</span></div>
+          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm border border-dashed border-[var(--muted-foreground)] bg-[var(--muted-foreground)]/20"></span><span>Aynı yıldaki diğer medeniyetler (tıklayıp odaklanın)</span></div>
+        </div>
+      </div>
+
+      <!-- Alt Zaman Çizgisi Kontrol Paneli -->
+      <div class="shrink-0 px-4 py-3 border-t border-[var(--border)] bg-[var(--card)] space-y-2.5">
+        <div class="flex items-center gap-3">
+          <button id="btnMapPlay" type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer shrink-0" title="Zaman akışını oynat / duraklat">
+            <svg id="mapPlayIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </button>
+          <span id="mapSliderMinLbl" class="text-xs font-mono text-[var(--muted-foreground)] whitespace-nowrap w-16 text-right">MÖ 4500</span>
+          <input id="mapYearSlider" type="range" min="-4500" max="2026" step="1" value="0" class="flex-1 accent-[var(--primary)] cursor-pointer" />
+          <span id="mapSliderMaxLbl" class="text-xs font-mono text-[var(--muted-foreground)] whitespace-nowrap w-16">2026</span>
+        </div>
+
+        <!-- Dönem Hızlı Atlama Düğmeleri + Aynı Yıldaki Diğer Medeniyetler -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div id="mapEpochChips" class="flex items-center gap-1.5 overflow-x-auto thin-scroll max-w-full"></div>
+          <div id="mapOtherCivsBar" class="flex items-center gap-1.5 overflow-x-auto thin-scroll max-w-full"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // 1. KANONİK VERİ: TARIM DEVRİMİ + SÜMERLERDEN GÜNÜMÜZE TÜM MEDENİYETLER
     // =========================================================================
-    const DATA_REVISION = "rev-2026-12-27-v7-wiki-savaslar";
+    const DATA_REVISION = "rev-2026-12-27-v8-harita-eserler-bayrak";
 
     const CATEGORIES = [
       { id: "mezopotamya", label: "Mezopotamya & Yakın Doğu",     short: "Mezopotamya",      cssVar: "--chart-1", fallback: "#3b82f6", lane: -2.5 },
@@ -620,7 +748,9 @@
         "transition": "Avcı-toplayıcılık sona erdi → Yerleşik tarım ve ilk köyler başladı",
         "note": "Bereketli Hilal'de tarımın ve evcilleştirmenin başlamasıyla insanlık yerleşik yaşama geçti. Tarih doğrumuzun 0,00 cm başlangıç noktasıdır.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Neolithic_Revolution"
+        "wiki": "https://en.wikipedia.org/wiki/Neolithic_Revolution",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Fertile_crescent_Neolithic_B_circa_7500_BC.svg/500px-Fertile_crescent_Neolithic_B_circa_7500_BC.svg.png",
+        "imageKind": "image"
       },
       {
         "id": "civ-sumer",
@@ -633,7 +763,9 @@
         "transition": "MÖ 2004'te III. Ur Sümer Hanedanı yıkıldı → Mezopotamya liderliği Babil ve Asur'a geçti",
         "note": "Uruk, Ur, Lagaş ve Eridu kent devletleriyle tarihin ilk yazısı (çivi yazısı), tekerlek, hukuk ve şehir uygarlığı doğdu. MÖ 2334'te Akad egemenliğine girse de III. Ur döneminde yeniden yükseldi; MÖ 2004'te Elam/Amorit baskısıyla yıkılarak kültürel mirasını Babil ve Asur'a devretti.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Sumer"
+        "wiki": "https://en.wikipedia.org/wiki/Sumer",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Sumer_satellite_map.jpg/500px-Sumer_satellite_map.jpg",
+        "imageKind": "image"
       },
       {
         "id": "civ-elam",
@@ -646,7 +778,9 @@
         "transition": "MÖ 539'da bağımsız Elam sona erdi → Ahameniş Pers İmparatorluğu'na katıldı",
         "note": "Susa merkezli Güneybatı İran uygarlığı. Sümer, Akad, Babil ve Asur ile çağdaş olarak binlerce yıl varlığını sürdürdü; sonunda Pers İmparatorluğu'nun idari merkezlerinden biri oldu.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Elam"
+        "wiki": "https://en.wikipedia.org/wiki/Elam",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Elam_Map-en.svg/500px-Elam_Map-en.svg.png",
+        "imageKind": "image"
       },
       {
         "id": "civ-akad",
@@ -659,7 +793,9 @@
         "transition": "Sümer kent devletleri birleştirildi → MÖ 2154'te Akad yıkıldı, Gutiler sonrası III. Ur Sümer dönemi kuruldu",
         "note": "Büyük Sargon tarafından kurulan tarihin ilk çok uluslu imparatorluğu. Akadca, yüzyıllar boyunca Yakın Doğu'nun diplomasi dili oldu.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Akkadian_Empire"
+        "wiki": "https://en.wikipedia.org/wiki/Akkadian_Empire",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Empire_akkad.svg/500px-Empire_akkad.svg.png",
+        "imageKind": "image"
       },
       {
         "id": "civ-asur",
@@ -672,7 +808,9 @@
         "transition": "MÖ 609'da Asur İmparatorluğu yıkıldı → Yeni Babil ve Med İmparatorluğu topraklarını paylaştı",
         "note": "Asur ve Ninova merkezli askeri ve ticari imparatorluk; Anadolu'ya (Kültepe) yazıyı taşıdı ve Ninova'da Asurbanipal Kütüphanesi'ni kurdu.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Assyria"
+        "wiki": "https://en.wikipedia.org/wiki/Assyria",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Ashur_symbol_Nimrud.png/960px-Ashur_symbol_Nimrud.png",
+        "imageKind": "flag"
       },
       {
         "id": "civ-babil",
@@ -685,7 +823,9 @@
         "transition": "MÖ 539'da Babil yıkıldı → Büyük Kiros ile Ahameniş Pers İmparatorluğu hâkim oldu",
         "note": "Hammurabi Kanunları ile Eski Babil, Nebukadnezar ve İştar Kapısı ile Yeni Babil (Keldani) dönemlerinde astronomi, matematik ve hukukta zirveye ulaştı.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Babylonia"
+        "wiki": "https://en.wikipedia.org/wiki/Babylonia",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Hammurabi%27s_Babylonia_1.svg/500px-Hammurabi%27s_Babylonia_1.svg.png",
+        "imageKind": "image"
       },
       {
         "id": "civ-fenike",
@@ -698,7 +838,9 @@
         "transition": "MÖ 332'de Sur düştü (İskender fethi) → Fenike deniz gücü batıda Kartaca olarak sürdü",
         "note": "Sur, Sayda ve Biblos liman kentleriyle Akdeniz'i kolonileştirdi ve bugünkü Latin/Yunan/Arap alfabelerinin atası olan Fenike alfabesini yaydı.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Phoenicia"
+        "wiki": "https://en.wikipedia.org/wiki/Phoenicia",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Phoenicia_map-en.svg/500px-Phoenicia_map-en.svg.png",
+        "imageKind": "image"
       },
       {
         "id": "civ-israil-yahuda",
@@ -711,7 +853,9 @@
         "transition": "MÖ 722'de İsrail (Asur), MÖ 586'da Yahuda (Yeni Babil) tarafından yıkıldı",
         "note": "Doğu Akdeniz'de tek tanrılı inanç ve yazılı geleneğin şekillendiği krallıklar dönemi; Babil Sürgünü ile bağımsızlık sona erdi.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Kingdom_of_Israel_(united_monarchy)"
+        "wiki": "https://en.wikipedia.org/wiki/Kingdom_of_Israel_(united_monarchy)",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/James_Wyld%2C_the_elder%2C_Land_of_Israel_Shewing_the_Purveyorships_in_the_Reign_of_Solomon._1._Kings%2C_Chap._4_%28FL45582276_3918323%29.jpg/500px-James_Wyld%2C_the_elder%2C_Land_of_Israel_Shewing_the_Purveyorships_in_the_Reign_of_Solomon._1._Kings%2C_Chap._4_%28FL45582276_3918323%29.jpg",
+        "imageKind": "image"
       },
       {
         "id": "civ-misir",
@@ -724,7 +868,9 @@
         "transition": "MÖ 332'de Firavunlar dönemi sona erdi → Büyük İskender sonrası Ptolemaios (Helenistik Mısır) kuruldu",
         "note": "Narmer'in Yukarı ve Aşağı Mısır'ı birleştirmesiyle başlayan Eski, Orta ve Yeni Krallık dönemleri; piramitler, hiyeroglif ve Nil tarım uygarlığı.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Ancient_Egypt"
+        "wiki": "https://en.wikipedia.org/wiki/Ancient_Egypt",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Ancient_Egypt_map-en.svg/500px-Ancient_Egypt_map-en.svg.png",
+        "imageKind": "image"
       },
       {
         "id": "civ-kus",
@@ -737,7 +883,9 @@
         "transition": "MS 350'de Kuş (Meroe) yıkıldı → Bölge hâkimiyeti Aksum İmparatorluğu'na geçti",
         "note": "Yukarı Nil'de (Sudan) Napata ve Meroe merkezli güçlü Afrika uygarlığı; bir dönem 25. Hanedan olarak Mısır'ı da yönetti.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Kingdom_of_Kush"
+        "wiki": "https://en.wikipedia.org/wiki/Kingdom_of_Kush",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Kushite_heartland_and_Kushite_Empire_of_the_25th_dynasty_circa_700_BCE.jpg/500px-Kushite_heartland_and_Kushite_Empire_of_the_25th_dynasty_circa_700_BCE.jpg",
+        "imageKind": "image"
       },
       {
         "id": "civ-kartaca",
@@ -750,7 +898,9 @@
         "transition": "MÖ 146'da III. Pön Savaşı'nda Kartaca yıkıldı → Roma Cumhuriyeti'nin Afrika eyaletine dönüştü",
         "note": "Fenikeli denizcilerce Tunus'ta kuruldu; Hannibal ile Roma'ya meydan okuyan Batı Akdeniz'in en büyük deniz imparatorluğu oldu.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Ancient_Carthage"
+        "wiki": "https://en.wikipedia.org/wiki/Ancient_Carthage",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Tanit_Symbol.svg/960px-Tanit_Symbol.svg.png",
+        "imageKind": "flag"
       },
       {
         "id": "civ-ptolemaios",
@@ -763,7 +913,9 @@
         "transition": "MÖ 30'da Kleopatra ile Ptolemaios yıkıldı → Roma İmparatorluğu Mısır eyaleti kuruldu",
         "note": "İskenderiye Kütüphanesi ve Feneri ile antik dünyanın bilim başkenti olan Yunan-Mısır hanedanı.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Ptolemaic_Kingdom"
+        "wiki": "https://en.wikipedia.org/wiki/Ptolemaic_Kingdom",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Ptolemaic_eagle.png/960px-Ptolemaic_eagle.png",
+        "imageKind": "emblem"
       },
       {
         "id": "civ-aksum",
@@ -776,7 +928,9 @@
         "transition": "940'ta Aksum yıkıldı → Etiyopya Zagwe ve Süleymanî Krallığı'na dönüştü",
         "note": "Kızıldeniz ticaret yollarını kontrol eden, kendi alfabesi (Ge'ez) ve sikkesi olan Doğu Afrika imparatorluğu.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Kingdom_of_Aksum"
+        "wiki": "https://en.wikipedia.org/wiki/Kingdom_of_Aksum",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/KingEndybisEthiopia227-235CE.jpg/960px-KingEndybisEthiopia227-235CE.jpg",
+        "imageKind": "emblem"
       },
       {
         "id": "civ-gana",
@@ -789,7 +943,9 @@
         "transition": "1235'te Gana yıkıldı → Mali İmparatorluğu kuruldu",
         "note": "Sahra ötesi altın ve tuz ticaretiyle zenginleşen Batı Afrika'nın ilk büyük imparatorluğu.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Ghana_Empire"
+        "wiki": "https://en.wikipedia.org/wiki/Ghana_Empire",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Ghana_empire_map.png/500px-Ghana_empire_map.png",
+        "imageKind": "image"
       },
       {
         "id": "civ-zimbabve",
@@ -802,7 +958,9 @@
         "transition": "1450'de Büyük Zimbabve terk edildi → Mutapa Krallığı kuruldu",
         "note": "Harçsız anıtsal taş mimarisi ve Hint Okyanusu altın ticaretiyle öne çıkan Güney Afrika uygarlığı.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Great_Zimbabwe"
+        "wiki": "https://en.wikipedia.org/wiki/Great_Zimbabwe",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Conical_Tower_-_Great_Enclosure_III_%2833736918448%29.jpg/500px-Conical_Tower_-_Great_Enclosure_III_%2833736918448%29.jpg",
+        "imageKind": "image"
       },
       {
         "id": "civ-mali",
@@ -815,7 +973,9 @@
         "transition": "1235'te Gana yerine kuruldu → 15. yy sonunda Batı Afrika liderliği Songhay'a geçti",
         "note": "Sundiata Keita'nın kurduğu, Mansa Musa döneminde Timbuktu ve Sankore medreseleriyle ilim merkezine dönüşen imparatorluk.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Mali_Empire"
+        "wiki": "https://en.wikipedia.org/wiki/Mali_Empire",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Map_of_the_Mali_Empire.png/500px-Map_of_the_Mali_Empire.png",
+        "imageKind": "image"
       },
       {
         "id": "civ-songhay",
@@ -828,7 +988,9 @@
         "transition": "Mali'nin ardından yükseldi → 1591 Tondibi Savaşı'nda Fas Saadi ordusu tarafından yıkıldı",
         "note": "Gao merkezli, Batı Afrika tarihinin yüzölçümü bakımından en büyük imparatorluğu.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Songhai_Empire"
+        "wiki": "https://en.wikipedia.org/wiki/Songhai_Empire",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Map_of_the_Songhay_Empire.png/500px-Map_of_the_Songhay_Empire.png",
+        "imageKind": "image"
       },
       {
         "id": "civ-minos",
@@ -841,7 +1003,9 @@
         "transition": "MÖ 1450'de Minos geriledi → Ege hâkimiyeti Miken Medeniyeti'ne geçti",
         "note": "Knossos sarayı, Linear A yazısı ve gelişmiş denizcilik ağıyla Avrupa'nın ilk büyük Tunç Çağı uygarlığı.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Minoan_civilization"
+        "wiki": "https://en.wikipedia.org/wiki/Minoan_civilization",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Map_Minoan_Crete-en.svg/500px-Map_Minoan_Crete-en.svg.png",
+        "imageKind": "image"
       },
       {
         "id": "civ-miken",
@@ -854,7 +1018,9 @@
         "transition": "MÖ 1100'de Tunç Çağı Çöküşüyle Miken yıkıldı → Karanlık Çağ sonrası Antik Yunan Polisleri kuruldu",
         "note": "Homeros destanlarına ilham veren, Linear B yazısını kullanan Tunç Çağı Yunan krallıkları.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Mycenaean_Greece"
+        "wiki": "https://en.wikipedia.org/wiki/Mycenaean_Greece",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Mycenaean_World_en.png/500px-Mycenaean_World_en.png",
+        "imageKind": "image"
       },
       {
         "id": "civ-hitit",
@@ -867,7 +1033,9 @@
         "transition": "MÖ 1178'de Hitit yıkıldı → Geç Hitit Beylikleri, Frigya ve Urartu ortaya çıktı",
         "note": "Hattuşa merkezli, Kadeş Antlaşması'nı (MÖ 1259) imzalayan ve Anadolu'yu ilk kez büyük bir imparatorluk altında birleştiren uygarlık.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Hittites"
+        "wiki": "https://en.wikipedia.org/wiki/Hittites",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/SealSuppiluliuma.svg/960px-SealSuppiluliuma.svg.png",
+        "imageKind": "emblem"
       },
       {
         "id": "civ-frig-lidya",
@@ -880,7 +1048,9 @@
         "transition": "MÖ 546'da Lidya yıkıldı → Anadolu, Ahameniş Pers İmparatorluğu'na katıldı",
         "note": "Hitit sonrası Batı ve Orta Anadolu uygarlıkları; Lidya Krallığı (Sardes) tarihte ilk madeni parayı bastı.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Lydia"
+        "wiki": "https://en.wikipedia.org/wiki/Lydia",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Kingdom_of_Lydia.png/500px-Kingdom_of_Lydia.png",
+        "imageKind": "image"
       },
       {
         "id": "civ-etrusk",
@@ -893,7 +1063,9 @@
         "transition": "MÖ 264'e kadar Etrüsk kentleri Roma Cumhuriyeti'ne katılarak Roma kültürüne dönüştü",
         "note": "Roma'nın mimari, din ve kent kültürüne derin miras bırakan Kuzey/Orta İtalya uygarlığı.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Etruscan_civilization"
+        "wiki": "https://en.wikipedia.org/wiki/Etruscan_civilization",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Etruscan_civilization_map.png/500px-Etruscan_civilization_map.png",
+        "imageKind": "image"
       },
       {
         "id": "civ-urartu",
@@ -906,7 +1078,9 @@
         "transition": "MÖ 590'da Urartu yıkıldı → Bölge Med İmparatorluğu hâkimiyetine geçti",
         "note": "Van (Tuşpa) merkezli; sulama kanalları, kaleleri ve madenciliğiyle tanınan Doğu Anadolu uygarlığı.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Urartu"
+        "wiki": "https://en.wikipedia.org/wiki/Urartu",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Urartu_743-en.svg/500px-Urartu_743-en.svg.png",
+        "imageKind": "image"
       },
       {
         "id": "civ-antik-yunan",
@@ -919,7 +1093,9 @@
         "transition": "MÖ 338 Heroneya Savaşı ile bağımsız polis çağı bitti → Makedonya İmparatorluğu ve Helenizm başladı",
         "note": "Atina demokrasisi, Sparta, felsefe, tiyatro, geometri ve olimpiyatlarla Batı ve Akdeniz düşüncesinin temelini atan kent devletleri çağı.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Ancient_Greece"
+        "wiki": "https://en.wikipedia.org/wiki/Ancient_Greece",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Parthenon_%2830276156187%29.jpg/500px-Parthenon_%2830276156187%29.jpg",
+        "imageKind": "image"
       },
       {
         "id": "civ-roma-cumhuriyet",
@@ -932,7 +1108,9 @@
         "transition": "MÖ 27'de Roma Cumhuriyeti sona erdi → Augustus ile Roma İmparatorluğu kuruldu",
         "note": "Roma Krallığı'nın devrilmesiyle kuruldu; Pön Savaşları ve Doğu fetihleriyle tüm Akdeniz'e hâkim oldu.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Roman_Republic"
+        "wiki": "https://en.wikipedia.org/wiki/Roman_Republic",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Vexilloid_of_the_Roman_Empire.svg/960px-Vexilloid_of_the_Roman_Empire.svg.png",
+        "imageKind": "flag"
       },
       {
         "id": "civ-makedonya-helenistik",
@@ -945,7 +1123,9 @@
         "transition": "MÖ 330'da Pers yıkılıp kuruldu → MÖ 323 sonrası Selevkos/Antigonos/Ptolemaios'a bölünüp Roma'ya katıldı",
         "note": "Büyük İskender'in Yunanistan'dan Hindistan'a uzanan fethiyle Yunan ve Doğu kültürlerini birleştiren Helenistik çağ.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Macedonia_(ancient_kingdom)"
+        "wiki": "https://en.wikipedia.org/wiki/Macedonia_(ancient_kingdom)",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Vergina_Sun_WIPO.svg/960px-Vergina_Sun_WIPO.svg.png",
+        "imageKind": "emblem"
       },
       {
         "id": "civ-roma-imp",
@@ -958,7 +1138,9 @@
         "transition": "395'te Doğu/Batı ayrıldı → 476'da Batı Roma yıkıldı (Germen krallıkları kuruldu), Doğu'da Bizans sürdü",
         "note": "Hukuk, yollar, su kemerleri ve şehirleşmeyle Avrupa ve Akdeniz'i şekillendirdi. 476'da Romulus Augustulus'un tahttan indirilmesiyle Batı Roma yıkıldı.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Roman_Empire"
+        "wiki": "https://en.wikipedia.org/wiki/Roman_Empire",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Vexilloid_of_the_Roman_Empire.svg/960px-Vexilloid_of_the_Roman_Empire.svg.png",
+        "imageKind": "flag"
       },
       {
         "id": "civ-bizans",
@@ -973,7 +1155,9 @@
         "transition": "29 Mayıs 1453'te Bizans yıkıldı → İstanbul'un fethiyle Osmanlı İmparatorluğu yeni çağ açtı",
         "note": "Roma hukukunu ve Yunan kültürünü Konstantinopolis merkezinde bin yıldan fazla yaşatan imparatorluk (Ayasofya, Justinianus Kanunları).",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Byzantine_Empire"
+        "wiki": "https://en.wikipedia.org/wiki/Byzantine_Empire",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Eastern_Roman_Empire_565_CE.svg/500px-Eastern_Roman_Empire_565_CE.svg.png",
+        "imageKind": "image"
       },
       {
         "id": "civ-frank-karolenj",
@@ -986,7 +1170,9 @@
         "transition": "Batı Roma sonrası kuruldu → 843 Verdun Antlaşması ile bölünerek Fransa ve Kutsal Roma-Germen'in temeli oldu",
         "note": "Clovis ile başlayan ve 800'de Şarlman'ın taç giymesiyle zirveye çıkan erken Orta Çağ Batı Avrupa imparatorluğu.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Carolingian_Empire"
+        "wiki": "https://en.wikipedia.org/wiki/Carolingian_Empire",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Oriflamme_of_Charlemagne.png/960px-Oriflamme_of_Charlemagne.png",
+        "imageKind": "flag"
       },
       {
         "id": "civ-venedik",
@@ -999,7 +1185,9 @@
         "transition": "1797'de Napolyon tarafından yıkıldı → Avusturya ve ardından İtalya'ya katıldı",
         "note": "1100 yıl boyunca Doğu-Batı Akdeniz ticaretini yöneten denizci cumhuriyet.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Republic_of_Venice"
+        "wiki": "https://en.wikipedia.org/wiki/Republic_of_Venice",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Flag_of_Republic_of_Venice_%281659-1675%29.svg/960px-Flag_of_Republic_of_Venice_%281659-1675%29.svg.png",
+        "imageKind": "flag"
       },
       {
         "id": "civ-viking",
@@ -1012,7 +1200,9 @@
         "transition": "1066 sonrası Viking çağı sona erdi → Hristiyan Danimarka, Norveç ve İsveç krallıklarına dönüştü",
         "note": "İngiltere'den İzlanda, Grönland, Kuzey Amerika (Vinland) ve Kiev'e uzanan denizci uygarlık.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Viking_Age"
+        "wiki": "https://en.wikipedia.org/wiki/Viking_Age",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Bildsten_fr%C3%A5n_Smiss%2C_Gotland.jpg/500px-Bildsten_fr%C3%A5n_Smiss%2C_Gotland.jpg",
+        "imageKind": "image"
       },
       {
         "id": "civ-kiev",
@@ -1025,7 +1215,9 @@
         "transition": "1240'ta Moğol istilasıyla yıkıldı → Moskova Knezliği ve Rus Çarlığı'na dönüştü",
         "note": "Doğu Slav dünyasının, Ukrayna, Rusya ve Belarus tarihinin ortak kültürel çekirdeği.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Kievan_Rus%27"
+        "wiki": "https://en.wikipedia.org/wiki/Kievan_Rus%27",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Coin_of_Vladimir_the_Great_%28reverse%29.svg/960px-Coin_of_Vladimir_the_Great_%28reverse%29.svg.png",
+        "imageKind": "emblem"
       },
       {
         "id": "civ-kutsal-roma",
@@ -1038,7 +1230,9 @@
         "transition": "1806'da yıkıldı → Avusturya İmparatorluğu ve 1871'de Alman İmparatorluğu'na giden süreç başladı",
         "note": "I. Otto ile kurulan ve 844 yıl boyunca Orta Avrupa'nın siyasi çatısını oluşturan imparatorluk.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Holy_Roman_Empire"
+        "wiki": "https://en.wikipedia.org/wiki/Holy_Roman_Empire",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Banner_of_the_Holy_Roman_Emperor_with_haloes_%281430-1806%29.svg/960px-Banner_of_the_Holy_Roman_Emperor_with_haloes_%281430-1806%29.svg.png",
+        "imageKind": "flag"
       },
       {
         "id": "civ-ispanya-imp",
@@ -1051,7 +1245,9 @@
         "transition": "1810–1898 sömürge bağımsızlıklarıyla imparatorluk sona erdi → Modern İspanya ve Latin Amerika cumhuriyetleri kuruldu",
         "note": "1492 Amerika keşfiyle başlayan, Aztek ve İnka topraklarını kapsayan ilk küresel sömürge imparatorluğu.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Spanish_Empire"
+        "wiki": "https://en.wikipedia.org/wiki/Spanish_Empire",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Flag_of_Cross_of_Burgundy.svg/960px-Flag_of_Cross_of_Burgundy.svg.png",
+        "imageKind": "flag"
       },
       {
         "id": "civ-rus-imp",
@@ -1064,7 +1260,9 @@
         "transition": "1917 Devrimi ile Rus İmparatorluğu yıkıldı → Sovyetler Birliği (SSCB) kuruldu",
         "note": "Korkunç İvan ve Büyük Petro dönemleriyle Sibirya'dan Doğu Avrupa'ya uzanan Avrasya imparatorluğu.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Russian_Empire"
+        "wiki": "https://en.wikipedia.org/wiki/Russian_Empire",
+        "image": "https://upload.wikimedia.org/wikipedia/en/thumb/f/f3/Flag_of_Russia.svg/960px-Flag_of_Russia.svg.png",
+        "imageKind": "flag"
       },
       {
         "id": "civ-britanya-imp",
@@ -1077,7 +1275,9 @@
         "transition": "20. yy dekolonizasyonu ve 1997 Hong Kong devriyle sona erdi → Birleşik Krallık & Milletler Topluluğu'na dönüştü",
         "note": "Sanayi Devrimi ve deniz üstünlüğüyle tarihin en geniş yüzölçümüne ulaşan küresel imparatorluk.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/British_Empire"
+        "wiki": "https://en.wikipedia.org/wiki/British_Empire",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Flag_of_Great_Britain_%281707%E2%80%931800%29.svg/960px-Flag_of_Great_Britain_%281707%E2%80%931800%29.svg.png",
+        "imageKind": "flag"
       },
       {
         "id": "civ-alman-imp",
@@ -1090,7 +1290,9 @@
         "transition": "1871'de kuruldu (1918 Weimar, 1933 Nazi) → 1945'te yıkıldı, Batı/Doğu Almanya ve 1990 Federal Almanya kuruldu",
         "note": "Orta Avrupa'da ulusal birliğin ardından iki dünya savaşına sahne olan dönem.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/German_Empire"
+        "wiki": "https://en.wikipedia.org/wiki/German_Empire",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Flag_of_Germany_%281867%E2%80%931918%29.svg/960px-Flag_of_Germany_%281867%E2%80%931918%29.svg.png",
+        "imageKind": "flag"
       },
       {
         "id": "civ-sscb",
@@ -1107,7 +1309,9 @@
         "transition": "1917 Rus İmparatorluğu yıkılışı sonrası kuruldu → 26 Aralık 1991'de SSCB dağıldı, Rusya Federasyonu ve 14 cumhuriyet kuruldu",
         "note": "20. yüzyıl Soğuk Savaş döneminin iki süper gücünden biri; uzay yarışında ilk uydu (Sputnik) ve ilk insanlı uçuşu gerçekleştirdi.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Soviet_Union"
+        "wiki": "https://en.wikipedia.org/wiki/Soviet_Union",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Flag_of_the_Soviet_Union.svg/960px-Flag_of_the_Soviet_Union.svg.png",
+        "imageKind": "flag"
       },
       {
         "id": "civ-ab",
@@ -1120,7 +1324,9 @@
         "transition": "1957 Roma Antlaşması ile AET kuruldu → 1993'te Avrupa Birliği'ne dönüştü (devam ediyor)",
         "note": "İkinci Dünya Savaşı sonrası Avrupa'da kalıcı barış ve ekonomik/siyasi entegrasyon için kurulan uluslarüstü birlik.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/European_Union"
+        "wiki": "https://en.wikipedia.org/wiki/European_Union",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Flag_of_Europe.svg/960px-Flag_of_Europe.svg.png",
+        "imageKind": "flag"
       },
       {
         "id": "civ-iskit",
@@ -1133,7 +1339,9 @@
         "transition": "MÖ 200'lerde İskitler geriledi → Bozkır hâkimiyeti Sarmatlara ve Hunlara geçti",
         "note": "Karadeniz kuzeyinden Orta Asya'ya uzanan atlı göçebe kültür ve hayvan üslubu sanatı.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Scythians"
+        "wiki": "https://en.wikipedia.org/wiki/Scythians",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Scythian_Kingdom_in_West_Asia.jpg/500px-Scythian_Kingdom_in_West_Asia.jpg",
+        "imageKind": "image"
       },
       {
         "id": "civ-med",
@@ -1146,7 +1354,9 @@
         "transition": "MÖ 550'de Med İmparatorluğu yıkıldı → Büyük Kiros ile Ahameniş (Pers) İmparatorluğu kuruldu",
         "note": "Asur ve Urartu'nun yıkılışında başrol oynayan, İran yaylasının ilk büyük imparatorluğu.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Medes"
+        "wiki": "https://en.wikipedia.org/wiki/Medes",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/6/62/Hottenroth_I-021_-_28_-_Median_male.jpg",
+        "imageKind": "image"
       },
       {
         "id": "civ-ahamenis",
@@ -1159,7 +1369,9 @@
         "transition": "MÖ 550'de Med yıkılıp kuruldu → MÖ 330'da Ahameniş yıkıldı, Büyük İskender (Makedonya) kuruldu",
         "note": "Büyük Kiros ve Darius dönemlerinde satraplık yönetimi, Kral Yolu ve Persepolis ile Hindistan'dan Yunanistan sınırına uzanan ilk süper güç.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Achaemenid_Empire"
+        "wiki": "https://en.wikipedia.org/wiki/Achaemenid_Empire",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Standard_of_Cyrus_the_Great.svg/960px-Standard_of_Cyrus_the_Great.svg.png",
+        "imageKind": "flag"
       },
       {
         "id": "civ-part",
@@ -1172,7 +1384,9 @@
         "transition": "Selevkoslardan İran'ı aldı → MS 224'te Partlar yıkıldı, Sasani İmparatorluğu kuruldu",
         "note": "Yüzyıllar boyunca Roma İmparatorluğu'nun doğudaki en büyük rakibi olan ve İpek Yolu'nu kontrol eden İran imparatorluğu.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Parthian_Empire"
+        "wiki": "https://en.wikipedia.org/wiki/Parthian_Empire",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Flag_of_Parthian_Empire.svg/960px-Flag_of_Parthian_Empire.svg.png",
+        "imageKind": "flag"
       },
       {
         "id": "civ-buyuk-hun",
@@ -1185,7 +1399,9 @@
         "transition": "MS 216'da dağıldı → Batıya göçlerle Avrupa Hunlarına ve bozkır kağanlıklarına dönüştü",
         "note": "Mete Han ile onlu askeri sistemin kurulduğu, Orta Asya'daki ilk büyük Türk-bozkır imparatorluğu.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Xiongnu"
+        "wiki": "https://en.wikipedia.org/wiki/Xiongnu",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Indo-European_migrations_and_Ancient_Northeast_Asians.png/1280px-Indo-European_migrations_and_Ancient_Northeast_Asians.png",
+        "imageKind": "image"
       },
       {
         "id": "civ-sasani",
@@ -1198,7 +1414,9 @@
         "transition": "224'te Part yıkılıp kuruldu → 651'de Sasani yıkıldı, İslam Halifeliği'ne (Raşidun/Emevî) geçti",
         "note": "İslam öncesi son büyük Pers imparatorluğu; bilim, mimari ve devlet teşkilatında İslam uygarlığını derinden etkiledi.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Sasanian_Empire"
+        "wiki": "https://en.wikipedia.org/wiki/Sasanian_Empire",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Derafsh_kaviani.svg/960px-Derafsh_kaviani.svg.png",
+        "imageKind": "flag"
       },
       {
         "id": "civ-avrupa-hun",
@@ -1211,7 +1429,9 @@
         "transition": "Kavimler Göçü'nü başlattı → Attila sonrası 469'da dağıldı",
         "note": "Roma dünyasının dengesini değiştiren ve Avrupa'nın etnik haritasının oluşmasında büyük rol oynayan imparatorluk.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Huns"
+        "wiki": "https://en.wikipedia.org/wiki/Huns",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Huns450.png/500px-Huns450.png",
+        "imageKind": "image"
       },
       {
         "id": "civ-gokturk",
@@ -1224,7 +1444,9 @@
         "transition": "744'te Göktürk Kağanlığı yıkıldı → Uygur Kağanlığı kuruldu",
         "note": "Orhun Yazıtları'nı bırakan ve tarihte 'Türk' adını resmi devlet adı olarak kullanan ilk büyük kağanlık.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/First_Turkic_Khaganate"
+        "wiki": "https://en.wikipedia.org/wiki/First_Turkic_Khaganate",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Tamga_of_Ashina.png",
+        "imageKind": "emblem"
       },
       {
         "id": "civ-rasidun-emevi",
@@ -1237,7 +1459,9 @@
         "transition": "651'de Sasani'nin yerini aldı → 750'de Emevîler yıkıldı, Abbâsî Halifeliği kuruldu (batıda Endülüs Emevîleri 756–1031 sürdü)",
         "note": "Arabistan'dan İspanya'ya ve Orta Asya'ya uzanan ilk büyük İslam imparatorluğu.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Umayyad_Caliphate"
+        "wiki": "https://en.wikipedia.org/wiki/Umayyad_Caliphate",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Umayyad_Caliphate_740-en.png/500px-Umayyad_Caliphate_740-en.png",
+        "imageKind": "image"
       },
       {
         "id": "civ-uygur",
@@ -1250,7 +1474,9 @@
         "transition": "744'te Göktürk yıkılıp kuruldu → 840'ta Kırgız akınlarıyla yıkıldı, Hoço/Gansu Uygur devletlerine dönüştü",
         "note": "Karabalgasun merkezli; yerleşik şehir yaşamı, sanat ve hareketli harf matbaasıyla öne çıkan Türk kağanlığı.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Uyghur_Khaganate"
+        "wiki": "https://en.wikipedia.org/wiki/Uyghur_Khaganate",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/6/62/Yaglakar_clan_tamga.png",
+        "imageKind": "emblem"
       },
       {
         "id": "civ-abbasi",
@@ -1263,7 +1489,9 @@
         "transition": "750'de Emevî yıkılıp kuruldu → 1258'de Moğollar Bağdat'ı yıktı, halifelik Memlûk himayesine geçti",
         "note": "Bağdat'taki Beytü'l-Hikme ile matematik (cebir), tıp, optik ve astronomide İslam Altın Çağı'na öncülük etti.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Abbasid_Caliphate"
+        "wiki": "https://en.wikipedia.org/wiki/Abbasid_Caliphate",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Abbasid_banner.svg/960px-Abbasid_banner.svg.png",
+        "imageKind": "flag"
       },
       {
         "id": "civ-karahanli-gazneli",
@@ -1276,7 +1504,9 @@
         "transition": "Orta Asya'da ilk Türk-İslam devletleri → Bölge gücü Büyük Selçuklu ve Harzemşahlara geçti",
         "note": "Kutadgu Bilig ve Divânu Lugâti't-Türk gibi temel eserlerin verildiği erken Türk-İslam dönemi.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Kara-Khanid_Khanate"
+        "wiki": "https://en.wikipedia.org/wiki/Kara-Khanid_Khanate",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Piatto_con_decorazione_di_castello_assediato%2C_arg%2C_samirechye%2C_da_bolshoe-anikovskaya%2C_IX-X_sec_su_orig_del_l%27VIII_sec.JPG/1280px-Piatto_con_decorazione_di_castello_assediato%2C_arg%2C_samirechye%2C_da_bolshoe-anikovskaya%2C_IX-X_sec_su_orig_del_l%27VIII_sec.JPG",
+        "imageKind": "image"
       },
       {
         "id": "civ-selcuklu",
@@ -1289,7 +1519,9 @@
         "transition": "1308'de Anadolu Selçuklu dağıldı → Anadolu Beylikleri ve Osmanlı Devleti kuruldu",
         "note": "1071 Malazgirt ile Anadolu'yu Türk yurdu haline getiren, Nizamiye Medreseleri ve kervansaraylarla bilim ve ticareti geliştiren imparatorluk.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Seljuk_Empire"
+        "wiki": "https://en.wikipedia.org/wiki/Seljuk_Empire",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Seljuk_Sultan_Tugrul_Bey_sitting_on_his_throne._Topkap%C4%B1_Saray%C4%B1_M%C3%BCzesi_1653-3_%28304_B%29.jpg/500px-Seljuk_Sultan_Tugrul_Bey_sitting_on_his_throne._Topkap%C4%B1_Saray%C4%B1_M%C3%BCzesi_1653-3_%28304_B%29.jpg",
+        "imageKind": "image"
       },
       {
         "id": "civ-mogol",
@@ -1302,7 +1534,9 @@
         "transition": "1260'lardan sonra Altın Orda, İlhanlı, Çağatay ve Yuan'a ayrıldı → 1368'de Yuan yıkılıp Ming kuruldu",
         "note": "Cengiz Han ile kurulan, Pasifik'ten Doğu Avrupa'ya kadar uzanan tarihin en büyük bitişik kara imparatorluğu (Pax Mongolica).",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Mongol_Empire"
+        "wiki": "https://en.wikipedia.org/wiki/Mongol_Empire",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Expansion_of_the_Mongol_Empire_1206%E2%80%931294.gif/500px-Expansion_of_the_Mongol_Empire_1206%E2%80%931294.gif",
+        "imageKind": "image"
       },
       {
         "id": "civ-memluk",
@@ -1315,7 +1549,9 @@
         "transition": "1517 Ridaniye Savaşı'nda Memlûk yıkıldı → Mısır, Suriye ve Hicaz Osmanlı İmparatorluğu'na katıldı",
         "note": "Ayn Calut'ta Moğol ilerleyişini durduran Kahire merkezli güçlü sultanlık.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Mamluk_Sultanate"
+        "wiki": "https://en.wikipedia.org/wiki/Mamluk_Sultanate",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Mamluk_Sultanate_of_Cairo_1317_AD.jpg/500px-Mamluk_Sultanate_of_Cairo_1317_AD.jpg",
+        "imageKind": "image"
       },
       {
         "id": "civ-osmanli",
@@ -1330,7 +1566,9 @@
         "transition": "1453'te Bizans'ın yerini aldı → 1 Kasım 1922'de Osmanlı yıkıldı, 29 Ekim 1923'te Türkiye Cumhuriyeti kuruldu",
         "note": "623 yıl boyunca Balkanlar, Anadolu, Orta Doğu ve Kuzey Afrika'da hüküm süren; üç kıtaya yayılmış cihan imparatorluğu.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Ottoman_Empire"
+        "wiki": "https://en.wikipedia.org/wiki/Ottoman_Empire",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Flag_of_the_Ottoman_Empire_%281844%E2%80%931922%29.svg/960px-Flag_of_the_Ottoman_Empire_%281844%E2%80%931922%29.svg.png",
+        "imageKind": "flag"
       },
       {
         "id": "civ-timur",
@@ -1343,7 +1581,9 @@
         "transition": "1507'de Orta Asya'da yıkıldı → 1526'da Hindistan'da Babür İmparatorluğu olarak devam etti",
         "note": "Semerkant ve Herat'ta Uluğ Bey ve Ali Kuşçu ile Timurlu Rönesansı'nı doğuran imparatorluk.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Timurid_Empire"
+        "wiki": "https://en.wikipedia.org/wiki/Timurid_Empire",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Timurid_State.png/500px-Timurid_State.png",
+        "imageKind": "image"
       },
       {
         "id": "civ-safevi",
@@ -1356,7 +1596,9 @@
         "transition": "1736'da Safevi yıkıldı → Afşar, Kaçar ve çağdaş İran devletine dönüştü",
         "note": "Şah İsmail ile kurulan ve İsfahan'da mimari zirveye ulaşarak modern İran'ın sınırlarını ve kimliğini belirleyen imparatorluk.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Safavid_Iran"
+        "wiki": "https://en.wikipedia.org/wiki/Safavid_Iran",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Safavid_Flag.svg/960px-Safavid_Flag.svg.png",
+        "imageKind": "flag"
       },
       {
         "id": "civ-turkiye",
@@ -1371,7 +1613,9 @@
         "transition": "Osmanlı İmparatorluğu yıkıldı → 29 Ekim 1923'te Mustafa Kemal Atatürk önderliğinde Türkiye Cumhuriyeti kuruldu (devam ediyor)",
         "note": "Kurtuluş Savaşı'nın ardından çağdaş, laik ve demokratik cumhuriyet olarak kuruldu.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Turkey"
+        "wiki": "https://en.wikipedia.org/wiki/Turkey",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Flag_of_Turkey.svg/960px-Flag_of_Turkey.svg.png",
+        "imageKind": "flag"
       },
       {
         "id": "civ-indus",
@@ -1384,7 +1628,9 @@
         "transition": "MÖ 1300'lerde iklim ve göçlerle geriledi → Hindistan'da Vedik Medeniyet'e dönüştü",
         "note": "Harappa ve Mohenjo-Daro kentlerinde planlı ızgara sokaklar, kanalizasyon sistemleri ve standart ağırlık ölçüleriyle öne çıkan erken uygarlık.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Indus_Valley_Civilisation"
+        "wiki": "https://en.wikipedia.org/wiki/Indus_Valley_Civilisation",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Indus_Valley_Civilization%2C_Mature_Phase_%282600-1900_BCE%29.png/500px-Indus_Valley_Civilization%2C_Mature_Phase_%282600-1900_BCE%29.png",
+        "imageKind": "image"
       },
       {
         "id": "civ-sang-cou",
@@ -1397,7 +1643,9 @@
         "transition": "MÖ 256'da Çou sona erdi → Savaşan Devletler sonrası MÖ 221'de Qin İmparatorluğu kuruldu",
         "note": "Çin yazısının (fal kemikleri), tunç dökümünün, Konfüçyüsçülük ve Taoizm'in doğduğu antik çağ.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Shang_dynasty"
+        "wiki": "https://en.wikipedia.org/wiki/Shang_dynasty",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Shang_dynasty.svg/500px-Shang_dynasty.svg.png",
+        "imageKind": "image"
       },
       {
         "id": "civ-vedik",
@@ -1410,7 +1658,9 @@
         "transition": "MÖ 500 sonrası krallıklar birleşti → MÖ 322'de Maurya İmparatorluğu kuruldu",
         "note": "Vedalar, Upanişadlar, Budizm ve Jainizm'in ortaya çıktığı Hint alt kıtası uygarlık dönemi.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Vedic_period"
+        "wiki": "https://en.wikipedia.org/wiki/Vedic_period",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Early_Vedic_Culture_%281700-1100_BCE%29.png/500px-Early_Vedic_Culture_%281700-1100_BCE%29.png",
+        "imageKind": "image"
       },
       {
         "id": "civ-maurya",
@@ -1423,7 +1673,9 @@
         "transition": "MÖ 185'te Maurya yıkıldı → Şunga Hanedanı ve bölgesel krallıklara bölündü",
         "note": "Çandragupta ve Büyük Aşoka yönetiminde Hint alt kıtasını ilk kez büyük ölçüde birleştiren imparatorluk.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Maurya_Empire"
+        "wiki": "https://en.wikipedia.org/wiki/Maurya_Empire",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Maurya_Empire%2C_c.250_BCE_network_model_v01.png/500px-Maurya_Empire%2C_c.250_BCE_network_model_v01.png",
+        "imageKind": "image"
       },
       {
         "id": "civ-qin",
@@ -1436,7 +1688,9 @@
         "transition": "Çin'i ilk kez birleştirdi → MÖ 206'da Qin yıkıldı, Han Hanedanı kuruldu",
         "note": "Qin Shi Huang döneminde yazı, ölçü ve para birimi standartlaştırıldı; Çin Seddi birleştirildi ve Terracotta Ordusu yapıldı.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Qin_dynasty"
+        "wiki": "https://en.wikipedia.org/wiki/Qin_dynasty",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Qin_dynasty_territory.svg/500px-Qin_dynasty_territory.svg.png",
+        "imageKind": "image"
       },
       {
         "id": "civ-han",
@@ -1449,7 +1703,9 @@
         "transition": "MÖ 206'da Qin yıkılıp kuruldu → MS 220'de Han yıkıldı, Üç Krallık dönemine bölündü",
         "note": "Roma ile çağdaş olan, İpek Yolu'nu açan, kâğıdı icat eden ve Çin'in etnik/kültürel kimliğini kalıcı kılan hanedan.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Han_dynasty"
+        "wiki": "https://en.wikipedia.org/wiki/Han_dynasty",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Han_Dynasty_2_BC_%28cropped%29.svg/500px-Han_Dynasty_2_BC_%28cropped%29.svg.png",
+        "imageKind": "image"
       },
       {
         "id": "civ-kore",
@@ -1462,7 +1718,9 @@
         "transition": "1392'de Goryeo yıkılıp Joseon kuruldu → 1910'da sona erdi, 1945 sonrası modern Kore devletlerine dönüştü",
         "note": "Metal hareketli matbaa ve Hangul alfabesini (1443) geliştiren kesintisiz yarımada uygarlığı.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Joseon"
+        "wiki": "https://en.wikipedia.org/wiki/Joseon",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Flag_of_Korea_%281882%E2%80%931910%29.svg/960px-Flag_of_Korea_%281882%E2%80%931910%29.svg.png",
+        "imageKind": "flag"
       },
       {
         "id": "civ-kusan",
@@ -1475,7 +1733,9 @@
         "transition": "375'te Sasani ve Gupta baskısıyla yıkıldı",
         "note": "Orta Asya, Afganistan ve Kuzey Hindistan arasında İpek Yolu'nu ve Gandhara sanatını birleştiren imparatorluk.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Kushan_Empire"
+        "wiki": "https://en.wikipedia.org/wiki/Kushan_Empire",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Map_of_the_Kushan_Empire.png/500px-Map_of_the_Kushan_Empire.png",
+        "imageKind": "image"
       },
       {
         "id": "civ-japonya",
@@ -1488,7 +1748,9 @@
         "transition": "1868'de Tokugawa Şogunluğu yıkılıp Meiji İmparatorluğu kuruldu → 1945'te imparatorluk sona erdi, modern Japonya kuruldu",
         "note": "Heian saray kültürü, samuray şogunlukları ve 1868 Meiji modernleşmesiyle Doğu Asya'nın ada uygarlığı.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/History_of_Japan"
+        "wiki": "https://en.wikipedia.org/wiki/History_of_Japan",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/KaiIchiranzu1806.jpg/500px-KaiIchiranzu1806.jpg",
+        "imageKind": "image"
       },
       {
         "id": "civ-gupta",
@@ -1501,7 +1763,9 @@
         "transition": "550'de Ak Hun akınları ve parçalanmayla yıkıldı",
         "note": "Sıfır kavramı, ondalık sayı sistemi, astronomi ve edebiyatla Hindistan'ın Altın Çağı.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Gupta_Empire"
+        "wiki": "https://en.wikipedia.org/wiki/Gupta_Empire",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/South_Asia_historical_AD375_EN.svg/500px-South_Asia_historical_AD375_EN.svg.png",
+        "imageKind": "image"
       },
       {
         "id": "civ-sui-tang",
@@ -1514,7 +1778,9 @@
         "transition": "Çin yeniden birleşti → 907'de Tang yıkıldı, Beş Hanedan sonrası Song Hanedanı kuruldu",
         "note": "Chang'an başkentinde dünya ticaretinin ve sanatının merkezi olan kozmopolit Çin altın çağı.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Tang_dynasty"
+        "wiki": "https://en.wikipedia.org/wiki/Tang_dynasty",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Tang_outline_map%2C_661.svg/500px-Tang_outline_map%2C_661.svg.png",
+        "imageKind": "image"
       },
       {
         "id": "civ-khmer",
@@ -1527,7 +1793,9 @@
         "transition": "1431'de Angkor düştü → Kamboçya krallıklarına dönüştü",
         "note": "Angkor Wat tapınak kompleksi ve dev hidrolik tarım sistemiyle Güneydoğu Asya'nın en güçlü uygarlığı.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Khmer_Empire"
+        "wiki": "https://en.wikipedia.org/wiki/Khmer_Empire",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Map-of-southeast-asia_900_CE.svg/500px-Map-of-southeast-asia_900_CE.svg.png",
+        "imageKind": "image"
       },
       {
         "id": "civ-chola",
@@ -1540,7 +1808,9 @@
         "transition": "1279'da Pandya Krallığı tarafından yıkıldı",
         "note": "Güney Hindistan'dan Güneydoğu Asya'ya uzanan güçlü deniz ticareti ve bronz sanat imparatorluğu.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Chola_dynasty"
+        "wiki": "https://en.wikipedia.org/wiki/Chola_dynasty",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Chola_Kings._Rajaraja_I._985-1014_CE_Uncertain_Tamilnadu_mint_%28AV%29._Chola%2C_conqueror_of_the_Gangas_in_Tamil%2C_seated_tiger_with_two_fish.jpg/960px-Chola_Kings._Rajaraja_I._985-1014_CE_Uncertain_Tamilnadu_mint_%28AV%29._Chola%2C_conqueror_of_the_Gangas_in_Tamil%2C_seated_tiger_with_two_fish.jpg",
+        "imageKind": "emblem"
       },
       {
         "id": "civ-song",
@@ -1553,7 +1823,9 @@
         "transition": "1279'da Moğol fethiyle Song yıkıldı → Yuan Hanedanı kuruldu",
         "note": "Matbaa, barut, manyetik pusula ve tarihin ilk kâğıt parasının yaygınlaştığı teknolojik sıçrama çağı.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Song_dynasty"
+        "wiki": "https://en.wikipedia.org/wiki/Song_dynasty",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/China_-_Song_Dynasty-en.svg/500px-China_-_Song_Dynasty-en.svg.png",
+        "imageKind": "image"
       },
       {
         "id": "civ-delhi",
@@ -1566,7 +1838,9 @@
         "transition": "1526 Panipat Savaşı'nda Delhi Sultanlığı yıkıldı → Babür İmparatorluğu kuruldu",
         "note": "Kuzey Hindistan'da 320 yıl hüküm süren ve Hint-İslam mimarisini doğuran sultanlıklar dönemi.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Delhi_Sultanate"
+        "wiki": "https://en.wikipedia.org/wiki/Delhi_Sultanate",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Delhi_Sultanate_Flag.svg/960px-Delhi_Sultanate_Flag.svg.png",
+        "imageKind": "flag"
       },
       {
         "id": "civ-ming",
@@ -1579,7 +1853,9 @@
         "transition": "1368'de Moğol Yuan yıkılıp Ming kuruldu → 1644'te Ming yıkıldı, Qing Hanedanı kuruldu",
         "note": "Yasak Şehir'i inşa eden, Çin Seddi'ni yenileyen ve Amiral Zheng He'nin Hint Okyanusu seferlerini düzenleyen hanedan.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Ming_dynasty"
+        "wiki": "https://en.wikipedia.org/wiki/Ming_dynasty",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Map_of_Ming_Chinese_empire_1415_%28cropped_2%29.jpg/500px-Map_of_Ming_Chinese_empire_1415_%28cropped_2%29.jpg",
+        "imageKind": "image"
       },
       {
         "id": "civ-babur",
@@ -1592,7 +1868,9 @@
         "transition": "1526'da Delhi Sultanlığı yıkılıp kuruldu → 1857'de Babür yıkıldı, Britanya Hindistanı (1947'de Hindistan/Pakistan) kuruldu",
         "note": "Timurlu kökenli Babür Şah'ın kurduğu, Ekber ve Şah Cihan dönemlerinde Tac Mahal ile sanat ve ekonomide zirveye çıkan imparatorluk.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Mughal_Empire"
+        "wiki": "https://en.wikipedia.org/wiki/Mughal_Empire",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Alam_of_the_Mughal_Empire.svg/960px-Alam_of_the_Mughal_Empire.svg.png",
+        "imageKind": "flag"
       },
       {
         "id": "civ-qing",
@@ -1605,7 +1883,9 @@
         "transition": "1644'te Ming yıkılıp kuruldu → 1912'de Qing yıkıldı, Çin Cumhuriyeti (1949'da Çin Halk Cumhuriyeti) kuruldu",
         "note": "Çin'in son imparatorluk hanedanı; günümüz Çin sınırlarının büyük bölümünü belirledi.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Qing_dynasty"
+        "wiki": "https://en.wikipedia.org/wiki/Qing_dynasty",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Flag_of_China_%281889%E2%80%931912%29.svg/960px-Flag_of_China_%281889%E2%80%931912%29.svg.png",
+        "imageKind": "flag"
       },
       {
         "id": "civ-chc",
@@ -1620,7 +1900,9 @@
         "transition": "1949'da Çin İç Savaşı sonrası kuruldu (devam ediyor)",
         "note": "1 Ekim 1949'da ilan edilen ve 21. yüzyılın en büyük ekonomik/teknolojik güçlerinden biri haline gelen çağdaş Çin.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/China"
+        "wiki": "https://en.wikipedia.org/wiki/China",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Flag_of_the_People%27s_Republic_of_China.svg/960px-Flag_of_the_People%27s_Republic_of_China.svg.png",
+        "imageKind": "flag"
       },
       {
         "id": "civ-maya",
@@ -1633,7 +1915,9 @@
         "transition": "MS 900'de Klasik kentler geriledi → 1697'de son bağımsız Maya kenti Nojpetén'in İspanya'ya düşmesiyle sona erdi",
         "note": "Yüksek hassasiyetli astronomik takvim, sıfır kavramı, hiyeroglif yazı ve Tikal/Chichen Itza piramitleriyle Mezoamerika'nın en uzun soluklu uygarlığı.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Maya_civilization"
+        "wiki": "https://en.wikipedia.org/wiki/Maya_civilization",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Mayamap.png/500px-Mayamap.png",
+        "imageKind": "image"
       },
       {
         "id": "civ-olmek",
@@ -1646,7 +1930,9 @@
         "transition": "MÖ 400'de sona erdi → Kültürel mirası Maya ve Teotihuacan uygarlıklarında sürdü",
         "note": "Dev bazalt taş başlarıyla tanınan Mezoamerika'nın 'ana uygarlığı'.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Olmecs"
+        "wiki": "https://en.wikipedia.org/wiki/Olmecs",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Olmec_Heartland_Overview_4.svg/500px-Olmec_Heartland_Overview_4.svg.png",
+        "imageKind": "image"
       },
       {
         "id": "civ-teotihuacan-toltek",
@@ -1659,7 +1945,9 @@
         "transition": "1150'de Toltek yıkıldı → Orta Meksika'da Aztek İmparatorluğu'na zemin hazırladı",
         "note": "Güneş ve Ay Piramitleriyle antik dünyanın en kalabalık şehirlerinden biri olan Teotihuacan ve ardılı Toltek kültürü.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Teotihuacan"
+        "wiki": "https://en.wikipedia.org/wiki/Teotihuacan",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/ZA77_Teotihuac%C3%A1n_edo_de_mex_Herberto_de_la_rosa.jpg/500px-ZA77_Teotihuac%C3%A1n_edo_de_mex_Herberto_de_la_rosa.jpg",
+        "imageKind": "image"
       },
       {
         "id": "civ-aztek",
@@ -1672,7 +1960,9 @@
         "transition": "1521'de İspanyol fethiyle Aztek yıkıldı → Yeni İspanya (İspanyol İmparatorluğu / Meksika) kuruldu",
         "note": "Göl üzerindeki görkemli Tenochtitlan başkentiyle Mezoamerika'nın son büyük yerli imparatorluğu.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Aztec_Empire"
+        "wiki": "https://en.wikipedia.org/wiki/Aztec_Empire",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Glyphs_for_the_member_States_of_the_Aztec_Triple_Alliance.svg/960px-Glyphs_for_the_member_States_of_the_Aztec_Triple_Alliance.svg.png",
+        "imageKind": "flag"
       },
       {
         "id": "civ-inka",
@@ -1685,7 +1975,9 @@
         "transition": "1533'te İspanyol fethiyle İnka yıkıldı → Peru Genel Valiliği'ne dönüştü",
         "note": "Cusco ve Machu Picchu merkezli, And Dağları boyunca 40.000 km yol ağı ve kipu kayıt sistemi kuran Kolomb öncesi Amerika'nın en büyük imparatorluğu.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/Inca_Empire"
+        "wiki": "https://en.wikipedia.org/wiki/Inca_Empire",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Banner_of_the_Inca_Empire.svg/960px-Banner_of_the_Inca_Empire.svg.png",
+        "imageKind": "flag"
       },
       {
         "id": "civ-abd",
@@ -1700,7 +1992,9 @@
         "transition": "4 Temmuz 1776'da Britanya kolonilerinden bağımsızlıkla kuruldu (devam ediyor)",
         "note": "Anayasal cumhuriyet olarak kuruldu; 20. ve 21. yüzyıllarda küresel bilim, teknoloji ve siyasetin başat güçlerinden biri oldu.",
         "recordType": "civilization",
-        "wiki": "https://en.wikipedia.org/wiki/United_States"
+        "wiki": "https://en.wikipedia.org/wiki/United_States",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Flag_of_the_United_States_%28DDD-F-416E_specifications%29.svg/960px-Flag_of_the_United_States_%28DDD-F-416E_specifications%29.svg.png",
+        "imageKind": "flag"
       },
       {
         "id": "bat-megiddo",
@@ -3130,15 +3424,945 @@
         "status": "ongoing",
         "wiki": "https://en.wikipedia.org/wiki/Russo-Ukrainian_War",
         "note": "2014'te Kırım ve Donbas ile başlayıp 24 Şubat 2022'de tam ölçekli işgale dönüşen Avrupa'nın en büyük modern savaşı."
+      },
+      {
+        "id": "work-kish-tablet",
+        "title": "Kiş Tableti (Kish Tablet)",
+        "year": -3500,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kil Tablet · Muhasebe",
+        "priority": 10,
+        "note": "Sümer'in Kiş kentinde bulunan, bilinen en eski yazılı kireçtaşı tabletlerden biri. Piktografik proto-çivi yazısıyla kaydedilmiş erken bir idari/ekonomik sayım belgesidir.",
+        "wiki": "https://en.wikipedia.org/wiki/Kish_tablet",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Tableta_con_trillo.png/500px-Tableta_con_trillo.png",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-uruk-proto-tablets",
+        "title": "Uruk Arkaik Kil Tabletleri (Eanna Tapınağı Kayıtları)",
+        "year": -3300,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kil Tablet · Envanter",
+        "priority": 10,
+        "note": "Uruk'taki Eanna Tapınağı'nda bulunan ~5.000 proto-çivi yazılı kil tablet. Arpa, bira, koyun, kumaş alışverişi, işçi tayın listeleri ve meslek sözlüklerini içerir.",
+        "wiki": "https://en.wikipedia.org/wiki/Cuneiform",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Xerxes_Cuneiform_Van.JPG/500px-Xerxes_Cuneiform_Van.JPG",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-kushim-tablet",
+        "title": "Kuşim Tableti (Arpa ve Bira Muhasebe Fişi)",
+        "year": -3200,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kil Tablet · Alışveriş / Fiş",
+        "priority": 10,
+        "note": "Tarihte adı yazılı olarak kaydedilen bilinen ilk insan: 'Kuşim'. 37 ay boyunca 29.086 ölçek arpanın teslim alındığını gösteren erken bir muhasebe/alışveriş tabletidir.",
+        "wiki": "https://en.wikipedia.org/wiki/Kushim_(Uruk_period)",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Kushim_Illustration.png/500px-Kushim_Illustration.png",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-abydos-tags",
+        "title": "Abidos (U-j Mezarı) Fildişi Mal Etiketleri",
+        "year": -3200,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Fildişi Etiket · Mal Listesi",
+        "priority": 8,
+        "note": "Antik Mısır'da bulunan bilinen en eski hiyeroglif yazıtlar. Kral Akrep I'in mezarındaki yağ, keten ve vergi teslimatlarını işaretleyen küçük fildişi etiketlerdir.",
+        "wiki": "https://en.wikipedia.org/wiki/Egyptian_hieroglyphs",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Hieroglyphs_from_the_tomb_of_Seti_I.jpg/500px-Hieroglyphs_from_the_tomb_of_Seti_I.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-narmer-palette",
+        "title": "Narmer Paleti Yazıtları",
+        "year": -3100,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Taş Yazıt · Anıt",
+        "priority": 9,
+        "note": "Yukarı ve Aşağı Mısır'ın birleşmesini ve Kral Narmer'in adını erken Mısır hiyeroglifleriyle kaydeden en eski anıtsal tarihi belgelerden biri.",
+        "wiki": "https://en.wikipedia.org/wiki/Narmer_Palette",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Narmer_Palette.jpg/500px-Narmer_Palette.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-jemdet-nasr-tablets",
+        "title": "Cemdet Nasr İdari ve Tayın Tabletleri",
+        "year": -3000,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kil Tablet · Tayın Listesi",
+        "priority": 7,
+        "note": "Bira, tahıl, arazi ölçümü ve işçi tayın dağıtımlarını kaydeden, proto-çivi yazısının sistemleştiği döneme ait Sümer idari kil tabletleri.",
+        "wiki": "https://en.wikipedia.org/wiki/Jemdet_Nasr_period",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Uruk-jemdetnasr.png/500px-Uruk-jemdetnasr.png",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-shuruppak",
+        "title": "Şuruppak'ın Öğütleri (Instructions of Shuruppak)",
+        "year": -2600,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kil Tablet · Bilgelik",
+        "priority": 9,
+        "note": "Abu Salabikh ve Adab'da bulunan, bilinen en eski edebi bilgelik metni. Bir babanın oğluna (Ziusudra) günlük yaşam, adalet ve ölçülülük üzerine Sümer öğütlerini içerir.",
+        "wiki": "https://en.wikipedia.org/wiki/Instructions_of_Shuruppak",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Instructions_of_Shurrupak%2C_Sumerian_proverb_collection%2C_c._2400_BC_-_Oriental_Institute_Museum%2C_University_of_Chicago_-_DSC07114.JPG/500px-Instructions_of_Shurrupak%2C_Sumerian_proverb_collection%2C_c._2400_BC_-_Oriental_Institute_Museum%2C_University_of_Chicago_-_DSC07114.JPG",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-kesh-temple-hymn",
+        "title": "Keş Tapınak İlahisi (Kesh Temple Hymn)",
+        "year": -2600,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kil Tablet · Tapınak İlahisi",
+        "priority": 10,
+        "note": "İnsanlık tarihinin bilinen en eski edebi eserlerinden ve ilk tapınak ilahilerinden biri. Tanrıça Ninhursag'ın Keş kentindeki kutsal tapınağını yücelten Sümerce ilahidir.",
+        "wiki": "https://en.wikipedia.org/wiki/Kesh_temple_hymn",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/SumerianZiggurat.jpg/500px-SumerianZiggurat.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-diary-of-merer",
+        "title": "Merer'in Günlüğü (Wadi al-Jarf Papirüsü)",
+        "year": -2560,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Papirüs · İş Günlüğü",
+        "priority": 10,
+        "note": "Günümüze ulaşan en eski papirüs belge. Müfettiş Merer'in, Büyük Keops Piramidi'nin dış kaplaması için Tura'dan Gize'ye kireçtaşı taşıyan 40 işçilik ekibinin günlük sevkiyat kayıtlarıdır.",
+        "wiki": "https://en.wikipedia.org/wiki/Diary_of_Merer",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Kheops-Pyramid.jpg/500px-Kheops-Pyramid.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-ebla-tablets",
+        "title": "Ebla Kil Tablet Arşivi (Ticaret & İlk Sözlükler)",
+        "year": -2400,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kil Tablet Arşivi · Ticaret",
+        "priority": 9,
+        "note": "Suriye'deki Ebla sarayında bulunan ~17.000 kil tablet. Tekstil ve gümüş alışveriş listeleri, diplomatik antlaşmalar ve bilinen en eski Sümerce–Eblaca iki dilli sözlükleri içerir.",
+        "wiki": "https://en.wikipedia.org/wiki/Ebla_tablets",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Calco_di_tavoletta_in_terracotta_da_Ebla_-_Museo_d%27Arte_Orientale_Roma.jpg/500px-Calco_di_tavoletta_in_terracotta_da_Ebla_-_Museo_d%27Arte_Orientale_Roma.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-palermo-stone",
+        "title": "Palermo Taşı (Mısır Kraliyet Yıllıkları)",
+        "year": -2400,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Bazalt Yazıt · Yıllık",
+        "priority": 8,
+        "note": "Eski Krallık dönemine ait siyah bazalt stel. İlk beş hanedan firavunlarının yıllara göre Nil taşkın yüksekliklerini, sığır sayımlarını ve vergi kayıtlarını listeler.",
+        "wiki": "https://en.wikipedia.org/wiki/Palermo_Stone",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/240911_CvZ-Palermo-stone.jpg/500px-240911_CvZ-Palermo-stone.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-pyramid-texts",
+        "title": "Piramit Metinleri (Unas Piramidi)",
+        "year": -2375,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Taş Yazıt · Dini Metin",
+        "priority": 9,
+        "note": "Firavun Unas'ın Sakkara'daki piramidinin duvarlarına kazınmış, bilinen en eski kapsamlı dini ve cenaze metinleri derlemesi.",
+        "wiki": "https://en.wikipedia.org/wiki/Pyramid_Texts",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Hieroglyph_Text_from_Teti_I_pyramid.jpg/500px-Hieroglyph_Text_from_Teti_I_pyramid.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-urukagina-reforms",
+        "title": "Urukagina Reform Koni Yazıtları",
+        "year": -2350,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kil Koni · Hukuk / Reform",
+        "priority": 8,
+        "note": "Lagaş hükümdarı Urukagina'nın vergi suiistimallerini yasaklayan reform metni. İnsanlık tarihinde 'özgürlük' (amagi) kavramının geçtiği bilinen ilk yazılı belgedir.",
+        "wiki": "https://en.wikipedia.org/wiki/Urukagina",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Iraq_physical_map.svg/500px-Iraq_physical_map.svg.png",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-enheduanna-hymn",
+        "title": "Enheduanna'nın İnanna İlahisi (Nin-me-šara)",
+        "year": -2285,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kil Tablet · Tapınak İlahisi",
+        "priority": 10,
+        "note": "Tarihte adı bilinen ilk yazar ve şair olan Akad prensesi ve başrahibe Enheduanna'nın tanrıça İnanna'ya yazdığı tapınak ilahileri derlemesi.",
+        "wiki": "https://en.wikipedia.org/wiki/Enheduanna",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Enheduanna%2C_daughter_of_Sargon_of_Akkad.jpg/500px-Enheduanna%2C_daughter_of_Sargon_of_Akkad.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-code-ur-nammu",
+        "title": "Ur-Nammu Kanunları",
+        "year": -2100,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kil Tablet · Hukuk",
+        "priority": 9,
+        "note": "III. Ur Hanedanı kurucusu Ur-Nammu tarafından Sümerce yazdırılan, günümüze ulaşmış bilinen en eski yazılı hukuk kanunnamesi.",
+        "wiki": "https://en.wikipedia.org/wiki/Code_of_Ur-Nammu",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Ur_Nammu_code_Istanbul.jpg/500px-Ur_Nammu_code_Istanbul.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-sumerian-king-list",
+        "title": "Sümer Kral Listesi",
+        "year": -2100,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kil Prizma · Kronik",
+        "priority": 8,
+        "note": "Tufan öncesi efsanevi krallardan İsin Hanedanı'na kadar Mezopotamya şehir devletlerinin hükümdarlarını ve iktidar sürelerini sıralayan Sümerce kronik.",
+        "wiki": "https://en.wikipedia.org/wiki/Sumerian_King_List",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Weld-Blundell_Prism_with_transcription_by_Stephen_Herbert_Langdon_%281876-1937%29.jpg/500px-Weld-Blundell_Prism_with_transcription_by_Stephen_Herbert_Langdon_%281876-1937%29.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-gilgamesh",
+        "title": "Gılgamış Destanı (İlk Sümer & Eski Babil Tabletleri)",
+        "year": -2100,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kil Tablet · Destan",
+        "priority": 10,
+        "note": "Uruk Kralı Gılgamış'ın dostluk, ölümsüzlük arayışı ve Büyük Tufan anlatısını işleyen, insanlığın bilinen en eski büyük edebi destanı.",
+        "wiki": "https://en.wikipedia.org/wiki/Epic_of_Gilgamesh",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/British_Museum_Flood_Tablet.jpg/500px-British_Museum_Flood_Tablet.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-coffin-texts",
+        "title": "Tabut Metinleri (Coffin Texts)",
+        "year": -2050,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Ahşap Yazıt · Dini Metin",
+        "priority": 7,
+        "note": "Orta Krallık Mısır'ında soyluların ve halkın lahitlerine yazılan, ahiret yolculuğunu kolaylaştıran 1.185 büyü ve ilahi metni.",
+        "wiki": "https://en.wikipedia.org/wiki/Coffin_Texts",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/1/14/Coffin_of_Gua.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-sinuhe",
+        "title": "Sinuhe'nin Hikâyesi",
+        "year": -1900,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Papirüs · Edebiyat",
+        "priority": 8,
+        "note": "Saray görevlisi Sinuhe'nin sürgün yaşamını ve Mısır'a dönüşünü anlatan, Antik Mısır edebiyatının en ünlü klasik anlatısı.",
+        "wiki": "https://en.wikipedia.org/wiki/Story_of_Sinuhe",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Lintel_of_Amenemhat_I_and_Deities_MET_DP322051.jpg/1280px-Lintel_of_Amenemhat_I_and_Deities_MET_DP322051.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-kultepe-tablets",
+        "title": "Kültepe (Kaniş) Asur Ticaret Tabletleri",
+        "year": -1900,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kil Tablet · Ticaret / Fatura",
+        "priority": 10,
+        "note": "Kayseri Kültepe'de bulunan ~23.500 kil tablet. Anadolu'daki en eski yazılı belgeler olup kalay-kumaş alışveriş faturaları, kervan listeleri, borç senetleri ve tüccar mektuplarından oluşur.",
+        "wiki": "https://en.wikipedia.org/wiki/K%C3%BCltepe",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/K%C3%BCltepeOberstadtPalast.jpg/500px-K%C3%BCltepeOberstadtPalast.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-plimpton-322",
+        "title": "Plimpton 322 Matematik Tableti",
+        "year": -1800,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kil Tablet · Matematik",
+        "priority": 9,
+        "note": "Eski Babil dönemine ait ünlü kil tablet. Pisagor'dan bin yıl önce altmışlık sayı sisteminde 15 farklı Pisagor üçlüsü tablosunu içerir.",
+        "wiki": "https://en.wikipedia.org/wiki/Plimpton_322",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Plimpton_322.jpg/500px-Plimpton_322.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-hammurabi-code",
+        "title": "Hammurabi Kanunları",
+        "year": -1755,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Bazalt Stel · Hukuk",
+        "priority": 10,
+        "note": "Babil Kralı Hammurabi tarafından siyah bazalt dikilitaşa kazıtılan 282 maddelik kapsamlı hukuk, ticaret, aile ve ceza kanunnamesi.",
+        "wiki": "https://en.wikipedia.org/wiki/Code_of_Hammurabi",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/P1050763_Louvre_code_Hammurabi_face_rwk.JPG/500px-P1050763_Louvre_code_Hammurabi_face_rwk.JPG",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-ea-nasir",
+        "title": "Ea-nāṣir'e Şikâyet Tableti (İlk Müşteri Şikâyeti)",
+        "year": -1750,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kil Tablet · Ticari Şikâyet",
+        "priority": 10,
+        "note": "Ur kentinde bulunan, müşteri Nanni'nin kalitesiz bakır külçe teslim ettiği ve elçisine kaba davrandığı için tüccar Ea-nāṣir'e yazdığı tarihin bilinen en eski müşteri şikâyet tableti!",
+        "wiki": "https://en.wikipedia.org/wiki/Complaint_tablet_to_Ea-n%C4%81%E1%B9%A3ir",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Complaint_tablet_to_Ea-Nasir_2023.JPG/500px-Complaint_tablet_to_Ea-Nasir_2023.JPG",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-atrahasis",
+        "title": "Atrahasis Destanı",
+        "year": -1700,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kil Tablet · Destan",
+        "priority": 8,
+        "note": "İnsanın topraktan yaratılışı, nüfus artışı ve tanrıların gönderdiği Büyük Tufan'ı anlatan Eski Babil Akadca destanı.",
+        "wiki": "https://en.wikipedia.org/wiki/Atra-Hasis",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Chaos_Monster_and_Sun_God.png/500px-Chaos_Monster_and_Sun_God.png",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-ybc-7289",
+        "title": "YBC 7289 (Karekök 2 Babil Kil Tableti)",
+        "year": -1700,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kil Tablet · Matematik",
+        "priority": 8,
+        "note": "Bir karenin köşegeni üzerinden √2 değerini 6 ondalık basamağa kadar doğru hesaplayan Babil öğrenci alıştırma tableti.",
+        "wiki": "https://en.wikipedia.org/wiki/YBC_7289",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/YBC-7289-OBV-REV.jpg/500px-YBC-7289-OBV-REV.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-edwin-smith",
+        "title": "Edwin Smith Cerrahi Tıp Papirüsü",
+        "year": -1600,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Papirüs · Tıp",
+        "priority": 9,
+        "note": "Büyü yerine gözlem, muayene, tanı ve tedaviye dayanan, 48 travma ve cerrahi vakasını inceleyen bilinen en eski bilimsel tıp metni.",
+        "wiki": "https://en.wikipedia.org/wiki/Edwin_Smith_Papyrus",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Edwin_Smith_Papyrus_v2.jpg/500px-Edwin_Smith_Papyrus_v2.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-rhind-papyrus",
+        "title": "Rhind Matematik Papirüsü",
+        "year": -1550,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Papirüs · Matematik",
+        "priority": 8,
+        "note": "Yazıcı Ahmes'in kopyaladığı, 84 aritmetik, kesir, alan ve piramit eğimi problemini çözen Antik Mısır matematik el kitabı.",
+        "wiki": "https://en.wikipedia.org/wiki/Rhind_Mathematical_Papyrus",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Rhind_Mathematical_Papyrus.jpg/500px-Rhind_Mathematical_Papyrus.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-ebers-papyrus",
+        "title": "Ebers Tıp Papirüsü",
+        "year": -1550,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Papirüs · Tıp / Reçete",
+        "priority": 8,
+        "note": "20 metre uzunluğunda, 700'den fazla bitkisel reçete, kalp-damar gözlemi ve hastalık tedavisini içeren kapsamlı Antik Mısır tıp papirüsü.",
+        "wiki": "https://en.wikipedia.org/wiki/Ebers_Papyrus",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/PEbers_c41-bc.jpg/500px-PEbers_c41-bc.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-book-of-dead",
+        "title": "Mısır Ölüler Kitabı (Book of the Dead)",
+        "year": -1550,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Papirüs · Dini Metin",
+        "priority": 9,
+        "note": "Yeni Krallık döneminden itibaren mezarlara konulan, öte dünyada ruhun kalp tartımından geçmesini sağlayan resimli papirüs ilahileri.",
+        "wiki": "https://en.wikipedia.org/wiki/Book_of_the_Dead",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/El_pesado_del_coraz%C3%B3n_en_el_Papiro_de_Hunefer.jpg/500px-El_pesado_del_coraz%C3%B3n_en_el_Papiro_de_Hunefer.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-rigveda",
+        "title": "Rigveda",
+        "year": -1500,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kutsal İlahi · Vedik",
+        "priority": 10,
+        "note": "Vedik Sanskritçe bestelenmiş 1.028 ilahiden oluşan, Hindistan'ın ve Hint-Avrupa dillerinin bilinen en eski kutsal metni.",
+        "wiki": "https://en.wikipedia.org/wiki/Rigveda",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Rigveda_MS2097.jpg/500px-Rigveda_MS2097.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-linear-b",
+        "title": "Pilos & Knossos Linear B Saray Envanter Tabletleri",
+        "year": -1400,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kil Tablet · Envanter / Alışveriş",
+        "priority": 9,
+        "note": "Miken Yunanistanı'na ait Yunanca en eski yazılı belgeler. Saray depolarındaki zeytinyağı, koyun, bronz, tekerlek ve köle sayım/vergi listelerinden oluşur.",
+        "wiki": "https://en.wikipedia.org/wiki/Linear_B",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/NAMA_Linear_B_tablet_of_Pylos.jpg/500px-NAMA_Linear_B_tablet_of_Pylos.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-hurrian-hymn",
+        "title": "Hurrice İlahi (Nikkal'e İlahi — h.6 Tableti)",
+        "year": -1400,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kil Tablet · Müzik / İlahi",
+        "priority": 10,
+        "note": "Ugarit'te bulunan, lir akort talimatları ve müzik notasyonuyla günümüze ulaşan dünyanın bilinen en eski eksiksiz bestesi ve tapınak ilahisi.",
+        "wiki": "https://en.wikipedia.org/wiki/Hurrian_songs",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Duck_container_Louvre_AO14779.jpg/500px-Duck_container_Louvre_AO14779.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-amarna-letters",
+        "title": "Amarna Mektupları",
+        "year": -1350,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kil Tablet · Diplomasi",
+        "priority": 9,
+        "note": "Mısır Firavunları III. Amenhotep ve Akhenaten ile Hitit, Babil, Mitanni, Asur ve Kenan kralları arasındaki 382 çivi yazılı diplomatik mektup arşivi.",
+        "wiki": "https://en.wikipedia.org/wiki/Amarna_letters",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Five_Amarna_letters_on_display_at_the_British_Museum%2C_LondonA.jpg/500px-Five_Amarna_letters_on_display_at_the_British_Museum%2C_LondonA.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-kadesh-treaty",
+        "title": "Kadeş Barış Antlaşması",
+        "year": -1259,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kil Tablet · Antlaşma",
+        "priority": 10,
+        "note": "Mısır Firavunu II. Ramses ile Hitit Kralı III. Hattuşili arasında imzalanan, bilinen en eski yazılı uluslararası barış antlaşması (kopyası BM binasındadır).",
+        "wiki": "https://en.wikipedia.org/wiki/Egyptian%E2%80%93Hittite_peace_treaty",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Karnak_%C3%84gyptisch-Hethitischer_Friedensvertrag_06.jpg/500px-Karnak_%C3%84gyptisch-Hethitischer_Friedensvertrag_06.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-oracle-bones",
+        "title": "Şang Hanedanı Fal Kemikleri (Oracle Bone Script)",
+        "year": -1250,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kemik Yazıt · Kehanet / Kayıt",
+        "priority": 10,
+        "note": "Çin yazısının bilinen en eski kanıtları. Öküz kürek kemikleri ve kaplumbağa kabuklarına kazınmış hasat, hava durumu, vergi ve savaş kehanet kayıtlarıdır.",
+        "wiki": "https://en.wikipedia.org/wiki/Oracle_bone_script",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Shang_Inscribed_Ox_Scapula_%28for_divination%29.jpg/500px-Shang_Inscribed_Ox_Scapula_%28for_divination%29.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-enuma-elish",
+        "title": "Enuma Eliş (Babil Yaratılış Destanı)",
+        "year": -1100,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kil Tablet · Destan",
+        "priority": 8,
+        "note": "Kaos tanrıçası Tiamat'ın yenilişini, evrenin ve insanın yaratılışını ve Marduk'un baş tanrı oluşunu anlatan 7 tabletlik Babil destanı.",
+        "wiki": "https://en.wikipedia.org/wiki/En%C5%ABma_Eli%C5%A1",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Chaos_Monster_and_Sun_God.png/500px-Chaos_Monster_and_Sun_God.png",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-i-ching",
+        "title": "I Ching (Değişimler Kitabı — Zhouyi)",
+        "year": -1000,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Klasik Metin · Felsefe",
+        "priority": 9,
+        "note": "Batı Zhou döneminden itibaren şekillenen, 64 heksagram üzerine kurulu Antik Çin'in en eski kehanet ve felsefe klasiği.",
+        "wiki": "https://en.wikipedia.org/wiki/I_Ching",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/I_Ching_Song_Dynasty_print.jpg/500px-I_Ching_Song_Dynasty_print.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-avesta",
+        "title": "Avesta (Gathalar — Zerdüşt İlahileri)",
+        "year": -1000,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kutsal Metin · İlahi",
+        "priority": 9,
+        "note": "Zerdüştlüğün en eski çekirdeğini oluşturan ve doğrudan Zerdüşt'e atfedilen Gatha ilahileri ile kadim İran kutsal metinleri.",
+        "wiki": "https://en.wikipedia.org/wiki/Avesta",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Videvdad_Sadah_%28Zoroastrian_religious_code%29%2C_opened_to_first_chapter%2C_unknown_copyist%2C_Yazd%2C_Iran%2C_1647_AD_-_British_Library%2C_London_-_DSC00550.jpg/500px-Videvdad_Sadah_%28Zoroastrian_religious_code%29%2C_opened_to_first_chapter%2C_unknown_copyist%2C_Yazd%2C_Iran%2C_1647_AD_-_British_Library%2C_London_-_DSC00550.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-shijing",
+        "title": "Şiir Klasiği (Shijing / Classic of Poetry)",
+        "year": -900,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Bambu Şerit · Şiir",
+        "priority": 8,
+        "note": "MÖ 11–7. yüzyıllar arasında derlenen 305 halk türküsü, saray ezgisi ve tapınak ilahisiyle Çin'in bilinen en eski şiir antolojisi.",
+        "wiki": "https://en.wikipedia.org/wiki/Classic_of_Poetry",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/%E6%9C%A8%E9%90%B8_---_Confucian_wooden-clapper_bell.svg/500px-%E6%9C%A8%E9%90%B8_---_Confucian_wooden-clapper_bell.svg.png",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-mesha-stele",
+        "title": "Meşa Steli (Moab Taşı)",
+        "year": -840,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Bazalt Yazıt · Kronik",
+        "priority": 7,
+        "note": "Moab Kralı Meşa'nın İsrail Krallığı'na karşı zaferlerini Fenike/Moab alfabesiyle kaydettiği, Levant Demir Çağı'nın en uzun taş yazıtı.",
+        "wiki": "https://en.wikipedia.org/wiki/Mesha_Stele",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/P1120870_Louvre_st%C3%A8le_de_M%C3%A9sha_AO5066_rwk.JPG/500px-P1120870_Louvre_st%C3%A8le_de_M%C3%A9sha_AO5066_rwk.JPG",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-upanishads",
+        "title": "Upanişadlar (Erken Vedik Felsefe)",
+        "year": -800,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Felsefi Metin · Vedik",
+        "priority": 9,
+        "note": "Brahman, Atman, karma ve mokşa kavramlarını işleyerek Hinduizm, Budizm ve Hint felsefesinin temelini atan kadim Sanskrit metinler.",
+        "wiki": "https://en.wikipedia.org/wiki/Upanishads",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Guru_and_DiscipleI.jpg/500px-Guru_and_DiscipleI.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-iliad",
+        "title": "İlyada (Homeros)",
+        "year": -750,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Destan · Edebiyat",
+        "priority": 10,
+        "note": "Truva Savaşı'nın son yılında Akhilleus'un öfkesini anlatan, Yunan alfabesiyle yazıya geçirilen Batı edebiyatının temel epik eseri.",
+        "wiki": "https://en.wikipedia.org/wiki/Iliad",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Illiad_fragmented_papyrus.png/500px-Illiad_fragmented_papyrus.png",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-odyssey",
+        "title": "Odysseia (Homeros)",
+        "year": -720,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Destan · Edebiyat",
+        "priority": 10,
+        "note": "Truva'nın düşüşünden sonra İthaka Kralı Odysseus'un on yıllık eve dönüş serüvenini anlatan Antik Yunan destanı.",
+        "wiki": "https://en.wikipedia.org/wiki/Odyssey",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Fragment_Odyssee_2245_2.jpg/500px-Fragment_Odyssee_2245_2.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-hesiod",
+        "title": "Teogonia & İşler ve Günler (Hesiodos)",
+        "year": -700,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Şiir · Mitoloji / Tarım",
+        "priority": 8,
+        "note": "Yunan tanrılarının soyağacını (Teogonia) ve Antik Yunan çiftçisinin mevsimlik takvimini (İşler ve Günler) anlatan didaktik şiirler.",
+        "wiki": "https://en.wikipedia.org/wiki/Hesiod",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Bust_of_Hesiod_%28%3F%29-Ancient_Roman_busts_in_the_Neues_Museum.jpg/500px-Bust_of_Hesiod_%28%3F%29-Ancient_Roman_busts_in_the_Neues_Museum.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-ashurbanipal-lib",
+        "title": "Asurbanipal Kütüphanesi (Ninova Kraliyet Tabletleri)",
+        "year": -650,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kil Tablet Arşivi · Kütüphane",
+        "priority": 10,
+        "note": "Asur Kralı Asurbanipal'in Ninova'da sistematik biçimde katalogladığı 30.000'den fazla çivi yazılı tablet. Gılgamış Destanı'nın standart 12 tabletlik sürümü buradan çıkmıştır.",
+        "wiki": "https://en.wikipedia.org/wiki/Library_of_Ashurbanipal",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Library_of_Ashurbanipal.jpg/500px-Library_of_Ashurbanipal.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-sappho",
+        "title": "Sappho'nun Lirik Şiirleri",
+        "year": -600,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Papirüs · Lirik Şiir",
+        "priority": 8,
+        "note": "Midilli Adası'ndan Antik Yunan şairi Sappho'nun aşk ve özlem temalı, Antik Çağ'da 'Onuncu İlham Perisi' diye anılan lirik şiirleri.",
+        "wiki": "https://en.wikipedia.org/wiki/Sappho",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Malarz_Safony_-_Kalpis_wykonana_technik%C4%85_Six.jpg/500px-Malarz_Safony_-_Kalpis_wykonana_technik%C4%85_Six.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-cyrus-cylinder",
+        "title": "Kiros Silindiri (Cyrus Cylinder)",
+        "year": -539,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kil Silindir · Ferman",
+        "priority": 9,
+        "note": "Büyük Kiros'un Babil'i fethini, yerel tapınakların onarımını ve sürgün halkların yurtlarına dönüşünü Babil çivi yazısıyla ilan eden kil silindir.",
+        "wiki": "https://en.wikipedia.org/wiki/Cyrus_Cylinder",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Cyrus_Cylinder_front.jpg/500px-Cyrus_Cylinder_front.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-behistun",
+        "title": "Behistun Yazıtı (I. Darius)",
+        "year": -520,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kaya Yazıtı · Üç Dilli",
+        "priority": 9,
+        "note": "Pers Kralı I. Darius'un İran'da sarp kayalığa Eski Farsça, Elamca ve Babilce kazıttığı anıtsal metin; çivi yazısının çözülmesinde Rosetta Taşı rolü oynamıştır.",
+        "wiki": "https://en.wikipedia.org/wiki/Behistun_Inscription",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/%DA%A9%D8%AA%DB%8C%D8%A8%D9%87_%D8%AF%D8%A7%D8%B1%DB%8C%D9%88%D8%B4_%28_%D8%A8%DB%8C%D8%B3%D8%AA%D9%88%D9%86%28.jpg/500px-%DA%A9%D8%AA%DB%8C%D8%A8%D9%87_%D8%AF%D8%A7%D8%B1%DB%8C%D9%88%D8%B4_%28_%D8%A8%DB%8C%D8%B3%D8%AA%D9%88%D9%86%28.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-art-of-war",
+        "title": "Savaş Sanatı (Sun Tzu — Bingfa)",
+        "year": -500,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Bambu Şerit · Strateji",
+        "priority": 10,
+        "note": "Çinli komutan ve düşünür Sun Tzu'ya atfedilen 13 bölümlük askeri strateji, istihbarat ve diplomasi başyapıtı.",
+        "wiki": "https://en.wikipedia.org/wiki/The_Art_of_War",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Bamboo_book_-_unfolded_-_UCR.jpg/500px-Bamboo_book_-_unfolded_-_UCR.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-torah",
+        "title": "Tevrat (Torah — Beş Kitap Derlemesi)",
+        "year": -500,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Parşömen · Kutsal Metin",
+        "priority": 10,
+        "note": "Babil Sürgünü ve Pers döneminde bugünkü kanonik biçimine kavuşan İbranice Kutsal Kitap'ın ilk beş kitabı (Yaratılış–Yasanın Tekrarı).",
+        "wiki": "https://en.wikipedia.org/wiki/Torah",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/%D0%A2%D0%BE%D1%80%D0%B0._%D0%9D%D0%B0%D1%86%D1%8B%D1%8F%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B1%D1%96%D0%B1%D0%BB%D1%96%D1%8F%D1%82%D1%8D%D0%BA%D0%B0_%D0%91%D0%B5%D0%BB%D0%B0%D1%80%D1%83%D1%81%D1%96.jpg/500px-%D0%A2%D0%BE%D1%80%D0%B0._%D0%9D%D0%B0%D1%86%D1%8B%D1%8F%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B1%D1%96%D0%B1%D0%BB%D1%96%D1%8F%D1%82%D1%8D%D0%BA%D0%B0_%D0%91%D0%B5%D0%BB%D0%B0%D1%80%D1%83%D1%81%D1%96.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-analects",
+        "title": "Konfüçyüs'ün Konuşmaları (Analektler / Lunyu)",
+        "year": -475,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Bambu Şerit · Felsefe",
+        "priority": 10,
+        "note": "Konfüçyüs ve öğrencilerinin ahlak, erdemli yönetim, eğitim ve toplumsal uyum üzerine diyaloglarını derleyen temel Doğu Asya klasiği.",
+        "wiki": "https://en.wikipedia.org/wiki/Analects",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Rongo_Analects_02.jpg/500px-Rongo_Analects_02.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-oresteia",
+        "title": "Oresteia Üçlemesi (Aiskhylos)",
+        "year": -458,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Tiyatro · Trajedi",
+        "priority": 8,
+        "note": "Agamemnon, Adak Sunucular ve Eumenides oyunlarından oluşan, Antik Yunan'dan günümüze eksiksiz ulaşan tek trajedi üçlemesi.",
+        "wiki": "https://en.wikipedia.org/wiki/Oresteia",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Ajshil%2C_Oresteia%2C_Drama_SNG_v_Ljubljani_%284%29.jpg/500px-Ajshil%2C_Oresteia%2C_Drama_SNG_v_Ljubljani_%284%29.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-twelve-tables",
+        "title": "On İki Levha Kanunları (Roma)",
+        "year": -449,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Bronz Levha · Hukuk",
+        "priority": 9,
+        "note": "Roma Forumu'na asılarak tüm yurttaşlara açık kılınan, Roma Cumhuriyeti hukukunun ve Batı hukuk geleneğinin ilk yazılı temeli.",
+        "wiki": "https://en.wikipedia.org/wiki/Twelve_Tables",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Roman_SPQR_banner.svg/500px-Roman_SPQR_banner.svg.png",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-herodotus",
+        "title": "Tarihler (Herodotos)",
+        "year": -430,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Papirüs · Tarih",
+        "priority": 10,
+        "note": "Halikarnaslı Herodotos'un Yunan–Pers Savaşları'nı ve Mısır'dan İskitlere eski halkların kültürlerini anlattığı, tarih biliminin kurucu eseri.",
+        "wiki": "https://en.wikipedia.org/wiki/Histories_(Herodotus)",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/POxy_v0017_n2099_a_01_hires.jpg/500px-POxy_v0017_n2099_a_01_hires.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-oedipus-rex",
+        "title": "Kral Oidipus (Sofokles)",
+        "year": -429,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Tiyatro · Trajedi",
+        "priority": 9,
+        "note": "Sofokles'in kader, hakikat arayışı ve insan sorumluluğunu işleyen, Aristoteles'in 'kusursuz trajedi' olarak nitelediği şaheseri.",
+        "wiki": "https://en.wikipedia.org/wiki/Oedipus_Rex",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/6/69/Oedipus.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-thucydides",
+        "title": "Peloponez Savaşı Tarihi (Thukydides)",
+        "year": -411,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Papirüs · Tarih",
+        "priority": 9,
+        "note": "Atina–Sparta savaşını tanrısal müdahale yerine kanıt, siyaset ve insan doğasıyla açıklayan ilk eleştirel-bilimsel tarih eseri.",
+        "wiki": "https://en.wikipedia.org/wiki/History_of_the_Peloponnesian_War",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Thucydides_Manuscript.jpg/500px-Thucydides_Manuscript.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-tao-te-ching",
+        "title": "Tao Te Ching (Laozi)",
+        "year": -400,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Bambu Şerit · Felsefe",
+        "priority": 10,
+        "note": "Laozi'ye atfedilen 81 bölümlük kısa ama derin metin; Taoizm felsefesinin, 'wu wei' (doğal akış) ve denge düşüncesinin temel kaynağıdır.",
+        "wiki": "https://en.wikipedia.org/wiki/Tao_Te_Ching",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Mawangdui_LaoTsu_Ms2.JPG",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-hippocratic-corpus",
+        "title": "Hipokrat Külliyatı (Corpus Hippocraticum)",
+        "year": -400,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Papirüs · Tıp",
+        "priority": 9,
+        "note": "İstanköylü Hipokrat ve okuluna ait ~60 tıp metni. Hastalıkları doğal nedenlere bağlamış ve Hipokrat Yemini ile tıp etiğini tanımlamıştır.",
+        "wiki": "https://en.wikipedia.org/wiki/Hippocratic_Corpus",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Hippocrates.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-mahabharata",
+        "title": "Mahabharata & Bhagavad Gita",
+        "year": -400,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Destan · Felsefe",
+        "priority": 10,
+        "note": "Yaklaşık 200.000 dizeyle dünya edebiyatının en uzun epik şiiri; içinde Hint düşüncesinin başyapıtı Bhagavad Gita'yı barındırır.",
+        "wiki": "https://en.wikipedia.org/wiki/Mahabharata",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Kurukshetra.jpg/500px-Kurukshetra.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-ramayana",
+        "title": "Ramayana (Valmiki)",
+        "year": -400,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Destan · Edebiyat",
+        "priority": 9,
+        "note": "Prens Rama'nın sürgün ve adalet mücadelesini anlatan, Güney ve Güneydoğu Asya kültürünü derinden etkileyen 24.000 beyitlik Sanskrit destanı.",
+        "wiki": "https://en.wikipedia.org/wiki/Ramayana",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/R%C4%81ma_slays_R%C4%81va%E1%B9%87a.png/500px-R%C4%81ma_slays_R%C4%81va%E1%B9%87a.png",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-plato-republic",
+        "title": "Devlet (Platon — Politeia)",
+        "year": -375,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Diyalog · Felsefe",
+        "priority": 10,
+        "note": "Sokrates diyalogları üzerinden adalet, ideal devlet, filozof-kral ve Mağara Alegorisi'ni inceleyen Batı felsefesinin temel taşı.",
+        "wiki": "https://en.wikipedia.org/wiki/Republic_(Plato)",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Politeia_beginning._Codex_Parisinus_graecus_1807.jpg/500px-Politeia_beginning._Codex_Parisinus_graecus_1807.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-aristotle-corpus",
+        "title": "Aristoteles Külliyatı (Organon, Etik, Politika)",
+        "year": -340,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Felsefe & Bilim Külliyatı",
+        "priority": 10,
+        "note": "Biçimsel mantık (Organon), Nikomakhos'a Etik, Politika, Metafizik, Poetika ve biyoloji eserleriyle iki bin yıl boyunca bilim ve felsefeyi şekillendirdi.",
+        "wiki": "https://en.wikipedia.org/wiki/Aristotle",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Aristotle_Altemps_Inv8575.jpg/500px-Aristotle_Altemps_Inv8575.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-arthashastra",
+        "title": "Arthaşastra (Kautilya / Çanakya)",
+        "year": -300,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Sanskrit · Siyaset / Ekonomi",
+        "priority": 9,
+        "note": "Maurya İmparatorluğu'nun başdanışmanı Kautilya'ya atfedilen devlet yönetimi, vergi politikası, diplomasi ve istihbarat incelemesi.",
+        "wiki": "https://en.wikipedia.org/wiki/Arthashastra",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Om_symbol.svg/330px-Om_symbol.svg.png",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-euclid-elements",
+        "title": "Elementler (Öklid — Stoikheia)",
+        "year": -300,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Papirüs · Matematik",
+        "priority": 10,
+        "note": "İskenderiyeli Öklid'in aksiyom ve ispat yöntemini kuran 13 kitaplık geometri ve sayılar teorisi şaheseri; 2.000 yılı aşkın süre temel ders kitabı oldu.",
+        "wiki": "https://en.wikipedia.org/wiki/Euclid%27s_Elements",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/P.Penn._Museum_inv._E02748_Euclid%27s_Elements_2.5.jpg/500px-P.Penn._Museum_inv._E02748_Euclid%27s_Elements_2.5.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-ashoka-edicts",
+        "title": "Aşoka Fermanları (Edicts of Ashoka)",
+        "year": -250,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kaya & Sütun Yazıtı",
+        "priority": 9,
+        "note": "Maurya İmparatoru Aşoka'nın Hindistan boyunca kaya ve sütunlara Brahmi, Kharoşthi, Yunanca ve Aramice kazıttığı barış, hoşgörü ve dhamma fermanları.",
+        "wiki": "https://en.wikipedia.org/wiki/Edicts_of_Ashoka",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Ashoka_Lauriya_Areraj_inscription.jpg/500px-Ashoka_Lauriya_Areraj_inscription.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-dead-sea-scrolls",
+        "title": "Ölü Deniz Yazmaları (Kumran Parşömenleri)",
+        "year": -200,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Parşömen · Kutsal Metin",
+        "priority": 10,
+        "note": "Kumran mağaralarında bulunan İbranice Kutsal Kitap'ın günümüze ulaşan en eski elyazmaları ve İkinci Tapınak dönemi topluluk kuralları.",
+        "wiki": "https://en.wikipedia.org/wiki/Dead_Sea_Scrolls",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Psalms_Scroll_%28cropped%29.jpg/500px-Psalms_Scroll_%28cropped%29.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-rosetta-stone",
+        "title": "Rosetta Taşı (Reşit Taşı)",
+        "year": -196,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Granodiyorit Stel · Kararname",
+        "priority": 10,
+        "note": "V. Ptolemaios adına Hiyeroglif, Demotik ve Antik Yunanca üç yazı sistemiyle kazınmış kraliyet kararnamesi; 1822'de Mısır hiyerogliflerinin çözülmesini sağladı.",
+        "wiki": "https://en.wikipedia.org/wiki/Rosetta_Stone",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Rosetta_Stone.JPG/500px-Rosetta_Stone.JPG",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-shiji",
+        "title": "Büyük Tarihçinin Kayıtları (Shiji — Sima Qian)",
+        "year": -94,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Bambu Şerit · Tarih",
+        "priority": 10,
+        "note": "Han Hanedanı tarihçisi Sima Qian'ın Sarı İmparator'dan kendi dönemine kadar 2.500 yıllık Çin tarihini anlattığı 130 bölümlük anıtsal eser.",
+        "wiki": "https://en.wikipedia.org/wiki/Shiji",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/e/ed/%E5%8F%B2%E8%AE%B0.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-de-rerum-natura",
+        "title": "De Rerum Natura (Lucretius — Evrenin Yapısı)",
+        "year": -55,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Rulo · Felsefe / Şiir",
+        "priority": 8,
+        "note": "Romalı şair ve filozof Lucretius'un Epikürcülüğü, atom teorisini ve doğa yasalarını Latin şiiriyle anlattığı felsefi başyapıt.",
+        "wiki": "https://en.wikipedia.org/wiki/De_rerum_natura",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Lucretius%2C_De_rerum_natura.jpg/500px-Lucretius%2C_De_rerum_natura.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-bello-gallico",
+        "title": "Galya Savaşı Üzerine (Julius Caesar)",
+        "year": -51,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Rulo · Askeri Anı",
+        "priority": 8,
+        "note": "Jül Sezar'ın MÖ 58–50 yılları arasındaki Galya seferlerini yalın Latinceyle bizzat kaleme aldığı askeri ve etnografik savaş günlüğü.",
+        "wiki": "https://en.wikipedia.org/wiki/Commentarii_de_Bello_Gallico",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Caesar_bsb_beck.jpg/500px-Caesar_bsb_beck.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-vitruvius",
+        "title": "De Architectura (Vitruvius — Mimarlık Üzerine)",
+        "year": -25,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Rulo · Mimarlık / Mühendislik",
+        "priority": 9,
+        "note": "Romalı mühendis Vitruvius'un 10 kitaplık mimarlık, şehir planlama ve makine eseri; Antik Çağ'dan eksiksiz ulaşan tek mimarlık kitabıdır.",
+        "wiki": "https://en.wikipedia.org/wiki/De_architectura",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/De_architectura.jpg/500px-De_architectura.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-aeneid",
+        "title": "Aeneis (Vergilius)",
+        "year": -19,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Destan · Edebiyat",
+        "priority": 9,
+        "note": "Romalı şair Vergilius'un Truvalı Aeneas'ın İtalya'ya yolculuğunu ve Roma'nın destansı kökenini anlattığı 12 kitaplık ulusal Latin destanı.",
+        "wiki": "https://en.wikipedia.org/wiki/Aeneid",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Aeneas%27_Flight_from_Troy_by_Federico_Barocci.jpg/500px-Aeneas%27_Flight_from_Troy_by_Federico_Barocci.jpg",
+        "imageKind": "image"
       }
     ];
 
-    // =========================================================================
-    // 2. FİZİKSEL ÖLÇEK VE TARİH MATEMATİĞİ
-    // =========================================================================
-    const PX_PER_CM = 96 / 2.54;
-    const MONTHS_TR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
-    const MONTHS_SHORT_TR = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
     const CATEGORY_MAP = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
 
     function isLeapYear(y) { return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0); }
@@ -3402,6 +4626,7 @@
       subLaneMeta: {}, // Medeniyet şerit konumları
       warLaneMeta: {}, // Ana iskelet üzerindeki süregelen savaşların çakışmasız şeritleri
       warColorMeta: {}, // Eşzamanlı savaş/muharebelere farklı renkler; tekil olanlar kırmızı
+      workLaneMeta: {}, // Ana iskelet üzerindeki yazılı eserlerin çakışmasız konumu
       cam: { zoom: 0.02, panX: 80, panY: 80 },
       targetCam: null,
       targetCamSpeed: 0.22,
@@ -3414,8 +4639,9 @@
       measureB: null,
       drawerOpen: false,
       drawerTab: "list",
-      filterCategory: "all", // "all" | region id | "savas"
+      filterCategory: "all", // "all" | region id | "savas" | "eser"
       showWars: true,        // Ana iskelet üzerinde savaş/muharebe görünürlüğü
+      showWorks: true,       // Ana iskelet üzerinde yazılı eserler görünürlüğü
       listSearch: "",
       zenMode: false,
       hitTargets: [],
@@ -3426,6 +4652,8 @@
     function isWarRecord(ev) { return ev && (ev.recordType === "war" || ev.recordType === "battle" || ev.category === "savas"); }
     function isOngoingWar(ev) { return ev && ev.recordType === "war" && ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== ""; }
     function isSingleBattle(ev) { return ev && ev.recordType === "battle"; }
+    function isWorkRecord(ev) { return ev && (ev.recordType === "work" || ev.category === "eser"); }
+    const WORK_COLOR = { main: "#b45309", bright: "#d97706", light: "#fef3c7", dark: "#78350f" };
 
     // Tek başına gerçekleşen savaş/muharebeler kırmızı (#dc2626); aynı anda çakışanlar yüksek kontrastlı farklı renkler alır
     const WAR_PALETTE = [
@@ -3467,7 +4695,7 @@
         for (let gi = 0; gi < indices.length; gi++) {
           const cat = CATEGORIES[indices[gi]];
           const spans = state.events
-            .filter(ev => !isWarRecord(ev) && ev.category === cat.id && ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "")
+            .filter(ev => !isWarRecord(ev) && !isWorkRecord(ev) && ev.category === cat.id && ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "")
             .sort((a, b) => a.year - b.year);
 
           const laneEndYears = [];
@@ -3568,6 +4796,32 @@
         warColorMeta[item.ev.id] = { ...pal, isConcurrent: true };
       }
       state.warColorMeta = warColorMeta;
+
+      // Yakın tarihli yazılı eserleri ana iskelet koridorunda (alt/üst kompakt kademelerle) üst üste binmeden diz
+      const workMeta = {};
+      const works = state.events
+        .filter(ev => isWorkRecord(ev))
+        .sort((a, b) => dateToDecimalYear(a.year, a.month, a.day) - dateToDecimalYear(b.year, b.month, b.day));
+      const workSlotLastYear = [];
+      const workSlotPattern = [0, -1, 1, -2, 2];
+      for (const wk of works) {
+        const y = dateToDecimalYear(wk.year, wk.month, wk.day);
+        let assigned = -1;
+        for (let i = 0; i < workSlotLastYear.length; i++) {
+          if (y >= workSlotLastYear[i] + 35) {
+            assigned = i;
+            workSlotLastYear[i] = y;
+            break;
+          }
+        }
+        if (assigned === -1) {
+          assigned = workSlotLastYear.length;
+          workSlotLastYear.push(y);
+        }
+        const slot = assigned < workSlotPattern.length ? workSlotPattern[assigned] : ((assigned % 2 === 0 ? 1 : -1) * Math.ceil(assigned / 2));
+        workMeta[wk.id] = { slot };
+      }
+      state.workLaneMeta = workMeta;
     }
 
     function getWarLaneOffsetPx(ev) {
@@ -3575,6 +4829,14 @@
       const m = state.warLaneMeta[ev.id];
       if (!m) return 0;
       const step = Math.max(5.5, Math.min(13, getLaneStepPx() * 0.42));
+      return m.slot * step;
+    }
+
+    function getWorkLaneOffsetPx(ev) {
+      const m = state.workLaneMeta[ev.id];
+      if (!m) return 0;
+      // Ana iskelet ile savaş çizgilerinden net ayrılması için hafif ve temiz dikey kademe
+      const step = Math.max(8, Math.min(16, getLaneStepPx() * 0.55));
       return m.slot * step;
     }
 
@@ -4038,10 +5300,106 @@
       if (state.filterCategory === "savas") {
         return state.events.filter(ev => isWarRecord(ev));
       }
+      if (state.filterCategory === "eser") {
+        return state.events.filter(ev => isWorkRecord(ev));
+      }
       return state.events.filter(ev => {
         if (isWarRecord(ev)) return state.showWars;
+        if (isWorkRecord(ev)) return state.showWorks;
         return state.filterCategory === "all" || ev.category === state.filterCategory;
       });
+    }
+
+    // Vektörel kil tablet / parşömen rulosu yazılı eser sembolü (📜)
+    function drawWorkEmblem(x, y, r, isFocus) {
+      const w = r * 1.48;
+      const h = r * 1.72;
+      ctx.save();
+      ctx.translate(x, y);
+
+      if (isFocus) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 1.52, 0, Math.PI * 2);
+        ctx.fillStyle = WORK_COLOR.bright;
+        ctx.globalAlpha = 0.24;
+        ctx.fill();
+        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = WORK_COLOR.bright;
+        ctx.globalAlpha = 0.65;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Kontrast dış çerçeveli parşömen/kil tablet gövdesi
+      roundRect(ctx, -w / 2, -h / 2, w, h, Math.max(2.2, r * 0.28));
+      ctx.fillStyle = isFocus ? WORK_COLOR.bright : WORK_COLOR.main;
+      ctx.fill();
+      ctx.lineWidth = isFocus ? 2.2 : 1.6;
+      ctx.strokeStyle = theme.card;
+      ctx.stroke();
+
+      // Üst kıvrım (parşömen başlığı / tablet üst şeridi)
+      ctx.fillStyle = WORK_COLOR.light;
+      ctx.globalAlpha = 0.28;
+      roundRect(ctx, -w / 2 + 1.5, -h / 2 + 1.5, w - 3, h * 0.26, 1.5);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+
+      // Çivi yazısı / metin satırları
+      ctx.strokeStyle = "#fffbeb";
+      ctx.lineCap = "round";
+      ctx.lineWidth = Math.max(1.1, r * 0.14);
+      const lx0 = -w * 0.28, lx1 = w * 0.28;
+      for (const fy of [-0.14, 0.10, 0.32]) {
+        ctx.beginPath();
+        ctx.moveTo(lx0, h * fy);
+        ctx.lineTo(fy > 0.25 ? lx1 * 0.55 : lx1, h * fy);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Tarih doğrusu üzerinde yazılı eserleri (kil tabletler, papirüsler, klasikler) çizer
+    function drawWrittenWorks(visibleIntervals) {
+      if (!state.showWorks && state.filterCategory !== "eser") return;
+      if (state.filterCategory === "savas") return;
+      const k = PX_PER_CM * state.cam.zoom;
+      const visMinS = visibleIntervals.length ? Math.min(...visibleIntervals.map(v => v.s0)) : 0;
+      const visMaxS = visibleIntervals.length ? Math.max(...visibleIntervals.map(v => v.s1)) : state.geom.totalCm;
+
+      const works = state.events.filter(ev => isWorkRecord(ev));
+      const ordered = [...works].sort((a, b) => {
+        const aHi = (a.id === state.selectedEventId || a.id === state.hoveredEventId) ? 1 : 0;
+        const bHi = (b.id === state.selectedEventId || b.id === state.hoveredEventId) ? 1 : 0;
+        return aHi - bHi;
+      });
+
+      for (const ev of ordered) {
+        const s0 = yearToArcCm(dateToDecimalYear(ev.year, ev.month, ev.day));
+        if (s0 < visMinS - 8 || s0 > visMaxS + 8) continue;
+        const pt = evalCurveAtCm(state.geom, s0);
+        const offsetPx = getWorkLaneOffsetPx(ev);
+        const spSpine = worldToScreen(pt.x, pt.y);
+        const sp = worldToScreen(pt.x + pt.ty * (offsetPx / k), pt.y - pt.tx * (offsetPx / k));
+        if (sp.x < -28 || sp.x > canvasW + 28 || sp.y < -28 || sp.y > canvasH + 28) continue;
+
+        const isFocus = ev.id === state.selectedEventId || ev.id === state.hoveredEventId;
+        if (Math.abs(offsetPx) > 1.5) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(spSpine.x, spSpine.y);
+          ctx.lineTo(sp.x, sp.y);
+          ctx.strokeStyle = WORK_COLOR.bright;
+          ctx.lineWidth = isFocus ? 1.8 : 1.0;
+          ctx.globalAlpha = isFocus ? 0.9 : 0.45;
+          ctx.stroke();
+          ctx.restore();
+        }
+        const rad = isFocus ? 11 : (state.cam.zoom < 0.01 ? 6.2 : 8.2);
+        drawWorkEmblem(sp.x, sp.y, rad, isFocus);
+        state.hitTargets.push({ id: ev.id, box: null, dotX: sp.x, dotY: sp.y, dotR: rad + 5 });
+      }
     }
 
     // Vektörel X şeklinde iki çapraz kılıç savaş sembolü (⚔)
@@ -4187,6 +5545,7 @@
     // Ana iskelet üzerinde süregelen savaş çizgileri (⚔━━) ve tekil muharebe sembolleri (⚔)
     function drawWarsAndBattles(visibleIntervals) {
       if (!state.showWars && state.filterCategory !== "savas") return;
+      if (state.filterCategory === "eser") return;
       const k = PX_PER_CM * state.cam.zoom;
       const visMinS = visibleIntervals.length ? Math.min(...visibleIntervals.map(v => v.s0)) : 0;
       const visMaxS = visibleIntervals.length ? Math.max(...visibleIntervals.map(v => v.s1)) : state.geom.totalCm;
@@ -4307,7 +5666,7 @@
       });
 
       for (const ev of ordered) {
-        if (isWarRecord(ev)) continue;
+        if (isWarRecord(ev) || isWorkRecord(ev)) continue;
         const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
         if (!hasEnd) continue;
 
@@ -4470,15 +5829,16 @@
 
         const pt = evalCurveAtCm(state.geom, sAnchor);
         const isWar = isWarRecord(ev);
-        const offsetPx = isWar ? getWarLaneOffsetPx(ev) : (hasEnd ? getEventLaneOffsetPx(ev) : 0);
+        const isWork = isWorkRecord(ev);
+        const offsetPx = isWar ? getWarLaneOffsetPx(ev) : (isWork ? getWorkLaneOffsetPx(ev) : (hasEnd ? getEventLaneOffsetPx(ev) : 0));
         const sp = worldToScreen(pt.x + pt.ty * (offsetPx / k), pt.y - pt.tx * (offsetPx / k));
         if (sp.x < -220 || sp.x > canvasW + 220 || sp.y < -160 || sp.y > canvasH + 160) continue;
 
         const wc = isWar ? getWarColorInfo(ev) : null;
-        const col = isWar ? wc.main : (theme.catColors[ev.category] || theme.primary);
+        const col = isWar ? wc.main : (isWork ? WORK_COLOR.bright : (theme.catColors[ev.category] || theme.primary));
         const isSelected = ev.id === state.selectedEventId;
         const isHovered = ev.id === state.hoveredEventId;
-        const badge = isWar ? { symbol: "⚔" } : statusBadgeInfo(ev.status);
+        const badge = isWar ? { symbol: "⚔" } : (isWork ? { symbol: "📜" } : statusBadgeInfo(ev.status));
 
         // Yakınlaşınca çizgi üstünde zaten adı + W ↗ rozeti görünen şeritler için (seçili/hover değilse) ek yüzen kart çizme
         const visSpanPx = (Math.min(sEnd, visMaxS) - Math.max(sStart, visMinS)) * k;
@@ -4486,9 +5846,10 @@
           continue;
         }
 
+        const prefix = isWar ? "⚔ " : (isWork ? "📜 " : "");
         const dateStr = hasEnd
-          ? `${isWar ? "⚔ " : ""}${formatYearLabel(ev.year)}–${ev.status === "ongoing" ? "Günümüz" : formatYearLabel(ev.endYear)} ${isWar ? "" : badge.symbol}`.trim()
-          : `${isWar ? "⚔ " : ""}${formatEventDate(ev)}`;
+          ? `${prefix}${formatYearLabel(ev.year)}–${ev.status === "ongoing" ? "Günümüz" : formatYearLabel(ev.endYear)} ${isWar || isWork ? "" : badge.symbol}`.trim()
+          : `${prefix}${formatEventDate(ev)}`;
         const titleStr = ev.title.length > 26 ? ev.title.slice(0, 25) + "…" : ev.title;
 
         ctx.font = "600 12px system-ui, -apple-system, sans-serif";
@@ -4527,13 +5888,13 @@
               w: cardW, h: cardH
             };
           } else {
-            if (!hasEnd && !isWar) {
+            if (!hasEnd && !isWar && !isWork) {
               ctx.save();
               ctx.beginPath(); ctx.arc(sp.x, sp.y, 4.5, 0, Math.PI * 2);
               ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = theme.card; ctx.stroke();
               ctx.restore();
             }
-            if (!isWar) state.hitTargets.push({ id: ev.id, box: null, dotX: sp.x, dotY: sp.y });
+            if (!isWar && !isWork) state.hitTargets.push({ id: ev.id, box: null, dotX: sp.x, dotY: sp.y });
             continue;
           }
         }
@@ -4551,6 +5912,9 @@
         if (isWar) {
           ctx.globalAlpha = 1;
           drawSwordEmblem(sp.x, sp.y, isSelected || isHovered ? 13.5 : 10.5, wc, isSelected || isHovered);
+        } else if (isWork) {
+          ctx.globalAlpha = 1;
+          drawWorkEmblem(sp.x, sp.y, isSelected || isHovered ? 11 : 8.5, isSelected || isHovered);
         } else {
           ctx.beginPath(); ctx.arc(sp.x, sp.y, isSelected || isHovered ? 5.5 : 4, 0, Math.PI * 2);
           ctx.fillStyle = col; ctx.globalAlpha = 1; ctx.fill();
@@ -4703,6 +6067,7 @@
       drawSpans(visibleIntervals);
       drawTicks(visibleIntervals);
       drawWarsAndBattles(visibleIntervals);
+      drawWrittenWorks(visibleIntervals);
       drawMeasurement();
       drawEvents(visibleIntervals);
       drawHoverIndicator();
@@ -4771,15 +6136,16 @@
       if (!ev) { tip.classList.add("hidden"); return; }
 
       const isWar = isWarRecord(ev);
-      const col = isWar ? getWarColorInfo(ev).main : (theme.catColors[ev.category] || theme.primary);
+      const isWork = isWorkRecord(ev);
+      const col = isWar ? getWarColorInfo(ev).main : (isWork ? WORK_COLOR.bright : (theme.catColors[ev.category] || theme.primary));
       const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
       const durYears = hasEnd ? Math.abs(dateToDecimalYear(ev.endYear, ev.endMonth, ev.endDay) - dateToDecimalYear(ev.year, ev.month, ev.day)) : 0;
 
       document.getElementById("htDot").style.background = col;
-      document.getElementById("htTitle").textContent = (isWar ? "⚔ " : "") + ev.title;
+      document.getElementById("htTitle").textContent = (isWar ? "⚔ " : (isWork ? "📜 " : "")) + ev.title;
       document.getElementById("htDates").textContent = hasEnd
         ? `${formatEventDate(ev)} – ${formatEventDate(ev, true)} · ${formatCmLength(durYears * state.config.cmPerYear)}`
-        : `${isSingleBattle(ev) ? "Tekil Muharebe · " : ""}${formatEventDate(ev)}`;
+        : `${isSingleBattle(ev) ? "Tekil Muharebe · " : (isWork ? ((ev.genre || "Yazılı Eser") + " · ") : "")}${formatEventDate(ev)}`;
       document.getElementById("htTransition").textContent = ev.transition || (ev.note ? ev.note.slice(0, 125) + (ev.note.length > 125 ? "…" : "") : "");
       const wikiHint = document.getElementById("htWikiHint");
       if (ev.wiki) {
@@ -5043,35 +6409,82 @@
     document.getElementById("btnToggleWarsHeader").addEventListener("click", () => toggleWarsVisibility());
     document.getElementById("btnZenWars").addEventListener("click", () => toggleWarsVisibility());
 
+    function updateWorkToggleButtons() {
+      const on = state.showWorks;
+      const hdrBtn = document.getElementById("btnToggleWorksHeader");
+      const hdrLbl = document.getElementById("btnToggleWorksLabel");
+      if (hdrBtn && hdrLbl) {
+        hdrBtn.setAttribute("aria-pressed", String(on));
+        hdrLbl.textContent = on ? "Eserler: Açık" : "Eserler: Kapalı";
+        hdrBtn.className = `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
+          on
+            ? "bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/40 hover:bg-amber-500/25"
+            : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:bg-[var(--accent)] opacity-85"
+        }`;
+      }
+      const zenBtn = document.getElementById("btnZenWorks");
+      if (zenBtn) {
+        zenBtn.textContent = on ? "📜 Eserler: Açık" : "📜 Eserler: Kapalı";
+        zenBtn.className = `px-2.5 py-1 rounded-lg border transition cursor-pointer ${
+          on
+            ? "border-amber-500/40 bg-amber-500/15 text-amber-600 dark:text-amber-400 font-medium hover:bg-amber-500/25"
+            : "border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:bg-[var(--accent)]"
+        }`;
+      }
+    }
+
+    function toggleWorksVisibility(force = null) {
+      state.showWorks = force !== null ? Boolean(force) : !state.showWorks;
+      if (!state.showWorks && state.filterCategory === "eser") {
+        state.filterCategory = "all";
+      }
+      updateWorkToggleButtons();
+      renderRegionBar();
+      renderCategoryFilters();
+      if (state.drawerOpen) renderEventList();
+      requestRender();
+    }
+
+    document.getElementById("btnToggleWorksHeader").addEventListener("click", () => toggleWorksVisibility());
+    document.getElementById("btnZenWorks").addEventListener("click", () => toggleWorksVisibility());
+    document.getElementById("btnOpenMapHeader").addEventListener("click", () => {
+      const sel = state.events.find(e => e.id === state.selectedEventId && !isWarRecord(e) && !isWorkRecord(e));
+      openHistoryMap(sel ? sel.id : null);
+    });
+
     // =========================================================================
     // 10. BÖLGE FİLTRESİ, ÇEKMECE, LİSTE & DETAY
     // =========================================================================
     function renderRegionBar() {
       const bar = document.getElementById("regionBar");
-      const civCount = state.events.filter(e => !isWarRecord(e)).length;
+      const civCount = state.events.filter(e => !isWarRecord(e) && !isWorkRecord(e)).length;
       const warCount = state.events.filter(e => isWarRecord(e)).length;
+      const workCount = state.events.filter(e => isWorkRecord(e)).length;
       const items = [
         { id: "all", label: `Tüm Bölgeler (${civCount})`, color: null },
         ...CATEGORIES.map(c => ({
           id: c.id,
-          label: `${c.short} (${state.events.filter(e => !isWarRecord(e) && e.category === c.id).length})`,
+          label: `${c.short} (${state.events.filter(e => !isWarRecord(e) && !isWorkRecord(e) && e.category === c.id).length})`,
           color: theme.catColors[c.id] || c.fallback
         })),
-        { id: "savas", label: `⚔ Sadece Savaşlar (${warCount})`, color: "#ef4444" }
+        { id: "savas", label: `⚔ Sadece Savaşlar (${warCount})`, color: "#ef4444" },
+        { id: "eser", label: `📜 Sadece Yazılı Eserler (${workCount})`, color: WORK_COLOR.bright }
       ];
       bar.innerHTML = items.map(item => {
         const active = state.filterCategory === item.id;
         return `<button type="button" data-region="${item.id}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs whitespace-nowrap border transition cursor-pointer ${
           active ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent font-medium"
                  : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
-        }">${item.color && item.id !== "savas" ? `<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${item.color}"></span>` : ""}<span>${item.label}</span></button>`;
+        }">${item.color && item.id !== "savas" && item.id !== "eser" ? `<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${item.color}"></span>` : ""}<span>${item.label}</span></button>`;
       }).join("");
 
       bar.querySelectorAll("button[data-region]").forEach(btn => {
         btn.addEventListener("click", () => {
           state.filterCategory = btn.dataset.region;
           if (state.filterCategory === "savas") state.showWars = true;
+          if (state.filterCategory === "eser") state.showWorks = true;
           updateWarToggleButtons();
+          updateWorkToggleButtons();
           renderRegionBar(); renderCategoryFilters();
           if (state.drawerOpen) renderEventList();
           requestRender();
@@ -5128,7 +6541,12 @@
 
     function renderCategoryFilters() {
       const wrap = document.getElementById("categoryFilters");
-      const items = [{ id: "all", label: "Tümü" }, { id: "savas", label: "⚔ Savaşlar" }, ...CATEGORIES.map(c => ({ id: c.id, label: c.short }))];
+      const items = [
+        { id: "all", label: "Tümü" },
+        { id: "savas", label: "⚔ Savaşlar" },
+        { id: "eser", label: "📜 Eserler" },
+        ...CATEGORIES.map(c => ({ id: c.id, label: c.short }))
+      ];
       wrap.innerHTML = items.map(c => {
         const active = state.filterCategory === c.id;
         return `<button type="button" data-cat="${c.id}" class="px-2 py-1 rounded-md text-xs whitespace-nowrap cursor-pointer border transition ${
@@ -5139,6 +6557,9 @@
       wrap.querySelectorAll("button").forEach(btn => {
         btn.addEventListener("click", () => {
           state.filterCategory = btn.dataset.cat;
+          if (state.filterCategory === "savas") state.showWars = true;
+          if (state.filterCategory === "eser") state.showWorks = true;
+          updateWarToggleButtons(); updateWorkToggleButtons();
           renderRegionBar(); renderCategoryFilters(); renderEventList(); requestRender();
         });
       });
@@ -5150,10 +6571,11 @@
       const filtered = [...state.events]
         .filter(ev => {
           if (state.filterCategory === "savas") return isWarRecord(ev);
+          if (state.filterCategory === "eser") return isWorkRecord(ev);
           if (state.filterCategory === "all") return true;
-          return !isWarRecord(ev) && ev.category === state.filterCategory;
+          return !isWarRecord(ev) && !isWorkRecord(ev) && ev.category === state.filterCategory;
         })
-        .filter(ev => !q || ev.title.toLowerCase().includes(q) || (ev.note || "").toLowerCase().includes(q) || (ev.transition || "").toLowerCase().includes(q) || String(ev.year).includes(q) || formatEventDate(ev).toLowerCase().includes(q))
+        .filter(ev => !q || ev.title.toLowerCase().includes(q) || (ev.note || "").toLowerCase().includes(q) || (ev.genre || "").toLowerCase().includes(q) || (ev.transition || "").toLowerCase().includes(q) || String(ev.year).includes(q) || formatEventDate(ev).toLowerCase().includes(q))
         .sort((a, b) => dateToDecimalYear(a.year, a.month, a.day) - dateToDecimalYear(b.year, b.month, b.day));
 
       if (filtered.length === 0) {
@@ -5163,11 +6585,12 @@
 
       containerEl.innerHTML = filtered.map(ev => {
         const isWar = isWarRecord(ev);
-        const col = isWar ? getWarColorInfo(ev).main : (theme.catColors[ev.category] || theme.primary);
+        const isWork = isWorkRecord(ev);
+        const col = isWar ? getWarColorInfo(ev).main : (isWork ? WORK_COLOR.bright : (theme.catColors[ev.category] || theme.primary));
         const active = ev.id === state.selectedEventId;
         const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
         const dateText = hasEnd ? `${formatEventDate(ev)} – ${formatEventDate(ev, true)}` : formatEventDate(ev);
-        const badgeSym = isSingleBattle(ev) ? "⚔" : (isOngoingWar(ev) ? "⚔━━" : statusBadgeInfo(ev.status).symbol);
+        const badgeSym = isSingleBattle(ev) ? "⚔" : (isOngoingWar(ev) ? "⚔━━" : (isWork ? "📜" : statusBadgeInfo(ev.status).symbol));
         return `
           <div class="p-2.5 rounded-xl border transition ${active ? "bg-[var(--accent)] border-[var(--primary)]" : "bg-[var(--background)] border-[var(--border)] hover:bg-[var(--accent)]"}">
             <div class="flex items-center justify-between gap-2 mb-0.5">
@@ -5181,7 +6604,8 @@
               </div>
             </div>
             <button type="button" data-id="${ev.id}" class="w-full text-left cursor-pointer">
-              <div class="text-xs font-semibold text-[var(--foreground)]">${isWar ? "⚔ " : ""}${escapeHtml(ev.title)}</div>
+              <div class="text-xs font-semibold text-[var(--foreground)]">${isWar ? "⚔ " : (isWork ? "📜 " : "")}${escapeHtml(ev.title)}</div>
+              ${ev.genre ? `<div class="text-[11px] text-amber-600 dark:text-amber-400 mt-0.5 font-medium">${escapeHtml(ev.genre)}</div>` : ""}
               ${ev.transition ? `<p class="text-xs text-[var(--muted-foreground)] mt-1 line-clamp-2">${escapeHtml(ev.transition)}</p>` : (ev.note ? `<p class="text-xs text-[var(--muted-foreground)] mt-1 line-clamp-2">${escapeHtml(ev.note)}</p>` : "")}
             </button>
           </div>`;
@@ -5199,8 +6623,18 @@
     }
 
     // =========================================================================
-    // 10b. WIKIPEDIA BAYRAK / TEMSİLİ GÖRSEL YÜKLEYİCİ
+    // 10b. WIKIPEDIA BAYRAK / TEMSİLİ GÖRSEL YÜKLEYİCİ (ANINDA + CANLI YEDEK)
     // =========================================================================
+    function normalizeWikimediaUrl(url) {
+      if (!url) return "";
+      let u = String(url).trim();
+      if (u.startsWith("//")) u = "https:" + u;
+      // Opera ve takip engelleyicilerin blokladığı thumb.wikimedia.org + ?utm_* parametrelerini temizle
+      u = u.replace(/^https:\/\/thumb\.wikimedia\.org\//i, "https://upload.wikimedia.org/");
+      u = u.replace(/\?.*$/, "");
+      return u;
+    }
+
     function getWikiTitleFromUrl(url) {
       if (!url) return null;
       const m = String(url).match(/wikipedia\.org\/wiki\/([^#?]+)/i);
@@ -5236,14 +6670,14 @@
       if (!wikitext) return null;
       const clean = wikitext.replace(/<!--[\s\S]*?-->/g, "");
       const patterns = [
-        { re: /^\s*\|\s*(?:image_flag|flag_image|flag)\s*=\s*(.+)$/im, kind: "flag" },
-        { re: /^\s*\|\s*(?:image_coat|image_symbol|image_emblem|coat_of_arms|symbol)\s*=\s*(.+)$/im, kind: "emblem" }
+        { re: /^[ \t]*\|[ \t]*(?:image_flag|flag_image|flag)[ \t]*=[ \t]*([^\n]+)$/im, kind: "flag" },
+        { re: /^[ \t]*\|[ \t]*(?:image_coat|image_symbol|image_emblem|coat_of_arms|symbol)[ \t]*=[ \t]*([^\n]+)$/im, kind: "emblem" }
       ];
       for (const p of patterns) {
         const m = clean.match(p.re);
         if (m) {
           const fileName = cleanWikiFileName(m[1]);
-          if (fileName) return { fileName, kind: p.kind };
+          if (fileName && !/(map|territory|location|extent)/i.test(fileName)) return { fileName, kind: p.kind };
         }
       }
       return null;
@@ -5258,7 +6692,9 @@
       if (!pages) return null;
       const page = Object.values(pages)[0];
       const ii = page && page.imageinfo && page.imageinfo[0];
-      return ii ? (ii.thumburl || ii.url || null) : null;
+      if (!ii) return null;
+      const chosen = (ii.url && /\.svg$/i.test(ii.url)) ? ii.url : (ii.thumburl || ii.url);
+      return normalizeWikimediaUrl(chosen);
     }
 
     async function fetchWikiMediaListFallback(canonicalTitle) {
@@ -5277,80 +6713,85 @@
           if (!srcset.length) continue;
           const pick = srcset.length > 1 ? srcset[1].src : srcset[0].src;
           if (!pick) continue;
-          const url = pick.startsWith("//") ? "https:" + pick : pick;
-          const caption = item.caption && item.caption.text ? item.caption.text.trim() : "";
-          return { url, kind: "image", caption };
+          return { url: normalizeWikimediaUrl(pick), kind: "image", caption: "" };
         }
       } catch (_) {}
       return null;
     }
 
-    async function fetchWikiVisual(ev) {
-      if (!ev || !ev.wiki) return null;
+    async function fetchWikiVisual(ev, skipEmbedded = false) {
+      if (!ev) return null;
+      // 1) Önceden doğrulanmış gömülü Wikimedia görseli varsa 0 ms'de anında dön!
+      if (!skipEmbedded && ev.image) {
+        return { url: normalizeWikimediaUrl(ev.image), fallbackUrl: null, kind: ev.imageKind || "image", caption: "", fromEmbedded: true };
+      }
+      if (!ev.wiki) return null;
       const title = getWikiTitleFromUrl(ev.wiki);
       if (!title) return null;
-      const preferFlag = !isWarRecord(ev);
-      const cacheKey = `${preferFlag ? "civ" : "war"}:${title}`;
+      const preferFlag = !isWarRecord(ev) && !isWorkRecord(ev);
+      const cacheKey = `${preferFlag ? "civ" : "other"}:${title}`;
 
-      if (Object.prototype.hasOwnProperty.call(state.wikiMediaCache, cacheKey)) {
-        return state.wikiMediaCache[cacheKey];
-      }
+      if (state.wikiMediaCache[cacheKey]) return state.wikiMediaCache[cacheKey];
       try {
-        const stored = sessionStorage.getItem("wiki_vis_v1_" + cacheKey);
+        const stored = sessionStorage.getItem("wiki_vis_v2_" + cacheKey);
         if (stored) {
           const parsed = JSON.parse(stored);
-          state.wikiMediaCache[cacheKey] = parsed;
-          return parsed;
+          if (parsed && parsed.url) {
+            state.wikiMediaCache[cacheKey] = parsed;
+            return parsed;
+          }
         }
       } catch (_) {}
 
       const saveCache = (val) => {
+        if (!val || !val.url) return null;
         state.wikiMediaCache[cacheKey] = val;
-        try { sessionStorage.setItem("wiki_vis_v1_" + cacheKey, JSON.stringify(val)); } catch (_) {}
+        try { sessionStorage.setItem("wiki_vis_v2_" + cacheKey, JSON.stringify(val)); } catch (_) {}
         return val;
       };
 
       try {
         const apiUrl = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(title)}&redirects=1&prop=revisions|pageimages&rvprop=content&rvslots=main&rvsection=0&piprop=thumbnail&pithumbsize=640&format=json&origin=*`;
         const res = await fetch(apiUrl);
-        if (!res.ok) return saveCache(null);
-        const data = await res.json();
-        const pages = data && data.query && data.query.pages;
-        if (!pages) return saveCache(null);
-        const page = Object.values(pages)[0];
-        if (!page || page.missing !== undefined) return saveCache(null);
+        if (res.ok) {
+          const data = await res.json();
+          const pages = data && data.query && data.query.pages;
+          const page = pages ? Object.values(pages)[0] : null;
+          if (page && page.missing === undefined) {
+            const canonicalTitle = page.title || title;
+            const pageThumb = page.thumbnail && page.thumbnail.source ? normalizeWikimediaUrl(page.thumbnail.source) : null;
+            const wikitext = (page.revisions && page.revisions[0] && page.revisions[0].slots && page.revisions[0].slots.main && page.revisions[0].slots.main["*"]) || "";
 
-        const canonicalTitle = page.title || title;
-        const pageThumb = page.thumbnail && page.thumbnail.source ? page.thumbnail.source : null;
-        const wikitext = (page.revisions && page.revisions[0] && page.revisions[0].slots && page.revisions[0].slots.main && page.revisions[0].slots.main["*"]) || "";
-
-        // 1) Medeniyetler için önce Wikipedia bilgi kutusundaki (Infobox) resmi Bayrak / Arma / Sembol
-        if (preferFlag && wikitext) {
-          const flagInfo = extractInfoboxFlagOrEmblem(wikitext);
-          if (flagInfo) {
-            const flagUrl = await resolveWikiFileThumb(flagInfo.fileName);
-            if (flagUrl) {
-              return saveCache({
-                url: flagUrl,
-                fallbackUrl: pageThumb,
-                kind: flagInfo.kind,
-                caption: ""
-              });
+            if (preferFlag && wikitext) {
+              const flagInfo = extractInfoboxFlagOrEmblem(wikitext);
+              if (flagInfo) {
+                const flagUrl = await resolveWikiFileThumb(flagInfo.fileName);
+                if (flagUrl) {
+                  return saveCache({ url: flagUrl, fallbackUrl: pageThumb, kind: flagInfo.kind, caption: "" });
+                }
+              }
             }
+            if (pageThumb) {
+              return saveCache({ url: pageThumb, fallbackUrl: null, kind: "image", caption: "" });
+            }
+            const mediaFallback = await fetchWikiMediaListFallback(canonicalTitle);
+            if (mediaFallback) return saveCache(mediaFallback);
           }
         }
-
-        // 2) Wikipedia'nın ana temsili görseli (pageimages thumbnail)
-        if (pageThumb) {
-          return saveCache({ url: pageThumb, fallbackUrl: null, kind: "image", caption: "" });
-        }
-
-        // 3) pageimages boşsa (ör. Seljuk Empire) REST media-list üzerinden ilk temiz görsel
-        const mediaFallback = await fetchWikiMediaListFallback(canonicalTitle);
-        if (mediaFallback) return saveCache(mediaFallback);
       } catch (_) {}
 
-      return saveCache(null);
+      // Son çare: Wikipedia REST Summary API
+      try {
+        const slug = encodeURIComponent(title.replace(/ /g, "_"));
+        const sRes = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${slug}`);
+        if (sRes.ok) {
+          const sData = await sRes.json();
+          const src = (sData.thumbnail && sData.thumbnail.source) || (sData.originalimage && sData.originalimage.source);
+          if (src) return saveCache({ url: normalizeWikimediaUrl(src), fallbackUrl: null, kind: "image", caption: "" });
+        }
+      } catch (_) {}
+
+      return null;
     }
 
     function renderWikiVisualInto(containerEl, ev, visual) {
@@ -5367,14 +6808,12 @@
 
       containerEl.classList.remove("hidden");
       containerEl.innerHTML = `
-        <a href="${escapeHtml(ev.wiki)}" target="_blank" rel="noopener noreferrer" class="group block rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition">
-          <div class="relative flex items-center justify-center ${isEmblemOrFlag ? "p-3 min-h-[108px]" : "p-2 min-h-[120px]"} bg-[var(--accent)]/40">
+        <a href="${escapeHtml(ev.wiki || "#")}" target="_blank" rel="noopener noreferrer" class="group block rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition">
+          <div class="relative flex items-center justify-center ${isEmblemOrFlag ? "p-3 min-h-[112px]" : "p-2 min-h-[124px]"} bg-[var(--accent)]/40">
             <img
               id="wikiVisualImg"
               src="${escapeHtml(visual.url)}"
               alt="${escapeHtml(ev.title)}"
-              loading="lazy"
-              referrerpolicy="no-referrer"
               class="${isEmblemOrFlag ? "max-h-32 w-auto rounded shadow-sm" : "max-h-44 w-full rounded-lg"} object-contain transition duration-200 group-hover:scale-[1.02]"
             />
           </div>
@@ -5386,9 +6825,20 @@
 
       const img = containerEl.querySelector("#wikiVisualImg");
       if (img) {
+        let triedLive = !visual.fromEmbedded;
         img.addEventListener("error", () => {
           if (visual.fallbackUrl && img.src !== visual.fallbackUrl) {
             img.src = visual.fallbackUrl;
+          } else if (!triedLive && ev.wiki) {
+            triedLive = true;
+            fetchWikiVisual(ev, true).then(liveVis => {
+              if (state.selectedEventId !== ev.id) return;
+              if (liveVis && liveVis.url && liveVis.url !== img.src) {
+                renderWikiVisualInto(containerEl, ev, liveVis);
+              } else {
+                containerEl.classList.add("hidden");
+              }
+            });
           } else {
             containerEl.classList.add("hidden");
           }
@@ -5404,24 +6854,28 @@
         return;
       }
       const isWar = isWarRecord(ev);
+      const isWork = isWorkRecord(ev);
       const cat = isWar
         ? { label: isSingleBattle(ev) ? "Tekil Muharebe (Battle)" : "Süregelen Savaş (War)" }
-        : (CATEGORY_MAP[ev.category] || CATEGORIES[0]);
-      const col = isWar ? getWarColorInfo(ev).main : (theme.catColors[ev.category] || theme.primary);
+        : (isWork ? { label: ev.genre || "Yazılı Eser" } : (CATEGORY_MAP[ev.category] || CATEGORIES[0]));
+      const col = isWar ? getWarColorInfo(ev).main : (isWork ? WORK_COLOR.bright : (theme.catColors[ev.category] || theme.primary));
       const badge = isWar
         ? (isSingleBattle(ev) ? { symbol: "⚔", text: "Muharebe" } : { symbol: "⚔━━", text: "Savaş Dönemi" })
-        : statusBadgeInfo(ev.status);
+        : (isWork ? { symbol: "📜", text: "Yazılı Eser" } : statusBadgeInfo(ev.status));
       const decStart = dateToDecimalYear(ev.year, ev.month, ev.day);
       const cmStart = yearToArcCm(decStart);
       const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
       const decEnd = hasEnd ? dateToDecimalYear(ev.endYear, ev.endMonth, ev.endDay) : null;
       const spanYears = hasEnd ? Math.abs(decEnd - decStart) : null;
       const spanCm = hasEnd ? spanYears * state.config.cmPerYear : null;
+      const hasTerritory = !isWar && !isWork && window.CIVILIZATION_TERRITORIES && Boolean(window.CIVILIZATION_TERRITORIES[ev.id]);
 
       const sorted = [...getActiveEvents()].sort((a, b) => dateToDecimalYear(a.year, a.month, a.day) - dateToDecimalYear(b.year, b.month, b.day));
       const pos = sorted.findIndex(e => e.id === ev.id);
       const prevEv = pos > 0 ? sorted[pos - 1] : null;
       const nextEv = pos < sorted.length - 1 ? sorted[pos + 1] : null;
+
+      const hasVisual = Boolean(ev.image || ev.wiki);
 
       el.innerHTML = `
         <div class="space-y-3.5">
@@ -5432,19 +6886,25 @@
               </span>
               <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs bg-[var(--accent)] text-[var(--foreground)]">${badge.symbol} ${escapeHtml(badge.text)}</span>
             </div>
-            <h3 class="text-base font-semibold leading-snug">${isWar ? "⚔ " : ""}${escapeHtml(ev.title)}</h3>
+            <h3 class="text-base font-semibold leading-snug">${isWar ? "⚔ " : (isWork ? "📜 " : "")}${escapeHtml(ev.title)}</h3>
             <p class="text-xs font-mono text-[var(--muted-foreground)] mt-1">${escapeHtml(formatEventDate(ev))}${hasEnd ? " – " + escapeHtml(formatEventDate(ev, true)) : ""}</p>
-            ${ev.wiki ? `<div id="wikiVisualContainer" class="mt-2.5"><div class="h-28 rounded-xl border border-[var(--border)] bg-[var(--accent)]/60 animate-pulse flex items-center justify-center text-xs text-[var(--muted-foreground)]">Wikipedia görseli yükleniyor...</div></div>` : ""}
-            ${ev.wiki ? `<a href="${escapeHtml(ev.wiki)}" target="_blank" rel="noopener noreferrer" class="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 transition">Wikipedia'da Oku (English) ↗</a>` : ""}
+            ${hasVisual ? `<div id="wikiVisualContainer" class="mt-2.5"><div class="h-28 rounded-xl border border-[var(--border)] bg-[var(--accent)]/60 animate-pulse flex items-center justify-center text-xs text-[var(--muted-foreground)]">Görsel yükleniyor...</div></div>` : ""}
+            <div class="mt-2.5 flex flex-wrap items-center gap-2">
+              ${hasTerritory ? `<button id="btnViewOnMap" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-medium hover:bg-emerald-700 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+                <span>Haritada Gör</span>
+              </button>` : ""}
+              ${ev.wiki ? `<a href="${escapeHtml(ev.wiki)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 transition">Wikipedia'da Oku (English) ↗</a>` : ""}
+            </div>
           </div>
           ${ev.transition ? `<div class="p-3 rounded-xl bg-[var(--accent)] border border-[var(--border)] text-xs leading-relaxed"><div class="text-xs font-semibold text-[var(--primary)] mb-0.5">Tarihsel Geçiş / Dönüşüm</div><div>${escapeHtml(ev.transition)}</div></div>` : ""}
           <div class="grid grid-cols-2 gap-2 text-xs">
-            <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Kuruluş Konumu</div><div class="font-mono font-semibold mt-0.5">${formatCmLength(cmStart)}</div></div>
+            <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">${isWork ? "Tarih Konumu" : "Kuruluş Konumu"}</div><div class="font-mono font-semibold mt-0.5">${formatCmLength(cmStart)}</div></div>
             <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">${hasEnd ? "Ömür / Şerit Uzunluğu" : "Başlangıçtan Fark"}</div><div class="font-mono font-semibold mt-0.5">${hasEnd ? `${formatCmLength(spanCm)}<div class="text-[var(--muted-foreground)] font-normal">${formatDurationYears(spanYears)}</div>` : formatDurationYears(decStart - state.config.startYear)}</div></div>
           </div>
           <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs leading-relaxed whitespace-pre-wrap min-h-20">${ev.note ? escapeHtml(ev.note) : '<span class="text-[var(--muted-foreground)] italic">Henüz not eklenmedi.</span>'}</div>
           <div class="flex flex-wrap items-center gap-1.5">
-            <button id="btnFocusStart" type="button" class="flex-1 px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">${isWar ? "Başlangıca Git" : "Kuruluşa Git"}</button>
+            <button id="btnFocusStart" type="button" class="flex-1 px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">${isWar ? "Başlangıca Git" : (isWork ? "Esere Git" : "Kuruluşa Git")}</button>
             ${hasEnd ? `<button id="btnFocusEnd" type="button" class="flex-1 px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">${isWar ? "Bitişe Git" : "Yıkılışa Git"}</button>` : ""}
             <button id="btnFocusDaySelected" type="button" class="px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">Gün</button>
             <button id="btnEditSelected" type="button" class="px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 cursor-pointer">Düzenle</button>
@@ -5455,14 +6915,28 @@
           </div>
         </div>`;
 
-      if (ev.wiki) {
+      if (hasVisual) {
         const visualBox = el.querySelector("#wikiVisualContainer");
-        const requestedId = ev.id;
-        fetchWikiVisual(ev).then(visual => {
-          if (state.selectedEventId !== requestedId) return;
-          renderWikiVisualInto(visualBox, ev, visual);
-        });
+        if (ev.image) {
+          // Gömülü doğrulanmış bayrak/görseli anında (0ms) çiz!
+          renderWikiVisualInto(visualBox, ev, {
+            url: normalizeWikimediaUrl(ev.image),
+            fallbackUrl: null,
+            kind: ev.imageKind || "image",
+            caption: "",
+            fromEmbedded: true
+          });
+        } else {
+          const requestedId = ev.id;
+          fetchWikiVisual(ev).then(visual => {
+            if (state.selectedEventId !== requestedId) return;
+            renderWikiVisualInto(visualBox, ev, visual);
+          });
+        }
       }
+
+      const mapBtn = document.getElementById("btnViewOnMap");
+      if (mapBtn) mapBtn.addEventListener("click", () => openHistoryMap(ev.id));
 
       document.getElementById("btnFocusStart").addEventListener("click", () => flyToYear(decStart, Math.max(state.cam.zoom, 0.2)));
       if (hasEnd) document.getElementById("btnFocusEnd").addEventListener("click", () => flyToYear(decEnd, Math.max(state.cam.zoom, 0.2)));
@@ -5471,6 +6945,449 @@
       if (prevEv) document.getElementById("btnPrevEv").addEventListener("click", () => { selectEvent(prevEv.id, true); flyToYear(dateToDecimalYear(prevEv.year, prevEv.month, prevEv.day), Math.max(state.cam.zoom, 0.16)); });
       if (nextEv) document.getElementById("btnNextEv").addEventListener("click", () => { selectEvent(nextEv.id, true); flyToYear(dateToDecimalYear(nextEv.year, nextEv.month, nextEv.day), Math.max(state.cam.zoom, 0.16)); });
     }
+
+    // =========================================================================
+    // 10c. ETKİLEŞİMLİ TARİHSEL DÜNYA HARİTASI (ZAMAN KAYDIRICILI HAKİMİYET ALANLARI)
+    // =========================================================================
+    const mapState = {
+      open: false,
+      map: null,
+      tileLayer: null,
+      otherLayerGroup: null,
+      focusLayerGroup: null,
+      focusCivId: null,
+      currentYear: 0,
+      rangeMode: "civ", // "civ" | "all"
+      playing: false,
+      playTimer: null
+    };
+
+    function resampleRing(ring, n = 44) {
+      if (!ring || ring.length < 3) return ring || [];
+      // Alan yönünü normalize et ve en kuzeydeki noktadan başlayarak eşit aralıklı n nokta üret
+      let area = 0;
+      for (let i = 0; i < ring.length; i++) {
+        const p1 = ring[i], p2 = ring[(i + 1) % ring.length];
+        area += (p1[1] * p2[0] - p2[1] * p1[0]);
+      }
+      const pts = area < 0 ? [...ring].reverse() : [...ring];
+      let northIdx = 0;
+      for (let i = 1; i < pts.length; i++) {
+        if (pts[i][0] > pts[northIdx][0] || (pts[i][0] === pts[northIdx][0] && pts[i][1] < pts[northIdx][1])) {
+          northIdx = i;
+        }
+      }
+      const ordered = pts.slice(northIdx).concat(pts.slice(0, northIdx));
+      const segLens = [];
+      let total = 0;
+      for (let i = 0; i < ordered.length; i++) {
+        const a = ordered[i], b = ordered[(i + 1) % ordered.length];
+        const d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        segLens.push(d);
+        total += d;
+      }
+      if (total <= 1e-6) return ordered;
+      const out = [];
+      let seg = 0, acc = 0;
+      for (let k = 0; k < n; k++) {
+        const target = (k / n) * total;
+        while (seg < segLens.length - 1 && acc + segLens[seg] < target) {
+          acc += segLens[seg];
+          seg++;
+        }
+        const a = ordered[seg], b = ordered[(seg + 1) % ordered.length];
+        const t = segLens[seg] > 1e-9 ? (target - acc) / segLens[seg] : 0;
+        out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+      }
+      return out;
+    }
+
+    function morphRings(ringsA, ringsB, t) {
+      if (t <= 0.001) return ringsA;
+      if (t >= 0.999) return ringsB;
+      if (ringsA.length === 1 && ringsB.length === 1) {
+        const a = resampleRing(ringsA[0], 44);
+        const b = resampleRing(ringsB[0], 44);
+        return [a.map((p, i) => [p[0] + (b[i][0] - p[0]) * t, p[1] + (b[i][1] - p[1]) * t])];
+      }
+      // Çok halkalı deniz imparatorlukları: ortak halkaları yumuşakça enterpole et, ek halkaları yarı yolda geçişle göster
+      const common = Math.min(ringsA.length, ringsB.length);
+      const res = [];
+      for (let i = 0; i < common; i++) {
+        const a = resampleRing(ringsA[i], 36);
+        const b = resampleRing(ringsB[i], 36);
+        res.push(a.map((p, j) => [p[0] + (b[j][0] - p[0]) * t, p[1] + (b[j][1] - p[1]) * t]));
+      }
+      if (t < 0.5 && ringsA.length > common) {
+        for (let i = common; i < ringsA.length; i++) res.push(ringsA[i]);
+      } else if (t >= 0.5 && ringsB.length > common) {
+        for (let i = common; i < ringsB.length; i++) res.push(ringsB[i]);
+      }
+      return res;
+    }
+
+    function getTerritoryAtYear(terr, year) {
+      if (!terr || !terr.stages || !terr.stages.length) return null;
+      const stages = terr.stages;
+      if (stages.length === 1 || year <= stages[0].year) {
+        return { rings: stages[0].rings, label: stages[0].label };
+      }
+      const last = stages[stages.length - 1];
+      if (year >= last.year) {
+        return { rings: last.rings, label: last.label };
+      }
+      for (let i = 0; i < stages.length - 1; i++) {
+        const a = stages[i], b = stages[i + 1];
+        if (year >= a.year && year <= b.year) {
+          const span = Math.max(1, b.year - a.year);
+          const t = (year - a.year) / span;
+          const activeLabel = t < 0.5 ? a.label : b.label;
+          return { rings: morphRings(a.rings, b.rings, t), label: activeLabel };
+        }
+      }
+      return { rings: last.rings, label: last.label };
+    }
+
+    function getRingCentroid(ring) {
+      if (!ring || !ring.length) return [20, 20];
+      let la = 0, lo = 0;
+      for (const p of ring) { la += p[0]; lo += p[1]; }
+      return [la / ring.length, lo / ring.length];
+    }
+
+    function updateMapBasemapTheme() {
+      if (!mapState.map || typeof L === "undefined") return;
+      const isDark = document.documentElement.classList.contains("dark");
+      const tileUrl = isDark
+        ? "https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png"
+        : "https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png";
+      if (mapState.tileLayer) mapState.map.removeLayer(mapState.tileLayer);
+      mapState.tileLayer = L.tileLayer(tileUrl, {
+        subdomains: "abcd",
+        maxZoom: 10,
+        minZoom: 2,
+        attribution: "&copy; OpenStreetMap &copy; CARTO"
+      }).addTo(mapState.map);
+    }
+
+    function ensureLeafletMap() {
+      if (mapState.map || typeof L === "undefined") return;
+      mapState.map = L.map("historyMapContainer", {
+        center: [32, 35],
+        zoom: 3,
+        minZoom: 2,
+        maxZoom: 9,
+        worldCopyJump: true,
+        zoomControl: true
+      });
+      updateMapBasemapTheme();
+      mapState.otherLayerGroup = L.layerGroup().addTo(mapState.map);
+      mapState.focusLayerGroup = L.layerGroup().addTo(mapState.map);
+    }
+
+    function stopMapAnimation() {
+      mapState.playing = false;
+      if (mapState.playTimer) { clearInterval(mapState.playTimer); mapState.playTimer = null; }
+      const icon = document.getElementById("mapPlayIcon");
+      if (icon) icon.innerHTML = `<polygon points="6 4 20 12 6 20 6 4"/>`;
+    }
+
+    function toggleMapAnimation() {
+      if (mapState.playing) { stopMapAnimation(); return; }
+      const slider = document.getElementById("mapYearSlider");
+      const minY = Number(slider.min), maxY = Number(slider.max);
+      if (mapState.currentYear >= maxY) mapState.currentYear = minY;
+      mapState.playing = true;
+      const icon = document.getElementById("mapPlayIcon");
+      if (icon) icon.innerHTML = `<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>`;
+      const step = Math.max(1, Math.round((maxY - minY) / 140));
+      mapState.playTimer = setInterval(() => {
+        const nextY = Math.min(maxY, mapState.currentYear + step);
+        setMapYear(nextY);
+        if (nextY >= maxY) stopMapAnimation();
+      }, 90);
+    }
+
+    function syncMapSliderBounds() {
+      const slider = document.getElementById("mapYearSlider");
+      const minLbl = document.getElementById("mapSliderMinLbl");
+      const maxLbl = document.getElementById("mapSliderMaxLbl");
+      const btnCiv = document.getElementById("btnMapRangeCiv");
+      const btnAll = document.getElementById("btnMapRangeAll");
+      const focusEv = state.events.find(e => e.id === mapState.focusCivId);
+
+      const useCiv = mapState.rangeMode === "civ" && focusEv && focusEv.endYear !== undefined && focusEv.endYear !== null;
+      const minY = useCiv ? Math.floor(focusEv.year) : -4500;
+      const maxY = useCiv ? Math.ceil(focusEv.endYear) : 2026;
+      slider.min = String(minY);
+      slider.max = String(maxY);
+      slider.step = "1";
+      if (mapState.currentYear < minY) mapState.currentYear = minY;
+      if (mapState.currentYear > maxY) mapState.currentYear = maxY;
+      slider.value = String(Math.round(mapState.currentYear));
+      minLbl.textContent = formatYearLabel(minY);
+      maxLbl.textContent = formatYearLabel(maxY);
+
+      btnCiv.className = `px-2.5 py-1 rounded-md font-medium cursor-pointer transition ${
+        useCiv ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+      }`;
+      btnAll.className = `px-2.5 py-1 rounded-md font-medium cursor-pointer transition ${
+        !useCiv ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+      }`;
+    }
+
+    function setMapYear(year) {
+      mapState.currentYear = Math.round(year);
+      const slider = document.getElementById("mapYearSlider");
+      if (slider) slider.value = String(mapState.currentYear);
+      renderMapAtYear();
+    }
+
+    function renderMapAtYear() {
+      if (!mapState.map || !window.CIVILIZATION_TERRITORIES) return;
+      const Y = mapState.currentYear;
+      const terrMap = window.CIVILIZATION_TERRITORIES;
+      mapState.otherLayerGroup.clearLayers();
+      mapState.focusLayerGroup.clearLayers();
+
+      document.getElementById("mapYearBadge").textContent = formatYearLabel(Y);
+
+      const focusEv = state.events.find(e => e.id === mapState.focusCivId);
+      const focusTerr = focusEv ? terrMap[focusEv.id] : null;
+      const focusCol = focusEv ? (theme.catColors[focusEv.category] || theme.primary) : theme.primary;
+
+      // Üst başlık & bayrak
+      document.getElementById("mapModalTitle").textContent = focusEv ? focusEv.title : "Tarihsel Dünya Haritası";
+      const flagEl = document.getElementById("mapFocusFlag");
+      if (focusEv && focusEv.image) {
+        flagEl.src = normalizeWikimediaUrl(focusEv.image);
+        flagEl.alt = focusEv.title;
+        flagEl.classList.remove("hidden");
+      } else {
+        flagEl.classList.add("hidden");
+      }
+      const legendDot = document.getElementById("mapLegendFocusDot");
+      if (legendDot) {
+        legendDot.style.background = focusCol;
+        legendDot.style.borderColor = focusCol;
+      }
+
+      // 1) Aynı tarihte (Y) yaşayan DİĞER medeniyetleri daha silik şekilde çiz
+      const otherActiveCivs = [];
+      const civEvents = state.events.filter(e => !isWarRecord(e) && !isWorkRecord(e) && terrMap[e.id]);
+
+      for (const ev of civEvents) {
+        if (ev.id === mapState.focusCivId) continue;
+        const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
+        const startY = ev.year;
+        const endY = hasEnd ? ev.endYear : ev.year + 50;
+        if (Y < startY || Y > endY) continue;
+
+        const snap = getTerritoryAtYear(terrMap[ev.id], Y);
+        if (!snap || !snap.rings || !snap.rings.length) continue;
+        const col = theme.catColors[ev.category] || theme.muted;
+        otherActiveCivs.push({ ev, col, label: snap.label });
+
+        for (const ring of snap.rings) {
+          const poly = L.polygon(ring, {
+            color: col,
+            weight: 1.2,
+            opacity: 0.42,
+            dashArray: "4 4",
+            fillColor: col,
+            fillOpacity: 0.14,
+            interactive: true
+          });
+          poly.bindTooltip(
+            `<div class="font-semibold">${escapeHtml(ev.title)}</div><div class="text-[11px] opacity-75">${escapeHtml(formatYearLabel(ev.year))}–${ev.status === "ongoing" ? "Günümüz" : escapeHtml(formatYearLabel(ev.endYear))} · Odaklanmak için tıklayın</div>`,
+            { sticky: true, className: "map-civ-tooltip" }
+          );
+          poly.on("click", () => focusCivOnMap(ev.id, Y, true));
+          poly.addTo(mapState.otherLayerGroup);
+        }
+      }
+
+      // 2) Seçili (odak) medeniyeti belirgin & parlak şekilde çiz
+      const outsideNotice = document.getElementById("mapOutsideNotice");
+      const outsideText = document.getElementById("mapOutsideText");
+      const stageCap = document.getElementById("mapStageCaption");
+
+      if (focusEv && focusTerr) {
+        const hasEnd = focusEv.endYear !== undefined && focusEv.endYear !== null && focusEv.endYear !== "";
+        const inLife = hasEnd ? (Y >= focusEv.year && Y <= focusEv.endYear) : Math.abs(Y - focusEv.year) <= 500;
+        const clampedY = hasEnd ? Math.max(focusEv.year, Math.min(focusEv.endYear, Y)) : focusEv.year;
+        const snap = getTerritoryAtYear(focusTerr, clampedY);
+
+        if (inLife && snap) {
+          outsideNotice.classList.add("hidden");
+          stageCap.textContent = `${snap.label} (${formatYearLabel(focusEv.year)} – ${focusEv.status === "ongoing" ? "Günümüz" : formatYearLabel(focusEv.endYear)})`;
+          for (const ring of snap.rings) {
+            const poly = L.polygon(ring, {
+              color: focusCol,
+              weight: 2.8,
+              opacity: 0.96,
+              fillColor: focusCol,
+              fillOpacity: 0.42
+            });
+            poly.bindTooltip(
+              `<div class="font-bold">${escapeHtml(focusEv.title)}</div><div class="text-[11px] opacity-80">${escapeHtml(snap.label)}</div>`,
+              { sticky: true, className: "map-civ-tooltip" }
+            );
+            poly.addTo(mapState.focusLayerGroup);
+          }
+          // Ana halkanın merkezine okunaklı odak etiketi
+          const c = getRingCentroid(snap.rings[0]);
+          const lblIcon = L.divIcon({
+            className: "map-focus-badge",
+            html: `<div style="transform:translate(-50%,-50%);white-space:nowrap;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;background:${focusCol};color:#ffffff;box-shadow:0 2px 8px rgba(0,0,0,0.35);border:1.5px solid rgba(255,255,255,0.85);">${escapeHtml(focusEv.title)}</div>`,
+            iconSize: [0, 0]
+          });
+          L.marker(c, { icon: lblIcon, interactive: false }).addTo(mapState.focusLayerGroup);
+        } else if (snap) {
+          // Dönem dışıysa hayalet (silik kesikli) sınır göster + tek tıkla geri dön butonu sun
+          outsideNotice.classList.remove("hidden");
+          outsideText.textContent = Y < focusEv.year
+            ? `${focusEv.title} bu tarihte henüz kurulmadı (Kuruluş: ${formatYearLabel(focusEv.year)}).`
+            : `${focusEv.title} bu tarihte sona ermişti (Bitiş: ${formatYearLabel(focusEv.endYear)}).`;
+          stageCap.textContent = `${formatYearLabel(Y)} yılında aktif ${otherActiveCivs.length} medeniyet gösteriliyor.`;
+          for (const ring of snap.rings) {
+            L.polygon(ring, {
+              color: focusCol,
+              weight: 1.5,
+              opacity: 0.35,
+              dashArray: "6 6",
+              fillColor: focusCol,
+              fillOpacity: 0.06,
+              interactive: false
+            }).addTo(mapState.focusLayerGroup);
+          }
+        }
+      } else {
+        outsideNotice.classList.add("hidden");
+        stageCap.textContent = `${formatYearLabel(Y)} yılında dünyada aktif ${otherActiveCivs.length} medeniyet · Odaklanmak için haritadaki bir alana tıklayın.`;
+      }
+
+      // 3) Alt çubuk: Dönem hızlı atlama chipleri
+      const epochBox = document.getElementById("mapEpochChips");
+      if (focusTerr && focusTerr.stages && focusTerr.stages.length > 1) {
+        epochBox.innerHTML = `<span class="text-[var(--muted-foreground)] shrink-0 font-medium">Dönemler:</span>` +
+          focusTerr.stages.map(st => {
+            const near = Math.abs(st.year - Y) <= 8;
+            return `<button type="button" data-ep-year="${st.year}" class="px-2 py-0.5 rounded-md border whitespace-nowrap cursor-pointer transition ${
+              near ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent font-semibold"
+                   : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
+            }" title="${escapeHtml(st.label)}">${escapeHtml(formatYearLabel(st.year))}</button>`;
+          }).join("");
+        epochBox.querySelectorAll("button[data-ep-year]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            stopMapAnimation();
+            setMapYear(Number(btn.dataset.epYear));
+          });
+        });
+      } else {
+        epochBox.innerHTML = "";
+      }
+
+      // 4) Aynı yıldaki diğer aktif medeniyet chipleri (tıklayıp haritada odaklan!)
+      const otherBar = document.getElementById("mapOtherCivsBar");
+      if (otherActiveCivs.length) {
+        otherBar.innerHTML = `<span class="text-[var(--muted-foreground)] shrink-0">Aynı yılda (${otherActiveCivs.length}):</span>` +
+          otherActiveCivs.slice(0, 12).map(o =>
+            `<button type="button" data-other-civ="${o.ev.id}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] whitespace-nowrap cursor-pointer transition">
+              <span class="w-2 h-2 rounded-full shrink-0" style="background:${o.col}"></span><span>${escapeHtml(o.ev.title.split("(")[0].trim())}</span>
+            </button>`
+          ).join("");
+        otherBar.querySelectorAll("button[data-other-civ]").forEach(btn => {
+          btn.addEventListener("click", () => focusCivOnMap(btn.dataset.otherCiv, Y, true));
+        });
+      } else {
+        otherBar.innerHTML = `<span class="text-[var(--muted-foreground)]">Bu yılda başka kayıtlı medeniyet yok.</span>`;
+      }
+    }
+
+    function focusCivOnMap(civId, keepYear = null, panToCiv = true) {
+      stopMapAnimation();
+      mapState.focusCivId = civId;
+      const ev = state.events.find(e => e.id === civId);
+      const terr = ev && window.CIVILIZATION_TERRITORIES ? window.CIVILIZATION_TERRITORIES[ev.id] : null;
+      if (ev) {
+        if (keepYear !== null) {
+          mapState.currentYear = keepYear;
+        } else if (terr && terr.stages && terr.stages.length > 1) {
+          // Zirve dönemini (veya orta dönemini) başlangıç yılı olarak aç
+          const peakStage = terr.stages[Math.min(1, terr.stages.length - 1)];
+          mapState.currentYear = peakStage.year;
+        } else {
+          mapState.currentYear = ev.year;
+        }
+      }
+      syncMapSliderBounds();
+      renderMapAtYear();
+      if (panToCiv && terr && mapState.map) {
+        mapState.map.flyTo(terr.center || [32, 35], terr.zoom || 4, { duration: 0.65 });
+      }
+    }
+
+    function openHistoryMap(civId = null) {
+      const modal = document.getElementById("mapModal");
+      modal.classList.remove("hidden");
+      mapState.open = true;
+      ensureLeafletMap();
+
+      if (civId && window.CIVILIZATION_TERRITORIES && window.CIVILIZATION_TERRITORIES[civId]) {
+        mapState.rangeMode = "civ";
+        focusCivOnMap(civId, null, true);
+      } else {
+        mapState.focusCivId = null;
+        mapState.rangeMode = "all";
+        const centerWorld = screenToWorld(canvasW / 2, canvasH / 2);
+        const curY = Math.max(-4500, Math.min(2026, Math.round(arcCmToYear(closestPointOnCurve(state.geom, centerWorld.x, centerWorld.y).s))));
+        mapState.currentYear = curY;
+        syncMapSliderBounds();
+        renderMapAtYear();
+        if (mapState.map) mapState.map.setView([28, 30], 2);
+      }
+      setTimeout(() => { if (mapState.map) mapState.map.invalidateSize(); }, 60);
+    }
+
+    function closeHistoryMap() {
+      stopMapAnimation();
+      mapState.open = false;
+      document.getElementById("mapModal").classList.add("hidden");
+    }
+
+    document.getElementById("btnCloseMapModal").addEventListener("click", closeHistoryMap);
+    document.getElementById("mapModal").addEventListener("click", (e) => {
+      if (e.target.id === "mapModal") closeHistoryMap();
+    });
+    document.getElementById("mapYearSlider").addEventListener("input", (e) => {
+      stopMapAnimation();
+      setMapYear(Number(e.target.value));
+    });
+    document.getElementById("btnMapPlay").addEventListener("click", toggleMapAnimation);
+    document.getElementById("btnMapRangeCiv").addEventListener("click", () => {
+      stopMapAnimation();
+      mapState.rangeMode = "civ";
+      syncMapSliderBounds();
+      renderMapAtYear();
+    });
+    document.getElementById("btnMapRangeAll").addEventListener("click", () => {
+      stopMapAnimation();
+      mapState.rangeMode = "all";
+      syncMapSliderBounds();
+      renderMapAtYear();
+    });
+    document.getElementById("btnMapReturnFocus").addEventListener("click", () => {
+      if (mapState.focusCivId) {
+        mapState.rangeMode = "civ";
+        focusCivOnMap(mapState.focusCivId, null, true);
+      }
+    });
+    document.getElementById("btnMapJumpTimeline").addEventListener("click", () => {
+      const y = mapState.currentYear;
+      closeHistoryMap();
+      flyToYear(y, Math.max(state.cam.zoom, 0.14));
+    });
 
     function getDayViewZoom() { return (28 * 365.25) / (Math.max(0.05, state.config.cmPerYear) * PX_PER_CM); }
     function escapeHtml(str) { return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
@@ -5496,7 +7413,7 @@
         document.getElementById("evYear").value = ev.year;
         document.getElementById("evMonth").value = ev.month || "";
         document.getElementById("evDay").value = ev.day || "";
-        document.getElementById("evCategory").value = isWarRecord(ev) ? "mezopotamya" : (ev.category || "mezopotamya");
+        document.getElementById("evCategory").value = (isWarRecord(ev) || isWorkRecord(ev)) ? "mezopotamya" : (ev.category || "mezopotamya");
         document.getElementById("evRecordType").value = ev.recordType || "civilization";
         document.getElementById("evWiki").value = ev.wiki || "";
         document.getElementById("evStatus").value = ev.status || "transformed";
@@ -5516,8 +7433,8 @@
         document.getElementById("evYear").value = prefillDate ? prefillDate.year : 0;
         document.getElementById("evMonth").value = prefillDate ? prefillDate.month : "";
         document.getElementById("evDay").value = prefillDate ? prefillDate.day : "";
-        document.getElementById("evCategory").value = (state.filterCategory !== "all" && state.filterCategory !== "savas") ? state.filterCategory : "mezopotamya";
-        document.getElementById("evRecordType").value = state.filterCategory === "savas" ? "battle" : "civilization";
+        document.getElementById("evCategory").value = (state.filterCategory !== "all" && state.filterCategory !== "savas" && state.filterCategory !== "eser") ? state.filterCategory : "mezopotamya";
+        document.getElementById("evRecordType").value = state.filterCategory === "savas" ? "battle" : (state.filterCategory === "eser" ? "work" : "civilization");
         document.getElementById("evWiki").value = "";
         document.getElementById("evStatus").value = "transformed";
         document.getElementById("evTransition").value = "";
@@ -5541,6 +7458,7 @@
     document.getElementById("eventForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const id = document.getElementById("evId").value || `ev-${Date.now()}`;
+      const existingEv = state.events.find(x => x.id === id);
       const year = Number(document.getElementById("evYear").value);
       const month = document.getElementById("evMonth").value ? Number(document.getElementById("evMonth").value) : null;
       const day = document.getElementById("evDay").value ? Number(document.getElementById("evDay").value) : null;
@@ -5552,13 +7470,18 @@
         id, title: document.getElementById("evTitle").value.trim(),
         year, month, day,
         recordType: recType,
-        category: (recType === "war" || recType === "battle") ? "savas" : document.getElementById("evCategory").value,
+        category: (recType === "war" || recType === "battle") ? "savas" : (recType === "work" ? "eser" : document.getElementById("evCategory").value),
         wiki: document.getElementById("evWiki").value.trim() || undefined,
         status: document.getElementById("evStatus").value,
         transition: document.getElementById("evTransition").value.trim(),
         note: document.getElementById("evNote").value.trim(),
-        priority: 9
+        priority: (existingEv && existingEv.priority) || 9
       };
+      if (existingEv && existingEv.image && existingEv.wiki === evObj.wiki) {
+        evObj.image = existingEv.image;
+        evObj.imageKind = existingEv.imageKind;
+      }
+      if (existingEv && existingEv.genre) evObj.genre = existingEv.genre;
       if (isSpan && endYearVal !== "") {
         evObj.endYear = Number(endYearVal);
         evObj.endMonth = document.getElementById("evEndMonth").value ? Number(document.getElementById("evEndMonth").value) : null;
@@ -5717,6 +7640,8 @@
       const q = raw.toLowerCase();
       const match = state.events.find(ev => ev.title.toLowerCase().includes(q) || (ev.transition || "").toLowerCase().includes(q) || (ev.note || "").toLowerCase().includes(q));
       if (match) {
+        if (isWarRecord(match) && !state.showWars) { state.showWars = true; updateWarToggleButtons(); }
+        if (isWorkRecord(match) && !state.showWorks) { state.showWorks = true; updateWorkToggleButtons(); }
         if (state.filterCategory !== "all" && state.filterCategory !== match.category) {
           state.filterCategory = "all"; renderRegionBar(); renderCategoryFilters();
         }
@@ -5763,7 +7688,7 @@
 
     window.addEventListener("keydown", (e) => {
       if (e.target && ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) {
-        if (e.key === "Escape") { closeEventModal(); closeSettingsModal(); }
+        if (e.key === "Escape") { closeEventModal(); closeSettingsModal(); closeHistoryMap(); }
         return;
       }
       if (e.key === "+" || e.key === "=") zoomAround(canvasW / 2, canvasH / 2, 2.0, true, true);
@@ -5775,15 +7700,26 @@
       else if (e.key === "m" || e.key === "M") toggleMeasureMode();
       else if (e.key === "n" || e.key === "N") openEventModal();
       else if (e.key === "s" || e.key === "S") toggleWarsVisibility();
+      else if (e.key === "y" || e.key === "Y") toggleWorksVisibility();
+      else if (e.key === "h" || e.key === "H") {
+        if (mapState.open) closeHistoryMap();
+        else {
+          const sel = state.events.find(ev => ev.id === state.selectedEventId && !isWarRecord(ev) && !isWorkRecord(ev));
+          openHistoryMap(sel ? sel.id : null);
+        }
+      }
       else if (e.key === "Escape") {
         closeEventModal(); closeSettingsModal();
-        if (state.measureMode) toggleMeasureMode(false);
+        if (mapState.open) closeHistoryMap();
+        else if (state.measureMode) toggleMeasureMode(false);
         else if (state.zenMode) toggleFullscreen(false);
       }
     });
 
     window.addEventListener("themechange", () => {
       theme = readThemeColors();
+      updateMapBasemapTheme();
+      if (mapState.open) renderMapAtYear();
       renderRegionBar();
       if (state.drawerOpen) { renderEventList(); renderDetailView(); }
       requestRender();
@@ -5798,6 +7734,8 @@
       document.documentElement.classList.toggle("light", !isDark);
       try { localStorage.setItem("tarih_dogrusu_theme", mode); } catch (_) {}
       theme = readThemeColors();
+      updateMapBasemapTheme();
+      if (mapState.open) renderMapAtYear();
       renderRegionBar();
       if (state.drawerOpen) { renderEventList(); renderDetailView(); }
       requestRender();
@@ -5817,6 +7755,7 @@
 
     rebuildGeometry();
     updateWarToggleButtons();
+    updateWorkToggleButtons();
     renderRegionBar();
     renderCategoryFilters();
     resizeCanvas();

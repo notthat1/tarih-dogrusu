@@ -1,5 +1,5 @@
 {
-  "revision": "rev-2026-12-27-v7-wiki-savaslar",
+  "revision": "rev-2026-12-27-v8-harita-eserler-bayrak",
   "config": {
     "startYear": -10000,
     "endYear": 2030,
@@ -19,7 +19,9 @@
       "transition": "Avcı-toplayıcılık sona erdi → Yerleşik tarım ve ilk köyler başladı",
       "note": "Bereketli Hilal'de tarımın ve evcilleştirmenin başlamasıyla insanlık yerleşik yaşama geçti. Tarih doğrumuzun 0,00 cm başlangıç noktasıdır.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Neolithic_Revolution"
+      "wiki": "https://en.wikipedia.org/wiki/Neolithic_Revolution",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Fertile_crescent_Neolithic_B_circa_7500_BC.svg/500px-Fertile_crescent_Neolithic_B_circa_7500_BC.svg.png",
+      "imageKind": "image"
     },
     {
       "id": "civ-sumer",
@@ -32,7 +34,9 @@
       "transition": "MÖ 2004'te III. Ur Sümer Hanedanı yıkıldı → Mezopotamya liderliği Babil ve Asur'a geçti",
       "note": "Uruk, Ur, Lagaş ve Eridu kent devletleriyle tarihin ilk yazısı (çivi yazısı), tekerlek, hukuk ve şehir uygarlığı doğdu. MÖ 2334'te Akad egemenliğine girse de III. Ur döneminde yeniden yükseldi; MÖ 2004'te Elam/Amorit baskısıyla yıkılarak kültürel mirasını Babil ve Asur'a devretti.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Sumer"
+      "wiki": "https://en.wikipedia.org/wiki/Sumer",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Sumer_satellite_map.jpg/500px-Sumer_satellite_map.jpg",
+      "imageKind": "image"
     },
     {
       "id": "civ-elam",
@@ -45,7 +49,9 @@
       "transition": "MÖ 539'da bağımsız Elam sona erdi → Ahameniş Pers İmparatorluğu'na katıldı",
       "note": "Susa merkezli Güneybatı İran uygarlığı. Sümer, Akad, Babil ve Asur ile çağdaş olarak binlerce yıl varlığını sürdürdü; sonunda Pers İmparatorluğu'nun idari merkezlerinden biri oldu.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Elam"
+      "wiki": "https://en.wikipedia.org/wiki/Elam",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Elam_Map-en.svg/500px-Elam_Map-en.svg.png",
+      "imageKind": "image"
     },
     {
       "id": "civ-akad",
@@ -58,7 +64,9 @@
       "transition": "Sümer kent devletleri birleştirildi → MÖ 2154'te Akad yıkıldı, Gutiler sonrası III. Ur Sümer dönemi kuruldu",
       "note": "Büyük Sargon tarafından kurulan tarihin ilk çok uluslu imparatorluğu. Akadca, yüzyıllar boyunca Yakın Doğu'nun diplomasi dili oldu.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Akkadian_Empire"
+      "wiki": "https://en.wikipedia.org/wiki/Akkadian_Empire",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Empire_akkad.svg/500px-Empire_akkad.svg.png",
+      "imageKind": "image"
     },
     {
       "id": "civ-asur",
@@ -71,7 +79,9 @@
       "transition": "MÖ 609'da Asur İmparatorluğu yıkıldı → Yeni Babil ve Med İmparatorluğu topraklarını paylaştı",
       "note": "Asur ve Ninova merkezli askeri ve ticari imparatorluk; Anadolu'ya (Kültepe) yazıyı taşıdı ve Ninova'da Asurbanipal Kütüphanesi'ni kurdu.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Assyria"
+      "wiki": "https://en.wikipedia.org/wiki/Assyria",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Ashur_symbol_Nimrud.png/960px-Ashur_symbol_Nimrud.png",
+      "imageKind": "flag"
     },
     {
       "id": "civ-babil",
@@ -84,7 +94,9 @@
       "transition": "MÖ 539'da Babil yıkıldı → Büyük Kiros ile Ahameniş Pers İmparatorluğu hâkim oldu",
       "note": "Hammurabi Kanunları ile Eski Babil, Nebukadnezar ve İştar Kapısı ile Yeni Babil (Keldani) dönemlerinde astronomi, matematik ve hukukta zirveye ulaştı.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Babylonia"
+      "wiki": "https://en.wikipedia.org/wiki/Babylonia",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Hammurabi%27s_Babylonia_1.svg/500px-Hammurabi%27s_Babylonia_1.svg.png",
+      "imageKind": "image"
     },
     {
       "id": "civ-fenike",
@@ -97,7 +109,9 @@
       "transition": "MÖ 332'de Sur düştü (İskender fethi) → Fenike deniz gücü batıda Kartaca olarak sürdü",
       "note": "Sur, Sayda ve Biblos liman kentleriyle Akdeniz'i kolonileştirdi ve bugünkü Latin/Yunan/Arap alfabelerinin atası olan Fenike alfabesini yaydı.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Phoenicia"
+      "wiki": "https://en.wikipedia.org/wiki/Phoenicia",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Phoenicia_map-en.svg/500px-Phoenicia_map-en.svg.png",
+      "imageKind": "image"
     },
     {
       "id": "civ-israil-yahuda",
@@ -110,7 +124,9 @@
       "transition": "MÖ 722'de İsrail (Asur), MÖ 586'da Yahuda (Yeni Babil) tarafından yıkıldı",
       "note": "Doğu Akdeniz'de tek tanrılı inanç ve yazılı geleneğin şekillendiği krallıklar dönemi; Babil Sürgünü ile bağımsızlık sona erdi.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Kingdom_of_Israel_(united_monarchy)"
+      "wiki": "https://en.wikipedia.org/wiki/Kingdom_of_Israel_(united_monarchy)",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/James_Wyld%2C_the_elder%2C_Land_of_Israel_Shewing_the_Purveyorships_in_the_Reign_of_Solomon._1._Kings%2C_Chap._4_%28FL45582276_3918323%29.jpg/500px-James_Wyld%2C_the_elder%2C_Land_of_Israel_Shewing_the_Purveyorships_in_the_Reign_of_Solomon._1._Kings%2C_Chap._4_%28FL45582276_3918323%29.jpg",
+      "imageKind": "image"
     },
     {
       "id": "civ-misir",
@@ -123,7 +139,9 @@
       "transition": "MÖ 332'de Firavunlar dönemi sona erdi → Büyük İskender sonrası Ptolemaios (Helenistik Mısır) kuruldu",
       "note": "Narmer'in Yukarı ve Aşağı Mısır'ı birleştirmesiyle başlayan Eski, Orta ve Yeni Krallık dönemleri; piramitler, hiyeroglif ve Nil tarım uygarlığı.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Ancient_Egypt"
+      "wiki": "https://en.wikipedia.org/wiki/Ancient_Egypt",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Ancient_Egypt_map-en.svg/500px-Ancient_Egypt_map-en.svg.png",
+      "imageKind": "image"
     },
     {
       "id": "civ-kus",
@@ -136,7 +154,9 @@
       "transition": "MS 350'de Kuş (Meroe) yıkıldı → Bölge hâkimiyeti Aksum İmparatorluğu'na geçti",
       "note": "Yukarı Nil'de (Sudan) Napata ve Meroe merkezli güçlü Afrika uygarlığı; bir dönem 25. Hanedan olarak Mısır'ı da yönetti.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Kingdom_of_Kush"
+      "wiki": "https://en.wikipedia.org/wiki/Kingdom_of_Kush",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Kushite_heartland_and_Kushite_Empire_of_the_25th_dynasty_circa_700_BCE.jpg/500px-Kushite_heartland_and_Kushite_Empire_of_the_25th_dynasty_circa_700_BCE.jpg",
+      "imageKind": "image"
     },
     {
       "id": "civ-kartaca",
@@ -149,7 +169,9 @@
       "transition": "MÖ 146'da III. Pön Savaşı'nda Kartaca yıkıldı → Roma Cumhuriyeti'nin Afrika eyaletine dönüştü",
       "note": "Fenikeli denizcilerce Tunus'ta kuruldu; Hannibal ile Roma'ya meydan okuyan Batı Akdeniz'in en büyük deniz imparatorluğu oldu.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Ancient_Carthage"
+      "wiki": "https://en.wikipedia.org/wiki/Ancient_Carthage",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Tanit_Symbol.svg/960px-Tanit_Symbol.svg.png",
+      "imageKind": "flag"
     },
     {
       "id": "civ-ptolemaios",
@@ -162,7 +184,9 @@
       "transition": "MÖ 30'da Kleopatra ile Ptolemaios yıkıldı → Roma İmparatorluğu Mısır eyaleti kuruldu",
       "note": "İskenderiye Kütüphanesi ve Feneri ile antik dünyanın bilim başkenti olan Yunan-Mısır hanedanı.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Ptolemaic_Kingdom"
+      "wiki": "https://en.wikipedia.org/wiki/Ptolemaic_Kingdom",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Ptolemaic_eagle.png/960px-Ptolemaic_eagle.png",
+      "imageKind": "emblem"
     },
     {
       "id": "civ-aksum",
@@ -175,7 +199,9 @@
       "transition": "940'ta Aksum yıkıldı → Etiyopya Zagwe ve Süleymanî Krallığı'na dönüştü",
       "note": "Kızıldeniz ticaret yollarını kontrol eden, kendi alfabesi (Ge'ez) ve sikkesi olan Doğu Afrika imparatorluğu.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Kingdom_of_Aksum"
+      "wiki": "https://en.wikipedia.org/wiki/Kingdom_of_Aksum",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/KingEndybisEthiopia227-235CE.jpg/960px-KingEndybisEthiopia227-235CE.jpg",
+      "imageKind": "emblem"
     },
     {
       "id": "civ-gana",
@@ -188,7 +214,9 @@
       "transition": "1235'te Gana yıkıldı → Mali İmparatorluğu kuruldu",
       "note": "Sahra ötesi altın ve tuz ticaretiyle zenginleşen Batı Afrika'nın ilk büyük imparatorluğu.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Ghana_Empire"
+      "wiki": "https://en.wikipedia.org/wiki/Ghana_Empire",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Ghana_empire_map.png/500px-Ghana_empire_map.png",
+      "imageKind": "image"
     },
     {
       "id": "civ-zimbabve",
@@ -201,7 +229,9 @@
       "transition": "1450'de Büyük Zimbabve terk edildi → Mutapa Krallığı kuruldu",
       "note": "Harçsız anıtsal taş mimarisi ve Hint Okyanusu altın ticaretiyle öne çıkan Güney Afrika uygarlığı.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Great_Zimbabwe"
+      "wiki": "https://en.wikipedia.org/wiki/Great_Zimbabwe",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Conical_Tower_-_Great_Enclosure_III_%2833736918448%29.jpg/500px-Conical_Tower_-_Great_Enclosure_III_%2833736918448%29.jpg",
+      "imageKind": "image"
     },
     {
       "id": "civ-mali",
@@ -214,7 +244,9 @@
       "transition": "1235'te Gana yerine kuruldu → 15. yy sonunda Batı Afrika liderliği Songhay'a geçti",
       "note": "Sundiata Keita'nın kurduğu, Mansa Musa döneminde Timbuktu ve Sankore medreseleriyle ilim merkezine dönüşen imparatorluk.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Mali_Empire"
+      "wiki": "https://en.wikipedia.org/wiki/Mali_Empire",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Map_of_the_Mali_Empire.png/500px-Map_of_the_Mali_Empire.png",
+      "imageKind": "image"
     },
     {
       "id": "civ-songhay",
@@ -227,7 +259,9 @@
       "transition": "Mali'nin ardından yükseldi → 1591 Tondibi Savaşı'nda Fas Saadi ordusu tarafından yıkıldı",
       "note": "Gao merkezli, Batı Afrika tarihinin yüzölçümü bakımından en büyük imparatorluğu.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Songhai_Empire"
+      "wiki": "https://en.wikipedia.org/wiki/Songhai_Empire",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Map_of_the_Songhay_Empire.png/500px-Map_of_the_Songhay_Empire.png",
+      "imageKind": "image"
     },
     {
       "id": "civ-minos",
@@ -240,7 +274,9 @@
       "transition": "MÖ 1450'de Minos geriledi → Ege hâkimiyeti Miken Medeniyeti'ne geçti",
       "note": "Knossos sarayı, Linear A yazısı ve gelişmiş denizcilik ağıyla Avrupa'nın ilk büyük Tunç Çağı uygarlığı.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Minoan_civilization"
+      "wiki": "https://en.wikipedia.org/wiki/Minoan_civilization",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Map_Minoan_Crete-en.svg/500px-Map_Minoan_Crete-en.svg.png",
+      "imageKind": "image"
     },
     {
       "id": "civ-miken",
@@ -253,7 +289,9 @@
       "transition": "MÖ 1100'de Tunç Çağı Çöküşüyle Miken yıkıldı → Karanlık Çağ sonrası Antik Yunan Polisleri kuruldu",
       "note": "Homeros destanlarına ilham veren, Linear B yazısını kullanan Tunç Çağı Yunan krallıkları.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Mycenaean_Greece"
+      "wiki": "https://en.wikipedia.org/wiki/Mycenaean_Greece",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Mycenaean_World_en.png/500px-Mycenaean_World_en.png",
+      "imageKind": "image"
     },
     {
       "id": "civ-hitit",
@@ -266,7 +304,9 @@
       "transition": "MÖ 1178'de Hitit yıkıldı → Geç Hitit Beylikleri, Frigya ve Urartu ortaya çıktı",
       "note": "Hattuşa merkezli, Kadeş Antlaşması'nı (MÖ 1259) imzalayan ve Anadolu'yu ilk kez büyük bir imparatorluk altında birleştiren uygarlık.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Hittites"
+      "wiki": "https://en.wikipedia.org/wiki/Hittites",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/SealSuppiluliuma.svg/960px-SealSuppiluliuma.svg.png",
+      "imageKind": "emblem"
     },
     {
       "id": "civ-frig-lidya",
@@ -279,7 +319,9 @@
       "transition": "MÖ 546'da Lidya yıkıldı → Anadolu, Ahameniş Pers İmparatorluğu'na katıldı",
       "note": "Hitit sonrası Batı ve Orta Anadolu uygarlıkları; Lidya Krallığı (Sardes) tarihte ilk madeni parayı bastı.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Lydia"
+      "wiki": "https://en.wikipedia.org/wiki/Lydia",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Kingdom_of_Lydia.png/500px-Kingdom_of_Lydia.png",
+      "imageKind": "image"
     },
     {
       "id": "civ-etrusk",
@@ -292,7 +334,9 @@
       "transition": "MÖ 264'e kadar Etrüsk kentleri Roma Cumhuriyeti'ne katılarak Roma kültürüne dönüştü",
       "note": "Roma'nın mimari, din ve kent kültürüne derin miras bırakan Kuzey/Orta İtalya uygarlığı.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Etruscan_civilization"
+      "wiki": "https://en.wikipedia.org/wiki/Etruscan_civilization",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Etruscan_civilization_map.png/500px-Etruscan_civilization_map.png",
+      "imageKind": "image"
     },
     {
       "id": "civ-urartu",
@@ -305,7 +349,9 @@
       "transition": "MÖ 590'da Urartu yıkıldı → Bölge Med İmparatorluğu hâkimiyetine geçti",
       "note": "Van (Tuşpa) merkezli; sulama kanalları, kaleleri ve madenciliğiyle tanınan Doğu Anadolu uygarlığı.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Urartu"
+      "wiki": "https://en.wikipedia.org/wiki/Urartu",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Urartu_743-en.svg/500px-Urartu_743-en.svg.png",
+      "imageKind": "image"
     },
     {
       "id": "civ-antik-yunan",
@@ -318,7 +364,9 @@
       "transition": "MÖ 338 Heroneya Savaşı ile bağımsız polis çağı bitti → Makedonya İmparatorluğu ve Helenizm başladı",
       "note": "Atina demokrasisi, Sparta, felsefe, tiyatro, geometri ve olimpiyatlarla Batı ve Akdeniz düşüncesinin temelini atan kent devletleri çağı.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Ancient_Greece"
+      "wiki": "https://en.wikipedia.org/wiki/Ancient_Greece",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Parthenon_%2830276156187%29.jpg/500px-Parthenon_%2830276156187%29.jpg",
+      "imageKind": "image"
     },
     {
       "id": "civ-roma-cumhuriyet",
@@ -331,7 +379,9 @@
       "transition": "MÖ 27'de Roma Cumhuriyeti sona erdi → Augustus ile Roma İmparatorluğu kuruldu",
       "note": "Roma Krallığı'nın devrilmesiyle kuruldu; Pön Savaşları ve Doğu fetihleriyle tüm Akdeniz'e hâkim oldu.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Roman_Republic"
+      "wiki": "https://en.wikipedia.org/wiki/Roman_Republic",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Vexilloid_of_the_Roman_Empire.svg/960px-Vexilloid_of_the_Roman_Empire.svg.png",
+      "imageKind": "flag"
     },
     {
       "id": "civ-makedonya-helenistik",
@@ -344,7 +394,9 @@
       "transition": "MÖ 330'da Pers yıkılıp kuruldu → MÖ 323 sonrası Selevkos/Antigonos/Ptolemaios'a bölünüp Roma'ya katıldı",
       "note": "Büyük İskender'in Yunanistan'dan Hindistan'a uzanan fethiyle Yunan ve Doğu kültürlerini birleştiren Helenistik çağ.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Macedonia_(ancient_kingdom)"
+      "wiki": "https://en.wikipedia.org/wiki/Macedonia_(ancient_kingdom)",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Vergina_Sun_WIPO.svg/960px-Vergina_Sun_WIPO.svg.png",
+      "imageKind": "emblem"
     },
     {
       "id": "civ-roma-imp",
@@ -357,7 +409,9 @@
       "transition": "395'te Doğu/Batı ayrıldı → 476'da Batı Roma yıkıldı (Germen krallıkları kuruldu), Doğu'da Bizans sürdü",
       "note": "Hukuk, yollar, su kemerleri ve şehirleşmeyle Avrupa ve Akdeniz'i şekillendirdi. 476'da Romulus Augustulus'un tahttan indirilmesiyle Batı Roma yıkıldı.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Roman_Empire"
+      "wiki": "https://en.wikipedia.org/wiki/Roman_Empire",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Vexilloid_of_the_Roman_Empire.svg/960px-Vexilloid_of_the_Roman_Empire.svg.png",
+      "imageKind": "flag"
     },
     {
       "id": "civ-bizans",
@@ -372,7 +426,9 @@
       "transition": "29 Mayıs 1453'te Bizans yıkıldı → İstanbul'un fethiyle Osmanlı İmparatorluğu yeni çağ açtı",
       "note": "Roma hukukunu ve Yunan kültürünü Konstantinopolis merkezinde bin yıldan fazla yaşatan imparatorluk (Ayasofya, Justinianus Kanunları).",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Byzantine_Empire"
+      "wiki": "https://en.wikipedia.org/wiki/Byzantine_Empire",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Eastern_Roman_Empire_565_CE.svg/500px-Eastern_Roman_Empire_565_CE.svg.png",
+      "imageKind": "image"
     },
     {
       "id": "civ-frank-karolenj",
@@ -385,7 +441,9 @@
       "transition": "Batı Roma sonrası kuruldu → 843 Verdun Antlaşması ile bölünerek Fransa ve Kutsal Roma-Germen'in temeli oldu",
       "note": "Clovis ile başlayan ve 800'de Şarlman'ın taç giymesiyle zirveye çıkan erken Orta Çağ Batı Avrupa imparatorluğu.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Carolingian_Empire"
+      "wiki": "https://en.wikipedia.org/wiki/Carolingian_Empire",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Oriflamme_of_Charlemagne.png/960px-Oriflamme_of_Charlemagne.png",
+      "imageKind": "flag"
     },
     {
       "id": "civ-venedik",
@@ -398,7 +456,9 @@
       "transition": "1797'de Napolyon tarafından yıkıldı → Avusturya ve ardından İtalya'ya katıldı",
       "note": "1100 yıl boyunca Doğu-Batı Akdeniz ticaretini yöneten denizci cumhuriyet.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Republic_of_Venice"
+      "wiki": "https://en.wikipedia.org/wiki/Republic_of_Venice",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Flag_of_Republic_of_Venice_%281659-1675%29.svg/960px-Flag_of_Republic_of_Venice_%281659-1675%29.svg.png",
+      "imageKind": "flag"
     },
     {
       "id": "civ-viking",
@@ -411,7 +471,9 @@
       "transition": "1066 sonrası Viking çağı sona erdi → Hristiyan Danimarka, Norveç ve İsveç krallıklarına dönüştü",
       "note": "İngiltere'den İzlanda, Grönland, Kuzey Amerika (Vinland) ve Kiev'e uzanan denizci uygarlık.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Viking_Age"
+      "wiki": "https://en.wikipedia.org/wiki/Viking_Age",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Bildsten_fr%C3%A5n_Smiss%2C_Gotland.jpg/500px-Bildsten_fr%C3%A5n_Smiss%2C_Gotland.jpg",
+      "imageKind": "image"
     },
     {
       "id": "civ-kiev",
@@ -424,7 +486,9 @@
       "transition": "1240'ta Moğol istilasıyla yıkıldı → Moskova Knezliği ve Rus Çarlığı'na dönüştü",
       "note": "Doğu Slav dünyasının, Ukrayna, Rusya ve Belarus tarihinin ortak kültürel çekirdeği.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Kievan_Rus%27"
+      "wiki": "https://en.wikipedia.org/wiki/Kievan_Rus%27",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Coin_of_Vladimir_the_Great_%28reverse%29.svg/960px-Coin_of_Vladimir_the_Great_%28reverse%29.svg.png",
+      "imageKind": "emblem"
     },
     {
       "id": "civ-kutsal-roma",
@@ -437,7 +501,9 @@
       "transition": "1806'da yıkıldı → Avusturya İmparatorluğu ve 1871'de Alman İmparatorluğu'na giden süreç başladı",
       "note": "I. Otto ile kurulan ve 844 yıl boyunca Orta Avrupa'nın siyasi çatısını oluşturan imparatorluk.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Holy_Roman_Empire"
+      "wiki": "https://en.wikipedia.org/wiki/Holy_Roman_Empire",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Banner_of_the_Holy_Roman_Emperor_with_haloes_%281430-1806%29.svg/960px-Banner_of_the_Holy_Roman_Emperor_with_haloes_%281430-1806%29.svg.png",
+      "imageKind": "flag"
     },
     {
       "id": "civ-ispanya-imp",
@@ -450,7 +516,9 @@
       "transition": "1810–1898 sömürge bağımsızlıklarıyla imparatorluk sona erdi → Modern İspanya ve Latin Amerika cumhuriyetleri kuruldu",
       "note": "1492 Amerika keşfiyle başlayan, Aztek ve İnka topraklarını kapsayan ilk küresel sömürge imparatorluğu.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Spanish_Empire"
+      "wiki": "https://en.wikipedia.org/wiki/Spanish_Empire",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Flag_of_Cross_of_Burgundy.svg/960px-Flag_of_Cross_of_Burgundy.svg.png",
+      "imageKind": "flag"
     },
     {
       "id": "civ-rus-imp",
@@ -463,7 +531,9 @@
       "transition": "1917 Devrimi ile Rus İmparatorluğu yıkıldı → Sovyetler Birliği (SSCB) kuruldu",
       "note": "Korkunç İvan ve Büyük Petro dönemleriyle Sibirya'dan Doğu Avrupa'ya uzanan Avrasya imparatorluğu.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Russian_Empire"
+      "wiki": "https://en.wikipedia.org/wiki/Russian_Empire",
+      "image": "https://upload.wikimedia.org/wikipedia/en/thumb/f/f3/Flag_of_Russia.svg/960px-Flag_of_Russia.svg.png",
+      "imageKind": "flag"
     },
     {
       "id": "civ-britanya-imp",
@@ -476,7 +546,9 @@
       "transition": "20. yy dekolonizasyonu ve 1997 Hong Kong devriyle sona erdi → Birleşik Krallık & Milletler Topluluğu'na dönüştü",
       "note": "Sanayi Devrimi ve deniz üstünlüğüyle tarihin en geniş yüzölçümüne ulaşan küresel imparatorluk.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/British_Empire"
+      "wiki": "https://en.wikipedia.org/wiki/British_Empire",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Flag_of_Great_Britain_%281707%E2%80%931800%29.svg/960px-Flag_of_Great_Britain_%281707%E2%80%931800%29.svg.png",
+      "imageKind": "flag"
     },
     {
       "id": "civ-alman-imp",
@@ -489,7 +561,9 @@
       "transition": "1871'de kuruldu (1918 Weimar, 1933 Nazi) → 1945'te yıkıldı, Batı/Doğu Almanya ve 1990 Federal Almanya kuruldu",
       "note": "Orta Avrupa'da ulusal birliğin ardından iki dünya savaşına sahne olan dönem.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/German_Empire"
+      "wiki": "https://en.wikipedia.org/wiki/German_Empire",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Flag_of_Germany_%281867%E2%80%931918%29.svg/960px-Flag_of_Germany_%281867%E2%80%931918%29.svg.png",
+      "imageKind": "flag"
     },
     {
       "id": "civ-sscb",
@@ -506,7 +580,9 @@
       "transition": "1917 Rus İmparatorluğu yıkılışı sonrası kuruldu → 26 Aralık 1991'de SSCB dağıldı, Rusya Federasyonu ve 14 cumhuriyet kuruldu",
       "note": "20. yüzyıl Soğuk Savaş döneminin iki süper gücünden biri; uzay yarışında ilk uydu (Sputnik) ve ilk insanlı uçuşu gerçekleştirdi.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Soviet_Union"
+      "wiki": "https://en.wikipedia.org/wiki/Soviet_Union",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Flag_of_the_Soviet_Union.svg/960px-Flag_of_the_Soviet_Union.svg.png",
+      "imageKind": "flag"
     },
     {
       "id": "civ-ab",
@@ -519,7 +595,9 @@
       "transition": "1957 Roma Antlaşması ile AET kuruldu → 1993'te Avrupa Birliği'ne dönüştü (devam ediyor)",
       "note": "İkinci Dünya Savaşı sonrası Avrupa'da kalıcı barış ve ekonomik/siyasi entegrasyon için kurulan uluslarüstü birlik.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/European_Union"
+      "wiki": "https://en.wikipedia.org/wiki/European_Union",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Flag_of_Europe.svg/960px-Flag_of_Europe.svg.png",
+      "imageKind": "flag"
     },
     {
       "id": "civ-iskit",
@@ -532,7 +610,9 @@
       "transition": "MÖ 200'lerde İskitler geriledi → Bozkır hâkimiyeti Sarmatlara ve Hunlara geçti",
       "note": "Karadeniz kuzeyinden Orta Asya'ya uzanan atlı göçebe kültür ve hayvan üslubu sanatı.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Scythians"
+      "wiki": "https://en.wikipedia.org/wiki/Scythians",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Scythian_Kingdom_in_West_Asia.jpg/500px-Scythian_Kingdom_in_West_Asia.jpg",
+      "imageKind": "image"
     },
     {
       "id": "civ-med",
@@ -545,7 +625,9 @@
       "transition": "MÖ 550'de Med İmparatorluğu yıkıldı → Büyük Kiros ile Ahameniş (Pers) İmparatorluğu kuruldu",
       "note": "Asur ve Urartu'nun yıkılışında başrol oynayan, İran yaylasının ilk büyük imparatorluğu.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Medes"
+      "wiki": "https://en.wikipedia.org/wiki/Medes",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/62/Hottenroth_I-021_-_28_-_Median_male.jpg",
+      "imageKind": "image"
     },
     {
       "id": "civ-ahamenis",
@@ -558,7 +640,9 @@
       "transition": "MÖ 550'de Med yıkılıp kuruldu → MÖ 330'da Ahameniş yıkıldı, Büyük İskender (Makedonya) kuruldu",
       "note": "Büyük Kiros ve Darius dönemlerinde satraplık yönetimi, Kral Yolu ve Persepolis ile Hindistan'dan Yunanistan sınırına uzanan ilk süper güç.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Achaemenid_Empire"
+      "wiki": "https://en.wikipedia.org/wiki/Achaemenid_Empire",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Standard_of_Cyrus_the_Great.svg/960px-Standard_of_Cyrus_the_Great.svg.png",
+      "imageKind": "flag"
     },
     {
       "id": "civ-part",
@@ -571,7 +655,9 @@
       "transition": "Selevkoslardan İran'ı aldı → MS 224'te Partlar yıkıldı, Sasani İmparatorluğu kuruldu",
       "note": "Yüzyıllar boyunca Roma İmparatorluğu'nun doğudaki en büyük rakibi olan ve İpek Yolu'nu kontrol eden İran imparatorluğu.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Parthian_Empire"
+      "wiki": "https://en.wikipedia.org/wiki/Parthian_Empire",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Flag_of_Parthian_Empire.svg/960px-Flag_of_Parthian_Empire.svg.png",
+      "imageKind": "flag"
     },
     {
       "id": "civ-buyuk-hun",
@@ -584,7 +670,9 @@
       "transition": "MS 216'da dağıldı → Batıya göçlerle Avrupa Hunlarına ve bozkır kağanlıklarına dönüştü",
       "note": "Mete Han ile onlu askeri sistemin kurulduğu, Orta Asya'daki ilk büyük Türk-bozkır imparatorluğu.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Xiongnu"
+      "wiki": "https://en.wikipedia.org/wiki/Xiongnu",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Indo-European_migrations_and_Ancient_Northeast_Asians.png/1280px-Indo-European_migrations_and_Ancient_Northeast_Asians.png",
+      "imageKind": "image"
     },
     {
       "id": "civ-sasani",
@@ -597,7 +685,9 @@
       "transition": "224'te Part yıkılıp kuruldu → 651'de Sasani yıkıldı, İslam Halifeliği'ne (Raşidun/Emevî) geçti",
       "note": "İslam öncesi son büyük Pers imparatorluğu; bilim, mimari ve devlet teşkilatında İslam uygarlığını derinden etkiledi.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Sasanian_Empire"
+      "wiki": "https://en.wikipedia.org/wiki/Sasanian_Empire",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Derafsh_kaviani.svg/960px-Derafsh_kaviani.svg.png",
+      "imageKind": "flag"
     },
     {
       "id": "civ-avrupa-hun",
@@ -610,7 +700,9 @@
       "transition": "Kavimler Göçü'nü başlattı → Attila sonrası 469'da dağıldı",
       "note": "Roma dünyasının dengesini değiştiren ve Avrupa'nın etnik haritasının oluşmasında büyük rol oynayan imparatorluk.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Huns"
+      "wiki": "https://en.wikipedia.org/wiki/Huns",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Huns450.png/500px-Huns450.png",
+      "imageKind": "image"
     },
     {
       "id": "civ-gokturk",
@@ -623,7 +715,9 @@
       "transition": "744'te Göktürk Kağanlığı yıkıldı → Uygur Kağanlığı kuruldu",
       "note": "Orhun Yazıtları'nı bırakan ve tarihte 'Türk' adını resmi devlet adı olarak kullanan ilk büyük kağanlık.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/First_Turkic_Khaganate"
+      "wiki": "https://en.wikipedia.org/wiki/First_Turkic_Khaganate",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Tamga_of_Ashina.png",
+      "imageKind": "emblem"
     },
     {
       "id": "civ-rasidun-emevi",
@@ -636,7 +730,9 @@
       "transition": "651'de Sasani'nin yerini aldı → 750'de Emevîler yıkıldı, Abbâsî Halifeliği kuruldu (batıda Endülüs Emevîleri 756–1031 sürdü)",
       "note": "Arabistan'dan İspanya'ya ve Orta Asya'ya uzanan ilk büyük İslam imparatorluğu.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Umayyad_Caliphate"
+      "wiki": "https://en.wikipedia.org/wiki/Umayyad_Caliphate",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Umayyad_Caliphate_740-en.png/500px-Umayyad_Caliphate_740-en.png",
+      "imageKind": "image"
     },
     {
       "id": "civ-uygur",
@@ -649,7 +745,9 @@
       "transition": "744'te Göktürk yıkılıp kuruldu → 840'ta Kırgız akınlarıyla yıkıldı, Hoço/Gansu Uygur devletlerine dönüştü",
       "note": "Karabalgasun merkezli; yerleşik şehir yaşamı, sanat ve hareketli harf matbaasıyla öne çıkan Türk kağanlığı.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Uyghur_Khaganate"
+      "wiki": "https://en.wikipedia.org/wiki/Uyghur_Khaganate",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/62/Yaglakar_clan_tamga.png",
+      "imageKind": "emblem"
     },
     {
       "id": "civ-abbasi",
@@ -662,7 +760,9 @@
       "transition": "750'de Emevî yıkılıp kuruldu → 1258'de Moğollar Bağdat'ı yıktı, halifelik Memlûk himayesine geçti",
       "note": "Bağdat'taki Beytü'l-Hikme ile matematik (cebir), tıp, optik ve astronomide İslam Altın Çağı'na öncülük etti.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Abbasid_Caliphate"
+      "wiki": "https://en.wikipedia.org/wiki/Abbasid_Caliphate",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Abbasid_banner.svg/960px-Abbasid_banner.svg.png",
+      "imageKind": "flag"
     },
     {
       "id": "civ-karahanli-gazneli",
@@ -675,7 +775,9 @@
       "transition": "Orta Asya'da ilk Türk-İslam devletleri → Bölge gücü Büyük Selçuklu ve Harzemşahlara geçti",
       "note": "Kutadgu Bilig ve Divânu Lugâti't-Türk gibi temel eserlerin verildiği erken Türk-İslam dönemi.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Kara-Khanid_Khanate"
+      "wiki": "https://en.wikipedia.org/wiki/Kara-Khanid_Khanate",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Piatto_con_decorazione_di_castello_assediato%2C_arg%2C_samirechye%2C_da_bolshoe-anikovskaya%2C_IX-X_sec_su_orig_del_l%27VIII_sec.JPG/1280px-Piatto_con_decorazione_di_castello_assediato%2C_arg%2C_samirechye%2C_da_bolshoe-anikovskaya%2C_IX-X_sec_su_orig_del_l%27VIII_sec.JPG",
+      "imageKind": "image"
     },
     {
       "id": "civ-selcuklu",
@@ -688,7 +790,9 @@
       "transition": "1308'de Anadolu Selçuklu dağıldı → Anadolu Beylikleri ve Osmanlı Devleti kuruldu",
       "note": "1071 Malazgirt ile Anadolu'yu Türk yurdu haline getiren, Nizamiye Medreseleri ve kervansaraylarla bilim ve ticareti geliştiren imparatorluk.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Seljuk_Empire"
+      "wiki": "https://en.wikipedia.org/wiki/Seljuk_Empire",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Seljuk_Sultan_Tugrul_Bey_sitting_on_his_throne._Topkap%C4%B1_Saray%C4%B1_M%C3%BCzesi_1653-3_%28304_B%29.jpg/500px-Seljuk_Sultan_Tugrul_Bey_sitting_on_his_throne._Topkap%C4%B1_Saray%C4%B1_M%C3%BCzesi_1653-3_%28304_B%29.jpg",
+      "imageKind": "image"
     },
     {
       "id": "civ-mogol",
@@ -701,7 +805,9 @@
       "transition": "1260'lardan sonra Altın Orda, İlhanlı, Çağatay ve Yuan'a ayrıldı → 1368'de Yuan yıkılıp Ming kuruldu",
       "note": "Cengiz Han ile kurulan, Pasifik'ten Doğu Avrupa'ya kadar uzanan tarihin en büyük bitişik kara imparatorluğu (Pax Mongolica).",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Mongol_Empire"
+      "wiki": "https://en.wikipedia.org/wiki/Mongol_Empire",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Expansion_of_the_Mongol_Empire_1206%E2%80%931294.gif/500px-Expansion_of_the_Mongol_Empire_1206%E2%80%931294.gif",
+      "imageKind": "image"
     },
     {
       "id": "civ-memluk",
@@ -714,7 +820,9 @@
       "transition": "1517 Ridaniye Savaşı'nda Memlûk yıkıldı → Mısır, Suriye ve Hicaz Osmanlı İmparatorluğu'na katıldı",
       "note": "Ayn Calut'ta Moğol ilerleyişini durduran Kahire merkezli güçlü sultanlık.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Mamluk_Sultanate"
+      "wiki": "https://en.wikipedia.org/wiki/Mamluk_Sultanate",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Mamluk_Sultanate_of_Cairo_1317_AD.jpg/500px-Mamluk_Sultanate_of_Cairo_1317_AD.jpg",
+      "imageKind": "image"
     },
     {
       "id": "civ-osmanli",
@@ -729,7 +837,9 @@
       "transition": "1453'te Bizans'ın yerini aldı → 1 Kasım 1922'de Osmanlı yıkıldı, 29 Ekim 1923'te Türkiye Cumhuriyeti kuruldu",
       "note": "623 yıl boyunca Balkanlar, Anadolu, Orta Doğu ve Kuzey Afrika'da hüküm süren; üç kıtaya yayılmış cihan imparatorluğu.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Ottoman_Empire"
+      "wiki": "https://en.wikipedia.org/wiki/Ottoman_Empire",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Flag_of_the_Ottoman_Empire_%281844%E2%80%931922%29.svg/960px-Flag_of_the_Ottoman_Empire_%281844%E2%80%931922%29.svg.png",
+      "imageKind": "flag"
     },
     {
       "id": "civ-timur",
@@ -742,7 +852,9 @@
       "transition": "1507'de Orta Asya'da yıkıldı → 1526'da Hindistan'da Babür İmparatorluğu olarak devam etti",
       "note": "Semerkant ve Herat'ta Uluğ Bey ve Ali Kuşçu ile Timurlu Rönesansı'nı doğuran imparatorluk.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Timurid_Empire"
+      "wiki": "https://en.wikipedia.org/wiki/Timurid_Empire",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Timurid_State.png/500px-Timurid_State.png",
+      "imageKind": "image"
     },
     {
       "id": "civ-safevi",
@@ -755,7 +867,9 @@
       "transition": "1736'da Safevi yıkıldı → Afşar, Kaçar ve çağdaş İran devletine dönüştü",
       "note": "Şah İsmail ile kurulan ve İsfahan'da mimari zirveye ulaşarak modern İran'ın sınırlarını ve kimliğini belirleyen imparatorluk.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Safavid_Iran"
+      "wiki": "https://en.wikipedia.org/wiki/Safavid_Iran",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Safavid_Flag.svg/960px-Safavid_Flag.svg.png",
+      "imageKind": "flag"
     },
     {
       "id": "civ-turkiye",
@@ -770,7 +884,9 @@
       "transition": "Osmanlı İmparatorluğu yıkıldı → 29 Ekim 1923'te Mustafa Kemal Atatürk önderliğinde Türkiye Cumhuriyeti kuruldu (devam ediyor)",
       "note": "Kurtuluş Savaşı'nın ardından çağdaş, laik ve demokratik cumhuriyet olarak kuruldu.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Turkey"
+      "wiki": "https://en.wikipedia.org/wiki/Turkey",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Flag_of_Turkey.svg/960px-Flag_of_Turkey.svg.png",
+      "imageKind": "flag"
     },
     {
       "id": "civ-indus",
@@ -783,7 +899,9 @@
       "transition": "MÖ 1300'lerde iklim ve göçlerle geriledi → Hindistan'da Vedik Medeniyet'e dönüştü",
       "note": "Harappa ve Mohenjo-Daro kentlerinde planlı ızgara sokaklar, kanalizasyon sistemleri ve standart ağırlık ölçüleriyle öne çıkan erken uygarlık.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Indus_Valley_Civilisation"
+      "wiki": "https://en.wikipedia.org/wiki/Indus_Valley_Civilisation",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Indus_Valley_Civilization%2C_Mature_Phase_%282600-1900_BCE%29.png/500px-Indus_Valley_Civilization%2C_Mature_Phase_%282600-1900_BCE%29.png",
+      "imageKind": "image"
     },
     {
       "id": "civ-sang-cou",
@@ -796,7 +914,9 @@
       "transition": "MÖ 256'da Çou sona erdi → Savaşan Devletler sonrası MÖ 221'de Qin İmparatorluğu kuruldu",
       "note": "Çin yazısının (fal kemikleri), tunç dökümünün, Konfüçyüsçülük ve Taoizm'in doğduğu antik çağ.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Shang_dynasty"
+      "wiki": "https://en.wikipedia.org/wiki/Shang_dynasty",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Shang_dynasty.svg/500px-Shang_dynasty.svg.png",
+      "imageKind": "image"
     },
     {
       "id": "civ-vedik",
@@ -809,7 +929,9 @@
       "transition": "MÖ 500 sonrası krallıklar birleşti → MÖ 322'de Maurya İmparatorluğu kuruldu",
       "note": "Vedalar, Upanişadlar, Budizm ve Jainizm'in ortaya çıktığı Hint alt kıtası uygarlık dönemi.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Vedic_period"
+      "wiki": "https://en.wikipedia.org/wiki/Vedic_period",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Early_Vedic_Culture_%281700-1100_BCE%29.png/500px-Early_Vedic_Culture_%281700-1100_BCE%29.png",
+      "imageKind": "image"
     },
     {
       "id": "civ-maurya",
@@ -822,7 +944,9 @@
       "transition": "MÖ 185'te Maurya yıkıldı → Şunga Hanedanı ve bölgesel krallıklara bölündü",
       "note": "Çandragupta ve Büyük Aşoka yönetiminde Hint alt kıtasını ilk kez büyük ölçüde birleştiren imparatorluk.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Maurya_Empire"
+      "wiki": "https://en.wikipedia.org/wiki/Maurya_Empire",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Maurya_Empire%2C_c.250_BCE_network_model_v01.png/500px-Maurya_Empire%2C_c.250_BCE_network_model_v01.png",
+      "imageKind": "image"
     },
     {
       "id": "civ-qin",
@@ -835,7 +959,9 @@
       "transition": "Çin'i ilk kez birleştirdi → MÖ 206'da Qin yıkıldı, Han Hanedanı kuruldu",
       "note": "Qin Shi Huang döneminde yazı, ölçü ve para birimi standartlaştırıldı; Çin Seddi birleştirildi ve Terracotta Ordusu yapıldı.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Qin_dynasty"
+      "wiki": "https://en.wikipedia.org/wiki/Qin_dynasty",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Qin_dynasty_territory.svg/500px-Qin_dynasty_territory.svg.png",
+      "imageKind": "image"
     },
     {
       "id": "civ-han",
@@ -848,7 +974,9 @@
       "transition": "MÖ 206'da Qin yıkılıp kuruldu → MS 220'de Han yıkıldı, Üç Krallık dönemine bölündü",
       "note": "Roma ile çağdaş olan, İpek Yolu'nu açan, kâğıdı icat eden ve Çin'in etnik/kültürel kimliğini kalıcı kılan hanedan.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Han_dynasty"
+      "wiki": "https://en.wikipedia.org/wiki/Han_dynasty",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Han_Dynasty_2_BC_%28cropped%29.svg/500px-Han_Dynasty_2_BC_%28cropped%29.svg.png",
+      "imageKind": "image"
     },
     {
       "id": "civ-kore",
@@ -861,7 +989,9 @@
       "transition": "1392'de Goryeo yıkılıp Joseon kuruldu → 1910'da sona erdi, 1945 sonrası modern Kore devletlerine dönüştü",
       "note": "Metal hareketli matbaa ve Hangul alfabesini (1443) geliştiren kesintisiz yarımada uygarlığı.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Joseon"
+      "wiki": "https://en.wikipedia.org/wiki/Joseon",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Flag_of_Korea_%281882%E2%80%931910%29.svg/960px-Flag_of_Korea_%281882%E2%80%931910%29.svg.png",
+      "imageKind": "flag"
     },
     {
       "id": "civ-kusan",
@@ -874,7 +1004,9 @@
       "transition": "375'te Sasani ve Gupta baskısıyla yıkıldı",
       "note": "Orta Asya, Afganistan ve Kuzey Hindistan arasında İpek Yolu'nu ve Gandhara sanatını birleştiren imparatorluk.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Kushan_Empire"
+      "wiki": "https://en.wikipedia.org/wiki/Kushan_Empire",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Map_of_the_Kushan_Empire.png/500px-Map_of_the_Kushan_Empire.png",
+      "imageKind": "image"
     },
     {
       "id": "civ-japonya",
@@ -887,7 +1019,9 @@
       "transition": "1868'de Tokugawa Şogunluğu yıkılıp Meiji İmparatorluğu kuruldu → 1945'te imparatorluk sona erdi, modern Japonya kuruldu",
       "note": "Heian saray kültürü, samuray şogunlukları ve 1868 Meiji modernleşmesiyle Doğu Asya'nın ada uygarlığı.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/History_of_Japan"
+      "wiki": "https://en.wikipedia.org/wiki/History_of_Japan",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/KaiIchiranzu1806.jpg/500px-KaiIchiranzu1806.jpg",
+      "imageKind": "image"
     },
     {
       "id": "civ-gupta",
@@ -900,7 +1034,9 @@
       "transition": "550'de Ak Hun akınları ve parçalanmayla yıkıldı",
       "note": "Sıfır kavramı, ondalık sayı sistemi, astronomi ve edebiyatla Hindistan'ın Altın Çağı.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Gupta_Empire"
+      "wiki": "https://en.wikipedia.org/wiki/Gupta_Empire",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/South_Asia_historical_AD375_EN.svg/500px-South_Asia_historical_AD375_EN.svg.png",
+      "imageKind": "image"
     },
     {
       "id": "civ-sui-tang",
@@ -913,7 +1049,9 @@
       "transition": "Çin yeniden birleşti → 907'de Tang yıkıldı, Beş Hanedan sonrası Song Hanedanı kuruldu",
       "note": "Chang'an başkentinde dünya ticaretinin ve sanatının merkezi olan kozmopolit Çin altın çağı.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Tang_dynasty"
+      "wiki": "https://en.wikipedia.org/wiki/Tang_dynasty",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Tang_outline_map%2C_661.svg/500px-Tang_outline_map%2C_661.svg.png",
+      "imageKind": "image"
     },
     {
       "id": "civ-khmer",
@@ -926,7 +1064,9 @@
       "transition": "1431'de Angkor düştü → Kamboçya krallıklarına dönüştü",
       "note": "Angkor Wat tapınak kompleksi ve dev hidrolik tarım sistemiyle Güneydoğu Asya'nın en güçlü uygarlığı.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Khmer_Empire"
+      "wiki": "https://en.wikipedia.org/wiki/Khmer_Empire",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Map-of-southeast-asia_900_CE.svg/500px-Map-of-southeast-asia_900_CE.svg.png",
+      "imageKind": "image"
     },
     {
       "id": "civ-chola",
@@ -939,7 +1079,9 @@
       "transition": "1279'da Pandya Krallığı tarafından yıkıldı",
       "note": "Güney Hindistan'dan Güneydoğu Asya'ya uzanan güçlü deniz ticareti ve bronz sanat imparatorluğu.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Chola_dynasty"
+      "wiki": "https://en.wikipedia.org/wiki/Chola_dynasty",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Chola_Kings._Rajaraja_I._985-1014_CE_Uncertain_Tamilnadu_mint_%28AV%29._Chola%2C_conqueror_of_the_Gangas_in_Tamil%2C_seated_tiger_with_two_fish.jpg/960px-Chola_Kings._Rajaraja_I._985-1014_CE_Uncertain_Tamilnadu_mint_%28AV%29._Chola%2C_conqueror_of_the_Gangas_in_Tamil%2C_seated_tiger_with_two_fish.jpg",
+      "imageKind": "emblem"
     },
     {
       "id": "civ-song",
@@ -952,7 +1094,9 @@
       "transition": "1279'da Moğol fethiyle Song yıkıldı → Yuan Hanedanı kuruldu",
       "note": "Matbaa, barut, manyetik pusula ve tarihin ilk kâğıt parasının yaygınlaştığı teknolojik sıçrama çağı.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Song_dynasty"
+      "wiki": "https://en.wikipedia.org/wiki/Song_dynasty",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/China_-_Song_Dynasty-en.svg/500px-China_-_Song_Dynasty-en.svg.png",
+      "imageKind": "image"
     },
     {
       "id": "civ-delhi",
@@ -965,7 +1109,9 @@
       "transition": "1526 Panipat Savaşı'nda Delhi Sultanlığı yıkıldı → Babür İmparatorluğu kuruldu",
       "note": "Kuzey Hindistan'da 320 yıl hüküm süren ve Hint-İslam mimarisini doğuran sultanlıklar dönemi.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Delhi_Sultanate"
+      "wiki": "https://en.wikipedia.org/wiki/Delhi_Sultanate",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Delhi_Sultanate_Flag.svg/960px-Delhi_Sultanate_Flag.svg.png",
+      "imageKind": "flag"
     },
     {
       "id": "civ-ming",
@@ -978,7 +1124,9 @@
       "transition": "1368'de Moğol Yuan yıkılıp Ming kuruldu → 1644'te Ming yıkıldı, Qing Hanedanı kuruldu",
       "note": "Yasak Şehir'i inşa eden, Çin Seddi'ni yenileyen ve Amiral Zheng He'nin Hint Okyanusu seferlerini düzenleyen hanedan.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Ming_dynasty"
+      "wiki": "https://en.wikipedia.org/wiki/Ming_dynasty",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Map_of_Ming_Chinese_empire_1415_%28cropped_2%29.jpg/500px-Map_of_Ming_Chinese_empire_1415_%28cropped_2%29.jpg",
+      "imageKind": "image"
     },
     {
       "id": "civ-babur",
@@ -991,7 +1139,9 @@
       "transition": "1526'da Delhi Sultanlığı yıkılıp kuruldu → 1857'de Babür yıkıldı, Britanya Hindistanı (1947'de Hindistan/Pakistan) kuruldu",
       "note": "Timurlu kökenli Babür Şah'ın kurduğu, Ekber ve Şah Cihan dönemlerinde Tac Mahal ile sanat ve ekonomide zirveye çıkan imparatorluk.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Mughal_Empire"
+      "wiki": "https://en.wikipedia.org/wiki/Mughal_Empire",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Alam_of_the_Mughal_Empire.svg/960px-Alam_of_the_Mughal_Empire.svg.png",
+      "imageKind": "flag"
     },
     {
       "id": "civ-qing",
@@ -1004,7 +1154,9 @@
       "transition": "1644'te Ming yıkılıp kuruldu → 1912'de Qing yıkıldı, Çin Cumhuriyeti (1949'da Çin Halk Cumhuriyeti) kuruldu",
       "note": "Çin'in son imparatorluk hanedanı; günümüz Çin sınırlarının büyük bölümünü belirledi.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Qing_dynasty"
+      "wiki": "https://en.wikipedia.org/wiki/Qing_dynasty",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Flag_of_China_%281889%E2%80%931912%29.svg/960px-Flag_of_China_%281889%E2%80%931912%29.svg.png",
+      "imageKind": "flag"
     },
     {
       "id": "civ-chc",
@@ -1019,7 +1171,9 @@
       "transition": "1949'da Çin İç Savaşı sonrası kuruldu (devam ediyor)",
       "note": "1 Ekim 1949'da ilan edilen ve 21. yüzyılın en büyük ekonomik/teknolojik güçlerinden biri haline gelen çağdaş Çin.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/China"
+      "wiki": "https://en.wikipedia.org/wiki/China",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Flag_of_the_People%27s_Republic_of_China.svg/960px-Flag_of_the_People%27s_Republic_of_China.svg.png",
+      "imageKind": "flag"
     },
     {
       "id": "civ-maya",
@@ -1032,7 +1186,9 @@
       "transition": "MS 900'de Klasik kentler geriledi → 1697'de son bağımsız Maya kenti Nojpetén'in İspanya'ya düşmesiyle sona erdi",
       "note": "Yüksek hassasiyetli astronomik takvim, sıfır kavramı, hiyeroglif yazı ve Tikal/Chichen Itza piramitleriyle Mezoamerika'nın en uzun soluklu uygarlığı.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Maya_civilization"
+      "wiki": "https://en.wikipedia.org/wiki/Maya_civilization",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Mayamap.png/500px-Mayamap.png",
+      "imageKind": "image"
     },
     {
       "id": "civ-olmek",
@@ -1045,7 +1201,9 @@
       "transition": "MÖ 400'de sona erdi → Kültürel mirası Maya ve Teotihuacan uygarlıklarında sürdü",
       "note": "Dev bazalt taş başlarıyla tanınan Mezoamerika'nın 'ana uygarlığı'.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Olmecs"
+      "wiki": "https://en.wikipedia.org/wiki/Olmecs",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Olmec_Heartland_Overview_4.svg/500px-Olmec_Heartland_Overview_4.svg.png",
+      "imageKind": "image"
     },
     {
       "id": "civ-teotihuacan-toltek",
@@ -1058,7 +1216,9 @@
       "transition": "1150'de Toltek yıkıldı → Orta Meksika'da Aztek İmparatorluğu'na zemin hazırladı",
       "note": "Güneş ve Ay Piramitleriyle antik dünyanın en kalabalık şehirlerinden biri olan Teotihuacan ve ardılı Toltek kültürü.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Teotihuacan"
+      "wiki": "https://en.wikipedia.org/wiki/Teotihuacan",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/ZA77_Teotihuac%C3%A1n_edo_de_mex_Herberto_de_la_rosa.jpg/500px-ZA77_Teotihuac%C3%A1n_edo_de_mex_Herberto_de_la_rosa.jpg",
+      "imageKind": "image"
     },
     {
       "id": "civ-aztek",
@@ -1071,7 +1231,9 @@
       "transition": "1521'de İspanyol fethiyle Aztek yıkıldı → Yeni İspanya (İspanyol İmparatorluğu / Meksika) kuruldu",
       "note": "Göl üzerindeki görkemli Tenochtitlan başkentiyle Mezoamerika'nın son büyük yerli imparatorluğu.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Aztec_Empire"
+      "wiki": "https://en.wikipedia.org/wiki/Aztec_Empire",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Glyphs_for_the_member_States_of_the_Aztec_Triple_Alliance.svg/960px-Glyphs_for_the_member_States_of_the_Aztec_Triple_Alliance.svg.png",
+      "imageKind": "flag"
     },
     {
       "id": "civ-inka",
@@ -1084,7 +1246,9 @@
       "transition": "1533'te İspanyol fethiyle İnka yıkıldı → Peru Genel Valiliği'ne dönüştü",
       "note": "Cusco ve Machu Picchu merkezli, And Dağları boyunca 40.000 km yol ağı ve kipu kayıt sistemi kuran Kolomb öncesi Amerika'nın en büyük imparatorluğu.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/Inca_Empire"
+      "wiki": "https://en.wikipedia.org/wiki/Inca_Empire",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Banner_of_the_Inca_Empire.svg/960px-Banner_of_the_Inca_Empire.svg.png",
+      "imageKind": "flag"
     },
     {
       "id": "civ-abd",
@@ -1099,7 +1263,9 @@
       "transition": "4 Temmuz 1776'da Britanya kolonilerinden bağımsızlıkla kuruldu (devam ediyor)",
       "note": "Anayasal cumhuriyet olarak kuruldu; 20. ve 21. yüzyıllarda küresel bilim, teknoloji ve siyasetin başat güçlerinden biri oldu.",
       "recordType": "civilization",
-      "wiki": "https://en.wikipedia.org/wiki/United_States"
+      "wiki": "https://en.wikipedia.org/wiki/United_States",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Flag_of_the_United_States_%28DDD-F-416E_specifications%29.svg/960px-Flag_of_the_United_States_%28DDD-F-416E_specifications%29.svg.png",
+      "imageKind": "flag"
     },
     {
       "id": "bat-megiddo",
@@ -2529,6 +2695,942 @@
       "status": "ongoing",
       "wiki": "https://en.wikipedia.org/wiki/Russo-Ukrainian_War",
       "note": "2014'te Kırım ve Donbas ile başlayıp 24 Şubat 2022'de tam ölçekli işgale dönüşen Avrupa'nın en büyük modern savaşı."
+    },
+    {
+      "id": "work-kish-tablet",
+      "title": "Kiş Tableti (Kish Tablet)",
+      "year": -3500,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Kil Tablet · Muhasebe",
+      "priority": 10,
+      "note": "Sümer'in Kiş kentinde bulunan, bilinen en eski yazılı kireçtaşı tabletlerden biri. Piktografik proto-çivi yazısıyla kaydedilmiş erken bir idari/ekonomik sayım belgesidir.",
+      "wiki": "https://en.wikipedia.org/wiki/Kish_tablet",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Tableta_con_trillo.png/500px-Tableta_con_trillo.png",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-uruk-proto-tablets",
+      "title": "Uruk Arkaik Kil Tabletleri (Eanna Tapınağı Kayıtları)",
+      "year": -3300,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Kil Tablet · Envanter",
+      "priority": 10,
+      "note": "Uruk'taki Eanna Tapınağı'nda bulunan ~5.000 proto-çivi yazılı kil tablet. Arpa, bira, koyun, kumaş alışverişi, işçi tayın listeleri ve meslek sözlüklerini içerir.",
+      "wiki": "https://en.wikipedia.org/wiki/Cuneiform",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Xerxes_Cuneiform_Van.JPG/500px-Xerxes_Cuneiform_Van.JPG",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-kushim-tablet",
+      "title": "Kuşim Tableti (Arpa ve Bira Muhasebe Fişi)",
+      "year": -3200,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Kil Tablet · Alışveriş / Fiş",
+      "priority": 10,
+      "note": "Tarihte adı yazılı olarak kaydedilen bilinen ilk insan: 'Kuşim'. 37 ay boyunca 29.086 ölçek arpanın teslim alındığını gösteren erken bir muhasebe/alışveriş tabletidir.",
+      "wiki": "https://en.wikipedia.org/wiki/Kushim_(Uruk_period)",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Kushim_Illustration.png/500px-Kushim_Illustration.png",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-abydos-tags",
+      "title": "Abidos (U-j Mezarı) Fildişi Mal Etiketleri",
+      "year": -3200,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Fildişi Etiket · Mal Listesi",
+      "priority": 8,
+      "note": "Antik Mısır'da bulunan bilinen en eski hiyeroglif yazıtlar. Kral Akrep I'in mezarındaki yağ, keten ve vergi teslimatlarını işaretleyen küçük fildişi etiketlerdir.",
+      "wiki": "https://en.wikipedia.org/wiki/Egyptian_hieroglyphs",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Hieroglyphs_from_the_tomb_of_Seti_I.jpg/500px-Hieroglyphs_from_the_tomb_of_Seti_I.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-narmer-palette",
+      "title": "Narmer Paleti Yazıtları",
+      "year": -3100,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Taş Yazıt · Anıt",
+      "priority": 9,
+      "note": "Yukarı ve Aşağı Mısır'ın birleşmesini ve Kral Narmer'in adını erken Mısır hiyeroglifleriyle kaydeden en eski anıtsal tarihi belgelerden biri.",
+      "wiki": "https://en.wikipedia.org/wiki/Narmer_Palette",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Narmer_Palette.jpg/500px-Narmer_Palette.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-jemdet-nasr-tablets",
+      "title": "Cemdet Nasr İdari ve Tayın Tabletleri",
+      "year": -3000,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Kil Tablet · Tayın Listesi",
+      "priority": 7,
+      "note": "Bira, tahıl, arazi ölçümü ve işçi tayın dağıtımlarını kaydeden, proto-çivi yazısının sistemleştiği döneme ait Sümer idari kil tabletleri.",
+      "wiki": "https://en.wikipedia.org/wiki/Jemdet_Nasr_period",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Uruk-jemdetnasr.png/500px-Uruk-jemdetnasr.png",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-shuruppak",
+      "title": "Şuruppak'ın Öğütleri (Instructions of Shuruppak)",
+      "year": -2600,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Kil Tablet · Bilgelik",
+      "priority": 9,
+      "note": "Abu Salabikh ve Adab'da bulunan, bilinen en eski edebi bilgelik metni. Bir babanın oğluna (Ziusudra) günlük yaşam, adalet ve ölçülülük üzerine Sümer öğütlerini içerir.",
+      "wiki": "https://en.wikipedia.org/wiki/Instructions_of_Shuruppak",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Instructions_of_Shurrupak%2C_Sumerian_proverb_collection%2C_c._2400_BC_-_Oriental_Institute_Museum%2C_University_of_Chicago_-_DSC07114.JPG/500px-Instructions_of_Shurrupak%2C_Sumerian_proverb_collection%2C_c._2400_BC_-_Oriental_Institute_Museum%2C_University_of_Chicago_-_DSC07114.JPG",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-kesh-temple-hymn",
+      "title": "Keş Tapınak İlahisi (Kesh Temple Hymn)",
+      "year": -2600,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Kil Tablet · Tapınak İlahisi",
+      "priority": 10,
+      "note": "İnsanlık tarihinin bilinen en eski edebi eserlerinden ve ilk tapınak ilahilerinden biri. Tanrıça Ninhursag'ın Keş kentindeki kutsal tapınağını yücelten Sümerce ilahidir.",
+      "wiki": "https://en.wikipedia.org/wiki/Kesh_temple_hymn",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/SumerianZiggurat.jpg/500px-SumerianZiggurat.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-diary-of-merer",
+      "title": "Merer'in Günlüğü (Wadi al-Jarf Papirüsü)",
+      "year": -2560,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Papirüs · İş Günlüğü",
+      "priority": 10,
+      "note": "Günümüze ulaşan en eski papirüs belge. Müfettiş Merer'in, Büyük Keops Piramidi'nin dış kaplaması için Tura'dan Gize'ye kireçtaşı taşıyan 40 işçilik ekibinin günlük sevkiyat kayıtlarıdır.",
+      "wiki": "https://en.wikipedia.org/wiki/Diary_of_Merer",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Kheops-Pyramid.jpg/500px-Kheops-Pyramid.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-ebla-tablets",
+      "title": "Ebla Kil Tablet Arşivi (Ticaret & İlk Sözlükler)",
+      "year": -2400,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Kil Tablet Arşivi · Ticaret",
+      "priority": 9,
+      "note": "Suriye'deki Ebla sarayında bulunan ~17.000 kil tablet. Tekstil ve gümüş alışveriş listeleri, diplomatik antlaşmalar ve bilinen en eski Sümerce–Eblaca iki dilli sözlükleri içerir.",
+      "wiki": "https://en.wikipedia.org/wiki/Ebla_tablets",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Calco_di_tavoletta_in_terracotta_da_Ebla_-_Museo_d%27Arte_Orientale_Roma.jpg/500px-Calco_di_tavoletta_in_terracotta_da_Ebla_-_Museo_d%27Arte_Orientale_Roma.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-palermo-stone",
+      "title": "Palermo Taşı (Mısır Kraliyet Yıllıkları)",
+      "year": -2400,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Bazalt Yazıt · Yıllık",
+      "priority": 8,
+      "note": "Eski Krallık dönemine ait siyah bazalt stel. İlk beş hanedan firavunlarının yıllara göre Nil taşkın yüksekliklerini, sığır sayımlarını ve vergi kayıtlarını listeler.",
+      "wiki": "https://en.wikipedia.org/wiki/Palermo_Stone",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/240911_CvZ-Palermo-stone.jpg/500px-240911_CvZ-Palermo-stone.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-pyramid-texts",
+      "title": "Piramit Metinleri (Unas Piramidi)",
+      "year": -2375,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Taş Yazıt · Dini Metin",
+      "priority": 9,
+      "note": "Firavun Unas'ın Sakkara'daki piramidinin duvarlarına kazınmış, bilinen en eski kapsamlı dini ve cenaze metinleri derlemesi.",
+      "wiki": "https://en.wikipedia.org/wiki/Pyramid_Texts",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Hieroglyph_Text_from_Teti_I_pyramid.jpg/500px-Hieroglyph_Text_from_Teti_I_pyramid.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-urukagina-reforms",
+      "title": "Urukagina Reform Koni Yazıtları",
+      "year": -2350,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Kil Koni · Hukuk / Reform",
+      "priority": 8,
+      "note": "Lagaş hükümdarı Urukagina'nın vergi suiistimallerini yasaklayan reform metni. İnsanlık tarihinde 'özgürlük' (amagi) kavramının geçtiği bilinen ilk yazılı belgedir.",
+      "wiki": "https://en.wikipedia.org/wiki/Urukagina",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Iraq_physical_map.svg/500px-Iraq_physical_map.svg.png",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-enheduanna-hymn",
+      "title": "Enheduanna'nın İnanna İlahisi (Nin-me-šara)",
+      "year": -2285,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Kil Tablet · Tapınak İlahisi",
+      "priority": 10,
+      "note": "Tarihte adı bilinen ilk yazar ve şair olan Akad prensesi ve başrahibe Enheduanna'nın tanrıça İnanna'ya yazdığı tapınak ilahileri derlemesi.",
+      "wiki": "https://en.wikipedia.org/wiki/Enheduanna",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Enheduanna%2C_daughter_of_Sargon_of_Akkad.jpg/500px-Enheduanna%2C_daughter_of_Sargon_of_Akkad.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-code-ur-nammu",
+      "title": "Ur-Nammu Kanunları",
+      "year": -2100,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Kil Tablet · Hukuk",
+      "priority": 9,
+      "note": "III. Ur Hanedanı kurucusu Ur-Nammu tarafından Sümerce yazdırılan, günümüze ulaşmış bilinen en eski yazılı hukuk kanunnamesi.",
+      "wiki": "https://en.wikipedia.org/wiki/Code_of_Ur-Nammu",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Ur_Nammu_code_Istanbul.jpg/500px-Ur_Nammu_code_Istanbul.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-sumerian-king-list",
+      "title": "Sümer Kral Listesi",
+      "year": -2100,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Kil Prizma · Kronik",
+      "priority": 8,
+      "note": "Tufan öncesi efsanevi krallardan İsin Hanedanı'na kadar Mezopotamya şehir devletlerinin hükümdarlarını ve iktidar sürelerini sıralayan Sümerce kronik.",
+      "wiki": "https://en.wikipedia.org/wiki/Sumerian_King_List",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Weld-Blundell_Prism_with_transcription_by_Stephen_Herbert_Langdon_%281876-1937%29.jpg/500px-Weld-Blundell_Prism_with_transcription_by_Stephen_Herbert_Langdon_%281876-1937%29.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-gilgamesh",
+      "title": "Gılgamış Destanı (İlk Sümer & Eski Babil Tabletleri)",
+      "year": -2100,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Kil Tablet · Destan",
+      "priority": 10,
+      "note": "Uruk Kralı Gılgamış'ın dostluk, ölümsüzlük arayışı ve Büyük Tufan anlatısını işleyen, insanlığın bilinen en eski büyük edebi destanı.",
+      "wiki": "https://en.wikipedia.org/wiki/Epic_of_Gilgamesh",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/British_Museum_Flood_Tablet.jpg/500px-British_Museum_Flood_Tablet.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-coffin-texts",
+      "title": "Tabut Metinleri (Coffin Texts)",
+      "year": -2050,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Ahşap Yazıt · Dini Metin",
+      "priority": 7,
+      "note": "Orta Krallık Mısır'ında soyluların ve halkın lahitlerine yazılan, ahiret yolculuğunu kolaylaştıran 1.185 büyü ve ilahi metni.",
+      "wiki": "https://en.wikipedia.org/wiki/Coffin_Texts",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/1/14/Coffin_of_Gua.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-sinuhe",
+      "title": "Sinuhe'nin Hikâyesi",
+      "year": -1900,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Papirüs · Edebiyat",
+      "priority": 8,
+      "note": "Saray görevlisi Sinuhe'nin sürgün yaşamını ve Mısır'a dönüşünü anlatan, Antik Mısır edebiyatının en ünlü klasik anlatısı.",
+      "wiki": "https://en.wikipedia.org/wiki/Story_of_Sinuhe",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Lintel_of_Amenemhat_I_and_Deities_MET_DP322051.jpg/1280px-Lintel_of_Amenemhat_I_and_Deities_MET_DP322051.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-kultepe-tablets",
+      "title": "Kültepe (Kaniş) Asur Ticaret Tabletleri",
+      "year": -1900,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Kil Tablet · Ticaret / Fatura",
+      "priority": 10,
+      "note": "Kayseri Kültepe'de bulunan ~23.500 kil tablet. Anadolu'daki en eski yazılı belgeler olup kalay-kumaş alışveriş faturaları, kervan listeleri, borç senetleri ve tüccar mektuplarından oluşur.",
+      "wiki": "https://en.wikipedia.org/wiki/K%C3%BCltepe",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/K%C3%BCltepeOberstadtPalast.jpg/500px-K%C3%BCltepeOberstadtPalast.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-plimpton-322",
+      "title": "Plimpton 322 Matematik Tableti",
+      "year": -1800,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Kil Tablet · Matematik",
+      "priority": 9,
+      "note": "Eski Babil dönemine ait ünlü kil tablet. Pisagor'dan bin yıl önce altmışlık sayı sisteminde 15 farklı Pisagor üçlüsü tablosunu içerir.",
+      "wiki": "https://en.wikipedia.org/wiki/Plimpton_322",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Plimpton_322.jpg/500px-Plimpton_322.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-hammurabi-code",
+      "title": "Hammurabi Kanunları",
+      "year": -1755,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Bazalt Stel · Hukuk",
+      "priority": 10,
+      "note": "Babil Kralı Hammurabi tarafından siyah bazalt dikilitaşa kazıtılan 282 maddelik kapsamlı hukuk, ticaret, aile ve ceza kanunnamesi.",
+      "wiki": "https://en.wikipedia.org/wiki/Code_of_Hammurabi",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/P1050763_Louvre_code_Hammurabi_face_rwk.JPG/500px-P1050763_Louvre_code_Hammurabi_face_rwk.JPG",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-ea-nasir",
+      "title": "Ea-nāṣir'e Şikâyet Tableti (İlk Müşteri Şikâyeti)",
+      "year": -1750,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Kil Tablet · Ticari Şikâyet",
+      "priority": 10,
+      "note": "Ur kentinde bulunan, müşteri Nanni'nin kalitesiz bakır külçe teslim ettiği ve elçisine kaba davrandığı için tüccar Ea-nāṣir'e yazdığı tarihin bilinen en eski müşteri şikâyet tableti!",
+      "wiki": "https://en.wikipedia.org/wiki/Complaint_tablet_to_Ea-n%C4%81%E1%B9%A3ir",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Complaint_tablet_to_Ea-Nasir_2023.JPG/500px-Complaint_tablet_to_Ea-Nasir_2023.JPG",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-atrahasis",
+      "title": "Atrahasis Destanı",
+      "year": -1700,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Kil Tablet · Destan",
+      "priority": 8,
+      "note": "İnsanın topraktan yaratılışı, nüfus artışı ve tanrıların gönderdiği Büyük Tufan'ı anlatan Eski Babil Akadca destanı.",
+      "wiki": "https://en.wikipedia.org/wiki/Atra-Hasis",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Chaos_Monster_and_Sun_God.png/500px-Chaos_Monster_and_Sun_God.png",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-ybc-7289",
+      "title": "YBC 7289 (Karekök 2 Babil Kil Tableti)",
+      "year": -1700,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Kil Tablet · Matematik",
+      "priority": 8,
+      "note": "Bir karenin köşegeni üzerinden √2 değerini 6 ondalık basamağa kadar doğru hesaplayan Babil öğrenci alıştırma tableti.",
+      "wiki": "https://en.wikipedia.org/wiki/YBC_7289",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/YBC-7289-OBV-REV.jpg/500px-YBC-7289-OBV-REV.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-edwin-smith",
+      "title": "Edwin Smith Cerrahi Tıp Papirüsü",
+      "year": -1600,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Papirüs · Tıp",
+      "priority": 9,
+      "note": "Büyü yerine gözlem, muayene, tanı ve tedaviye dayanan, 48 travma ve cerrahi vakasını inceleyen bilinen en eski bilimsel tıp metni.",
+      "wiki": "https://en.wikipedia.org/wiki/Edwin_Smith_Papyrus",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Edwin_Smith_Papyrus_v2.jpg/500px-Edwin_Smith_Papyrus_v2.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-rhind-papyrus",
+      "title": "Rhind Matematik Papirüsü",
+      "year": -1550,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Papirüs · Matematik",
+      "priority": 8,
+      "note": "Yazıcı Ahmes'in kopyaladığı, 84 aritmetik, kesir, alan ve piramit eğimi problemini çözen Antik Mısır matematik el kitabı.",
+      "wiki": "https://en.wikipedia.org/wiki/Rhind_Mathematical_Papyrus",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Rhind_Mathematical_Papyrus.jpg/500px-Rhind_Mathematical_Papyrus.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-ebers-papyrus",
+      "title": "Ebers Tıp Papirüsü",
+      "year": -1550,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Papirüs · Tıp / Reçete",
+      "priority": 8,
+      "note": "20 metre uzunluğunda, 700'den fazla bitkisel reçete, kalp-damar gözlemi ve hastalık tedavisini içeren kapsamlı Antik Mısır tıp papirüsü.",
+      "wiki": "https://en.wikipedia.org/wiki/Ebers_Papyrus",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/PEbers_c41-bc.jpg/500px-PEbers_c41-bc.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-book-of-dead",
+      "title": "Mısır Ölüler Kitabı (Book of the Dead)",
+      "year": -1550,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Papirüs · Dini Metin",
+      "priority": 9,
+      "note": "Yeni Krallık döneminden itibaren mezarlara konulan, öte dünyada ruhun kalp tartımından geçmesini sağlayan resimli papirüs ilahileri.",
+      "wiki": "https://en.wikipedia.org/wiki/Book_of_the_Dead",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/El_pesado_del_coraz%C3%B3n_en_el_Papiro_de_Hunefer.jpg/500px-El_pesado_del_coraz%C3%B3n_en_el_Papiro_de_Hunefer.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-rigveda",
+      "title": "Rigveda",
+      "year": -1500,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Kutsal İlahi · Vedik",
+      "priority": 10,
+      "note": "Vedik Sanskritçe bestelenmiş 1.028 ilahiden oluşan, Hindistan'ın ve Hint-Avrupa dillerinin bilinen en eski kutsal metni.",
+      "wiki": "https://en.wikipedia.org/wiki/Rigveda",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Rigveda_MS2097.jpg/500px-Rigveda_MS2097.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-linear-b",
+      "title": "Pilos & Knossos Linear B Saray Envanter Tabletleri",
+      "year": -1400,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Kil Tablet · Envanter / Alışveriş",
+      "priority": 9,
+      "note": "Miken Yunanistanı'na ait Yunanca en eski yazılı belgeler. Saray depolarındaki zeytinyağı, koyun, bronz, tekerlek ve köle sayım/vergi listelerinden oluşur.",
+      "wiki": "https://en.wikipedia.org/wiki/Linear_B",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/NAMA_Linear_B_tablet_of_Pylos.jpg/500px-NAMA_Linear_B_tablet_of_Pylos.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-hurrian-hymn",
+      "title": "Hurrice İlahi (Nikkal'e İlahi — h.6 Tableti)",
+      "year": -1400,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Kil Tablet · Müzik / İlahi",
+      "priority": 10,
+      "note": "Ugarit'te bulunan, lir akort talimatları ve müzik notasyonuyla günümüze ulaşan dünyanın bilinen en eski eksiksiz bestesi ve tapınak ilahisi.",
+      "wiki": "https://en.wikipedia.org/wiki/Hurrian_songs",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Duck_container_Louvre_AO14779.jpg/500px-Duck_container_Louvre_AO14779.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-amarna-letters",
+      "title": "Amarna Mektupları",
+      "year": -1350,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Kil Tablet · Diplomasi",
+      "priority": 9,
+      "note": "Mısır Firavunları III. Amenhotep ve Akhenaten ile Hitit, Babil, Mitanni, Asur ve Kenan kralları arasındaki 382 çivi yazılı diplomatik mektup arşivi.",
+      "wiki": "https://en.wikipedia.org/wiki/Amarna_letters",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Five_Amarna_letters_on_display_at_the_British_Museum%2C_LondonA.jpg/500px-Five_Amarna_letters_on_display_at_the_British_Museum%2C_LondonA.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-kadesh-treaty",
+      "title": "Kadeş Barış Antlaşması",
+      "year": -1259,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Kil Tablet · Antlaşma",
+      "priority": 10,
+      "note": "Mısır Firavunu II. Ramses ile Hitit Kralı III. Hattuşili arasında imzalanan, bilinen en eski yazılı uluslararası barış antlaşması (kopyası BM binasındadır).",
+      "wiki": "https://en.wikipedia.org/wiki/Egyptian%E2%80%93Hittite_peace_treaty",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Karnak_%C3%84gyptisch-Hethitischer_Friedensvertrag_06.jpg/500px-Karnak_%C3%84gyptisch-Hethitischer_Friedensvertrag_06.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-oracle-bones",
+      "title": "Şang Hanedanı Fal Kemikleri (Oracle Bone Script)",
+      "year": -1250,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Kemik Yazıt · Kehanet / Kayıt",
+      "priority": 10,
+      "note": "Çin yazısının bilinen en eski kanıtları. Öküz kürek kemikleri ve kaplumbağa kabuklarına kazınmış hasat, hava durumu, vergi ve savaş kehanet kayıtlarıdır.",
+      "wiki": "https://en.wikipedia.org/wiki/Oracle_bone_script",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Shang_Inscribed_Ox_Scapula_%28for_divination%29.jpg/500px-Shang_Inscribed_Ox_Scapula_%28for_divination%29.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-enuma-elish",
+      "title": "Enuma Eliş (Babil Yaratılış Destanı)",
+      "year": -1100,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Kil Tablet · Destan",
+      "priority": 8,
+      "note": "Kaos tanrıçası Tiamat'ın yenilişini, evrenin ve insanın yaratılışını ve Marduk'un baş tanrı oluşunu anlatan 7 tabletlik Babil destanı.",
+      "wiki": "https://en.wikipedia.org/wiki/En%C5%ABma_Eli%C5%A1",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Chaos_Monster_and_Sun_God.png/500px-Chaos_Monster_and_Sun_God.png",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-i-ching",
+      "title": "I Ching (Değişimler Kitabı — Zhouyi)",
+      "year": -1000,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Klasik Metin · Felsefe",
+      "priority": 9,
+      "note": "Batı Zhou döneminden itibaren şekillenen, 64 heksagram üzerine kurulu Antik Çin'in en eski kehanet ve felsefe klasiği.",
+      "wiki": "https://en.wikipedia.org/wiki/I_Ching",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/I_Ching_Song_Dynasty_print.jpg/500px-I_Ching_Song_Dynasty_print.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-avesta",
+      "title": "Avesta (Gathalar — Zerdüşt İlahileri)",
+      "year": -1000,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Kutsal Metin · İlahi",
+      "priority": 9,
+      "note": "Zerdüştlüğün en eski çekirdeğini oluşturan ve doğrudan Zerdüşt'e atfedilen Gatha ilahileri ile kadim İran kutsal metinleri.",
+      "wiki": "https://en.wikipedia.org/wiki/Avesta",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Videvdad_Sadah_%28Zoroastrian_religious_code%29%2C_opened_to_first_chapter%2C_unknown_copyist%2C_Yazd%2C_Iran%2C_1647_AD_-_British_Library%2C_London_-_DSC00550.jpg/500px-Videvdad_Sadah_%28Zoroastrian_religious_code%29%2C_opened_to_first_chapter%2C_unknown_copyist%2C_Yazd%2C_Iran%2C_1647_AD_-_British_Library%2C_London_-_DSC00550.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-shijing",
+      "title": "Şiir Klasiği (Shijing / Classic of Poetry)",
+      "year": -900,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Bambu Şerit · Şiir",
+      "priority": 8,
+      "note": "MÖ 11–7. yüzyıllar arasında derlenen 305 halk türküsü, saray ezgisi ve tapınak ilahisiyle Çin'in bilinen en eski şiir antolojisi.",
+      "wiki": "https://en.wikipedia.org/wiki/Classic_of_Poetry",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/%E6%9C%A8%E9%90%B8_---_Confucian_wooden-clapper_bell.svg/500px-%E6%9C%A8%E9%90%B8_---_Confucian_wooden-clapper_bell.svg.png",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-mesha-stele",
+      "title": "Meşa Steli (Moab Taşı)",
+      "year": -840,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Bazalt Yazıt · Kronik",
+      "priority": 7,
+      "note": "Moab Kralı Meşa'nın İsrail Krallığı'na karşı zaferlerini Fenike/Moab alfabesiyle kaydettiği, Levant Demir Çağı'nın en uzun taş yazıtı.",
+      "wiki": "https://en.wikipedia.org/wiki/Mesha_Stele",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/P1120870_Louvre_st%C3%A8le_de_M%C3%A9sha_AO5066_rwk.JPG/500px-P1120870_Louvre_st%C3%A8le_de_M%C3%A9sha_AO5066_rwk.JPG",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-upanishads",
+      "title": "Upanişadlar (Erken Vedik Felsefe)",
+      "year": -800,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Felsefi Metin · Vedik",
+      "priority": 9,
+      "note": "Brahman, Atman, karma ve mokşa kavramlarını işleyerek Hinduizm, Budizm ve Hint felsefesinin temelini atan kadim Sanskrit metinler.",
+      "wiki": "https://en.wikipedia.org/wiki/Upanishads",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Guru_and_DiscipleI.jpg/500px-Guru_and_DiscipleI.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-iliad",
+      "title": "İlyada (Homeros)",
+      "year": -750,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Destan · Edebiyat",
+      "priority": 10,
+      "note": "Truva Savaşı'nın son yılında Akhilleus'un öfkesini anlatan, Yunan alfabesiyle yazıya geçirilen Batı edebiyatının temel epik eseri.",
+      "wiki": "https://en.wikipedia.org/wiki/Iliad",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Illiad_fragmented_papyrus.png/500px-Illiad_fragmented_papyrus.png",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-odyssey",
+      "title": "Odysseia (Homeros)",
+      "year": -720,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Destan · Edebiyat",
+      "priority": 10,
+      "note": "Truva'nın düşüşünden sonra İthaka Kralı Odysseus'un on yıllık eve dönüş serüvenini anlatan Antik Yunan destanı.",
+      "wiki": "https://en.wikipedia.org/wiki/Odyssey",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Fragment_Odyssee_2245_2.jpg/500px-Fragment_Odyssee_2245_2.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-hesiod",
+      "title": "Teogonia & İşler ve Günler (Hesiodos)",
+      "year": -700,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Şiir · Mitoloji / Tarım",
+      "priority": 8,
+      "note": "Yunan tanrılarının soyağacını (Teogonia) ve Antik Yunan çiftçisinin mevsimlik takvimini (İşler ve Günler) anlatan didaktik şiirler.",
+      "wiki": "https://en.wikipedia.org/wiki/Hesiod",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Bust_of_Hesiod_%28%3F%29-Ancient_Roman_busts_in_the_Neues_Museum.jpg/500px-Bust_of_Hesiod_%28%3F%29-Ancient_Roman_busts_in_the_Neues_Museum.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-ashurbanipal-lib",
+      "title": "Asurbanipal Kütüphanesi (Ninova Kraliyet Tabletleri)",
+      "year": -650,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Kil Tablet Arşivi · Kütüphane",
+      "priority": 10,
+      "note": "Asur Kralı Asurbanipal'in Ninova'da sistematik biçimde katalogladığı 30.000'den fazla çivi yazılı tablet. Gılgamış Destanı'nın standart 12 tabletlik sürümü buradan çıkmıştır.",
+      "wiki": "https://en.wikipedia.org/wiki/Library_of_Ashurbanipal",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Library_of_Ashurbanipal.jpg/500px-Library_of_Ashurbanipal.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-sappho",
+      "title": "Sappho'nun Lirik Şiirleri",
+      "year": -600,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Papirüs · Lirik Şiir",
+      "priority": 8,
+      "note": "Midilli Adası'ndan Antik Yunan şairi Sappho'nun aşk ve özlem temalı, Antik Çağ'da 'Onuncu İlham Perisi' diye anılan lirik şiirleri.",
+      "wiki": "https://en.wikipedia.org/wiki/Sappho",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Malarz_Safony_-_Kalpis_wykonana_technik%C4%85_Six.jpg/500px-Malarz_Safony_-_Kalpis_wykonana_technik%C4%85_Six.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-cyrus-cylinder",
+      "title": "Kiros Silindiri (Cyrus Cylinder)",
+      "year": -539,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Kil Silindir · Ferman",
+      "priority": 9,
+      "note": "Büyük Kiros'un Babil'i fethini, yerel tapınakların onarımını ve sürgün halkların yurtlarına dönüşünü Babil çivi yazısıyla ilan eden kil silindir.",
+      "wiki": "https://en.wikipedia.org/wiki/Cyrus_Cylinder",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Cyrus_Cylinder_front.jpg/500px-Cyrus_Cylinder_front.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-behistun",
+      "title": "Behistun Yazıtı (I. Darius)",
+      "year": -520,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Kaya Yazıtı · Üç Dilli",
+      "priority": 9,
+      "note": "Pers Kralı I. Darius'un İran'da sarp kayalığa Eski Farsça, Elamca ve Babilce kazıttığı anıtsal metin; çivi yazısının çözülmesinde Rosetta Taşı rolü oynamıştır.",
+      "wiki": "https://en.wikipedia.org/wiki/Behistun_Inscription",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/%DA%A9%D8%AA%DB%8C%D8%A8%D9%87_%D8%AF%D8%A7%D8%B1%DB%8C%D9%88%D8%B4_%28_%D8%A8%DB%8C%D8%B3%D8%AA%D9%88%D9%86%28.jpg/500px-%DA%A9%D8%AA%DB%8C%D8%A8%D9%87_%D8%AF%D8%A7%D8%B1%DB%8C%D9%88%D8%B4_%28_%D8%A8%DB%8C%D8%B3%D8%AA%D9%88%D9%86%28.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-art-of-war",
+      "title": "Savaş Sanatı (Sun Tzu — Bingfa)",
+      "year": -500,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Bambu Şerit · Strateji",
+      "priority": 10,
+      "note": "Çinli komutan ve düşünür Sun Tzu'ya atfedilen 13 bölümlük askeri strateji, istihbarat ve diplomasi başyapıtı.",
+      "wiki": "https://en.wikipedia.org/wiki/The_Art_of_War",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Bamboo_book_-_unfolded_-_UCR.jpg/500px-Bamboo_book_-_unfolded_-_UCR.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-torah",
+      "title": "Tevrat (Torah — Beş Kitap Derlemesi)",
+      "year": -500,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Parşömen · Kutsal Metin",
+      "priority": 10,
+      "note": "Babil Sürgünü ve Pers döneminde bugünkü kanonik biçimine kavuşan İbranice Kutsal Kitap'ın ilk beş kitabı (Yaratılış–Yasanın Tekrarı).",
+      "wiki": "https://en.wikipedia.org/wiki/Torah",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/%D0%A2%D0%BE%D1%80%D0%B0._%D0%9D%D0%B0%D1%86%D1%8B%D1%8F%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B1%D1%96%D0%B1%D0%BB%D1%96%D1%8F%D1%82%D1%8D%D0%BA%D0%B0_%D0%91%D0%B5%D0%BB%D0%B0%D1%80%D1%83%D1%81%D1%96.jpg/500px-%D0%A2%D0%BE%D1%80%D0%B0._%D0%9D%D0%B0%D1%86%D1%8B%D1%8F%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B1%D1%96%D0%B1%D0%BB%D1%96%D1%8F%D1%82%D1%8D%D0%BA%D0%B0_%D0%91%D0%B5%D0%BB%D0%B0%D1%80%D1%83%D1%81%D1%96.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-analects",
+      "title": "Konfüçyüs'ün Konuşmaları (Analektler / Lunyu)",
+      "year": -475,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Bambu Şerit · Felsefe",
+      "priority": 10,
+      "note": "Konfüçyüs ve öğrencilerinin ahlak, erdemli yönetim, eğitim ve toplumsal uyum üzerine diyaloglarını derleyen temel Doğu Asya klasiği.",
+      "wiki": "https://en.wikipedia.org/wiki/Analects",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Rongo_Analects_02.jpg/500px-Rongo_Analects_02.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-oresteia",
+      "title": "Oresteia Üçlemesi (Aiskhylos)",
+      "year": -458,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Tiyatro · Trajedi",
+      "priority": 8,
+      "note": "Agamemnon, Adak Sunucular ve Eumenides oyunlarından oluşan, Antik Yunan'dan günümüze eksiksiz ulaşan tek trajedi üçlemesi.",
+      "wiki": "https://en.wikipedia.org/wiki/Oresteia",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Ajshil%2C_Oresteia%2C_Drama_SNG_v_Ljubljani_%284%29.jpg/500px-Ajshil%2C_Oresteia%2C_Drama_SNG_v_Ljubljani_%284%29.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-twelve-tables",
+      "title": "On İki Levha Kanunları (Roma)",
+      "year": -449,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Bronz Levha · Hukuk",
+      "priority": 9,
+      "note": "Roma Forumu'na asılarak tüm yurttaşlara açık kılınan, Roma Cumhuriyeti hukukunun ve Batı hukuk geleneğinin ilk yazılı temeli.",
+      "wiki": "https://en.wikipedia.org/wiki/Twelve_Tables",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Roman_SPQR_banner.svg/500px-Roman_SPQR_banner.svg.png",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-herodotus",
+      "title": "Tarihler (Herodotos)",
+      "year": -430,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Papirüs · Tarih",
+      "priority": 10,
+      "note": "Halikarnaslı Herodotos'un Yunan–Pers Savaşları'nı ve Mısır'dan İskitlere eski halkların kültürlerini anlattığı, tarih biliminin kurucu eseri.",
+      "wiki": "https://en.wikipedia.org/wiki/Histories_(Herodotus)",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/POxy_v0017_n2099_a_01_hires.jpg/500px-POxy_v0017_n2099_a_01_hires.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-oedipus-rex",
+      "title": "Kral Oidipus (Sofokles)",
+      "year": -429,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Tiyatro · Trajedi",
+      "priority": 9,
+      "note": "Sofokles'in kader, hakikat arayışı ve insan sorumluluğunu işleyen, Aristoteles'in 'kusursuz trajedi' olarak nitelediği şaheseri.",
+      "wiki": "https://en.wikipedia.org/wiki/Oedipus_Rex",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/69/Oedipus.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-thucydides",
+      "title": "Peloponez Savaşı Tarihi (Thukydides)",
+      "year": -411,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Papirüs · Tarih",
+      "priority": 9,
+      "note": "Atina–Sparta savaşını tanrısal müdahale yerine kanıt, siyaset ve insan doğasıyla açıklayan ilk eleştirel-bilimsel tarih eseri.",
+      "wiki": "https://en.wikipedia.org/wiki/History_of_the_Peloponnesian_War",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Thucydides_Manuscript.jpg/500px-Thucydides_Manuscript.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-tao-te-ching",
+      "title": "Tao Te Ching (Laozi)",
+      "year": -400,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Bambu Şerit · Felsefe",
+      "priority": 10,
+      "note": "Laozi'ye atfedilen 81 bölümlük kısa ama derin metin; Taoizm felsefesinin, 'wu wei' (doğal akış) ve denge düşüncesinin temel kaynağıdır.",
+      "wiki": "https://en.wikipedia.org/wiki/Tao_Te_Ching",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Mawangdui_LaoTsu_Ms2.JPG",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-hippocratic-corpus",
+      "title": "Hipokrat Külliyatı (Corpus Hippocraticum)",
+      "year": -400,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Papirüs · Tıp",
+      "priority": 9,
+      "note": "İstanköylü Hipokrat ve okuluna ait ~60 tıp metni. Hastalıkları doğal nedenlere bağlamış ve Hipokrat Yemini ile tıp etiğini tanımlamıştır.",
+      "wiki": "https://en.wikipedia.org/wiki/Hippocratic_Corpus",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Hippocrates.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-mahabharata",
+      "title": "Mahabharata & Bhagavad Gita",
+      "year": -400,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Destan · Felsefe",
+      "priority": 10,
+      "note": "Yaklaşık 200.000 dizeyle dünya edebiyatının en uzun epik şiiri; içinde Hint düşüncesinin başyapıtı Bhagavad Gita'yı barındırır.",
+      "wiki": "https://en.wikipedia.org/wiki/Mahabharata",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Kurukshetra.jpg/500px-Kurukshetra.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-ramayana",
+      "title": "Ramayana (Valmiki)",
+      "year": -400,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Destan · Edebiyat",
+      "priority": 9,
+      "note": "Prens Rama'nın sürgün ve adalet mücadelesini anlatan, Güney ve Güneydoğu Asya kültürünü derinden etkileyen 24.000 beyitlik Sanskrit destanı.",
+      "wiki": "https://en.wikipedia.org/wiki/Ramayana",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/R%C4%81ma_slays_R%C4%81va%E1%B9%87a.png/500px-R%C4%81ma_slays_R%C4%81va%E1%B9%87a.png",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-plato-republic",
+      "title": "Devlet (Platon — Politeia)",
+      "year": -375,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Diyalog · Felsefe",
+      "priority": 10,
+      "note": "Sokrates diyalogları üzerinden adalet, ideal devlet, filozof-kral ve Mağara Alegorisi'ni inceleyen Batı felsefesinin temel taşı.",
+      "wiki": "https://en.wikipedia.org/wiki/Republic_(Plato)",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Politeia_beginning._Codex_Parisinus_graecus_1807.jpg/500px-Politeia_beginning._Codex_Parisinus_graecus_1807.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-aristotle-corpus",
+      "title": "Aristoteles Külliyatı (Organon, Etik, Politika)",
+      "year": -340,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Felsefe & Bilim Külliyatı",
+      "priority": 10,
+      "note": "Biçimsel mantık (Organon), Nikomakhos'a Etik, Politika, Metafizik, Poetika ve biyoloji eserleriyle iki bin yıl boyunca bilim ve felsefeyi şekillendirdi.",
+      "wiki": "https://en.wikipedia.org/wiki/Aristotle",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Aristotle_Altemps_Inv8575.jpg/500px-Aristotle_Altemps_Inv8575.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-arthashastra",
+      "title": "Arthaşastra (Kautilya / Çanakya)",
+      "year": -300,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Sanskrit · Siyaset / Ekonomi",
+      "priority": 9,
+      "note": "Maurya İmparatorluğu'nun başdanışmanı Kautilya'ya atfedilen devlet yönetimi, vergi politikası, diplomasi ve istihbarat incelemesi.",
+      "wiki": "https://en.wikipedia.org/wiki/Arthashastra",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Om_symbol.svg/330px-Om_symbol.svg.png",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-euclid-elements",
+      "title": "Elementler (Öklid — Stoikheia)",
+      "year": -300,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Papirüs · Matematik",
+      "priority": 10,
+      "note": "İskenderiyeli Öklid'in aksiyom ve ispat yöntemini kuran 13 kitaplık geometri ve sayılar teorisi şaheseri; 2.000 yılı aşkın süre temel ders kitabı oldu.",
+      "wiki": "https://en.wikipedia.org/wiki/Euclid%27s_Elements",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/P.Penn._Museum_inv._E02748_Euclid%27s_Elements_2.5.jpg/500px-P.Penn._Museum_inv._E02748_Euclid%27s_Elements_2.5.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-ashoka-edicts",
+      "title": "Aşoka Fermanları (Edicts of Ashoka)",
+      "year": -250,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Kaya & Sütun Yazıtı",
+      "priority": 9,
+      "note": "Maurya İmparatoru Aşoka'nın Hindistan boyunca kaya ve sütunlara Brahmi, Kharoşthi, Yunanca ve Aramice kazıttığı barış, hoşgörü ve dhamma fermanları.",
+      "wiki": "https://en.wikipedia.org/wiki/Edicts_of_Ashoka",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Ashoka_Lauriya_Areraj_inscription.jpg/500px-Ashoka_Lauriya_Areraj_inscription.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-dead-sea-scrolls",
+      "title": "Ölü Deniz Yazmaları (Kumran Parşömenleri)",
+      "year": -200,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Parşömen · Kutsal Metin",
+      "priority": 10,
+      "note": "Kumran mağaralarında bulunan İbranice Kutsal Kitap'ın günümüze ulaşan en eski elyazmaları ve İkinci Tapınak dönemi topluluk kuralları.",
+      "wiki": "https://en.wikipedia.org/wiki/Dead_Sea_Scrolls",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Psalms_Scroll_%28cropped%29.jpg/500px-Psalms_Scroll_%28cropped%29.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-rosetta-stone",
+      "title": "Rosetta Taşı (Reşit Taşı)",
+      "year": -196,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Granodiyorit Stel · Kararname",
+      "priority": 10,
+      "note": "V. Ptolemaios adına Hiyeroglif, Demotik ve Antik Yunanca üç yazı sistemiyle kazınmış kraliyet kararnamesi; 1822'de Mısır hiyerogliflerinin çözülmesini sağladı.",
+      "wiki": "https://en.wikipedia.org/wiki/Rosetta_Stone",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Rosetta_Stone.JPG/500px-Rosetta_Stone.JPG",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-shiji",
+      "title": "Büyük Tarihçinin Kayıtları (Shiji — Sima Qian)",
+      "year": -94,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Bambu Şerit · Tarih",
+      "priority": 10,
+      "note": "Han Hanedanı tarihçisi Sima Qian'ın Sarı İmparator'dan kendi dönemine kadar 2.500 yıllık Çin tarihini anlattığı 130 bölümlük anıtsal eser.",
+      "wiki": "https://en.wikipedia.org/wiki/Shiji",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/e/ed/%E5%8F%B2%E8%AE%B0.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-de-rerum-natura",
+      "title": "De Rerum Natura (Lucretius — Evrenin Yapısı)",
+      "year": -55,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Rulo · Felsefe / Şiir",
+      "priority": 8,
+      "note": "Romalı şair ve filozof Lucretius'un Epikürcülüğü, atom teorisini ve doğa yasalarını Latin şiiriyle anlattığı felsefi başyapıt.",
+      "wiki": "https://en.wikipedia.org/wiki/De_rerum_natura",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Lucretius%2C_De_rerum_natura.jpg/500px-Lucretius%2C_De_rerum_natura.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-bello-gallico",
+      "title": "Galya Savaşı Üzerine (Julius Caesar)",
+      "year": -51,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Rulo · Askeri Anı",
+      "priority": 8,
+      "note": "Jül Sezar'ın MÖ 58–50 yılları arasındaki Galya seferlerini yalın Latinceyle bizzat kaleme aldığı askeri ve etnografik savaş günlüğü.",
+      "wiki": "https://en.wikipedia.org/wiki/Commentarii_de_Bello_Gallico",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Caesar_bsb_beck.jpg/500px-Caesar_bsb_beck.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-vitruvius",
+      "title": "De Architectura (Vitruvius — Mimarlık Üzerine)",
+      "year": -25,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Rulo · Mimarlık / Mühendislik",
+      "priority": 9,
+      "note": "Romalı mühendis Vitruvius'un 10 kitaplık mimarlık, şehir planlama ve makine eseri; Antik Çağ'dan eksiksiz ulaşan tek mimarlık kitabıdır.",
+      "wiki": "https://en.wikipedia.org/wiki/De_architectura",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/De_architectura.jpg/500px-De_architectura.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-aeneid",
+      "title": "Aeneis (Vergilius)",
+      "year": -19,
+      "recordType": "work",
+      "category": "eser",
+      "genre": "Destan · Edebiyat",
+      "priority": 9,
+      "note": "Romalı şair Vergilius'un Truvalı Aeneas'ın İtalya'ya yolculuğunu ve Roma'nın destansı kökenini anlattığı 12 kitaplık ulusal Latin destanı.",
+      "wiki": "https://en.wikipedia.org/wiki/Aeneid",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Aeneas%27_Flight_from_Troy_by_Federico_Barocci.jpg/500px-Aeneas%27_Flight_from_Troy_by_Federico_Barocci.jpg",
+      "imageKind": "image"
     }
   ]
 }
