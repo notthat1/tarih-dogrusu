@@ -1,11 +1,11 @@
 {
-  "revision": "rev-2026-12-27-v5-ferah-seritler",
+  "revision": "rev-2026-12-27-v6-genis-535",
   "config": {
     "startYear": -10000,
     "endYear": 2030,
-    "cmPerYear": 2,
-    "rowLengthCm": 1300,
-    "bendRadiusCm": 105,
+    "cmPerYear": 5.35,
+    "rowLengthCm": 6460,
+    "bendRadiusCm": 540,
     "customBendYears": []
   },
   "events": [

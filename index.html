@@ -494,22 +494,22 @@
         <div>
           <label for="cfgCmPerYear" class="block font-medium mb-1">Sabit Ölçek (Her yıl kaç cm?)</label>
           <div class="flex items-center gap-2">
-            <input id="cfgCmPerYear" type="number" step="0.1" min="0.05" max="50" required class="flex-1 px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
+            <input id="cfgCmPerYear" type="number" step="0.05" min="0.05" max="100" required class="flex-1 px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
             <span class="text-[var(--muted-foreground)] font-mono">cm / yıl</span>
           </div>
           <p class="text-xs text-[var(--muted-foreground)] mt-1">
-            Tarihler arasını açmak için artırabilirsiniz (ör. 2 cm/yıl); tutarlılık hem düz hem S-kıvrımlı hatlarda birebir korunur.
+            Tarihler arasını açmak için artırabilirsiniz (varsayılan 5,35 cm/yıl); tutarlılık hem düz hem S-kıvrımlı hatlarda birebir korunur.
           </p>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label for="cfgRowLengthCm" class="block font-medium mb-1">Düz Satır Uzunluğu (cm)</label>
-            <input id="cfgRowLengthCm" type="number" step="50" min="10" max="10000" required class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
+            <input id="cfgRowLengthCm" type="number" step="50" min="10" max="50000" required class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
           </div>
           <div>
             <label for="cfgBendRadiusCm" class="block font-medium mb-1">Satır Arası Kıvrım Yarıçapı (cm)</label>
-            <input id="cfgBendRadiusCm" type="number" step="2" min="4" max="300" required class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
+            <input id="cfgBendRadiusCm" type="number" step="10" min="4" max="2000" required class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
           </div>
         </div>
 
@@ -550,7 +550,7 @@
     // =========================================================================
     // 1. KANONİK VERİ: TARIM DEVRİMİ + SÜMERLERDEN GÜNÜMÜZE TÜM MEDENİYETLER
     // =========================================================================
-    const DATA_REVISION = "rev-2026-12-27-v5-ferah-seritler";
+    const DATA_REVISION = "rev-2026-12-27-v6-genis-535";
 
     const CATEGORIES = [
       { id: "mezopotamya", label: "Mezopotamya & Yakın Doğu",     short: "Mezopotamya",      cssVar: "--chart-1", fallback: "#3b82f6", lane: -2.5 },
@@ -564,9 +564,9 @@
     const CANONICAL_CONFIG = {
       startYear: -10000,   // Tarım Devrimi (MÖ 10.000)
       endYear: 2030,       // Günümüz + yakın gelecek
-      cmPerYear: 2.0,      // Sabit orantı: 2 cm = 1 yıl
-      rowLengthCm: 1300,   // Düz satır uzunluğu 1300 cm (= 650 yıl)
-      bendRadiusCm: 105,   // Çok ferah satır aralığı: 2R = 210 cm (yoğun dönemlerde bile geniş şerit boşlukları!)
+      cmPerYear: 5.35,     // Kullanıcı varsayılan ölçeği: 5,35 cm = 1 yıl
+      rowLengthCm: 6460,   // Düz satır uzunluğu 6460 cm
+      bendRadiusCm: 540,   // Medeniyet çizgileri arasında 2x boşluk için genişletilmiş kıvrım yarıçapı (satır aralığı 1080 cm)
       customBendYears: []
     };
 
@@ -1697,7 +1697,7 @@
     function computeSubLanes() {
       const meta = {};
       let globalCursor = 0;
-      const REGION_GAP_SLOTS = 1.25; // Farklı renkli bölgeler arasında ekstra ferah boşluk
+      const REGION_GAP_SLOTS = 2.2; // Farklı renkli bölgeler arasında 2 kat daha ferah boşluk
 
       for (let ci = 0; ci < CATEGORIES.length; ci++) {
         const cat = CATEGORIES[ci];
@@ -1736,8 +1736,8 @@
     }
 
     function getZoomBounds() {
-      const minZoom = 0.001;
-      const maxZoom = Math.max(600, (64 * 365.25) / (Math.max(0.05, state.config.cmPerYear) * PX_PER_CM));
+      const minZoom = 0.0002;
+      const maxZoom = Math.max(400, (64 * 365.25) / (Math.max(0.05, state.config.cmPerYear) * PX_PER_CM));
       return { minZoom, maxZoom };
     }
 
@@ -1804,21 +1804,21 @@
     function yearToArcCm(yearDec) { return (yearDec - state.config.startYear) * state.config.cmPerYear; }
     function arcCmToYear(s) { return state.config.startYear + s / state.config.cmPerYear; }
 
-    function getViewportWorldBounds(padPx = 240) {
+    function getViewportWorldBounds(padPx = 280) {
       const tl = screenToWorld(-padPx, -padPx);
       const br = screenToWorld(canvasW + padPx, canvasH + padPx);
       return { minX: Math.min(tl.x, br.x), maxX: Math.max(tl.x, br.x), minY: Math.min(tl.y, br.y), maxY: Math.max(tl.y, br.y) };
     }
 
-    // Her medeniyet çizgisine çakışmasız, ferah ve yakınlaştırmayla genişleyen şerit aralığı verir
+    // Her medeniyet çizgisine 2 kat daha geniş, ferah ve yakınlaştırmayla açılan şerit aralığı verir
     function getLaneStepPx() {
       const rowSpacingPx = state.geom.R * 2 * PX_PER_CM * state.cam.zoom;
       if (state.filterCategory !== "all") {
-        return Math.max(12, Math.min(34, rowSpacingPx * 0.14));
+        return Math.max(18, Math.min(64, rowSpacingPx * 0.16));
       }
-      const totalSlots = Math.max(10, state.totalGlobalSlots || 26);
-      // Satır aralığının %80'ini tüm medeniyet şeritlerine cömertçe dağıt, yakınlaşınca 22 px'e kadar aç
-      return Math.max(2.2, Math.min(22, (rowSpacingPx * 0.80) / totalSlots));
+      const totalSlots = Math.max(10, state.totalGlobalSlots || 38);
+      // Satır aralığının %84'ünü tüm medeniyet şeritlerine cömertçe dağıt, yakınlaşınca 48 px'e kadar aç!
+      return Math.max(3.5, Math.min(48, (rowSpacingPx * 0.84) / totalSlots));
     }
 
     function getEventLaneOffsetPx(ev) {
@@ -1930,7 +1930,7 @@
           else ctx.lineTo(p0.x, p0.y);
           ctx.lineTo(p1.x, p1.y);
         } else {
-          const effR = Math.max(1, seg.R + seg.sweepDir * offsetCm);
+          const effR = Math.max(seg.R * 0.12, seg.R + seg.sweepDir * offsetCm);
           const steps = Math.max(8, Math.min(180, Math.ceil((u1 - u0) / stepCm)));
           for (let i = 0; i <= steps; i++) {
             const u = u0 + ((u1 - u0) * i) / steps;
@@ -2058,14 +2058,16 @@
       })).filter(w => w.y1 > w.y0);
 
       let majorStep = 1000, minorStep = 200;
-      if (pxPerYear < 0.08) { majorStep = 1000; minorStep = 250; }
-      else if (pxPerYear < 0.18) { majorStep = 500; minorStep = 100; }
-      else if (pxPerYear < 0.42) { majorStep = 200; minorStep = 50; }
-      else if (pxPerYear < 1.1) { majorStep = 100; minorStep = 20; }
-      else if (pxPerYear < 2.6) { majorStep = 50; minorStep = 10; }
-      else if (pxPerYear < 8) { majorStep = 10; minorStep = 2; }
-      else if (pxPerYear < 22) { majorStep = 5; minorStep = 1; }
-      else { majorStep = 1; minorStep = pxPerYear < 65 ? 0.5 : 0; }
+      if (pxPerYear < 0.17) { majorStep = 1000; minorStep = 200; }
+      else if (pxPerYear < 0.42) { majorStep = 500; minorStep = 100; }
+      else if (pxPerYear < 0.85) { majorStep = 200; minorStep = 50; }
+      else if (pxPerYear < 1.7) { majorStep = 100; minorStep = 20; }
+      else if (pxPerYear < 4.2) { majorStep = 50; minorStep = 10; }
+      else if (pxPerYear < 8.5) { majorStep = 20; minorStep = 5; }
+      else if (pxPerYear < 17) { majorStep = 10; minorStep = 2; }
+      else if (pxPerYear < 42) { majorStep = 5; minorStep = 1; }
+      else if (pxPerYear < 80) { majorStep = 2; minorStep = 1; }
+      else { majorStep = 1; minorStep = 0; }
 
       const showMonths = pxPerMonth >= 5.5;
       const showMonthLabels = pxPerMonth >= 26;
@@ -3187,9 +3189,9 @@
       const customBendYears = bendsRaw ? bendsRaw.split(",").map(x => Number(x.trim())).filter(Number.isFinite) : [];
       state.config = {
         startYear: sY, endYear: eY,
-        cmPerYear: Math.max(0.05, Number(document.getElementById("cfgCmPerYear").value) || 2),
-        rowLengthCm: Math.max(10, Number(document.getElementById("cfgRowLengthCm").value) || 1200),
-        bendRadiusCm: Math.max(4, Number(document.getElementById("cfgBendRadiusCm").value) || 52),
+        cmPerYear: Math.max(0.05, Number(document.getElementById("cfgCmPerYear").value) || 5.35),
+        rowLengthCm: Math.max(10, Number(document.getElementById("cfgRowLengthCm").value) || 6460),
+        bendRadiusCm: Math.max(4, Number(document.getElementById("cfgBendRadiusCm").value) || 540),
         customBendYears
       };
       rebuildGeometry(); saveState(); closeSettingsModal(); fitAll(true);
@@ -3288,8 +3290,8 @@
       const dmy = raw.match(/^(\d{1,2})[./-](\d{1,2})[./-](-?\d{1,5})$/);
       if (dmy) { flyToYear(dateToDecimalYear(Number(dmy[3]), Number(dmy[2]), Number(dmy[1])), getDayViewZoom()); return; }
       const moMatch = raw.match(/^(?:mö|m\.ö\.?)\s*([\d.]+)$/i);
-      if (moMatch) { flyToYear(-Number(moMatch[1].replace(/\./g, "")), Math.max(state.cam.zoom, 0.2)); return; }
-      if (/^-?[\d.]+$/.test(raw)) { flyToYear(Number(raw.replace(/\./g, "")), Math.max(state.cam.zoom, 0.2)); return; }
+      if (moMatch) { flyToYear(-Number(moMatch[1].replace(/\./g, "")), Math.max(state.cam.zoom, 0.25 / Math.max(0.5, state.config.cmPerYear))); return; }
+      if (/^-?[\d.]+$/.test(raw)) { flyToYear(Number(raw.replace(/\./g, "")), Math.max(state.cam.zoom, 0.25 / Math.max(0.5, state.config.cmPerYear))); return; }
       const q = raw.toLowerCase();
       const match = state.events.find(ev => ev.title.toLowerCase().includes(q) || (ev.transition || "").toLowerCase().includes(q) || (ev.note || "").toLowerCase().includes(q));
       if (match) {
@@ -3297,7 +3299,7 @@
           state.filterCategory = "all"; renderRegionBar(); renderCategoryFilters();
         }
         selectEvent(match.id, true);
-        flyToYear(dateToDecimalYear(match.year, match.month, match.day), Math.max(state.cam.zoom, 0.18));
+        flyToYear(dateToDecimalYear(match.year, match.month, match.day), Math.max(state.cam.zoom, 0.25 / Math.max(0.5, state.config.cmPerYear)));
       } else {
         state.listSearch = raw; document.getElementById("listSearchInput").value = raw; setDrawer(true, "list");
       }
@@ -3320,7 +3322,7 @@
 
     document.getElementById("btnZoomIn").addEventListener("click", () => zoomAround(canvasW / 2, canvasH / 2, 2.2, true, true));
     document.getElementById("btnZoomOut").addEventListener("click", () => zoomAround(canvasW / 2, canvasH / 2, 1 / 2.2, true, false));
-    document.getElementById("btnFocusSumer").addEventListener("click", () => flyToYear(-4500, 0.14));
+    document.getElementById("btnFocusSumer").addEventListener("click", () => flyToYear(-4500, 0.22 / Math.max(0.5, state.config.cmPerYear)));
     document.getElementById("btnZoomDay").addEventListener("click", () => {
       const selEv = state.events.find(e => e.id === state.selectedEventId);
       if (selEv) flyToYear(dateToDecimalYear(selEv.year, selEv.month, selEv.day), getDayViewZoom());
