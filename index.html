@@ -123,7 +123,7 @@
       <input
         id="jumpInput"
         type="text"
-        placeholder="Medeniyet veya tarih ara (ör. Sümer, 1453, MÖ 3100)..."
+        placeholder="Medeniyet, savaş veya tarih ara (ör. Sümer, Malazgirt, 1453)..."
         class="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
       />
     </form>
@@ -164,7 +164,7 @@
         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
         </svg>
-        <span class="hidden md:inline">Medeniyetler</span>
+        <span class="hidden md:inline">Kayıtlar</span>
         <span id="eventCountBadge" class="px-1.5 py-0.2 rounded-full text-xs font-mono bg-[var(--accent)] text-[var(--foreground)]">0</span>
       </button>
 
@@ -252,6 +252,7 @@
         </div>
         <div id="htDates" class="font-mono text-[var(--muted-foreground)]"></div>
         <div id="htTransition" class="text-[var(--foreground)] mt-1 leading-snug"></div>
+        <div id="htWikiHint" class="hidden text-xs font-medium text-[var(--primary)] mt-1">W Wikipedia (EN) bağlantısı mevcut ↗</div>
       </div>
 
       <!-- Sol Alt: Fiziksel Ölçek Cetveli & Canlı İmleç Tarihi -->
@@ -330,7 +331,7 @@
       <div class="px-3.5 py-2.5 border-b border-[var(--border)] flex items-center justify-between gap-2 shrink-0">
         <div class="flex items-center gap-1 bg-[var(--background)] p-0.5 rounded-lg border border-[var(--border)]">
           <button id="tabList" type="button" class="px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
-            Tüm Medeniyetler
+            Tüm Kayıtlar
           </button>
           <button id="tabDetail" type="button" class="px-2.5 py-1 rounded-md text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
             Seçili Detay
@@ -443,6 +444,21 @@
           </div>
         </div>
 
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="evRecordType" class="block font-medium mb-1">Kayıt Türü</label>
+            <select id="evRecordType" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="civilization">Medeniyet / Tarih</option>
+              <option value="battle">⚔ Tekil Muharebe (Battle)</option>
+              <option value="war">⚔ Süregelen Savaş (War)</option>
+            </select>
+          </div>
+          <div>
+            <label for="evWiki" class="block font-medium mb-1">Wikipedia (EN) Linki</label>
+            <input id="evWiki" type="url" placeholder="https://en.wikipedia.org/wiki/..." class="w-full px-2.5 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </div>
+        </div>
+
         <div>
           <label for="evTransition" class="block font-medium mb-1">Dönüşüm / Geçiş Özeti (opsiyonel)</label>
           <input id="evTransition" type="text" placeholder="Örn. Osmanlı yıkıldı → Türkiye Cumhuriyeti kuruldu" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
@@ -550,7 +566,7 @@
     // =========================================================================
     // 1. KANONİK VERİ: TARIM DEVRİMİ + SÜMERLERDEN GÜNÜMÜZE TÜM MEDENİYETLER
     // =========================================================================
-    const DATA_REVISION = "rev-2026-12-27-v6-genis-535";
+    const DATA_REVISION = "rev-2026-12-27-v7-wiki-savaslar";
 
     const CATEGORIES = [
       { id: "mezopotamya", label: "Mezopotamya & Yakın Doğu",     short: "Mezopotamya",      cssVar: "--chart-1", fallback: "#3b82f6", lane: -2.5 },
@@ -572,840 +588,2525 @@
 
     const CANONICAL_EVENTS = [
       {
-        id: "ev-tarim-devrimi",
-        year: -10000,
-        title: "Tarım Devrimi (Neolitik Devrim)",
-        category: "mezopotamya",
-        status: "milestone",
-        priority: 10,
-        transition: "Avcı-toplayıcılık sona erdi → Yerleşik tarım ve ilk köyler başladı",
-        note: "Bereketli Hilal'de tarımın ve evcilleştirmenin başlamasıyla insanlık yerleşik yaşama geçti. Tarih doğrumuzun 0,00 cm başlangıç noktasıdır."
-      },
-      // --- 1. MEZOPOTAMYA & YAKIN DOĞU ---
-      {
-        id: "civ-sumer",
-        year: -4500, endYear: -2004,
-        title: "Sümer Medeniyeti",
-        category: "mezopotamya",
-        status: "transformed",
-        priority: 10,
-        transition: "MÖ 2004'te III. Ur Sümer Hanedanı yıkıldı → Mezopotamya liderliği Babil ve Asur'a geçti",
-        note: "Uruk, Ur, Lagaş ve Eridu kent devletleriyle tarihin ilk yazısı (çivi yazısı), tekerlek, hukuk ve şehir uygarlığı doğdu. MÖ 2334'te Akad egemenliğine girse de III. Ur döneminde yeniden yükseldi; MÖ 2004'te Elam/Amorit baskısıyla yıkılarak kültürel mirasını Babil ve Asur'a devretti."
-      },
-      {
-        id: "civ-elam",
-        year: -3200, endYear: -539,
-        title: "Elam Medeniyeti",
-        category: "mezopotamya",
-        status: "transformed",
-        priority: 5,
-        transition: "MÖ 539'da bağımsız Elam sona erdi → Ahameniş Pers İmparatorluğu'na katıldı",
-        note: "Susa merkezli Güneybatı İran uygarlığı. Sümer, Akad, Babil ve Asur ile çağdaş olarak binlerce yıl varlığını sürdürdü; sonunda Pers İmparatorluğu'nun idari merkezlerinden biri oldu."
-      },
-      {
-        id: "civ-akad",
-        year: -2334, endYear: -2154,
-        title: "Akad İmparatorluğu",
-        category: "mezopotamya",
-        status: "transformed",
-        priority: 8,
-        transition: "Sümer kent devletleri birleştirildi → MÖ 2154'te Akad yıkıldı, Gutiler sonrası III. Ur Sümer dönemi kuruldu",
-        note: "Büyük Sargon tarafından kurulan tarihin ilk çok uluslu imparatorluğu. Akadca, yüzyıllar boyunca Yakın Doğu'nun diplomasi dili oldu."
-      },
-      {
-        id: "civ-asur",
-        year: -2025, endYear: -609,
-        title: "Asur İmparatorluğu",
-        category: "mezopotamya",
-        status: "transformed",
-        priority: 8,
-        transition: "MÖ 609'da Asur İmparatorluğu yıkıldı → Yeni Babil ve Med İmparatorluğu topraklarını paylaştı",
-        note: "Asur ve Ninova merkezli askeri ve ticari imparatorluk; Anadolu'ya (Kültepe) yazıyı taşıdı ve Ninova'da Asurbanipal Kütüphanesi'ni kurdu."
-      },
-      {
-        id: "civ-babil",
-        year: -1894, endYear: -539,
-        title: "Babil Medeniyeti (Eski & Yeni Babil)",
-        category: "mezopotamya",
-        status: "transformed",
-        priority: 9,
-        transition: "MÖ 539'da Babil yıkıldı → Büyük Kiros ile Ahameniş Pers İmparatorluğu hâkim oldu",
-        note: "Hammurabi Kanunları ile Eski Babil, Nebukadnezar ve İştar Kapısı ile Yeni Babil (Keldani) dönemlerinde astronomi, matematik ve hukukta zirveye ulaştı."
-      },
-      {
-        id: "civ-fenike",
-        year: -1500, endYear: -332,
-        title: "Fenike Medeniyeti",
-        category: "mezopotamya",
-        status: "transformed",
-        priority: 7,
-        transition: "MÖ 332'de Sur düştü (İskender fethi) → Fenike deniz gücü batıda Kartaca olarak sürdü",
-        note: "Sur, Sayda ve Biblos liman kentleriyle Akdeniz'i kolonileştirdi ve bugünkü Latin/Yunan/Arap alfabelerinin atası olan Fenike alfabesini yaydı."
-      },
-      {
-        id: "civ-israil-yahuda",
-        year: -1050, endYear: -586,
-        title: "İsrail ve Yahuda Krallıkları",
-        category: "mezopotamya",
-        status: "collapsed",
-        priority: 6,
-        transition: "MÖ 722'de İsrail (Asur), MÖ 586'da Yahuda (Yeni Babil) tarafından yıkıldı",
-        note: "Doğu Akdeniz'de tek tanrılı inanç ve yazılı geleneğin şekillendiği krallıklar dönemi; Babil Sürgünü ile bağımsızlık sona erdi."
-      },
-      // --- 2. MISIR & AFRİKA ---
-      {
-        id: "civ-misir",
-        year: -3100, endYear: -332,
-        title: "Antik Mısır (Firavunlar Medeniyeti)",
-        category: "afrika",
-        status: "transformed",
-        priority: 10,
-        transition: "MÖ 332'de Firavunlar dönemi sona erdi → Büyük İskender sonrası Ptolemaios (Helenistik Mısır) kuruldu",
-        note: "Narmer'in Yukarı ve Aşağı Mısır'ı birleştirmesiyle başlayan Eski, Orta ve Yeni Krallık dönemleri; piramitler, hiyeroglif ve Nil tarım uygarlığı."
-      },
-      {
-        id: "civ-kus",
-        year: -1070, endYear: 350,
-        title: "Kuş (Nubya) Krallığı",
-        category: "afrika",
-        status: "collapsed",
-        priority: 6,
-        transition: "MS 350'de Kuş (Meroe) yıkıldı → Bölge hâkimiyeti Aksum İmparatorluğu'na geçti",
-        note: "Yukarı Nil'de (Sudan) Napata ve Meroe merkezli güçlü Afrika uygarlığı; bir dönem 25. Hanedan olarak Mısır'ı da yönetti."
-      },
-      {
-        id: "civ-kartaca",
-        year: -814, endYear: -146,
-        title: "Kartaca Medeniyeti",
-        category: "afrika",
-        status: "transformed",
-        priority: 8,
-        transition: "MÖ 146'da III. Pön Savaşı'nda Kartaca yıkıldı → Roma Cumhuriyeti'nin Afrika eyaletine dönüştü",
-        note: "Fenikeli denizcilerce Tunus'ta kuruldu; Hannibal ile Roma'ya meydan okuyan Batı Akdeniz'in en büyük deniz imparatorluğu oldu."
-      },
-      {
-        id: "civ-ptolemaios",
-        year: -305, endYear: -30,
-        title: "Ptolemaios Krallığı (Helenistik Mısır)",
-        category: "afrika",
-        status: "transformed",
-        priority: 7,
-        transition: "MÖ 30'da Kleopatra ile Ptolemaios yıkıldı → Roma İmparatorluğu Mısır eyaleti kuruldu",
-        note: "İskenderiye Kütüphanesi ve Feneri ile antik dünyanın bilim başkenti olan Yunan-Mısır hanedanı."
-      },
-      {
-        id: "civ-aksum",
-        year: 100, endYear: 940,
-        title: "Aksum İmparatorluğu",
-        category: "afrika",
-        status: "transformed",
-        priority: 7,
-        transition: "940'ta Aksum yıkıldı → Etiyopya Zagwe ve Süleymanî Krallığı'na dönüştü",
-        note: "Kızıldeniz ticaret yollarını kontrol eden, kendi alfabesi (Ge'ez) ve sikkesi olan Doğu Afrika imparatorluğu."
-      },
-      {
-        id: "civ-gana",
-        year: 300, endYear: 1235,
-        title: "Gana İmparatorluğu (Wagadu)",
-        category: "afrika",
-        status: "transformed",
-        priority: 6,
-        transition: "1235'te Gana yıkıldı → Mali İmparatorluğu kuruldu",
-        note: "Sahra ötesi altın ve tuz ticaretiyle zenginleşen Batı Afrika'nın ilk büyük imparatorluğu."
-      },
-      {
-        id: "civ-zimbabve",
-        year: 1100, endYear: 1450,
-        title: "Büyük Zimbabve Uygarlığı",
-        category: "afrika",
-        status: "transformed",
-        priority: 5,
-        transition: "1450'de Büyük Zimbabve terk edildi → Mutapa Krallığı kuruldu",
-        note: "Harçsız anıtsal taş mimarisi ve Hint Okyanusu altın ticaretiyle öne çıkan Güney Afrika uygarlığı."
-      },
-      {
-        id: "civ-mali",
-        year: 1235, endYear: 1600,
-        title: "Mali İmparatorluğu",
-        category: "afrika",
-        status: "transformed",
-        priority: 7,
-        transition: "1235'te Gana yerine kuruldu → 15. yy sonunda Batı Afrika liderliği Songhay'a geçti",
-        note: "Sundiata Keita'nın kurduğu, Mansa Musa döneminde Timbuktu ve Sankore medreseleriyle ilim merkezine dönüşen imparatorluk."
-      },
-      {
-        id: "civ-songhay",
-        year: 1464, endYear: 1591,
-        title: "Songhay İmparatorluğu",
-        category: "afrika",
-        status: "collapsed",
-        priority: 6,
-        transition: "Mali'nin ardından yükseldi → 1591 Tondibi Savaşı'nda Fas Saadi ordusu tarafından yıkıldı",
-        note: "Gao merkezli, Batı Afrika tarihinin yüzölçümü bakımından en büyük imparatorluğu."
-      },
-      // --- 3. ANADOLU, AKDENİZ & AVRUPA ---
-      {
-        id: "civ-minos",
-        year: -2700, endYear: -1450,
-        title: "Minos (Girit) Medeniyeti",
-        category: "avrupa",
-        status: "transformed",
-        priority: 7,
-        transition: "MÖ 1450'de Minos geriledi → Ege hâkimiyeti Miken Medeniyeti'ne geçti",
-        note: "Knossos sarayı, Linear A yazısı ve gelişmiş denizcilik ağıyla Avrupa'nın ilk büyük Tunç Çağı uygarlığı."
-      },
-      {
-        id: "civ-miken",
-        year: -1750, endYear: -1100,
-        title: "Miken Medeniyeti",
-        category: "avrupa",
-        status: "transformed",
-        priority: 7,
-        transition: "MÖ 1100'de Tunç Çağı Çöküşüyle Miken yıkıldı → Karanlık Çağ sonrası Antik Yunan Polisleri kuruldu",
-        note: "Homeros destanlarına ilham veren, Linear B yazısını kullanan Tunç Çağı Yunan krallıkları."
-      },
-      {
-        id: "civ-hitit",
-        year: -1650, endYear: -1178,
-        title: "Hitit İmparatorluğu",
-        category: "avrupa",
-        status: "transformed",
-        priority: 9,
-        transition: "MÖ 1178'de Hitit yıkıldı → Geç Hitit Beylikleri, Frigya ve Urartu ortaya çıktı",
-        note: "Hattuşa merkezli, Kadeş Antlaşması'nı (MÖ 1259) imzalayan ve Anadolu'yu ilk kez büyük bir imparatorluk altında birleştiren uygarlık."
-      },
-      {
-        id: "civ-frig-lidya",
-        year: -1200, endYear: -546,
-        title: "Frigya ve Lidya Krallıkları",
-        category: "avrupa",
-        status: "transformed",
-        priority: 7,
-        transition: "MÖ 546'da Lidya yıkıldı → Anadolu, Ahameniş Pers İmparatorluğu'na katıldı",
-        note: "Hitit sonrası Batı ve Orta Anadolu uygarlıkları; Lidya Krallığı (Sardes) tarihte ilk madeni parayı bastı."
-      },
-      {
-        id: "civ-etrusk",
-        year: -900, endYear: -264,
-        title: "Etrüsk Medeniyeti",
-        category: "avrupa",
-        status: "transformed",
-        priority: 6,
-        transition: "MÖ 264'e kadar Etrüsk kentleri Roma Cumhuriyeti'ne katılarak Roma kültürüne dönüştü",
-        note: "Roma'nın mimari, din ve kent kültürüne derin miras bırakan Kuzey/Orta İtalya uygarlığı."
-      },
-      {
-        id: "civ-urartu",
-        year: -860, endYear: -590,
-        title: "Urartu Krallığı",
-        category: "avrupa",
-        status: "collapsed",
-        priority: 6,
-        transition: "MÖ 590'da Urartu yıkıldı → Bölge Med İmparatorluğu hâkimiyetine geçti",
-        note: "Van (Tuşpa) merkezli; sulama kanalları, kaleleri ve madenciliğiyle tanınan Doğu Anadolu uygarlığı."
-      },
-      {
-        id: "civ-antik-yunan",
-        year: -800, endYear: -338,
-        title: "Antik Yunan Medeniyeti (Polisler Çağı)",
-        category: "avrupa",
-        status: "transformed",
-        priority: 10,
-        transition: "MÖ 338 Heroneya Savaşı ile bağımsız polis çağı bitti → Makedonya İmparatorluğu ve Helenizm başladı",
-        note: "Atina demokrasisi, Sparta, felsefe, tiyatro, geometri ve olimpiyatlarla Batı ve Akdeniz düşüncesinin temelini atan kent devletleri çağı."
-      },
-      {
-        id: "civ-roma-cumhuriyet",
-        year: -509, endYear: -27,
-        title: "Roma Cumhuriyeti",
-        category: "avrupa",
-        status: "transformed",
-        priority: 9,
-        transition: "MÖ 27'de Roma Cumhuriyeti sona erdi → Augustus ile Roma İmparatorluğu kuruldu",
-        note: "Roma Krallığı'nın devrilmesiyle kuruldu; Pön Savaşları ve Doğu fetihleriyle tüm Akdeniz'e hâkim oldu."
-      },
-      {
-        id: "civ-makedonya-helenistik",
-        year: -336, endYear: -30,
-        title: "Makedonya İmparatorluğu & Helenistik Krallıklar",
-        category: "avrupa",
-        status: "transformed",
-        priority: 9,
-        transition: "MÖ 330'da Pers yıkılıp kuruldu → MÖ 323 sonrası Selevkos/Antigonos/Ptolemaios'a bölünüp Roma'ya katıldı",
-        note: "Büyük İskender'in Yunanistan'dan Hindistan'a uzanan fethiyle Yunan ve Doğu kültürlerini birleştiren Helenistik çağ."
-      },
-      {
-        id: "civ-roma-imp",
-        year: -27, endYear: 476,
-        title: "Roma İmparatorluğu (Birleşik & Batı Roma)",
-        category: "avrupa",
-        status: "transformed",
-        priority: 10,
-        transition: "395'te Doğu/Batı ayrıldı → 476'da Batı Roma yıkıldı (Germen krallıkları kuruldu), Doğu'da Bizans sürdü",
-        note: "Hukuk, yollar, su kemerleri ve şehirleşmeyle Avrupa ve Akdeniz'i şekillendirdi. 476'da Romulus Augustulus'un tahttan indirilmesiyle Batı Roma yıkıldı."
-      },
-      {
-        id: "civ-bizans",
-        year: 395, endYear: 1453, endMonth: 5, endDay: 29,
-        title: "Doğu Roma (Bizans) İmparatorluğu",
-        category: "avrupa",
-        status: "transformed",
-        priority: 10,
-        transition: "29 Mayıs 1453'te Bizans yıkıldı → İstanbul'un fethiyle Osmanlı İmparatorluğu yeni çağ açtı",
-        note: "Roma hukukunu ve Yunan kültürünü Konstantinopolis merkezinde bin yıldan fazla yaşatan imparatorluk (Ayasofya, Justinianus Kanunları)."
-      },
-      {
-        id: "civ-frank-karolenj",
-        year: 481, endYear: 843,
-        title: "Frank Krallığı & Karolenj İmparatorluğu",
-        category: "avrupa",
-        status: "transformed",
-        priority: 8,
-        transition: "Batı Roma sonrası kuruldu → 843 Verdun Antlaşması ile bölünerek Fransa ve Kutsal Roma-Germen'in temeli oldu",
-        note: "Clovis ile başlayan ve 800'de Şarlman'ın taç giymesiyle zirveye çıkan erken Orta Çağ Batı Avrupa imparatorluğu."
-      },
-      {
-        id: "civ-venedik",
-        year: 697, endYear: 1797,
-        title: "Venedik Cumhuriyeti",
-        category: "avrupa",
-        status: "collapsed",
-        priority: 6,
-        transition: "1797'de Napolyon tarafından yıkıldı → Avusturya ve ardından İtalya'ya katıldı",
-        note: "1100 yıl boyunca Doğu-Batı Akdeniz ticaretini yöneten denizci cumhuriyet."
-      },
-      {
-        id: "civ-viking",
-        year: 793, endYear: 1066,
-        title: "Viking (İskandinav) Çağı",
-        category: "avrupa",
-        status: "transformed",
-        priority: 7,
-        transition: "1066 sonrası Viking çağı sona erdi → Hristiyan Danimarka, Norveç ve İsveç krallıklarına dönüştü",
-        note: "İngiltere'den İzlanda, Grönland, Kuzey Amerika (Vinland) ve Kiev'e uzanan denizci uygarlık."
-      },
-      {
-        id: "civ-kiev",
-        year: 882, endYear: 1240,
-        title: "Kiev Knezliği",
-        category: "avrupa",
-        status: "transformed",
-        priority: 6,
-        transition: "1240'ta Moğol istilasıyla yıkıldı → Moskova Knezliği ve Rus Çarlığı'na dönüştü",
-        note: "Doğu Slav dünyasının, Ukrayna, Rusya ve Belarus tarihinin ortak kültürel çekirdeği."
-      },
-      {
-        id: "civ-kutsal-roma",
-        year: 962, endYear: 1806,
-        title: "Kutsal Roma-Germen İmparatorluğu",
-        category: "avrupa",
-        status: "transformed",
-        priority: 8,
-        transition: "1806'da yıkıldı → Avusturya İmparatorluğu ve 1871'de Alman İmparatorluğu'na giden süreç başladı",
-        note: "I. Otto ile kurulan ve 844 yıl boyunca Orta Avrupa'nın siyasi çatısını oluşturan imparatorluk."
-      },
-      {
-        id: "civ-ispanya-imp",
-        year: 1492, endYear: 1898,
-        title: "İspanyol İmparatorluğu",
-        category: "avrupa",
-        status: "transformed",
-        priority: 8,
-        transition: "1810–1898 sömürge bağımsızlıklarıyla imparatorluk sona erdi → Modern İspanya ve Latin Amerika cumhuriyetleri kuruldu",
-        note: "1492 Amerika keşfiyle başlayan, Aztek ve İnka topraklarını kapsayan ilk küresel sömürge imparatorluğu."
-      },
-      {
-        id: "civ-rus-imp",
-        year: 1547, endYear: 1917,
-        title: "Rus Çarlığı & Rus İmparatorluğu",
-        category: "avrupa",
-        status: "transformed",
-        priority: 9,
-        transition: "1917 Devrimi ile Rus İmparatorluğu yıkıldı → Sovyetler Birliği (SSCB) kuruldu",
-        note: "Korkunç İvan ve Büyük Petro dönemleriyle Sibirya'dan Doğu Avrupa'ya uzanan Avrasya imparatorluğu."
-      },
-      {
-        id: "civ-britanya-imp",
-        year: 1607, endYear: 1997,
-        title: "Britanya İmparatorluğu",
-        category: "avrupa",
-        status: "transformed",
-        priority: 9,
-        transition: "20. yy dekolonizasyonu ve 1997 Hong Kong devriyle sona erdi → Birleşik Krallık & Milletler Topluluğu'na dönüştü",
-        note: "Sanayi Devrimi ve deniz üstünlüğüyle tarihin en geniş yüzölçümüne ulaşan küresel imparatorluk."
-      },
-      {
-        id: "civ-alman-imp",
-        year: 1871, endYear: 1945,
-        title: "Alman İmparatorluğu & Üçüncü Reich",
-        category: "avrupa",
-        status: "transformed",
-        priority: 7,
-        transition: "1871'de kuruldu (1918 Weimar, 1933 Nazi) → 1945'te yıkıldı, Batı/Doğu Almanya ve 1990 Federal Almanya kuruldu",
-        note: "Orta Avrupa'da ulusal birliğin ardından iki dünya savaşına sahne olan dönem."
-      },
-      {
-        id: "civ-sscb",
-        year: 1922, month: 12, day: 30, endYear: 1991, endMonth: 12, endDay: 26,
-        title: "Sovyetler Birliği (SSCB)",
-        category: "avrupa",
-        status: "transformed",
-        priority: 9,
-        transition: "1917 Rus İmparatorluğu yıkılışı sonrası kuruldu → 26 Aralık 1991'de SSCB dağıldı, Rusya Federasyonu ve 14 cumhuriyet kuruldu",
-        note: "20. yüzyıl Soğuk Savaş döneminin iki süper gücünden biri; uzay yarışında ilk uydu (Sputnik) ve ilk insanlı uçuşu gerçekleştirdi."
-      },
-      {
-        id: "civ-ab",
-        year: 1957, endYear: 2026,
-        title: "Avrupa Birliği",
-        category: "avrupa",
-        status: "ongoing",
-        priority: 8,
-        transition: "1957 Roma Antlaşması ile AET kuruldu → 1993'te Avrupa Birliği'ne dönüştü (devam ediyor)",
-        note: "İkinci Dünya Savaşı sonrası Avrupa'da kalıcı barış ve ekonomik/siyasi entegrasyon için kurulan uluslarüstü birlik."
-      },
-      // --- 4. İRAN, ORTA ASYA & TÜRK-İSLAM DÜNYASI ---
-      {
-        id: "civ-iskit",
-        year: -800, endYear: -200,
-        title: "İskit Medeniyeti",
-        category: "asya_bati",
-        status: "transformed",
-        priority: 7,
-        transition: "MÖ 200'lerde İskitler geriledi → Bozkır hâkimiyeti Sarmatlara ve Hunlara geçti",
-        note: "Karadeniz kuzeyinden Orta Asya'ya uzanan atlı göçebe kültür ve hayvan üslubu sanatı."
-      },
-      {
-        id: "civ-med",
-        year: -678, endYear: -550,
-        title: "Med İmparatorluğu",
-        category: "asya_bati",
-        status: "transformed",
-        priority: 8,
-        transition: "MÖ 550'de Med İmparatorluğu yıkıldı → Büyük Kiros ile Ahameniş (Pers) İmparatorluğu kuruldu",
-        note: "Asur ve Urartu'nun yıkılışında başrol oynayan, İran yaylasının ilk büyük imparatorluğu."
-      },
-      {
-        id: "civ-ahamenis",
-        year: -550, endYear: -330,
-        title: "Ahameniş (Pers) İmparatorluğu",
-        category: "asya_bati",
-        status: "transformed",
-        priority: 10,
-        transition: "MÖ 550'de Med yıkılıp kuruldu → MÖ 330'da Ahameniş yıkıldı, Büyük İskender (Makedonya) kuruldu",
-        note: "Büyük Kiros ve Darius dönemlerinde satraplık yönetimi, Kral Yolu ve Persepolis ile Hindistan'dan Yunanistan sınırına uzanan ilk süper güç."
-      },
-      {
-        id: "civ-part",
-        year: -247, endYear: 224,
-        title: "Part (Arşaklı) İmparatorluğu",
-        category: "asya_bati",
-        status: "transformed",
-        priority: 8,
-        transition: "Selevkoslardan İran'ı aldı → MS 224'te Partlar yıkıldı, Sasani İmparatorluğu kuruldu",
-        note: "Yüzyıllar boyunca Roma İmparatorluğu'nun doğudaki en büyük rakibi olan ve İpek Yolu'nu kontrol eden İran imparatorluğu."
-      },
-      {
-        id: "civ-buyuk-hun",
-        year: -209, endYear: 216,
-        title: "Büyük Hun (Hiung-nu) İmparatorluğu",
-        category: "asya_bati",
-        status: "transformed",
-        priority: 9,
-        transition: "MS 216'da dağıldı → Batıya göçlerle Avrupa Hunlarına ve bozkır kağanlıklarına dönüştü",
-        note: "Mete Han ile onlu askeri sistemin kurulduğu, Orta Asya'daki ilk büyük Türk-bozkır imparatorluğu."
-      },
-      {
-        id: "civ-sasani",
-        year: 224, endYear: 651,
-        title: "Sasani İmparatorluğu",
-        category: "asya_bati",
-        status: "transformed",
-        priority: 9,
-        transition: "224'te Part yıkılıp kuruldu → 651'de Sasani yıkıldı, İslam Halifeliği'ne (Raşidun/Emevî) geçti",
-        note: "İslam öncesi son büyük Pers imparatorluğu; bilim, mimari ve devlet teşkilatında İslam uygarlığını derinden etkiledi."
-      },
-      {
-        id: "civ-avrupa-hun",
-        year: 370, endYear: 469,
-        title: "Avrupa Hun İmparatorluğu",
-        category: "asya_bati",
-        status: "collapsed",
-        priority: 7,
-        transition: "Kavimler Göçü'nü başlattı → Attila sonrası 469'da dağıldı",
-        note: "Roma dünyasının dengesini değiştiren ve Avrupa'nın etnik haritasının oluşmasında büyük rol oynayan imparatorluk."
-      },
-      {
-        id: "civ-gokturk",
-        year: 552, endYear: 744,
-        title: "Göktürk Kağanlığı (I. ve II.)",
-        category: "asya_bati",
-        status: "transformed",
-        priority: 9,
-        transition: "744'te Göktürk Kağanlığı yıkıldı → Uygur Kağanlığı kuruldu",
-        note: "Orhun Yazıtları'nı bırakan ve tarihte 'Türk' adını resmi devlet adı olarak kullanan ilk büyük kağanlık."
-      },
-      {
-        id: "civ-rasidun-emevi",
-        year: 632, endYear: 750,
-        title: "Raşidun & Emevî Halifeliği",
-        category: "asya_bati",
-        status: "transformed",
-        priority: 9,
-        transition: "651'de Sasani'nin yerini aldı → 750'de Emevîler yıkıldı, Abbâsî Halifeliği kuruldu (batıda Endülüs Emevîleri 756–1031 sürdü)",
-        note: "Arabistan'dan İspanya'ya ve Orta Asya'ya uzanan ilk büyük İslam imparatorluğu."
-      },
-      {
-        id: "civ-uygur",
-        year: 744, endYear: 840,
-        title: "Uygur Kağanlığı",
-        category: "asya_bati",
-        status: "transformed",
-        priority: 7,
-        transition: "744'te Göktürk yıkılıp kuruldu → 840'ta Kırgız akınlarıyla yıkıldı, Hoço/Gansu Uygur devletlerine dönüştü",
-        note: "Karabalgasun merkezli; yerleşik şehir yaşamı, sanat ve hareketli harf matbaasıyla öne çıkan Türk kağanlığı."
-      },
-      {
-        id: "civ-abbasi",
-        year: 750, endYear: 1258,
-        title: "Abbâsî Halifeliği",
-        category: "asya_bati",
-        status: "transformed",
-        priority: 9,
-        transition: "750'de Emevî yıkılıp kuruldu → 1258'de Moğollar Bağdat'ı yıktı, halifelik Memlûk himayesine geçti",
-        note: "Bağdat'taki Beytü'l-Hikme ile matematik (cebir), tıp, optik ve astronomide İslam Altın Çağı'na öncülük etti."
-      },
-      {
-        id: "civ-karahanli-gazneli",
-        year: 840, endYear: 1212,
-        title: "Karahanlı & Gazneli Devletleri",
-        category: "asya_bati",
-        status: "transformed",
-        priority: 6,
-        transition: "Orta Asya'da ilk Türk-İslam devletleri → Bölge gücü Büyük Selçuklu ve Harzemşahlara geçti",
-        note: "Kutadgu Bilig ve Divânu Lugâti't-Türk gibi temel eserlerin verildiği erken Türk-İslam dönemi."
-      },
-      {
-        id: "civ-selcuklu",
-        year: 1037, endYear: 1308,
-        title: "Büyük Selçuklu & Anadolu Selçuklu",
-        category: "asya_bati",
-        status: "transformed",
-        priority: 9,
-        transition: "1308'de Anadolu Selçuklu dağıldı → Anadolu Beylikleri ve Osmanlı Devleti kuruldu",
-        note: "1071 Malazgirt ile Anadolu'yu Türk yurdu haline getiren, Nizamiye Medreseleri ve kervansaraylarla bilim ve ticareti geliştiren imparatorluk."
-      },
-      {
-        id: "civ-mogol",
-        year: 1206, endYear: 1368,
-        title: "Moğol İmparatorluğu",
-        category: "asya_bati",
-        status: "transformed",
-        priority: 10,
-        transition: "1260'lardan sonra Altın Orda, İlhanlı, Çağatay ve Yuan'a ayrıldı → 1368'de Yuan yıkılıp Ming kuruldu",
-        note: "Cengiz Han ile kurulan, Pasifik'ten Doğu Avrupa'ya kadar uzanan tarihin en büyük bitişik kara imparatorluğu (Pax Mongolica)."
-      },
-      {
-        id: "civ-memluk",
-        year: 1250, endYear: 1517,
-        title: "Memlûk Sultanlığı",
-        category: "asya_bati",
-        status: "transformed",
-        priority: 7,
-        transition: "1517 Ridaniye Savaşı'nda Memlûk yıkıldı → Mısır, Suriye ve Hicaz Osmanlı İmparatorluğu'na katıldı",
-        note: "Ayn Calut'ta Moğol ilerleyişini durduran Kahire merkezli güçlü sultanlık."
-      },
-      {
-        id: "civ-osmanli",
-        year: 1299, endYear: 1922, endMonth: 11, endDay: 1,
-        title: "Osmanlı İmparatorluğu",
-        category: "asya_bati",
-        status: "transformed",
-        priority: 10,
-        transition: "1453'te Bizans'ın yerini aldı → 1 Kasım 1922'de Osmanlı yıkıldı, 29 Ekim 1923'te Türkiye Cumhuriyeti kuruldu",
-        note: "623 yıl boyunca Balkanlar, Anadolu, Orta Doğu ve Kuzey Afrika'da hüküm süren; üç kıtaya yayılmış cihan imparatorluğu."
-      },
-      {
-        id: "civ-timur",
-        year: 1370, endYear: 1507,
-        title: "Timur İmparatorluğu",
-        category: "asya_bati",
-        status: "transformed",
-        priority: 7,
-        transition: "1507'de Orta Asya'da yıkıldı → 1526'da Hindistan'da Babür İmparatorluğu olarak devam etti",
-        note: "Semerkant ve Herat'ta Uluğ Bey ve Ali Kuşçu ile Timurlu Rönesansı'nı doğuran imparatorluk."
-      },
-      {
-        id: "civ-safevi",
-        year: 1501, endYear: 1736,
-        title: "Safevi İmparatorluğu",
-        category: "asya_bati",
-        status: "transformed",
-        priority: 7,
-        transition: "1736'da Safevi yıkıldı → Afşar, Kaçar ve çağdaş İran devletine dönüştü",
-        note: "Şah İsmail ile kurulan ve İsfahan'da mimari zirveye ulaşarak modern İran'ın sınırlarını ve kimliğini belirleyen imparatorluk."
-      },
-      {
-        id: "civ-turkiye",
-        year: 1923, month: 10, day: 29, endYear: 2026,
-        title: "Türkiye Cumhuriyeti",
-        category: "asya_bati",
-        status: "ongoing",
-        priority: 10,
-        transition: "Osmanlı İmparatorluğu yıkıldı → 29 Ekim 1923'te Mustafa Kemal Atatürk önderliğinde Türkiye Cumhuriyeti kuruldu (devam ediyor)",
-        note: "Kurtuluş Savaşı'nın ardından çağdaş, laik ve demokratik cumhuriyet olarak kuruldu."
-      },
-      // --- 5. HİNDİSTAN & DOĞU ASYA ---
-      {
-        id: "civ-indus",
-        year: -3300, endYear: -1300,
-        title: "İndus Vadisi (Harappa) Medeniyeti",
-        category: "asya_dogu",
-        status: "transformed",
-        priority: 9,
-        transition: "MÖ 1300'lerde iklim ve göçlerle geriledi → Hindistan'da Vedik Medeniyet'e dönüştü",
-        note: "Harappa ve Mohenjo-Daro kentlerinde planlı ızgara sokaklar, kanalizasyon sistemleri ve standart ağırlık ölçüleriyle öne çıkan erken uygarlık."
-      },
-      {
-        id: "civ-sang-cou",
-        year: -1600, endYear: -256,
-        title: "Şang ve Çou Hanedanları (Antik Çin)",
-        category: "asya_dogu",
-        status: "transformed",
-        priority: 9,
-        transition: "MÖ 256'da Çou sona erdi → Savaşan Devletler sonrası MÖ 221'de Qin İmparatorluğu kuruldu",
-        note: "Çin yazısının (fal kemikleri), tunç dökümünün, Konfüçyüsçülük ve Taoizm'in doğduğu antik çağ."
-      },
-      {
-        id: "civ-vedik",
-        year: -1500, endYear: -500,
-        title: "Vedik Medeniyet & Mahacanapadalar",
-        category: "asya_dogu",
-        status: "transformed",
-        priority: 7,
-        transition: "MÖ 500 sonrası krallıklar birleşti → MÖ 322'de Maurya İmparatorluğu kuruldu",
-        note: "Vedalar, Upanişadlar, Budizm ve Jainizm'in ortaya çıktığı Hint alt kıtası uygarlık dönemi."
-      },
-      {
-        id: "civ-maurya",
-        year: -322, endYear: -185,
-        title: "Maurya İmparatorluğu",
-        category: "asya_dogu",
-        status: "collapsed",
-        priority: 8,
-        transition: "MÖ 185'te Maurya yıkıldı → Şunga Hanedanı ve bölgesel krallıklara bölündü",
-        note: "Çandragupta ve Büyük Aşoka yönetiminde Hint alt kıtasını ilk kez büyük ölçüde birleştiren imparatorluk."
-      },
-      {
-        id: "civ-qin",
-        year: -221, endYear: -206,
-        title: "Qin (Çin) İmparatorluğu",
-        category: "asya_dogu",
-        status: "transformed",
-        priority: 8,
-        transition: "Çin'i ilk kez birleştirdi → MÖ 206'da Qin yıkıldı, Han Hanedanı kuruldu",
-        note: "Qin Shi Huang döneminde yazı, ölçü ve para birimi standartlaştırıldı; Çin Seddi birleştirildi ve Terracotta Ordusu yapıldı."
-      },
-      {
-        id: "civ-han",
-        year: -202, endYear: 220,
-        title: "Han Hanedanı",
-        category: "asya_dogu",
-        status: "transformed",
-        priority: 10,
-        transition: "MÖ 206'da Qin yıkılıp kuruldu → MS 220'de Han yıkıldı, Üç Krallık dönemine bölündü",
-        note: "Roma ile çağdaş olan, İpek Yolu'nu açan, kâğıdı icat eden ve Çin'in etnik/kültürel kimliğini kalıcı kılan hanedan."
-      },
-      {
-        id: "civ-kore",
-        year: -57, endYear: 1910,
-        title: "Kore Krallıkları (Üç Krallık, Goryeo & Joseon)",
-        category: "asya_dogu",
-        status: "transformed",
-        priority: 7,
-        transition: "1392'de Goryeo yıkılıp Joseon kuruldu → 1910'da sona erdi, 1945 sonrası modern Kore devletlerine dönüştü",
-        note: "Metal hareketli matbaa ve Hangul alfabesini (1443) geliştiren kesintisiz yarımada uygarlığı."
-      },
-      {
-        id: "civ-kusan",
-        year: 30, endYear: 375,
-        title: "Kuşan İmparatorluğu",
-        category: "asya_dogu",
-        status: "collapsed",
-        priority: 6,
-        transition: "375'te Sasani ve Gupta baskısıyla yıkıldı",
-        note: "Orta Asya, Afganistan ve Kuzey Hindistan arasında İpek Yolu'nu ve Gandhara sanatını birleştiren imparatorluk."
-      },
-      {
-        id: "civ-japonya",
-        year: 300, endYear: 1945,
-        title: "Japonya (Yamato, Şogunluklar & Meiji İmparatorluğu)",
-        category: "asya_dogu",
-        status: "transformed",
-        priority: 8,
-        transition: "1868'de Tokugawa Şogunluğu yıkılıp Meiji İmparatorluğu kuruldu → 1945'te imparatorluk sona erdi, modern Japonya kuruldu",
-        note: "Heian saray kültürü, samuray şogunlukları ve 1868 Meiji modernleşmesiyle Doğu Asya'nın ada uygarlığı."
-      },
-      {
-        id: "civ-gupta",
-        year: 320, endYear: 550,
-        title: "Gupta İmparatorluğu",
-        category: "asya_dogu",
-        status: "collapsed",
-        priority: 8,
-        transition: "550'de Ak Hun akınları ve parçalanmayla yıkıldı",
-        note: "Sıfır kavramı, ondalık sayı sistemi, astronomi ve edebiyatla Hindistan'ın Altın Çağı."
-      },
-      {
-        id: "civ-sui-tang",
-        year: 581, endYear: 907,
-        title: "Sui & Tang Hanedanları",
-        category: "asya_dogu",
-        status: "transformed",
-        priority: 9,
-        transition: "Çin yeniden birleşti → 907'de Tang yıkıldı, Beş Hanedan sonrası Song Hanedanı kuruldu",
-        note: "Chang'an başkentinde dünya ticaretinin ve sanatının merkezi olan kozmopolit Çin altın çağı."
-      },
-      {
-        id: "civ-khmer",
-        year: 802, endYear: 1431,
-        title: "Khmer (Angkor) İmparatorluğu",
-        category: "asya_dogu",
-        status: "transformed",
-        priority: 7,
-        transition: "1431'de Angkor düştü → Kamboçya krallıklarına dönüştü",
-        note: "Angkor Wat tapınak kompleksi ve dev hidrolik tarım sistemiyle Güneydoğu Asya'nın en güçlü uygarlığı."
-      },
-      {
-        id: "civ-chola",
-        year: 848, endYear: 1279,
-        title: "Chola İmparatorluğu",
-        category: "asya_dogu",
-        status: "collapsed",
-        priority: 6,
-        transition: "1279'da Pandya Krallığı tarafından yıkıldı",
-        note: "Güney Hindistan'dan Güneydoğu Asya'ya uzanan güçlü deniz ticareti ve bronz sanat imparatorluğu."
-      },
-      {
-        id: "civ-song",
-        year: 960, endYear: 1279,
-        title: "Song Hanedanı",
-        category: "asya_dogu",
-        status: "transformed",
-        priority: 8,
-        transition: "1279'da Moğol fethiyle Song yıkıldı → Yuan Hanedanı kuruldu",
-        note: "Matbaa, barut, manyetik pusula ve tarihin ilk kâğıt parasının yaygınlaştığı teknolojik sıçrama çağı."
-      },
-      {
-        id: "civ-delhi",
-        year: 1206, endYear: 1526,
-        title: "Delhi Sultanlığı",
-        category: "asya_dogu",
-        status: "transformed",
-        priority: 7,
-        transition: "1526 Panipat Savaşı'nda Delhi Sultanlığı yıkıldı → Babür İmparatorluğu kuruldu",
-        note: "Kuzey Hindistan'da 320 yıl hüküm süren ve Hint-İslam mimarisini doğuran sultanlıklar dönemi."
-      },
-      {
-        id: "civ-ming",
-        year: 1368, endYear: 1644,
-        title: "Ming Hanedanı",
-        category: "asya_dogu",
-        status: "transformed",
-        priority: 9,
-        transition: "1368'de Moğol Yuan yıkılıp Ming kuruldu → 1644'te Ming yıkıldı, Qing Hanedanı kuruldu",
-        note: "Yasak Şehir'i inşa eden, Çin Seddi'ni yenileyen ve Amiral Zheng He'nin Hint Okyanusu seferlerini düzenleyen hanedan."
-      },
-      {
-        id: "civ-babur",
-        year: 1526, endYear: 1857,
-        title: "Babür (Mughal) İmparatorluğu",
-        category: "asya_dogu",
-        status: "transformed",
-        priority: 9,
-        transition: "1526'da Delhi Sultanlığı yıkılıp kuruldu → 1857'de Babür yıkıldı, Britanya Hindistanı (1947'de Hindistan/Pakistan) kuruldu",
-        note: "Timurlu kökenli Babür Şah'ın kurduğu, Ekber ve Şah Cihan dönemlerinde Tac Mahal ile sanat ve ekonomide zirveye çıkan imparatorluk."
-      },
-      {
-        id: "civ-qing",
-        year: 1644, endYear: 1912,
-        title: "Qing (Mançu) İmparatorluğu",
-        category: "asya_dogu",
-        status: "transformed",
-        priority: 9,
-        transition: "1644'te Ming yıkılıp kuruldu → 1912'de Qing yıkıldı, Çin Cumhuriyeti (1949'da Çin Halk Cumhuriyeti) kuruldu",
-        note: "Çin'in son imparatorluk hanedanı; günümüz Çin sınırlarının büyük bölümünü belirledi."
-      },
-      {
-        id: "civ-chc",
-        year: 1949, month: 10, day: 1, endYear: 2026,
-        title: "Çin Halk Cumhuriyeti",
-        category: "asya_dogu",
-        status: "ongoing",
-        priority: 9,
-        transition: "1949'da Çin İç Savaşı sonrası kuruldu (devam ediyor)",
-        note: "1 Ekim 1949'da ilan edilen ve 21. yüzyılın en büyük ekonomik/teknolojik güçlerinden biri haline gelen çağdaş Çin."
-      },
-      // --- 6. AMERİKA KITASI ---
-      {
-        id: "civ-maya",
-        year: -2000, endYear: 1697,
-        title: "Maya Medeniyeti",
-        category: "amerika",
-        status: "collapsed",
-        priority: 10,
-        transition: "MS 900'de Klasik kentler geriledi → 1697'de son bağımsız Maya kenti Nojpetén'in İspanya'ya düşmesiyle sona erdi",
-        note: "Yüksek hassasiyetli astronomik takvim, sıfır kavramı, hiyeroglif yazı ve Tikal/Chichen Itza piramitleriyle Mezoamerika'nın en uzun soluklu uygarlığı."
-      },
-      {
-        id: "civ-olmek",
-        year: -1500, endYear: -400,
-        title: "Olmek Medeniyeti",
-        category: "amerika",
-        status: "transformed",
-        priority: 8,
-        transition: "MÖ 400'de sona erdi → Kültürel mirası Maya ve Teotihuacan uygarlıklarında sürdü",
-        note: "Dev bazalt taş başlarıyla tanınan Mezoamerika'nın 'ana uygarlığı'."
-      },
-      {
-        id: "civ-teotihuacan-toltek",
-        year: -100, endYear: 1150,
-        title: "Teotihuacan & Toltek Uygarlığı",
-        category: "amerika",
-        status: "transformed",
-        priority: 7,
-        transition: "1150'de Toltek yıkıldı → Orta Meksika'da Aztek İmparatorluğu'na zemin hazırladı",
-        note: "Güneş ve Ay Piramitleriyle antik dünyanın en kalabalık şehirlerinden biri olan Teotihuacan ve ardılı Toltek kültürü."
-      },
-      {
-        id: "civ-aztek",
-        year: 1428, endYear: 1521,
-        title: "Aztek (Mexica) İmparatorluğu",
-        category: "amerika",
-        status: "transformed",
-        priority: 9,
-        transition: "1521'de İspanyol fethiyle Aztek yıkıldı → Yeni İspanya (İspanyol İmparatorluğu / Meksika) kuruldu",
-        note: "Göl üzerindeki görkemli Tenochtitlan başkentiyle Mezoamerika'nın son büyük yerli imparatorluğu."
-      },
-      {
-        id: "civ-inka",
-        year: 1438, endYear: 1533,
-        title: "İnka (Tawantinsuyu) İmparatorluğu",
-        category: "amerika",
-        status: "transformed",
-        priority: 9,
-        transition: "1533'te İspanyol fethiyle İnka yıkıldı → Peru Genel Valiliği'ne dönüştü",
-        note: "Cusco ve Machu Picchu merkezli, And Dağları boyunca 40.000 km yol ağı ve kipu kayıt sistemi kuran Kolomb öncesi Amerika'nın en büyük imparatorluğu."
-      },
-      {
-        id: "civ-abd",
-        year: 1776, month: 7, day: 4, endYear: 2026,
-        title: "Amerika Birleşik Devletleri",
-        category: "amerika",
-        status: "ongoing",
-        priority: 9,
-        transition: "4 Temmuz 1776'da Britanya kolonilerinden bağımsızlıkla kuruldu (devam ediyor)",
-        note: "Anayasal cumhuriyet olarak kuruldu; 20. ve 21. yüzyıllarda küresel bilim, teknoloji ve siyasetin başat güçlerinden biri oldu."
+        "id": "ev-tarim-devrimi",
+        "year": -10000,
+        "title": "Tarım Devrimi (Neolitik Devrim)",
+        "category": "mezopotamya",
+        "status": "milestone",
+        "priority": 10,
+        "transition": "Avcı-toplayıcılık sona erdi → Yerleşik tarım ve ilk köyler başladı",
+        "note": "Bereketli Hilal'de tarımın ve evcilleştirmenin başlamasıyla insanlık yerleşik yaşama geçti. Tarih doğrumuzun 0,00 cm başlangıç noktasıdır.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Neolithic_Revolution"
+      },
+      {
+        "id": "civ-sumer",
+        "year": -4500,
+        "endYear": -2004,
+        "title": "Sümer Medeniyeti",
+        "category": "mezopotamya",
+        "status": "transformed",
+        "priority": 10,
+        "transition": "MÖ 2004'te III. Ur Sümer Hanedanı yıkıldı → Mezopotamya liderliği Babil ve Asur'a geçti",
+        "note": "Uruk, Ur, Lagaş ve Eridu kent devletleriyle tarihin ilk yazısı (çivi yazısı), tekerlek, hukuk ve şehir uygarlığı doğdu. MÖ 2334'te Akad egemenliğine girse de III. Ur döneminde yeniden yükseldi; MÖ 2004'te Elam/Amorit baskısıyla yıkılarak kültürel mirasını Babil ve Asur'a devretti.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Sumer"
+      },
+      {
+        "id": "civ-elam",
+        "year": -3200,
+        "endYear": -539,
+        "title": "Elam Medeniyeti",
+        "category": "mezopotamya",
+        "status": "transformed",
+        "priority": 5,
+        "transition": "MÖ 539'da bağımsız Elam sona erdi → Ahameniş Pers İmparatorluğu'na katıldı",
+        "note": "Susa merkezli Güneybatı İran uygarlığı. Sümer, Akad, Babil ve Asur ile çağdaş olarak binlerce yıl varlığını sürdürdü; sonunda Pers İmparatorluğu'nun idari merkezlerinden biri oldu.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Elam"
+      },
+      {
+        "id": "civ-akad",
+        "year": -2334,
+        "endYear": -2154,
+        "title": "Akad İmparatorluğu",
+        "category": "mezopotamya",
+        "status": "transformed",
+        "priority": 8,
+        "transition": "Sümer kent devletleri birleştirildi → MÖ 2154'te Akad yıkıldı, Gutiler sonrası III. Ur Sümer dönemi kuruldu",
+        "note": "Büyük Sargon tarafından kurulan tarihin ilk çok uluslu imparatorluğu. Akadca, yüzyıllar boyunca Yakın Doğu'nun diplomasi dili oldu.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Akkadian_Empire"
+      },
+      {
+        "id": "civ-asur",
+        "year": -2025,
+        "endYear": -609,
+        "title": "Asur İmparatorluğu",
+        "category": "mezopotamya",
+        "status": "transformed",
+        "priority": 8,
+        "transition": "MÖ 609'da Asur İmparatorluğu yıkıldı → Yeni Babil ve Med İmparatorluğu topraklarını paylaştı",
+        "note": "Asur ve Ninova merkezli askeri ve ticari imparatorluk; Anadolu'ya (Kültepe) yazıyı taşıdı ve Ninova'da Asurbanipal Kütüphanesi'ni kurdu.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Assyria"
+      },
+      {
+        "id": "civ-babil",
+        "year": -1894,
+        "endYear": -539,
+        "title": "Babil Medeniyeti (Eski & Yeni Babil)",
+        "category": "mezopotamya",
+        "status": "transformed",
+        "priority": 9,
+        "transition": "MÖ 539'da Babil yıkıldı → Büyük Kiros ile Ahameniş Pers İmparatorluğu hâkim oldu",
+        "note": "Hammurabi Kanunları ile Eski Babil, Nebukadnezar ve İştar Kapısı ile Yeni Babil (Keldani) dönemlerinde astronomi, matematik ve hukukta zirveye ulaştı.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Babylonia"
+      },
+      {
+        "id": "civ-fenike",
+        "year": -1500,
+        "endYear": -332,
+        "title": "Fenike Medeniyeti",
+        "category": "mezopotamya",
+        "status": "transformed",
+        "priority": 7,
+        "transition": "MÖ 332'de Sur düştü (İskender fethi) → Fenike deniz gücü batıda Kartaca olarak sürdü",
+        "note": "Sur, Sayda ve Biblos liman kentleriyle Akdeniz'i kolonileştirdi ve bugünkü Latin/Yunan/Arap alfabelerinin atası olan Fenike alfabesini yaydı.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Phoenicia"
+      },
+      {
+        "id": "civ-israil-yahuda",
+        "year": -1050,
+        "endYear": -586,
+        "title": "İsrail ve Yahuda Krallıkları",
+        "category": "mezopotamya",
+        "status": "collapsed",
+        "priority": 6,
+        "transition": "MÖ 722'de İsrail (Asur), MÖ 586'da Yahuda (Yeni Babil) tarafından yıkıldı",
+        "note": "Doğu Akdeniz'de tek tanrılı inanç ve yazılı geleneğin şekillendiği krallıklar dönemi; Babil Sürgünü ile bağımsızlık sona erdi.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Kingdom_of_Israel_(united_monarchy)"
+      },
+      {
+        "id": "civ-misir",
+        "year": -3100,
+        "endYear": -332,
+        "title": "Antik Mısır (Firavunlar Medeniyeti)",
+        "category": "afrika",
+        "status": "transformed",
+        "priority": 10,
+        "transition": "MÖ 332'de Firavunlar dönemi sona erdi → Büyük İskender sonrası Ptolemaios (Helenistik Mısır) kuruldu",
+        "note": "Narmer'in Yukarı ve Aşağı Mısır'ı birleştirmesiyle başlayan Eski, Orta ve Yeni Krallık dönemleri; piramitler, hiyeroglif ve Nil tarım uygarlığı.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Ancient_Egypt"
+      },
+      {
+        "id": "civ-kus",
+        "year": -1070,
+        "endYear": 350,
+        "title": "Kuş (Nubya) Krallığı",
+        "category": "afrika",
+        "status": "collapsed",
+        "priority": 6,
+        "transition": "MS 350'de Kuş (Meroe) yıkıldı → Bölge hâkimiyeti Aksum İmparatorluğu'na geçti",
+        "note": "Yukarı Nil'de (Sudan) Napata ve Meroe merkezli güçlü Afrika uygarlığı; bir dönem 25. Hanedan olarak Mısır'ı da yönetti.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Kingdom_of_Kush"
+      },
+      {
+        "id": "civ-kartaca",
+        "year": -814,
+        "endYear": -146,
+        "title": "Kartaca Medeniyeti",
+        "category": "afrika",
+        "status": "transformed",
+        "priority": 8,
+        "transition": "MÖ 146'da III. Pön Savaşı'nda Kartaca yıkıldı → Roma Cumhuriyeti'nin Afrika eyaletine dönüştü",
+        "note": "Fenikeli denizcilerce Tunus'ta kuruldu; Hannibal ile Roma'ya meydan okuyan Batı Akdeniz'in en büyük deniz imparatorluğu oldu.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Ancient_Carthage"
+      },
+      {
+        "id": "civ-ptolemaios",
+        "year": -305,
+        "endYear": -30,
+        "title": "Ptolemaios Krallığı (Helenistik Mısır)",
+        "category": "afrika",
+        "status": "transformed",
+        "priority": 7,
+        "transition": "MÖ 30'da Kleopatra ile Ptolemaios yıkıldı → Roma İmparatorluğu Mısır eyaleti kuruldu",
+        "note": "İskenderiye Kütüphanesi ve Feneri ile antik dünyanın bilim başkenti olan Yunan-Mısır hanedanı.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Ptolemaic_Kingdom"
+      },
+      {
+        "id": "civ-aksum",
+        "year": 100,
+        "endYear": 940,
+        "title": "Aksum İmparatorluğu",
+        "category": "afrika",
+        "status": "transformed",
+        "priority": 7,
+        "transition": "940'ta Aksum yıkıldı → Etiyopya Zagwe ve Süleymanî Krallığı'na dönüştü",
+        "note": "Kızıldeniz ticaret yollarını kontrol eden, kendi alfabesi (Ge'ez) ve sikkesi olan Doğu Afrika imparatorluğu.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Kingdom_of_Aksum"
+      },
+      {
+        "id": "civ-gana",
+        "year": 300,
+        "endYear": 1235,
+        "title": "Gana İmparatorluğu (Wagadu)",
+        "category": "afrika",
+        "status": "transformed",
+        "priority": 6,
+        "transition": "1235'te Gana yıkıldı → Mali İmparatorluğu kuruldu",
+        "note": "Sahra ötesi altın ve tuz ticaretiyle zenginleşen Batı Afrika'nın ilk büyük imparatorluğu.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Ghana_Empire"
+      },
+      {
+        "id": "civ-zimbabve",
+        "year": 1100,
+        "endYear": 1450,
+        "title": "Büyük Zimbabve Uygarlığı",
+        "category": "afrika",
+        "status": "transformed",
+        "priority": 5,
+        "transition": "1450'de Büyük Zimbabve terk edildi → Mutapa Krallığı kuruldu",
+        "note": "Harçsız anıtsal taş mimarisi ve Hint Okyanusu altın ticaretiyle öne çıkan Güney Afrika uygarlığı.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Great_Zimbabwe"
+      },
+      {
+        "id": "civ-mali",
+        "year": 1235,
+        "endYear": 1600,
+        "title": "Mali İmparatorluğu",
+        "category": "afrika",
+        "status": "transformed",
+        "priority": 7,
+        "transition": "1235'te Gana yerine kuruldu → 15. yy sonunda Batı Afrika liderliği Songhay'a geçti",
+        "note": "Sundiata Keita'nın kurduğu, Mansa Musa döneminde Timbuktu ve Sankore medreseleriyle ilim merkezine dönüşen imparatorluk.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Mali_Empire"
+      },
+      {
+        "id": "civ-songhay",
+        "year": 1464,
+        "endYear": 1591,
+        "title": "Songhay İmparatorluğu",
+        "category": "afrika",
+        "status": "collapsed",
+        "priority": 6,
+        "transition": "Mali'nin ardından yükseldi → 1591 Tondibi Savaşı'nda Fas Saadi ordusu tarafından yıkıldı",
+        "note": "Gao merkezli, Batı Afrika tarihinin yüzölçümü bakımından en büyük imparatorluğu.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Songhai_Empire"
+      },
+      {
+        "id": "civ-minos",
+        "year": -2700,
+        "endYear": -1450,
+        "title": "Minos (Girit) Medeniyeti",
+        "category": "avrupa",
+        "status": "transformed",
+        "priority": 7,
+        "transition": "MÖ 1450'de Minos geriledi → Ege hâkimiyeti Miken Medeniyeti'ne geçti",
+        "note": "Knossos sarayı, Linear A yazısı ve gelişmiş denizcilik ağıyla Avrupa'nın ilk büyük Tunç Çağı uygarlığı.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Minoan_civilization"
+      },
+      {
+        "id": "civ-miken",
+        "year": -1750,
+        "endYear": -1100,
+        "title": "Miken Medeniyeti",
+        "category": "avrupa",
+        "status": "transformed",
+        "priority": 7,
+        "transition": "MÖ 1100'de Tunç Çağı Çöküşüyle Miken yıkıldı → Karanlık Çağ sonrası Antik Yunan Polisleri kuruldu",
+        "note": "Homeros destanlarına ilham veren, Linear B yazısını kullanan Tunç Çağı Yunan krallıkları.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Mycenaean_Greece"
+      },
+      {
+        "id": "civ-hitit",
+        "year": -1650,
+        "endYear": -1178,
+        "title": "Hitit İmparatorluğu",
+        "category": "avrupa",
+        "status": "transformed",
+        "priority": 9,
+        "transition": "MÖ 1178'de Hitit yıkıldı → Geç Hitit Beylikleri, Frigya ve Urartu ortaya çıktı",
+        "note": "Hattuşa merkezli, Kadeş Antlaşması'nı (MÖ 1259) imzalayan ve Anadolu'yu ilk kez büyük bir imparatorluk altında birleştiren uygarlık.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Hittites"
+      },
+      {
+        "id": "civ-frig-lidya",
+        "year": -1200,
+        "endYear": -546,
+        "title": "Frigya ve Lidya Krallıkları",
+        "category": "avrupa",
+        "status": "transformed",
+        "priority": 7,
+        "transition": "MÖ 546'da Lidya yıkıldı → Anadolu, Ahameniş Pers İmparatorluğu'na katıldı",
+        "note": "Hitit sonrası Batı ve Orta Anadolu uygarlıkları; Lidya Krallığı (Sardes) tarihte ilk madeni parayı bastı.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Lydia"
+      },
+      {
+        "id": "civ-etrusk",
+        "year": -900,
+        "endYear": -264,
+        "title": "Etrüsk Medeniyeti",
+        "category": "avrupa",
+        "status": "transformed",
+        "priority": 6,
+        "transition": "MÖ 264'e kadar Etrüsk kentleri Roma Cumhuriyeti'ne katılarak Roma kültürüne dönüştü",
+        "note": "Roma'nın mimari, din ve kent kültürüne derin miras bırakan Kuzey/Orta İtalya uygarlığı.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Etruscan_civilization"
+      },
+      {
+        "id": "civ-urartu",
+        "year": -860,
+        "endYear": -590,
+        "title": "Urartu Krallığı",
+        "category": "avrupa",
+        "status": "collapsed",
+        "priority": 6,
+        "transition": "MÖ 590'da Urartu yıkıldı → Bölge Med İmparatorluğu hâkimiyetine geçti",
+        "note": "Van (Tuşpa) merkezli; sulama kanalları, kaleleri ve madenciliğiyle tanınan Doğu Anadolu uygarlığı.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Urartu"
+      },
+      {
+        "id": "civ-antik-yunan",
+        "year": -800,
+        "endYear": -338,
+        "title": "Antik Yunan Medeniyeti (Polisler Çağı)",
+        "category": "avrupa",
+        "status": "transformed",
+        "priority": 10,
+        "transition": "MÖ 338 Heroneya Savaşı ile bağımsız polis çağı bitti → Makedonya İmparatorluğu ve Helenizm başladı",
+        "note": "Atina demokrasisi, Sparta, felsefe, tiyatro, geometri ve olimpiyatlarla Batı ve Akdeniz düşüncesinin temelini atan kent devletleri çağı.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Ancient_Greece"
+      },
+      {
+        "id": "civ-roma-cumhuriyet",
+        "year": -509,
+        "endYear": -27,
+        "title": "Roma Cumhuriyeti",
+        "category": "avrupa",
+        "status": "transformed",
+        "priority": 9,
+        "transition": "MÖ 27'de Roma Cumhuriyeti sona erdi → Augustus ile Roma İmparatorluğu kuruldu",
+        "note": "Roma Krallığı'nın devrilmesiyle kuruldu; Pön Savaşları ve Doğu fetihleriyle tüm Akdeniz'e hâkim oldu.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Roman_Republic"
+      },
+      {
+        "id": "civ-makedonya-helenistik",
+        "year": -336,
+        "endYear": -30,
+        "title": "Makedonya İmparatorluğu & Helenistik Krallıklar",
+        "category": "avrupa",
+        "status": "transformed",
+        "priority": 9,
+        "transition": "MÖ 330'da Pers yıkılıp kuruldu → MÖ 323 sonrası Selevkos/Antigonos/Ptolemaios'a bölünüp Roma'ya katıldı",
+        "note": "Büyük İskender'in Yunanistan'dan Hindistan'a uzanan fethiyle Yunan ve Doğu kültürlerini birleştiren Helenistik çağ.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Macedonia_(ancient_kingdom)"
+      },
+      {
+        "id": "civ-roma-imp",
+        "year": -27,
+        "endYear": 476,
+        "title": "Roma İmparatorluğu (Birleşik & Batı Roma)",
+        "category": "avrupa",
+        "status": "transformed",
+        "priority": 10,
+        "transition": "395'te Doğu/Batı ayrıldı → 476'da Batı Roma yıkıldı (Germen krallıkları kuruldu), Doğu'da Bizans sürdü",
+        "note": "Hukuk, yollar, su kemerleri ve şehirleşmeyle Avrupa ve Akdeniz'i şekillendirdi. 476'da Romulus Augustulus'un tahttan indirilmesiyle Batı Roma yıkıldı.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Roman_Empire"
+      },
+      {
+        "id": "civ-bizans",
+        "year": 395,
+        "endYear": 1453,
+        "endMonth": 5,
+        "endDay": 29,
+        "title": "Doğu Roma (Bizans) İmparatorluğu",
+        "category": "avrupa",
+        "status": "transformed",
+        "priority": 10,
+        "transition": "29 Mayıs 1453'te Bizans yıkıldı → İstanbul'un fethiyle Osmanlı İmparatorluğu yeni çağ açtı",
+        "note": "Roma hukukunu ve Yunan kültürünü Konstantinopolis merkezinde bin yıldan fazla yaşatan imparatorluk (Ayasofya, Justinianus Kanunları).",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Byzantine_Empire"
+      },
+      {
+        "id": "civ-frank-karolenj",
+        "year": 481,
+        "endYear": 843,
+        "title": "Frank Krallığı & Karolenj İmparatorluğu",
+        "category": "avrupa",
+        "status": "transformed",
+        "priority": 8,
+        "transition": "Batı Roma sonrası kuruldu → 843 Verdun Antlaşması ile bölünerek Fransa ve Kutsal Roma-Germen'in temeli oldu",
+        "note": "Clovis ile başlayan ve 800'de Şarlman'ın taç giymesiyle zirveye çıkan erken Orta Çağ Batı Avrupa imparatorluğu.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Carolingian_Empire"
+      },
+      {
+        "id": "civ-venedik",
+        "year": 697,
+        "endYear": 1797,
+        "title": "Venedik Cumhuriyeti",
+        "category": "avrupa",
+        "status": "collapsed",
+        "priority": 6,
+        "transition": "1797'de Napolyon tarafından yıkıldı → Avusturya ve ardından İtalya'ya katıldı",
+        "note": "1100 yıl boyunca Doğu-Batı Akdeniz ticaretini yöneten denizci cumhuriyet.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Republic_of_Venice"
+      },
+      {
+        "id": "civ-viking",
+        "year": 793,
+        "endYear": 1066,
+        "title": "Viking (İskandinav) Çağı",
+        "category": "avrupa",
+        "status": "transformed",
+        "priority": 7,
+        "transition": "1066 sonrası Viking çağı sona erdi → Hristiyan Danimarka, Norveç ve İsveç krallıklarına dönüştü",
+        "note": "İngiltere'den İzlanda, Grönland, Kuzey Amerika (Vinland) ve Kiev'e uzanan denizci uygarlık.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Viking_Age"
+      },
+      {
+        "id": "civ-kiev",
+        "year": 882,
+        "endYear": 1240,
+        "title": "Kiev Knezliği",
+        "category": "avrupa",
+        "status": "transformed",
+        "priority": 6,
+        "transition": "1240'ta Moğol istilasıyla yıkıldı → Moskova Knezliği ve Rus Çarlığı'na dönüştü",
+        "note": "Doğu Slav dünyasının, Ukrayna, Rusya ve Belarus tarihinin ortak kültürel çekirdeği.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Kievan_Rus%27"
+      },
+      {
+        "id": "civ-kutsal-roma",
+        "year": 962,
+        "endYear": 1806,
+        "title": "Kutsal Roma-Germen İmparatorluğu",
+        "category": "avrupa",
+        "status": "transformed",
+        "priority": 8,
+        "transition": "1806'da yıkıldı → Avusturya İmparatorluğu ve 1871'de Alman İmparatorluğu'na giden süreç başladı",
+        "note": "I. Otto ile kurulan ve 844 yıl boyunca Orta Avrupa'nın siyasi çatısını oluşturan imparatorluk.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Holy_Roman_Empire"
+      },
+      {
+        "id": "civ-ispanya-imp",
+        "year": 1492,
+        "endYear": 1898,
+        "title": "İspanyol İmparatorluğu",
+        "category": "avrupa",
+        "status": "transformed",
+        "priority": 8,
+        "transition": "1810–1898 sömürge bağımsızlıklarıyla imparatorluk sona erdi → Modern İspanya ve Latin Amerika cumhuriyetleri kuruldu",
+        "note": "1492 Amerika keşfiyle başlayan, Aztek ve İnka topraklarını kapsayan ilk küresel sömürge imparatorluğu.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Spanish_Empire"
+      },
+      {
+        "id": "civ-rus-imp",
+        "year": 1547,
+        "endYear": 1917,
+        "title": "Rus Çarlığı & Rus İmparatorluğu",
+        "category": "avrupa",
+        "status": "transformed",
+        "priority": 9,
+        "transition": "1917 Devrimi ile Rus İmparatorluğu yıkıldı → Sovyetler Birliği (SSCB) kuruldu",
+        "note": "Korkunç İvan ve Büyük Petro dönemleriyle Sibirya'dan Doğu Avrupa'ya uzanan Avrasya imparatorluğu.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Russian_Empire"
+      },
+      {
+        "id": "civ-britanya-imp",
+        "year": 1607,
+        "endYear": 1997,
+        "title": "Britanya İmparatorluğu",
+        "category": "avrupa",
+        "status": "transformed",
+        "priority": 9,
+        "transition": "20. yy dekolonizasyonu ve 1997 Hong Kong devriyle sona erdi → Birleşik Krallık & Milletler Topluluğu'na dönüştü",
+        "note": "Sanayi Devrimi ve deniz üstünlüğüyle tarihin en geniş yüzölçümüne ulaşan küresel imparatorluk.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/British_Empire"
+      },
+      {
+        "id": "civ-alman-imp",
+        "year": 1871,
+        "endYear": 1945,
+        "title": "Alman İmparatorluğu & Üçüncü Reich",
+        "category": "avrupa",
+        "status": "transformed",
+        "priority": 7,
+        "transition": "1871'de kuruldu (1918 Weimar, 1933 Nazi) → 1945'te yıkıldı, Batı/Doğu Almanya ve 1990 Federal Almanya kuruldu",
+        "note": "Orta Avrupa'da ulusal birliğin ardından iki dünya savaşına sahne olan dönem.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/German_Empire"
+      },
+      {
+        "id": "civ-sscb",
+        "year": 1922,
+        "month": 12,
+        "day": 30,
+        "endYear": 1991,
+        "endMonth": 12,
+        "endDay": 26,
+        "title": "Sovyetler Birliği (SSCB)",
+        "category": "avrupa",
+        "status": "transformed",
+        "priority": 9,
+        "transition": "1917 Rus İmparatorluğu yıkılışı sonrası kuruldu → 26 Aralık 1991'de SSCB dağıldı, Rusya Federasyonu ve 14 cumhuriyet kuruldu",
+        "note": "20. yüzyıl Soğuk Savaş döneminin iki süper gücünden biri; uzay yarışında ilk uydu (Sputnik) ve ilk insanlı uçuşu gerçekleştirdi.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Soviet_Union"
+      },
+      {
+        "id": "civ-ab",
+        "year": 1957,
+        "endYear": 2026,
+        "title": "Avrupa Birliği",
+        "category": "avrupa",
+        "status": "ongoing",
+        "priority": 8,
+        "transition": "1957 Roma Antlaşması ile AET kuruldu → 1993'te Avrupa Birliği'ne dönüştü (devam ediyor)",
+        "note": "İkinci Dünya Savaşı sonrası Avrupa'da kalıcı barış ve ekonomik/siyasi entegrasyon için kurulan uluslarüstü birlik.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/European_Union"
+      },
+      {
+        "id": "civ-iskit",
+        "year": -800,
+        "endYear": -200,
+        "title": "İskit Medeniyeti",
+        "category": "asya_bati",
+        "status": "transformed",
+        "priority": 7,
+        "transition": "MÖ 200'lerde İskitler geriledi → Bozkır hâkimiyeti Sarmatlara ve Hunlara geçti",
+        "note": "Karadeniz kuzeyinden Orta Asya'ya uzanan atlı göçebe kültür ve hayvan üslubu sanatı.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Scythians"
+      },
+      {
+        "id": "civ-med",
+        "year": -678,
+        "endYear": -550,
+        "title": "Med İmparatorluğu",
+        "category": "asya_bati",
+        "status": "transformed",
+        "priority": 8,
+        "transition": "MÖ 550'de Med İmparatorluğu yıkıldı → Büyük Kiros ile Ahameniş (Pers) İmparatorluğu kuruldu",
+        "note": "Asur ve Urartu'nun yıkılışında başrol oynayan, İran yaylasının ilk büyük imparatorluğu.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Medes"
+      },
+      {
+        "id": "civ-ahamenis",
+        "year": -550,
+        "endYear": -330,
+        "title": "Ahameniş (Pers) İmparatorluğu",
+        "category": "asya_bati",
+        "status": "transformed",
+        "priority": 10,
+        "transition": "MÖ 550'de Med yıkılıp kuruldu → MÖ 330'da Ahameniş yıkıldı, Büyük İskender (Makedonya) kuruldu",
+        "note": "Büyük Kiros ve Darius dönemlerinde satraplık yönetimi, Kral Yolu ve Persepolis ile Hindistan'dan Yunanistan sınırına uzanan ilk süper güç.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Achaemenid_Empire"
+      },
+      {
+        "id": "civ-part",
+        "year": -247,
+        "endYear": 224,
+        "title": "Part (Arşaklı) İmparatorluğu",
+        "category": "asya_bati",
+        "status": "transformed",
+        "priority": 8,
+        "transition": "Selevkoslardan İran'ı aldı → MS 224'te Partlar yıkıldı, Sasani İmparatorluğu kuruldu",
+        "note": "Yüzyıllar boyunca Roma İmparatorluğu'nun doğudaki en büyük rakibi olan ve İpek Yolu'nu kontrol eden İran imparatorluğu.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Parthian_Empire"
+      },
+      {
+        "id": "civ-buyuk-hun",
+        "year": -209,
+        "endYear": 216,
+        "title": "Büyük Hun (Hiung-nu) İmparatorluğu",
+        "category": "asya_bati",
+        "status": "transformed",
+        "priority": 9,
+        "transition": "MS 216'da dağıldı → Batıya göçlerle Avrupa Hunlarına ve bozkır kağanlıklarına dönüştü",
+        "note": "Mete Han ile onlu askeri sistemin kurulduğu, Orta Asya'daki ilk büyük Türk-bozkır imparatorluğu.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Xiongnu"
+      },
+      {
+        "id": "civ-sasani",
+        "year": 224,
+        "endYear": 651,
+        "title": "Sasani İmparatorluğu",
+        "category": "asya_bati",
+        "status": "transformed",
+        "priority": 9,
+        "transition": "224'te Part yıkılıp kuruldu → 651'de Sasani yıkıldı, İslam Halifeliği'ne (Raşidun/Emevî) geçti",
+        "note": "İslam öncesi son büyük Pers imparatorluğu; bilim, mimari ve devlet teşkilatında İslam uygarlığını derinden etkiledi.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Sasanian_Empire"
+      },
+      {
+        "id": "civ-avrupa-hun",
+        "year": 370,
+        "endYear": 469,
+        "title": "Avrupa Hun İmparatorluğu",
+        "category": "asya_bati",
+        "status": "collapsed",
+        "priority": 7,
+        "transition": "Kavimler Göçü'nü başlattı → Attila sonrası 469'da dağıldı",
+        "note": "Roma dünyasının dengesini değiştiren ve Avrupa'nın etnik haritasının oluşmasında büyük rol oynayan imparatorluk.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Huns"
+      },
+      {
+        "id": "civ-gokturk",
+        "year": 552,
+        "endYear": 744,
+        "title": "Göktürk Kağanlığı (I. ve II.)",
+        "category": "asya_bati",
+        "status": "transformed",
+        "priority": 9,
+        "transition": "744'te Göktürk Kağanlığı yıkıldı → Uygur Kağanlığı kuruldu",
+        "note": "Orhun Yazıtları'nı bırakan ve tarihte 'Türk' adını resmi devlet adı olarak kullanan ilk büyük kağanlık.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/First_Turkic_Khaganate"
+      },
+      {
+        "id": "civ-rasidun-emevi",
+        "year": 632,
+        "endYear": 750,
+        "title": "Raşidun & Emevî Halifeliği",
+        "category": "asya_bati",
+        "status": "transformed",
+        "priority": 9,
+        "transition": "651'de Sasani'nin yerini aldı → 750'de Emevîler yıkıldı, Abbâsî Halifeliği kuruldu (batıda Endülüs Emevîleri 756–1031 sürdü)",
+        "note": "Arabistan'dan İspanya'ya ve Orta Asya'ya uzanan ilk büyük İslam imparatorluğu.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Umayyad_Caliphate"
+      },
+      {
+        "id": "civ-uygur",
+        "year": 744,
+        "endYear": 840,
+        "title": "Uygur Kağanlığı",
+        "category": "asya_bati",
+        "status": "transformed",
+        "priority": 7,
+        "transition": "744'te Göktürk yıkılıp kuruldu → 840'ta Kırgız akınlarıyla yıkıldı, Hoço/Gansu Uygur devletlerine dönüştü",
+        "note": "Karabalgasun merkezli; yerleşik şehir yaşamı, sanat ve hareketli harf matbaasıyla öne çıkan Türk kağanlığı.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Uyghur_Khaganate"
+      },
+      {
+        "id": "civ-abbasi",
+        "year": 750,
+        "endYear": 1258,
+        "title": "Abbâsî Halifeliği",
+        "category": "asya_bati",
+        "status": "transformed",
+        "priority": 9,
+        "transition": "750'de Emevî yıkılıp kuruldu → 1258'de Moğollar Bağdat'ı yıktı, halifelik Memlûk himayesine geçti",
+        "note": "Bağdat'taki Beytü'l-Hikme ile matematik (cebir), tıp, optik ve astronomide İslam Altın Çağı'na öncülük etti.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Abbasid_Caliphate"
+      },
+      {
+        "id": "civ-karahanli-gazneli",
+        "year": 840,
+        "endYear": 1212,
+        "title": "Karahanlı & Gazneli Devletleri",
+        "category": "asya_bati",
+        "status": "transformed",
+        "priority": 6,
+        "transition": "Orta Asya'da ilk Türk-İslam devletleri → Bölge gücü Büyük Selçuklu ve Harzemşahlara geçti",
+        "note": "Kutadgu Bilig ve Divânu Lugâti't-Türk gibi temel eserlerin verildiği erken Türk-İslam dönemi.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Kara-Khanid_Khanate"
+      },
+      {
+        "id": "civ-selcuklu",
+        "year": 1037,
+        "endYear": 1308,
+        "title": "Büyük Selçuklu & Anadolu Selçuklu",
+        "category": "asya_bati",
+        "status": "transformed",
+        "priority": 9,
+        "transition": "1308'de Anadolu Selçuklu dağıldı → Anadolu Beylikleri ve Osmanlı Devleti kuruldu",
+        "note": "1071 Malazgirt ile Anadolu'yu Türk yurdu haline getiren, Nizamiye Medreseleri ve kervansaraylarla bilim ve ticareti geliştiren imparatorluk.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Seljuk_Empire"
+      },
+      {
+        "id": "civ-mogol",
+        "year": 1206,
+        "endYear": 1368,
+        "title": "Moğol İmparatorluğu",
+        "category": "asya_bati",
+        "status": "transformed",
+        "priority": 10,
+        "transition": "1260'lardan sonra Altın Orda, İlhanlı, Çağatay ve Yuan'a ayrıldı → 1368'de Yuan yıkılıp Ming kuruldu",
+        "note": "Cengiz Han ile kurulan, Pasifik'ten Doğu Avrupa'ya kadar uzanan tarihin en büyük bitişik kara imparatorluğu (Pax Mongolica).",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Mongol_Empire"
+      },
+      {
+        "id": "civ-memluk",
+        "year": 1250,
+        "endYear": 1517,
+        "title": "Memlûk Sultanlığı",
+        "category": "asya_bati",
+        "status": "transformed",
+        "priority": 7,
+        "transition": "1517 Ridaniye Savaşı'nda Memlûk yıkıldı → Mısır, Suriye ve Hicaz Osmanlı İmparatorluğu'na katıldı",
+        "note": "Ayn Calut'ta Moğol ilerleyişini durduran Kahire merkezli güçlü sultanlık.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Mamluk_Sultanate"
+      },
+      {
+        "id": "civ-osmanli",
+        "year": 1299,
+        "endYear": 1922,
+        "endMonth": 11,
+        "endDay": 1,
+        "title": "Osmanlı İmparatorluğu",
+        "category": "asya_bati",
+        "status": "transformed",
+        "priority": 10,
+        "transition": "1453'te Bizans'ın yerini aldı → 1 Kasım 1922'de Osmanlı yıkıldı, 29 Ekim 1923'te Türkiye Cumhuriyeti kuruldu",
+        "note": "623 yıl boyunca Balkanlar, Anadolu, Orta Doğu ve Kuzey Afrika'da hüküm süren; üç kıtaya yayılmış cihan imparatorluğu.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Ottoman_Empire"
+      },
+      {
+        "id": "civ-timur",
+        "year": 1370,
+        "endYear": 1507,
+        "title": "Timur İmparatorluğu",
+        "category": "asya_bati",
+        "status": "transformed",
+        "priority": 7,
+        "transition": "1507'de Orta Asya'da yıkıldı → 1526'da Hindistan'da Babür İmparatorluğu olarak devam etti",
+        "note": "Semerkant ve Herat'ta Uluğ Bey ve Ali Kuşçu ile Timurlu Rönesansı'nı doğuran imparatorluk.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Timurid_Empire"
+      },
+      {
+        "id": "civ-safevi",
+        "year": 1501,
+        "endYear": 1736,
+        "title": "Safevi İmparatorluğu",
+        "category": "asya_bati",
+        "status": "transformed",
+        "priority": 7,
+        "transition": "1736'da Safevi yıkıldı → Afşar, Kaçar ve çağdaş İran devletine dönüştü",
+        "note": "Şah İsmail ile kurulan ve İsfahan'da mimari zirveye ulaşarak modern İran'ın sınırlarını ve kimliğini belirleyen imparatorluk.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Safavid_Iran"
+      },
+      {
+        "id": "civ-turkiye",
+        "year": 1923,
+        "month": 10,
+        "day": 29,
+        "endYear": 2026,
+        "title": "Türkiye Cumhuriyeti",
+        "category": "asya_bati",
+        "status": "ongoing",
+        "priority": 10,
+        "transition": "Osmanlı İmparatorluğu yıkıldı → 29 Ekim 1923'te Mustafa Kemal Atatürk önderliğinde Türkiye Cumhuriyeti kuruldu (devam ediyor)",
+        "note": "Kurtuluş Savaşı'nın ardından çağdaş, laik ve demokratik cumhuriyet olarak kuruldu.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Turkey"
+      },
+      {
+        "id": "civ-indus",
+        "year": -3300,
+        "endYear": -1300,
+        "title": "İndus Vadisi (Harappa) Medeniyeti",
+        "category": "asya_dogu",
+        "status": "transformed",
+        "priority": 9,
+        "transition": "MÖ 1300'lerde iklim ve göçlerle geriledi → Hindistan'da Vedik Medeniyet'e dönüştü",
+        "note": "Harappa ve Mohenjo-Daro kentlerinde planlı ızgara sokaklar, kanalizasyon sistemleri ve standart ağırlık ölçüleriyle öne çıkan erken uygarlık.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Indus_Valley_Civilisation"
+      },
+      {
+        "id": "civ-sang-cou",
+        "year": -1600,
+        "endYear": -256,
+        "title": "Şang ve Çou Hanedanları (Antik Çin)",
+        "category": "asya_dogu",
+        "status": "transformed",
+        "priority": 9,
+        "transition": "MÖ 256'da Çou sona erdi → Savaşan Devletler sonrası MÖ 221'de Qin İmparatorluğu kuruldu",
+        "note": "Çin yazısının (fal kemikleri), tunç dökümünün, Konfüçyüsçülük ve Taoizm'in doğduğu antik çağ.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Shang_dynasty"
+      },
+      {
+        "id": "civ-vedik",
+        "year": -1500,
+        "endYear": -500,
+        "title": "Vedik Medeniyet & Mahacanapadalar",
+        "category": "asya_dogu",
+        "status": "transformed",
+        "priority": 7,
+        "transition": "MÖ 500 sonrası krallıklar birleşti → MÖ 322'de Maurya İmparatorluğu kuruldu",
+        "note": "Vedalar, Upanişadlar, Budizm ve Jainizm'in ortaya çıktığı Hint alt kıtası uygarlık dönemi.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Vedic_period"
+      },
+      {
+        "id": "civ-maurya",
+        "year": -322,
+        "endYear": -185,
+        "title": "Maurya İmparatorluğu",
+        "category": "asya_dogu",
+        "status": "collapsed",
+        "priority": 8,
+        "transition": "MÖ 185'te Maurya yıkıldı → Şunga Hanedanı ve bölgesel krallıklara bölündü",
+        "note": "Çandragupta ve Büyük Aşoka yönetiminde Hint alt kıtasını ilk kez büyük ölçüde birleştiren imparatorluk.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Maurya_Empire"
+      },
+      {
+        "id": "civ-qin",
+        "year": -221,
+        "endYear": -206,
+        "title": "Qin (Çin) İmparatorluğu",
+        "category": "asya_dogu",
+        "status": "transformed",
+        "priority": 8,
+        "transition": "Çin'i ilk kez birleştirdi → MÖ 206'da Qin yıkıldı, Han Hanedanı kuruldu",
+        "note": "Qin Shi Huang döneminde yazı, ölçü ve para birimi standartlaştırıldı; Çin Seddi birleştirildi ve Terracotta Ordusu yapıldı.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Qin_dynasty"
+      },
+      {
+        "id": "civ-han",
+        "year": -202,
+        "endYear": 220,
+        "title": "Han Hanedanı",
+        "category": "asya_dogu",
+        "status": "transformed",
+        "priority": 10,
+        "transition": "MÖ 206'da Qin yıkılıp kuruldu → MS 220'de Han yıkıldı, Üç Krallık dönemine bölündü",
+        "note": "Roma ile çağdaş olan, İpek Yolu'nu açan, kâğıdı icat eden ve Çin'in etnik/kültürel kimliğini kalıcı kılan hanedan.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Han_dynasty"
+      },
+      {
+        "id": "civ-kore",
+        "year": -57,
+        "endYear": 1910,
+        "title": "Kore Krallıkları (Üç Krallık, Goryeo & Joseon)",
+        "category": "asya_dogu",
+        "status": "transformed",
+        "priority": 7,
+        "transition": "1392'de Goryeo yıkılıp Joseon kuruldu → 1910'da sona erdi, 1945 sonrası modern Kore devletlerine dönüştü",
+        "note": "Metal hareketli matbaa ve Hangul alfabesini (1443) geliştiren kesintisiz yarımada uygarlığı.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Joseon"
+      },
+      {
+        "id": "civ-kusan",
+        "year": 30,
+        "endYear": 375,
+        "title": "Kuşan İmparatorluğu",
+        "category": "asya_dogu",
+        "status": "collapsed",
+        "priority": 6,
+        "transition": "375'te Sasani ve Gupta baskısıyla yıkıldı",
+        "note": "Orta Asya, Afganistan ve Kuzey Hindistan arasında İpek Yolu'nu ve Gandhara sanatını birleştiren imparatorluk.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Kushan_Empire"
+      },
+      {
+        "id": "civ-japonya",
+        "year": 300,
+        "endYear": 1945,
+        "title": "Japonya (Yamato, Şogunluklar & Meiji İmparatorluğu)",
+        "category": "asya_dogu",
+        "status": "transformed",
+        "priority": 8,
+        "transition": "1868'de Tokugawa Şogunluğu yıkılıp Meiji İmparatorluğu kuruldu → 1945'te imparatorluk sona erdi, modern Japonya kuruldu",
+        "note": "Heian saray kültürü, samuray şogunlukları ve 1868 Meiji modernleşmesiyle Doğu Asya'nın ada uygarlığı.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/History_of_Japan"
+      },
+      {
+        "id": "civ-gupta",
+        "year": 320,
+        "endYear": 550,
+        "title": "Gupta İmparatorluğu",
+        "category": "asya_dogu",
+        "status": "collapsed",
+        "priority": 8,
+        "transition": "550'de Ak Hun akınları ve parçalanmayla yıkıldı",
+        "note": "Sıfır kavramı, ondalık sayı sistemi, astronomi ve edebiyatla Hindistan'ın Altın Çağı.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Gupta_Empire"
+      },
+      {
+        "id": "civ-sui-tang",
+        "year": 581,
+        "endYear": 907,
+        "title": "Sui & Tang Hanedanları",
+        "category": "asya_dogu",
+        "status": "transformed",
+        "priority": 9,
+        "transition": "Çin yeniden birleşti → 907'de Tang yıkıldı, Beş Hanedan sonrası Song Hanedanı kuruldu",
+        "note": "Chang'an başkentinde dünya ticaretinin ve sanatının merkezi olan kozmopolit Çin altın çağı.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Tang_dynasty"
+      },
+      {
+        "id": "civ-khmer",
+        "year": 802,
+        "endYear": 1431,
+        "title": "Khmer (Angkor) İmparatorluğu",
+        "category": "asya_dogu",
+        "status": "transformed",
+        "priority": 7,
+        "transition": "1431'de Angkor düştü → Kamboçya krallıklarına dönüştü",
+        "note": "Angkor Wat tapınak kompleksi ve dev hidrolik tarım sistemiyle Güneydoğu Asya'nın en güçlü uygarlığı.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Khmer_Empire"
+      },
+      {
+        "id": "civ-chola",
+        "year": 848,
+        "endYear": 1279,
+        "title": "Chola İmparatorluğu",
+        "category": "asya_dogu",
+        "status": "collapsed",
+        "priority": 6,
+        "transition": "1279'da Pandya Krallığı tarafından yıkıldı",
+        "note": "Güney Hindistan'dan Güneydoğu Asya'ya uzanan güçlü deniz ticareti ve bronz sanat imparatorluğu.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Chola_dynasty"
+      },
+      {
+        "id": "civ-song",
+        "year": 960,
+        "endYear": 1279,
+        "title": "Song Hanedanı",
+        "category": "asya_dogu",
+        "status": "transformed",
+        "priority": 8,
+        "transition": "1279'da Moğol fethiyle Song yıkıldı → Yuan Hanedanı kuruldu",
+        "note": "Matbaa, barut, manyetik pusula ve tarihin ilk kâğıt parasının yaygınlaştığı teknolojik sıçrama çağı.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Song_dynasty"
+      },
+      {
+        "id": "civ-delhi",
+        "year": 1206,
+        "endYear": 1526,
+        "title": "Delhi Sultanlığı",
+        "category": "asya_dogu",
+        "status": "transformed",
+        "priority": 7,
+        "transition": "1526 Panipat Savaşı'nda Delhi Sultanlığı yıkıldı → Babür İmparatorluğu kuruldu",
+        "note": "Kuzey Hindistan'da 320 yıl hüküm süren ve Hint-İslam mimarisini doğuran sultanlıklar dönemi.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Delhi_Sultanate"
+      },
+      {
+        "id": "civ-ming",
+        "year": 1368,
+        "endYear": 1644,
+        "title": "Ming Hanedanı",
+        "category": "asya_dogu",
+        "status": "transformed",
+        "priority": 9,
+        "transition": "1368'de Moğol Yuan yıkılıp Ming kuruldu → 1644'te Ming yıkıldı, Qing Hanedanı kuruldu",
+        "note": "Yasak Şehir'i inşa eden, Çin Seddi'ni yenileyen ve Amiral Zheng He'nin Hint Okyanusu seferlerini düzenleyen hanedan.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Ming_dynasty"
+      },
+      {
+        "id": "civ-babur",
+        "year": 1526,
+        "endYear": 1857,
+        "title": "Babür (Mughal) İmparatorluğu",
+        "category": "asya_dogu",
+        "status": "transformed",
+        "priority": 9,
+        "transition": "1526'da Delhi Sultanlığı yıkılıp kuruldu → 1857'de Babür yıkıldı, Britanya Hindistanı (1947'de Hindistan/Pakistan) kuruldu",
+        "note": "Timurlu kökenli Babür Şah'ın kurduğu, Ekber ve Şah Cihan dönemlerinde Tac Mahal ile sanat ve ekonomide zirveye çıkan imparatorluk.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Mughal_Empire"
+      },
+      {
+        "id": "civ-qing",
+        "year": 1644,
+        "endYear": 1912,
+        "title": "Qing (Mançu) İmparatorluğu",
+        "category": "asya_dogu",
+        "status": "transformed",
+        "priority": 9,
+        "transition": "1644'te Ming yıkılıp kuruldu → 1912'de Qing yıkıldı, Çin Cumhuriyeti (1949'da Çin Halk Cumhuriyeti) kuruldu",
+        "note": "Çin'in son imparatorluk hanedanı; günümüz Çin sınırlarının büyük bölümünü belirledi.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Qing_dynasty"
+      },
+      {
+        "id": "civ-chc",
+        "year": 1949,
+        "month": 10,
+        "day": 1,
+        "endYear": 2026,
+        "title": "Çin Halk Cumhuriyeti",
+        "category": "asya_dogu",
+        "status": "ongoing",
+        "priority": 9,
+        "transition": "1949'da Çin İç Savaşı sonrası kuruldu (devam ediyor)",
+        "note": "1 Ekim 1949'da ilan edilen ve 21. yüzyılın en büyük ekonomik/teknolojik güçlerinden biri haline gelen çağdaş Çin.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/China"
+      },
+      {
+        "id": "civ-maya",
+        "year": -2000,
+        "endYear": 1697,
+        "title": "Maya Medeniyeti",
+        "category": "amerika",
+        "status": "collapsed",
+        "priority": 10,
+        "transition": "MS 900'de Klasik kentler geriledi → 1697'de son bağımsız Maya kenti Nojpetén'in İspanya'ya düşmesiyle sona erdi",
+        "note": "Yüksek hassasiyetli astronomik takvim, sıfır kavramı, hiyeroglif yazı ve Tikal/Chichen Itza piramitleriyle Mezoamerika'nın en uzun soluklu uygarlığı.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Maya_civilization"
+      },
+      {
+        "id": "civ-olmek",
+        "year": -1500,
+        "endYear": -400,
+        "title": "Olmek Medeniyeti",
+        "category": "amerika",
+        "status": "transformed",
+        "priority": 8,
+        "transition": "MÖ 400'de sona erdi → Kültürel mirası Maya ve Teotihuacan uygarlıklarında sürdü",
+        "note": "Dev bazalt taş başlarıyla tanınan Mezoamerika'nın 'ana uygarlığı'.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Olmecs"
+      },
+      {
+        "id": "civ-teotihuacan-toltek",
+        "year": -100,
+        "endYear": 1150,
+        "title": "Teotihuacan & Toltek Uygarlığı",
+        "category": "amerika",
+        "status": "transformed",
+        "priority": 7,
+        "transition": "1150'de Toltek yıkıldı → Orta Meksika'da Aztek İmparatorluğu'na zemin hazırladı",
+        "note": "Güneş ve Ay Piramitleriyle antik dünyanın en kalabalık şehirlerinden biri olan Teotihuacan ve ardılı Toltek kültürü.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Teotihuacan"
+      },
+      {
+        "id": "civ-aztek",
+        "year": 1428,
+        "endYear": 1521,
+        "title": "Aztek (Mexica) İmparatorluğu",
+        "category": "amerika",
+        "status": "transformed",
+        "priority": 9,
+        "transition": "1521'de İspanyol fethiyle Aztek yıkıldı → Yeni İspanya (İspanyol İmparatorluğu / Meksika) kuruldu",
+        "note": "Göl üzerindeki görkemli Tenochtitlan başkentiyle Mezoamerika'nın son büyük yerli imparatorluğu.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Aztec_Empire"
+      },
+      {
+        "id": "civ-inka",
+        "year": 1438,
+        "endYear": 1533,
+        "title": "İnka (Tawantinsuyu) İmparatorluğu",
+        "category": "amerika",
+        "status": "transformed",
+        "priority": 9,
+        "transition": "1533'te İspanyol fethiyle İnka yıkıldı → Peru Genel Valiliği'ne dönüştü",
+        "note": "Cusco ve Machu Picchu merkezli, And Dağları boyunca 40.000 km yol ağı ve kipu kayıt sistemi kuran Kolomb öncesi Amerika'nın en büyük imparatorluğu.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/Inca_Empire"
+      },
+      {
+        "id": "civ-abd",
+        "year": 1776,
+        "month": 7,
+        "day": 4,
+        "endYear": 2026,
+        "title": "Amerika Birleşik Devletleri",
+        "category": "amerika",
+        "status": "ongoing",
+        "priority": 9,
+        "transition": "4 Temmuz 1776'da Britanya kolonilerinden bağımsızlıkla kuruldu (devam ediyor)",
+        "note": "Anayasal cumhuriyet olarak kuruldu; 20. ve 21. yüzyıllarda küresel bilim, teknoloji ve siyasetin başat güçlerinden biri oldu.",
+        "recordType": "civilization",
+        "wiki": "https://en.wikipedia.org/wiki/United_States"
+      },
+      {
+        "id": "bat-megiddo",
+        "recordType": "battle",
+        "category": "savas",
+        "year": -1457,
+        "month": 4,
+        "day": 16,
+        "title": "Megiddo Muharebesi",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Megiddo_(15th_century_BC)",
+        "note": "Tarihte ayrıntılı taktik kayıtları günümüze ulaşan ilk meydan muharebesi. Firavun III. Thutmose komutasındaki Mısır ordusu, Kadeş liderliğindeki Kenan koalisyonunu yendi."
+      },
+      {
+        "id": "bat-kadesh",
+        "recordType": "battle",
+        "category": "savas",
+        "year": -1274,
+        "month": 5,
+        "day": 12,
+        "title": "Kadeş Muharebesi",
+        "priority": 10,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Kadesh",
+        "note": "Hitit Kralı II. Muvatalli ile Mısır Firavunu II. Ramses arasında tarihin en büyük savaş arabası çarpışması. Sonucunda tarihin bilinen ilk yazılı barış antlaşması (Kadeş, MÖ 1259) imzalandı."
+      },
+      {
+        "id": "war-trojan",
+        "recordType": "war",
+        "category": "savas",
+        "year": -1194,
+        "endYear": -1184,
+        "title": "Truva Savaşı",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Trojan_War",
+        "note": "Geç Tunç Çağı'nda Akha (Miken) koalisyonu ile Anadolu'daki Truva (Wilusa) kenti arasındaki on yıllık savaş."
+      },
+      {
+        "id": "war-greco-persian",
+        "recordType": "war",
+        "category": "savas",
+        "year": -499,
+        "endYear": -449,
+        "title": "Yunan–Pers Savaşları",
+        "priority": 10,
+        "wiki": "https://en.wikipedia.org/wiki/Greco-Persian_Wars",
+        "note": "Ahameniş Pers İmparatorluğu ile Yunan şehir devletleri arasındaki yarım yüzyıllık mücadele; Klasik Yunan çağının yükselişini belirledi."
+      },
+      {
+        "id": "bat-marathon",
+        "recordType": "battle",
+        "category": "savas",
+        "year": -490,
+        "month": 9,
+        "day": 12,
+        "title": "Maraton Muharebesi",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Marathon",
+        "note": "Atinalı hoplitlerin I. Darius'un Pers istila ordusunu yendiği belirleyici muharebe."
+      },
+      {
+        "id": "bat-thermopylae",
+        "recordType": "battle",
+        "category": "savas",
+        "year": -480,
+        "month": 8,
+        "day": 20,
+        "title": "Termopylae Muharebesi",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Thermopylae",
+        "note": "Sparta Kralı Leonidas önderliğindeki Yunan savunmasının I. Serhas'ın (Xerxes) dev Pers ordusunu geçitte üç gün oyaladığı direniş."
+      },
+      {
+        "id": "bat-salamis",
+        "recordType": "battle",
+        "category": "savas",
+        "year": -480,
+        "month": 9,
+        "day": 25,
+        "title": "Salamis Deniz Muharebesi",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Salamis",
+        "note": "Themistokles komutasındaki Yunan donanmasının Pers donanmasını dar boğazda yenerek Pers istilasının seyrini çevirdiği deniz savaşı."
+      },
+      {
+        "id": "war-warring-states",
+        "recordType": "war",
+        "category": "savas",
+        "year": -475,
+        "endYear": -221,
+        "title": "Çin Savaşan Devletler Dönemi",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Warring_States_period",
+        "note": "Çin'deki yedi büyük krallığın iki buçuk yüzyıllık üstünlük mücadelesi; Qin'in MÖ 221'de Çin'i ilk kez birleştirmesiyle sonuçlandı."
+      },
+      {
+        "id": "war-peloponnesian",
+        "recordType": "war",
+        "category": "savas",
+        "year": -431,
+        "endYear": -404,
+        "title": "Peloponez Savaşı",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Peloponnesian_War",
+        "note": "Atina (Delos Birliği) ile Sparta (Peloponez Birliği) arasında Antik Yunan dünyasını sarsan büyük iç savaş."
+      },
+      {
+        "id": "bat-chaeronea",
+        "recordType": "battle",
+        "category": "savas",
+        "year": -338,
+        "month": 8,
+        "day": 2,
+        "title": "Heroneya Muharebesi",
+        "priority": 7,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Chaeronea_(338_BC)",
+        "note": "Makedonya Kralı II. Philip ve genç İskender'in Atina-Thebai ittifakını yenerek Yunanistan'ı Makedonya egemenliğinde birleştirdiği muharebe."
+      },
+      {
+        "id": "war-alexander",
+        "recordType": "war",
+        "category": "savas",
+        "year": -334,
+        "endYear": -323,
+        "title": "Büyük İskender'in Asya Seferleri",
+        "priority": 10,
+        "wiki": "https://en.wikipedia.org/wiki/Wars_of_Alexander_the_Great",
+        "note": "Anadolu, Mısır, Pers İmparatorluğu ve İndus Vadisi'ne uzanan, Helenistik çağı başlatan fetih seferleri."
+      },
+      {
+        "id": "bat-gaugamela",
+        "recordType": "battle",
+        "category": "savas",
+        "year": -331,
+        "month": 10,
+        "day": 1,
+        "title": "Gaugamela Muharebesi",
+        "priority": 10,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Gaugamela",
+        "note": "Büyük İskender'in III. Darius'u kesin yenilgiye uğratarak Ahameniş Pers İmparatorluğu'na son verdiği meydan muharebesi."
+      },
+      {
+        "id": "war-punic-1",
+        "recordType": "war",
+        "category": "savas",
+        "year": -264,
+        "endYear": -241,
+        "title": "I. Pön Savaşı",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/First_Punic_War",
+        "note": "Roma Cumhuriyeti ile Kartaca arasında Sicilya ve Batı Akdeniz deniz hâkimiyeti için 23 yıl süren ilk büyük savaş."
+      },
+      {
+        "id": "war-kalinga",
+        "recordType": "war",
+        "category": "savas",
+        "year": -262,
+        "endYear": -261,
+        "title": "Kalinga Savaşı",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Kalinga_War",
+        "note": "Maurya İmparatoru Aşoka'nın büyük yıkım sonrası şiddeti reddedip Budizm'i Asya'ya yaymasına yol açan savaş."
+      },
+      {
+        "id": "war-punic-2",
+        "recordType": "war",
+        "category": "savas",
+        "year": -218,
+        "endYear": -201,
+        "title": "II. Pön Savaşı",
+        "priority": 10,
+        "wiki": "https://en.wikipedia.org/wiki/Second_Punic_War",
+        "note": "Kartacalı komutan Hannibal'ın filleriyle Alpleri geçip İtalya'yı 15 yıl boyunca sarstığı, Roma'nın zaferiyle biten savaş."
+      },
+      {
+        "id": "bat-cannae",
+        "recordType": "battle",
+        "category": "savas",
+        "year": -216,
+        "month": 8,
+        "day": 2,
+        "title": "Cannae Muharebesi",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Cannae",
+        "note": "Hannibal'ın çift kuşatma taktiğiyle kendisinden çok daha kalabalık Roma ordusunu imha ettiği klasik askeri zafer."
+      },
+      {
+        "id": "bat-zama",
+        "recordType": "battle",
+        "category": "savas",
+        "year": -202,
+        "month": 10,
+        "day": 19,
+        "title": "Zama Muharebesi",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Zama",
+        "note": "Scipio Africanus'un Hannibal'ı yenerek II. Pön Savaşı'nı Roma lehine bitirdiği muharebe."
+      },
+      {
+        "id": "war-punic-3",
+        "recordType": "war",
+        "category": "savas",
+        "year": -149,
+        "endYear": -146,
+        "title": "III. Pön Savaşı",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Third_Punic_War",
+        "note": "Kartaca kentinin tamamen yıkılması ve Roma'nın Batı Akdeniz'de mutlak egemenlik kurmasıyla sonuçlanan savaş."
+      },
+      {
+        "id": "war-han-xiongnu",
+        "recordType": "war",
+        "category": "savas",
+        "year": -133,
+        "endYear": 89,
+        "title": "Han–Hiung-nu (Çin–Hun) Savaşları",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Han%E2%80%93Xiongnu_War",
+        "note": "Han Hanedanı ile Büyük Hun İmparatorluğu arasında İpek Yolu ve Orta Asya kontrolü için iki yüzyılı aşan çatışmalar."
+      },
+      {
+        "id": "war-gallic",
+        "recordType": "war",
+        "category": "savas",
+        "year": -58,
+        "endYear": -50,
+        "title": "Galya Savaşları",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Gallic_Wars",
+        "note": "Jül Sezar'ın Galya'yı (Fransa/Belçika) Roma topraklarına kattığı seferler."
+      },
+      {
+        "id": "bat-carrhae",
+        "recordType": "battle",
+        "category": "savas",
+        "year": -53,
+        "month": 5,
+        "day": 6,
+        "title": "Harran (Carrhae) Muharebesi",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Carrhae",
+        "note": "Part süvarilerinin Crassus komutasındaki Roma lejyonlarını yok ettiği, Roma'nın doğu sınırını belirleyen muharebe."
+      },
+      {
+        "id": "bat-alesia",
+        "recordType": "battle",
+        "category": "savas",
+        "year": -52,
+        "month": 9,
+        "day": 25,
+        "title": "Alesia Kuşatması ve Muharebesi",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Alesia",
+        "note": "Jül Sezar'ın Vercingetorix'i çift kuşatma surlarıyla yenerek Galya direnişini kırdığı muharebe."
+      },
+      {
+        "id": "war-caesar-civil",
+        "recordType": "war",
+        "category": "savas",
+        "year": -49,
+        "endYear": -45,
+        "title": "Sezar'ın İç Savaşı",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Caesar%27s_Civil_War",
+        "note": "Sezar'ın Rubicon'u geçmesiyle başlayan ve Roma Cumhuriyeti'nin sonunu hazırlayan iç savaş."
+      },
+      {
+        "id": "bat-actium",
+        "recordType": "battle",
+        "category": "savas",
+        "year": -31,
+        "month": 9,
+        "day": 2,
+        "title": "Aktium Deniz Muharebesi",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Actium",
+        "note": "Octavianus'un Marcus Antonius ve Kleopatra'yı yenerek Roma İmparatorluğu'nun yolunu açtığı deniz muharebesi."
+      },
+      {
+        "id": "bat-teutoburg",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 9,
+        "month": 9,
+        "day": 9,
+        "title": "Teutoburg Ormanı Muharebesi",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_the_Teutoburg_Forest",
+        "note": "Arminius önderliğindeki Germen kabilelerinin üç Roma lejyonunu pusuya düşürerek Roma'nın Ren ötesine yayılışını durdurduğu muharebe."
+      },
+      {
+        "id": "war-jewish-roman-1",
+        "recordType": "war",
+        "category": "savas",
+        "year": 66,
+        "endYear": 73,
+        "title": "I. Yahudi–Roma Savaşı",
+        "priority": 7,
+        "wiki": "https://en.wikipedia.org/wiki/First_Jewish%E2%80%93Roman_War",
+        "note": "70 yılında Kudüs'teki İkinci Tapınak'ın yıkılması ve Masada kuşatmasıyla sonuçlanan büyük ayaklanma."
+      },
+      {
+        "id": "bat-red-cliffs",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 208,
+        "month": 11,
+        "day": 15,
+        "title": "Kızıl Kayalıklar (Chibi) Muharebesi",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Red_Cliffs",
+        "note": "Yangtze Nehri'nde Cao Cao'nun kuzey donanmasının yenilgisiyle Çin'de Üç Krallık dönemini sabitleyen muharebe."
+      },
+      {
+        "id": "war-roman-persian",
+        "recordType": "war",
+        "category": "savas",
+        "year": 224,
+        "endYear": 628,
+        "title": "Roma/Bizans–Sasani Savaşları",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Roman%E2%80%93Persian_Wars",
+        "note": "Dört yüzyıl süren Akdeniz-İran süper güç mücadelesi; her iki imparatorluğu da tüketerek 7. yy'daki İslam fetihlerine zemin hazırladı."
+      },
+      {
+        "id": "bat-adrianople",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 378,
+        "month": 8,
+        "day": 9,
+        "title": "Edirne (Adrianople) Muharebesi",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Adrianople",
+        "note": "Vizigotların İmparator Valens'i ve Roma ordusunu yendiği, Roma'nın çöküş sürecini hızlandıran muharebe."
+      },
+      {
+        "id": "bat-catalaunian",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 451,
+        "month": 6,
+        "day": 20,
+        "title": "Katalon (Châlons) Muharebesi",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_the_Catalaunian_Plains",
+        "note": "Avrupa Hun İmparatoru Attila ile Romalı Flavius Aetius ve Vizigot ittifakı arasındaki dev çarpışma."
+      },
+      {
+        "id": "war-byz-sasanian-final",
+        "recordType": "war",
+        "category": "savas",
+        "year": 602,
+        "endYear": 628,
+        "title": "Büyük Bizans–Sasani Savaşı (602–628)",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Byzantine%E2%80%93Sasanian_War_of_602%E2%80%93628",
+        "note": "Antik Çağ'ın son büyük süper güç savaşı; Herakleios'un zaferine rağmen iki imparatorluk da büyük ölçüde yıprandı."
+      },
+      {
+        "id": "war-muslim-conquests",
+        "recordType": "war",
+        "category": "savas",
+        "year": 622,
+        "endYear": 750,
+        "title": "İlk İslam Fetihleri",
+        "priority": 10,
+        "wiki": "https://en.wikipedia.org/wiki/Early_Muslim_conquests",
+        "note": "Arabistan'dan İspanya'ya, Kuzey Afrika'ya, İran'a ve Orta Asya'ya uzanan hızlı fetih ve dönüşüm süreci."
+      },
+      {
+        "id": "bat-badr",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 624,
+        "month": 3,
+        "day": 13,
+        "title": "Bedir Muharebesi",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Badr",
+        "note": "İslam tarihinin ilk büyük meydan muharebesi ve Medine'deki Müslüman topluluğun dönüm noktası."
+      },
+      {
+        "id": "bat-yarmuk",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 636,
+        "month": 8,
+        "day": 20,
+        "title": "Yermük Muharebesi",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_the_Yarmuk",
+        "note": "Halid bin Velid komutasındaki İslam ordusunun Bizans'ı yenerek Suriye ve Filistin'de İslam egemenliğini başlattığı muharebe."
+      },
+      {
+        "id": "bat-qadisiyyah",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 636,
+        "month": 11,
+        "day": 16,
+        "title": "Kadisiye Muharebesi",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_al-Qadisiyyah",
+        "note": "Raşidun Halifeliği'nin Sasani İmparatorluğu'na karşı kazandığı ve İran'ın fethini başlatan belirleyici zafer."
+      },
+      {
+        "id": "war-reconquista",
+        "recordType": "war",
+        "category": "savas",
+        "year": 718,
+        "endYear": 1492,
+        "title": "Reconquista (İberya Savaşları)",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Reconquista",
+        "note": "İber Yarımadası'nda Hristiyan krallıklar ile Endülüs Müslüman devletleri arasında 774 yıl süren mücadele."
+      },
+      {
+        "id": "bat-tours",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 732,
+        "month": 10,
+        "day": 10,
+        "title": "Puvatya (Tours) Muharebesi",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Tours",
+        "note": "Charles Martel komutasındaki Frankların Emevî ilerleyişini Batı Avrupa'da durdurduğu muharebe."
+      },
+      {
+        "id": "bat-talas",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 751,
+        "month": 7,
+        "day": 15,
+        "title": "Talas Muharebesi",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Talas",
+        "note": "Abbâsîler ve Karluk Türklerinin Tang Çin ordusunu yenmesiyle Türk-İslam yakınlaşmasını ve kâğıdın batıya yayılmasını hızlandıran savaş."
+      },
+      {
+        "id": "war-an-lushan",
+        "recordType": "war",
+        "category": "savas",
+        "year": 755,
+        "endYear": 763,
+        "title": "An Lushan İsyanı",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/An_Lushan_rebellion",
+        "note": "Tang Hanedanı'nı derinden sarsan, insanlık tarihinin en yıkıcı iç savaşlarından biri."
+      },
+      {
+        "id": "bat-dandanaqan",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1040,
+        "month": 5,
+        "day": 23,
+        "title": "Dandanakan Muharebesi",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Dandanaqan",
+        "note": "Tuğrul ve Çağrı Beylerin Gaznelileri yenerek Büyük Selçuklu İmparatorluğu'nu resmen kurduğu muharebe."
+      },
+      {
+        "id": "bat-hastings",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1066,
+        "month": 10,
+        "day": 14,
+        "title": "Hastings Muharebesi",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Hastings",
+        "note": "Fatih William'ın Kral Harold'ı yenerek İngiltere'de Norman dönemini başlattığı muharebe."
+      },
+      {
+        "id": "bat-manzikert",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1071,
+        "month": 8,
+        "day": 26,
+        "title": "Malazgirt Meydan Muharebesi",
+        "priority": 10,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Manzikert",
+        "note": "Sultan Alparslan'ın Bizans İmparatoru Romen Diyojen'i yenerek Anadolu'nun kapılarını Türklere açtığı tarihî zafer."
+      },
+      {
+        "id": "war-crusades",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1095,
+        "endYear": 1291,
+        "title": "Haçlı Seferleri",
+        "priority": 10,
+        "wiki": "https://en.wikipedia.org/wiki/Crusades",
+        "note": "Avrupa'dan Doğu Akdeniz ve Kudüs'e düzenlenen, iki yüzyıl süren askerî ve dinî seferler zinciri."
+      },
+      {
+        "id": "bat-myriokephalon",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1176,
+        "month": 9,
+        "day": 17,
+        "title": "Miryokefalon Muharebesi",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Myriokephalon",
+        "note": "II. Kılıç Arslan'ın Bizans'ı yenerek Anadolu'nun kesin olarak Türk yurdu olduğunu kanıtladığı muharebe."
+      },
+      {
+        "id": "bat-hattin",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1187,
+        "month": 7,
+        "day": 4,
+        "title": "Hıttin Muharebesi",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Hattin",
+        "note": "Selahaddin Eyyubi'nin Haçlı ordusunu yenerek Kudüs'ü geri almasını sağlayan belirleyici zafer."
+      },
+      {
+        "id": "war-mongol",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1206,
+        "endYear": 1337,
+        "title": "Moğol İstilaları ve Fetihleri",
+        "priority": 10,
+        "wiki": "https://en.wikipedia.org/wiki/Mongol_invasions_and_conquests",
+        "note": "Cengiz Han ve haleflerinin Asya ve Doğu Avrupa'yı baştan aşağı değiştiren küresel ölçekli fetih savaşları."
+      },
+      {
+        "id": "bat-kosedag",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1243,
+        "month": 6,
+        "day": 26,
+        "title": "Kösedağ Muharebesi",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_K%C3%B6se_Da%C4%9F",
+        "note": "Moğolların Anadolu Selçuklu Devleti'ni yenerek Anadolu'da beylikler döneminin yolunu açtığı muharebe."
+      },
+      {
+        "id": "bat-baghdad-1258",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1258,
+        "month": 2,
+        "day": 10,
+        "title": "Bağdat Kuşatması ve Düşüşü",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Siege_of_Baghdad",
+        "note": "Hülagü Han'ın Bağdat'ı ele geçirerek Abbâsî Halifeliği'ne ve İslam Altın Çağı'nın merkezine son verdiği kuşatma."
+      },
+      {
+        "id": "bat-ain-jalut",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1260,
+        "month": 9,
+        "day": 3,
+        "title": "Ayn Calut Muharebesi",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Ain_Jalut",
+        "note": "Memlûk Sultanlığı'nın (Kutuz ve Baybars) Moğol ordusunu ilk kez kesin yenilgiye uğratıp batıya ilerleyişini durdurduğu muharebe."
+      },
+      {
+        "id": "war-hundred-years",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1337,
+        "endYear": 1453,
+        "title": "Yüzyıl Savaşları",
+        "priority": 10,
+        "wiki": "https://en.wikipedia.org/wiki/Hundred_Years%27_War",
+        "note": "İngiltere ve Fransa krallıkları arasında 116 yıl süren, Jeanne d'Arc ve ateşli silahların öne çıktığı savaşlar dizisi."
+      },
+      {
+        "id": "bat-kosovo-1389",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1389,
+        "month": 6,
+        "day": 15,
+        "title": "I. Kosova Muharebesi",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Kosovo",
+        "note": "I. Murad komutasındaki Osmanlı ordusunun Balkan ittifakına karşı zafer kazandığı, Osmanlı'nın Balkan hâkimiyetini pekiştiren muharebe."
+      },
+      {
+        "id": "bat-nicopolis",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1396,
+        "month": 9,
+        "day": 25,
+        "title": "Niğbolu Muharebesi",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Nicopolis",
+        "note": "Yıldırım Bayezid'in Avrupa'nın son büyük ortak Haçlı ordusunu yendiği meydan muharebesi."
+      },
+      {
+        "id": "bat-ankara",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1402,
+        "month": 7,
+        "day": 20,
+        "title": "Ankara Savaşı",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Ankara",
+        "note": "Timur ile Yıldırım Bayezid arasındaki dev çarpışma; Osmanlı'da 11 yıllık Fetret Devri'ne yol açtı."
+      },
+      {
+        "id": "bat-agincourt",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1415,
+        "month": 10,
+        "day": 25,
+        "title": "Agincourt Muharebesi",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Agincourt",
+        "note": "İngiliz uzun yaylılarının kendilerinden çok daha kalabalık Fransız şövalyelerini yendiği muharebe."
+      },
+      {
+        "id": "bat-varna",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1444,
+        "month": 11,
+        "day": 10,
+        "title": "Varna Muharebesi",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Varna",
+        "note": "II. Murad'ın Macar-Polonya Haçlı ordusunu yenerek İstanbul'un fethi önündeki Balkan engelini kaldırdığı muharebe."
+      },
+      {
+        "id": "bat-constantinople",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1453,
+        "month": 5,
+        "day": 29,
+        "title": "İstanbul'un Fethi",
+        "priority": 10,
+        "wiki": "https://en.wikipedia.org/wiki/Fall_of_Constantinople",
+        "note": "Fatih Sultan Mehmed'in Konstantinopolis'i fethederek Bizans İmparatorluğu'na son verdiği ve Orta Çağ'ı kapattığı tarihî olay."
+      },
+      {
+        "id": "war-roses",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1455,
+        "endYear": 1487,
+        "title": "Güller Savaşı",
+        "priority": 7,
+        "wiki": "https://en.wikipedia.org/wiki/Wars_of_the_Roses",
+        "note": "İngiltere'de Lancaster ve York hanedanları arasındaki taht savaşları; Tudor Hanedanı'nın kuruluşuyla bitti."
+      },
+      {
+        "id": "bat-chaldiran",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1514,
+        "month": 8,
+        "day": 23,
+        "title": "Çaldıran Muharebesi",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Chaldiran",
+        "note": "Yavuz Sultan Selim'in Şah İsmail'i yenerek Doğu Anadolu'yu Osmanlı egemenliğine kattığı muharebe."
+      },
+      {
+        "id": "war-ottoman-mamluk",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1516,
+        "endYear": 1517,
+        "title": "Osmanlı–Memlûk Savaşı (1516–1517)",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Ottoman%E2%80%93Mamluk_War_(1516%E2%80%931517)",
+        "note": "Mercidabık ve Ridaniye zaferleriyle Memlûk Sultanlığı yıkıldı; Suriye, Mısır, Hicaz ve Halifelik Osmanlı'ya geçti."
+      },
+      {
+        "id": "war-aztec-conquest",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1519,
+        "endYear": 1521,
+        "title": "İspanya'nın Aztek Fethi",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Aztec_Empire",
+        "note": "Hernán Cortés ve yerli müttefiklerinin Tenochtitlan'ı düşürerek Aztek İmparatorluğu'na son verdiği savaş."
+      },
+      {
+        "id": "bat-panipat-1",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1526,
+        "month": 4,
+        "day": 21,
+        "title": "I. Panipat Muharebesi",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/First_Battle_of_Panipat",
+        "note": "Babür Şah'ın Delhi Sultanlığı'nı yenerek Hindistan'da Babür İmparatorluğu'nu kurduğu muharebe."
+      },
+      {
+        "id": "bat-mohacs",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1526,
+        "month": 8,
+        "day": 29,
+        "title": "Mohaç Meydan Muharebesi",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Moh%C3%A1cs",
+        "note": "Kanuni Sultan Süleyman'ın yaklaşık iki saatte Macar ordusunu yenerek Orta Avrupa'da Osmanlı çağını açtığı muharebe."
+      },
+      {
+        "id": "war-inca-conquest",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1532,
+        "endYear": 1572,
+        "title": "İspanya'nın İnka Fethi",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Inca_Empire",
+        "note": "Francisco Pizarro'nun Cajamarca baskınıyla başlayan ve Vilcabamba'nın düşüşüne dek süren And Dağları fethi."
+      },
+      {
+        "id": "bat-preveza",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1538,
+        "month": 9,
+        "day": 28,
+        "title": "Preveze Deniz Muharebesi",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Preveza",
+        "note": "Barbaros Hayreddin Paşa'nın Andrea Doria komutasındaki Haçlı donanmasını yenerek Akdeniz'de Osmanlı üstünlüğünü kurduğu zafer."
+      },
+      {
+        "id": "war-eighty-years",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1568,
+        "endYear": 1648,
+        "title": "Seksen Yıl Savaşı (Hollanda Bağımsızlığı)",
+        "priority": 7,
+        "wiki": "https://en.wikipedia.org/wiki/Eighty_Years%27_War",
+        "note": "Hollanda Cumhuriyeti'nin İspanyol İmparatorluğu'na karşı bağımsızlık mücadelesi."
+      },
+      {
+        "id": "bat-lepanto",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1571,
+        "month": 10,
+        "day": 7,
+        "title": "İnebahtı (Lepanto) Deniz Muharebesi",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Lepanto",
+        "note": "Kutsal İttifak donanması ile Osmanlı donanması arasında tarihin en büyük kadırga savaşı."
+      },
+      {
+        "id": "war-imjin",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1592,
+        "endYear": 1598,
+        "title": "İmjin Savaşı (Japonya'nın Kore Seferleri)",
+        "priority": 7,
+        "wiki": "https://en.wikipedia.org/wiki/Japanese_invasions_of_Korea_(1592%E2%80%931598)",
+        "note": "Toyotomi Hideyoshi'nin Kore istilası ile Joseon-Ming ittifakı ve Amiral Yi Sun-sin'in savunması."
+      },
+      {
+        "id": "bat-sekigahara",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1600,
+        "month": 10,
+        "day": 21,
+        "title": "Sekigahara Muharebesi",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Sekigahara",
+        "note": "Tokugawa Ieyasu'nun zaferiyle Japonya'da 260 yılı aşkın Tokugawa Şogunluğu barış dönemini başlatan muharebe."
+      },
+      {
+        "id": "war-thirty-years",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1618,
+        "endYear": 1648,
+        "title": "Otuz Yıl Savaşları",
+        "priority": 10,
+        "wiki": "https://en.wikipedia.org/wiki/Thirty_Years%27_War",
+        "note": "Avrupa'nın en yıkıcı mezhep ve hegemonya savaşı; 1648 Vestfalya Barışı ile modern egemen devlet sistemini doğurdu."
+      },
+      {
+        "id": "war-english-civil",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1642,
+        "endYear": 1651,
+        "title": "İngiliz İç Savaşı",
+        "priority": 7,
+        "wiki": "https://en.wikipedia.org/wiki/English_Civil_War",
+        "note": "Parlamento yanlıları ile Kraliyetçiler arasındaki savaş; Britanya'da parlamenter anayasal düzenin temelini attı."
+      },
+      {
+        "id": "war-great-turkish",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1683,
+        "endYear": 1699,
+        "title": "Büyük Türk Savaşı (Kutsal İttifak)",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Great_Turkish_War",
+        "note": "II. Viyana Kuşatması ile başlayıp 1699 Karlofça Antlaşması'yla Osmanlı'nın Avrupa'da ilk büyük toprak kaybına yol açan savaş."
+      },
+      {
+        "id": "bat-vienna-1683",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1683,
+        "month": 9,
+        "day": 12,
+        "title": "II. Viyana Kuşatması ve Kahlenberg",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Vienna",
+        "note": "Osmanlı'nın Avrupa'daki ilerleyişinin dönüm noktası olan Viyana önündeki belirleyici muharebe."
+      },
+      {
+        "id": "war-great-northern",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1700,
+        "endYear": 1721,
+        "title": "Büyük Kuzey Savaşı",
+        "priority": 7,
+        "wiki": "https://en.wikipedia.org/wiki/Great_Northern_War",
+        "note": "Büyük Petro'nun Rusya'sının İsveç İmparatorluğu'nu yenerek Kuzey Avrupa'nın başat gücü haline geldiği savaş."
+      },
+      {
+        "id": "war-spanish-succession",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1701,
+        "endYear": 1714,
+        "title": "İspanya Veraset Savaşı",
+        "priority": 7,
+        "wiki": "https://en.wikipedia.org/wiki/War_of_the_Spanish_Succession",
+        "note": "Avrupa güç dengesini ve sömürge haritasını yeniden çizen büyük koalisyon savaşı."
+      },
+      {
+        "id": "war-seven-years",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1756,
+        "endYear": 1763,
+        "title": "Yedi Yıl Savaşları",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Seven_Years%27_War",
+        "note": "Avrupa, Kuzey Amerika, Hindistan ve denizlerde eşzamanlı yürütülen ilk gerçek küresel savaş; Britanya küresel liderliğe yükseldi."
+      },
+      {
+        "id": "war-american-rev",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1775,
+        "endYear": 1783,
+        "title": "Amerikan Bağımsızlık Savaşı",
+        "priority": 10,
+        "wiki": "https://en.wikipedia.org/wiki/American_Revolutionary_War",
+        "note": "On Üç Koloni'nin Britanya İmparatorluğu'ndan bağımsızlığını kazanarak ABD'yi kurduğu savaş."
+      },
+      {
+        "id": "war-french-rev",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1792,
+        "endYear": 1802,
+        "title": "Fransız Devrim Savaşları",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/French_Revolutionary_Wars",
+        "note": "Fransız Devrimi sonrası Cumhuriyetçi Fransa ile Avrupa monarşileri arasındaki savaşlar."
+      },
+      {
+        "id": "war-napoleonic",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1803,
+        "endYear": 1815,
+        "title": "Napolyon Savaşları",
+        "priority": 10,
+        "wiki": "https://en.wikipedia.org/wiki/Napoleonic_Wars",
+        "note": "Napolyon Bonapart liderliğindeki Fransa ile Avrupa koalisyonları arasındaki, kıtayı ve ulusçuluk akımlarını şekillendiren savaşlar."
+      },
+      {
+        "id": "bat-trafalgar",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1805,
+        "month": 10,
+        "day": 21,
+        "title": "Trafalgar Deniz Muharebesi",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Trafalgar",
+        "note": "Amiral Nelson'un Fransız-İspanyol donanmasını yenerek Britanya'nın 100 yıllık deniz üstünlüğünü güvenceye aldığı zafer."
+      },
+      {
+        "id": "bat-austerlitz",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1805,
+        "month": 12,
+        "day": 2,
+        "title": "Austerlitz (Üç İmparator) Muharebesi",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz",
+        "note": "Napolyon'un Avusturya-Rusya ittifakına karşı kazandığı, Kutsal Roma-Germen İmparatorluğu'nun sonunu getiren zafer."
+      },
+      {
+        "id": "bat-waterloo",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1815,
+        "month": 6,
+        "day": 18,
+        "title": "Waterloo Muharebesi",
+        "priority": 10,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+        "note": "Wellington ve Blücher'in Napolyon'u kesin yenilgiye uğratarak Napolyon Savaşları'nı sonlandırdığı muharebe."
+      },
+      {
+        "id": "war-latin-indep",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1808,
+        "endYear": 1833,
+        "title": "Latin Amerika Bağımsızlık Savaşları",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Spanish_American_wars_of_independence",
+        "note": "Simón Bolívar ve José de San Martín önderliğinde Güney ve Orta Amerika'nın İspanya'dan bağımsızlığını kazandığı savaşlar."
+      },
+      {
+        "id": "war-opium-1",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1839,
+        "endYear": 1842,
+        "title": "I. Afyon Savaşı",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/First_Opium_War",
+        "note": "Britanya ile Qing Çin'i arasındaki, Hong Kong'un devri ve Çin'de 'Eşitsiz Antlaşmalar' döneminin başlangıcı olan savaş."
+      },
+      {
+        "id": "war-taiping",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1850,
+        "endYear": 1864,
+        "title": "Taiping İsyanı",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Taiping_Rebellion",
+        "note": "Qing Hanedanı'nı çöküşün eşiğine getiren, on milyonlarca insanın hayatını kaybettiği dev Çin iç savaşı."
+      },
+      {
+        "id": "war-crimean",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1853,
+        "endYear": 1856,
+        "title": "Kırım Savaşı",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Crimean_War",
+        "note": "Osmanlı, Britanya, Fransa ve Sardunya ittifakının Rusya'ya karşı yürüttüğü, modern savaş gazeteciliği ve hemşireliğin doğduğu savaş."
+      },
+      {
+        "id": "war-indian-1857",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1857,
+        "endYear": 1858,
+        "title": "1857 Hindistan Ayaklanması",
+        "priority": 7,
+        "wiki": "https://en.wikipedia.org/wiki/Indian_Rebellion_of_1857",
+        "note": "Babür İmparatorluğu'nun resmen sona erip Hindistan'ın doğrudan Britanya Kraliyeti yönetimine (Raj) geçtiği büyük ayaklanma."
+      },
+      {
+        "id": "war-us-civil",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1861,
+        "endYear": 1865,
+        "title": "Amerikan İç Savaşı",
+        "priority": 10,
+        "wiki": "https://en.wikipedia.org/wiki/American_Civil_War",
+        "note": "Kuzey (Birlik) ile Güney (Konfederasyon) eyaletleri arasındaki savaş; köleliğin kaldırılması ve ABD birliğinin korunmasıyla bitti."
+      },
+      {
+        "id": "bat-gettysburg",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1863,
+        "month": 7,
+        "day": 1,
+        "title": "Gettysburg Muharebesi",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Gettysburg",
+        "note": "Amerikan İç Savaşı'nın en kanlı çarpışması ve Birlik ordusu lehine dönüm noktası."
+      },
+      {
+        "id": "war-franco-prussian",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1870,
+        "endYear": 1871,
+        "title": "Fransa–Prusya Savaşı",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Franco-Prussian_War",
+        "note": "Bismarck önderliğinde Alman İmparatorluğu'nun kurulmasını sağlayan ve I. Dünya Savaşı'na giden gerginliği başlatan savaş."
+      },
+      {
+        "id": "war-93-harbi",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1877,
+        "endYear": 1878,
+        "title": "93 Harbi (1877–1878 Osmanlı–Rus Savaşı)",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Russo-Turkish_War_(1877%E2%80%931878)",
+        "note": "Plevne savunmasıyla anılan ve 1878 Berlin Antlaşması ile Balkan haritasını kökten değiştiren savaş."
+      },
+      {
+        "id": "war-sino-japanese-1",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1894,
+        "endYear": 1895,
+        "title": "I. Çin–Japon Savaşı",
+        "priority": 7,
+        "wiki": "https://en.wikipedia.org/wiki/First_Sino-Japanese_War",
+        "note": "Meiji Japonya'sının Qing Çin'ini yenerek Doğu Asya'nın yeni askerî gücü olarak yükseldiği savaş."
+      },
+      {
+        "id": "war-russo-japanese",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1904,
+        "endYear": 1905,
+        "title": "Rus–Japon Savaşı",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Russo-Japanese_War",
+        "note": "Modern çağda bir Asya devletinin büyük bir Avrupa imparatorluğunu yendiği ilk savaş."
+      },
+      {
+        "id": "bat-tsushima",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1905,
+        "month": 5,
+        "day": 27,
+        "title": "Tsushima Deniz Muharebesi",
+        "priority": 7,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Tsushima",
+        "note": "Amiral Togo'nun Rus Baltık Filosu'nu imha ettiği belirleyici deniz muharebesi."
+      },
+      {
+        "id": "war-balkan",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1912,
+        "endYear": 1913,
+        "title": "Balkan Savaşları",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Balkan_Wars",
+        "note": "Osmanlı'nın Avrupa topraklarının büyük bölümünü kaybettiği ve I. Dünya Savaşı'nın habercisi olan savaşlar."
+      },
+      {
+        "id": "war-ww1",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1914,
+        "month": 7,
+        "day": 28,
+        "endYear": 1918,
+        "endMonth": 11,
+        "endDay": 11,
+        "title": "I. Dünya Savaşı",
+        "priority": 10,
+        "wiki": "https://en.wikipedia.org/wiki/World_War_I",
+        "note": "Osmanlı, Avusturya-Macaristan, Alman ve Rus imparatorluklarının yıkılmasına yol açan ilk küresel topyekûn savaş."
+      },
+      {
+        "id": "bat-gallipoli",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1915,
+        "month": 3,
+        "day": 18,
+        "title": "Çanakkale (Gelibolu) Muharebeleri",
+        "priority": 10,
+        "wiki": "https://en.wikipedia.org/wiki/Gallipoli_campaign",
+        "note": "18 Mart Deniz Zaferi ve Anafartalar kara muharebeleriyle İtilaf donanmasının durdurulduğu, Mustafa Kemal'in tarih sahnesine çıktığı zafer."
+      },
+      {
+        "id": "bat-somme",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1916,
+        "month": 7,
+        "day": 1,
+        "title": "Somme Muharebesi",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_the_Somme",
+        "note": "Batı Cephesi'nde tarihin ilk kez tank kullanılan, bir milyondan fazla kayba yol açan siper muharebesi."
+      },
+      {
+        "id": "war-russian-civil",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1917,
+        "endYear": 1922,
+        "title": "Rus İç Savaşı",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Russian_Civil_War",
+        "note": "Ekim Devrimi sonrası Kızıl Ordu ile Beyaz Ordu arasındaki savaş; 1922'de SSCB'nin kuruluşuyla sonuçlandı."
+      },
+      {
+        "id": "war-turkish-indep",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1919,
+        "month": 5,
+        "day": 19,
+        "endYear": 1923,
+        "endMonth": 7,
+        "endDay": 24,
+        "title": "Türk Kurtuluş Savaşı",
+        "priority": 10,
+        "wiki": "https://en.wikipedia.org/wiki/Turkish_War_of_Independence",
+        "note": "Mustafa Kemal Atatürk önderliğinde yürütülen, Lozan Antlaşması ve Türkiye Cumhuriyeti'nin ilanıyla taçlanan millî mücadele."
+      },
+      {
+        "id": "bat-sakarya",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1921,
+        "month": 8,
+        "day": 23,
+        "title": "Sakarya Meydan Muharebesi",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_the_Sakarya",
+        "note": "22 gün 22 gece süren ve 1683 Viyana'dan beri süren geri çekilişi durduran dönüm noktası muharebesi."
+      },
+      {
+        "id": "bat-dumlupinar",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1922,
+        "month": 8,
+        "day": 30,
+        "title": "Başkomutanlık (Dumlupınar) Meydan Muharebesi",
+        "priority": 10,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Dumlup%C4%B1nar",
+        "note": "30 Ağustos Büyük Taarruz'un kesin zaferi; Anadolu'daki işgal ordusunun dağıtıldığı tarihî gün."
+      },
+      {
+        "id": "war-chinese-civil",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1927,
+        "endYear": 1949,
+        "title": "Çin İç Savaşı",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Chinese_Civil_War",
+        "note": "Milliyetçiler (Kuomintang) ile Komünist Parti arasındaki savaş; 1949'da Çin Halk Cumhuriyeti'nin kuruluşuyla sonuçlandı."
+      },
+      {
+        "id": "war-spanish-civil",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1936,
+        "endYear": 1939,
+        "title": "İspanya İç Savaşı",
+        "priority": 7,
+        "wiki": "https://en.wikipedia.org/wiki/Spanish_Civil_War",
+        "note": "Cumhuriyetçiler ile Milliyetçiler arasındaki, II. Dünya Savaşı'nın provası sayılan ideolojik iç savaş."
+      },
+      {
+        "id": "war-sino-japanese-2",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1937,
+        "endYear": 1945,
+        "title": "II. Çin–Japon Savaşı",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Second_Sino-Japanese_War",
+        "note": "II. Dünya Savaşı'nın Asya-Pasifik cephesinin en büyük kara çatışması."
+      },
+      {
+        "id": "war-ww2",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1939,
+        "month": 9,
+        "day": 1,
+        "endYear": 1945,
+        "endMonth": 9,
+        "endDay": 2,
+        "title": "II. Dünya Savaşı",
+        "priority": 10,
+        "wiki": "https://en.wikipedia.org/wiki/World_War_II",
+        "note": "İnsanlık tarihinin en geniş ve en yıkıcı küresel savaşı; Birleşmiş Milletler'in kuruluşu ve Soğuk Savaş düzeniyle sonuçlandı."
+      },
+      {
+        "id": "bat-midway",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1942,
+        "month": 6,
+        "day": 4,
+        "title": "Midway Deniz Muharebesi",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Midway",
+        "note": "ABD Donanması'nın dört Japon uçak gemisini batırarak Pasifik Savaşı'nın dengesini değiştirdiği muharebe."
+      },
+      {
+        "id": "bat-stalingrad",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1942,
+        "month": 8,
+        "day": 23,
+        "title": "Stalingrad Muharebesi",
+        "priority": 10,
+        "wiki": "https://en.wikipedia.org/wiki/Battle_of_Stalingrad",
+        "note": "II. Dünya Savaşı'nın Doğu Cephesi'ndeki kesin dönüm noktası ve tarihin en kanlı şehir muharebesi."
+      },
+      {
+        "id": "bat-normandy",
+        "recordType": "battle",
+        "category": "savas",
+        "year": 1944,
+        "month": 6,
+        "day": 6,
+        "title": "Normandiya Çıkarması (D-Day)",
+        "priority": 10,
+        "wiki": "https://en.wikipedia.org/wiki/Normandy_landings",
+        "note": "Müttefiklerin Batı Avrupa'yı kurtarmak için gerçekleştirdiği tarihin en büyük amfibi harekâtı."
+      },
+      {
+        "id": "war-korean",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1950,
+        "month": 6,
+        "day": 25,
+        "endYear": 1953,
+        "endMonth": 7,
+        "endDay": 27,
+        "title": "Kore Savaşı",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Korean_War",
+        "note": "Soğuk Savaş'ın ilk büyük sıcak çatışması (Türkiye'nin de BM gücüyle katıldığı); 38. paralel ateşkesiyle sona erdi."
+      },
+      {
+        "id": "war-vietnam",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1955,
+        "month": 11,
+        "day": 1,
+        "endYear": 1975,
+        "endMonth": 4,
+        "endDay": 30,
+        "title": "Vietnam Savaşı",
+        "priority": 9,
+        "wiki": "https://en.wikipedia.org/wiki/Vietnam_War",
+        "note": "Kuzey ve Güney Vietnam ile ABD'nin dâhil olduğu, 20 yıl süren Soğuk Savaş dönemi savaşı."
+      },
+      {
+        "id": "war-six-day",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1967,
+        "month": 6,
+        "day": 5,
+        "endYear": 1967,
+        "endMonth": 6,
+        "endDay": 10,
+        "title": "Altı Gün Savaşı",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Six-Day_War",
+        "note": "İsrail ile Mısır, Ürdün ve Suriye arasında altı gün süren ve Orta Doğu haritasını değiştiren savaş."
+      },
+      {
+        "id": "war-yom-kippur",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1973,
+        "month": 10,
+        "day": 6,
+        "endYear": 1973,
+        "endMonth": 10,
+        "endDay": 25,
+        "title": "Yom Kippur (Ekim) Savaşı",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Yom_Kippur_War",
+        "note": "1973 petrol krizini tetikleyen ve Camp David barış sürecine giden yolu açan Arap–İsrail savaşı."
+      },
+      {
+        "id": "war-soviet-afghan",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1979,
+        "month": 12,
+        "day": 24,
+        "endYear": 1989,
+        "endMonth": 2,
+        "endDay": 15,
+        "title": "Sovyet–Afgan Savaşı",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Soviet%E2%80%93Afghan_War",
+        "note": "SSCB'nin Afganistan müdahalesi; Sovyet ekonomisini ve siyasi yapısını derinden sarsan 9 yıllık savaş."
+      },
+      {
+        "id": "war-iran-iraq",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1980,
+        "month": 9,
+        "day": 22,
+        "endYear": 1988,
+        "endMonth": 8,
+        "endDay": 20,
+        "title": "İran–Irak Savaşı",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Iran%E2%80%93Iraq_War",
+        "note": "20. yüzyılın en uzun konvansiyonel devletlerarası savaşlarından biri."
+      },
+      {
+        "id": "war-gulf",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1990,
+        "month": 8,
+        "day": 2,
+        "endYear": 1991,
+        "endMonth": 2,
+        "endDay": 28,
+        "title": "Körfez Savaşı",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Gulf_War",
+        "note": "Irak'ın Kuveyt'i işgali üzerine uluslararası koalisyonun Çöl Fırtınası Harekâtı ile müdahalesi."
+      },
+      {
+        "id": "war-yugoslav",
+        "recordType": "war",
+        "category": "savas",
+        "year": 1991,
+        "endYear": 2001,
+        "title": "Yugoslavya Savaşları",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Yugoslav_Wars",
+        "note": "Yugoslavya'nın dağılma sürecinde Bosna, Hırvatistan ve Kosova'da yaşanan, II. Dünya Savaşı sonrası Avrupa'nın en kanlı çatışmaları."
+      },
+      {
+        "id": "war-afghan-2001",
+        "recordType": "war",
+        "category": "savas",
+        "year": 2001,
+        "month": 10,
+        "day": 7,
+        "endYear": 2021,
+        "endMonth": 8,
+        "endDay": 30,
+        "title": "Afganistan Savaşı (2001–2021)",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/War_in_Afghanistan_(2001%E2%80%932021)",
+        "note": "11 Eylül saldırıları sonrası başlayan ve 20 yıl süren uluslararası müdahale ve iç çatışma."
+      },
+      {
+        "id": "war-iraq-2003",
+        "recordType": "war",
+        "category": "savas",
+        "year": 2003,
+        "month": 3,
+        "day": 20,
+        "endYear": 2011,
+        "endMonth": 12,
+        "endDay": 15,
+        "title": "Irak Savaşı (2003–2011)",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Iraq_War",
+        "note": "ABD önderliğindeki koalisyonun Irak müdahalesi ve Saddam Hüseyin rejiminin devrilmesiyle başlayan savaş."
+      },
+      {
+        "id": "war-syria",
+        "recordType": "war",
+        "category": "savas",
+        "year": 2011,
+        "month": 3,
+        "day": 15,
+        "endYear": 2024,
+        "endMonth": 12,
+        "endDay": 8,
+        "title": "Suriye İç Savaşı",
+        "priority": 8,
+        "wiki": "https://en.wikipedia.org/wiki/Syrian_civil_war",
+        "note": "Arap Baharı protestolarıyla başlayıp bölgesel ve küresel güçlerin dâhil olduğu, 2024 sonunda Esad rejiminin devrilmesiyle yeni evreye giren savaş."
+      },
+      {
+        "id": "war-russo-ukrainian",
+        "recordType": "war",
+        "category": "savas",
+        "year": 2014,
+        "month": 2,
+        "day": 20,
+        "endYear": 2026,
+        "title": "Rusya–Ukrayna Savaşı",
+        "priority": 9,
+        "status": "ongoing",
+        "wiki": "https://en.wikipedia.org/wiki/Russo-Ukrainian_War",
+        "note": "2014'te Kırım ve Donbas ile başlayıp 24 Şubat 2022'de tam ölçekli işgale dönüşen Avrupa'nın en büyük modern savaşı."
       }
     ];
 
@@ -1675,64 +3376,109 @@
       config: loaded.config,
       events: loaded.events,
       geom: null,
-      subLaneMeta: {}, // { [eventId]: { subIndex, subCount } }
+      subLaneMeta: {}, // Medeniyet şerit konumları
+      warLaneMeta: {}, // Ana iskelet üzerindeki süregelen savaşların çakışmasız şeritleri
       cam: { zoom: 0.02, panX: 80, panY: 80 },
       targetCam: null,
       targetCamSpeed: 0.22,
       selectedEventId: null,
       hoveredEventId: null,
+      hoveredWikiId: null,
       hoverCurve: null,
       measureMode: false,
       measureA: null,
       measureB: null,
       drawerOpen: false,
       drawerTab: "list",
-      filterCategory: "all",
+      filterCategory: "all", // "all" | region id | "savas"
+      showWars: true,        // Ana iskelet üzerinde savaş/muharebe görünürlüğü
       listSearch: "",
       zenMode: false,
-      hitTargets: []
+      hitTargets: [],
+      wikiHitTargets: []
     };
 
-    // Her medeniyete bölge içinde çakışmasız alt-şerit ve tüm bölgeler arası ferah global konum atar
+    function isWarRecord(ev) { return ev && (ev.recordType === "war" || ev.recordType === "battle" || ev.category === "savas"); }
+    function isOngoingWar(ev) { return ev && ev.recordType === "war" && ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== ""; }
+    function isSingleBattle(ev) { return ev && ev.recordType === "battle"; }
+
+    // Medeniyetleri ana iskeletin üstüne (3 bölge) ve altına (3 bölge) ayırıp ortada savaşlar için temiz koridor bırakır
     function computeSubLanes() {
       const meta = {};
-      let globalCursor = 0;
-      const REGION_GAP_SLOTS = 2.2; // Farklı renkli bölgeler arasında 2 kat daha ferah boşluk
+      const REGION_GAP_SLOTS = 2.2;
+      const SPINE_HALF_CLEARANCE = 1.9; // Ana iskelet (savaşlar + yıl çizgileri) için merkez boşluk
 
-      for (let ci = 0; ci < CATEGORIES.length; ci++) {
-        const cat = CATEGORIES[ci];
-        const spans = state.events
-          .filter(ev => ev.category === cat.id && ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "")
-          .sort((a, b) => a.year - b.year);
+      // Üst grup (ci = 0,1,2) ve alt grup (ci = 3,4,5) ayrı ayrı paketlenir
+      function packGroup(indices, sign) {
+        let cursor = SPINE_HALF_CLEARANCE;
+        for (let gi = 0; gi < indices.length; gi++) {
+          const cat = CATEGORIES[indices[gi]];
+          const spans = state.events
+            .filter(ev => !isWarRecord(ev) && ev.category === cat.id && ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "")
+            .sort((a, b) => a.year - b.year);
 
-        const laneEndYears = [];
-        for (const ev of spans) {
-          let assigned = -1;
-          for (let i = 0; i < laneEndYears.length; i++) {
-            if (ev.year >= laneEndYears[i] + 35) {
-              assigned = i;
-              laneEndYears[i] = ev.endYear;
-              break;
+          const laneEndYears = [];
+          for (const ev of spans) {
+            let assigned = -1;
+            for (let i = 0; i < laneEndYears.length; i++) {
+              if (ev.year >= laneEndYears[i] + 35) {
+                assigned = i;
+                laneEndYears[i] = ev.endYear;
+                break;
+              }
             }
+            if (assigned === -1) {
+              assigned = laneEndYears.length;
+              laneEndYears.push(ev.endYear);
+            }
+            meta[ev.id] = { subIndex: assigned, subCount: 1, centeredGlobal: sign * (cursor + assigned) };
           }
-          if (assigned === -1) {
-            assigned = laneEndYears.length;
-            laneEndYears.push(ev.endYear);
-          }
-          meta[ev.id] = { subIndex: assigned, subCount: 1, globalSlot: globalCursor + assigned };
+          const total = Math.max(1, laneEndYears.length);
+          for (const ev of spans) meta[ev.id].subCount = total;
+          cursor += total + (gi < indices.length - 1 ? REGION_GAP_SLOTS : 0);
         }
-        const total = Math.max(1, laneEndYears.length);
-        for (const ev of spans) meta[ev.id].subCount = total;
-        globalCursor += total + (ci < CATEGORIES.length - 1 ? REGION_GAP_SLOTS : 0);
+        return cursor;
       }
 
-      const totalSlots = Math.max(1, globalCursor);
-      const centerSlot = (totalSlots - 1) / 2;
-      for (const id of Object.keys(meta)) {
-        meta[id].centeredGlobal = meta[id].globalSlot - centerSlot;
-      }
+      const topReach = packGroup([2, 1, 0], 1);    // Anadolu/Avrupa iskelete en yakın, Mezopotamya en dışta
+      const bottomReach = packGroup([3, 4, 5], -1); // İran/Türk-İslam iskelete en yakın, Amerika en dışta
       state.subLaneMeta = meta;
-      state.totalGlobalSlots = totalSlots;
+      state.totalGlobalSlots = Math.max(topReach, bottomReach) * 2;
+
+      // Ana iskelet üzerindeki süregelen savaşları (war) çakışmasız kompakt şeritlere yerleştir (0, +1, -1, +2, -2...)
+      const warMeta = {};
+      const ongoingWars = state.events
+        .filter(ev => isOngoingWar(ev))
+        .sort((a, b) => dateToDecimalYear(a.year, a.month, a.day) - dateToDecimalYear(b.year, b.month, b.day));
+      const warLaneEnds = [];
+      const slotOrder = (idx) => (idx === 0 ? 0 : (idx % 2 === 1 ? Math.ceil(idx / 2) : -Math.ceil(idx / 2)));
+
+      for (const w of ongoingWars) {
+        const yStart = dateToDecimalYear(w.year, w.month, w.day);
+        const yEnd = dateToDecimalYear(w.endYear, w.endMonth, w.endDay);
+        let assigned = -1;
+        for (let i = 0; i < warLaneEnds.length; i++) {
+          if (yStart >= warLaneEnds[i] + 2) {
+            assigned = i;
+            warLaneEnds[i] = yEnd;
+            break;
+          }
+        }
+        if (assigned === -1) {
+          assigned = warLaneEnds.length;
+          warLaneEnds.push(yEnd);
+        }
+        warMeta[w.id] = { slot: slotOrder(assigned) };
+      }
+      state.warLaneMeta = warMeta;
+    }
+
+    function getWarLaneOffsetPx(ev) {
+      if (isSingleBattle(ev)) return 0;
+      const m = state.warLaneMeta[ev.id];
+      if (!m) return 0;
+      const step = Math.max(5.5, Math.min(13, getLaneStepPx() * 0.42));
+      return m.slot * step;
     }
 
     function getZoomBounds() {
@@ -2192,7 +3938,180 @@
     }
 
     function getActiveEvents() {
-      return state.filterCategory === "all" ? state.events : state.events.filter(ev => ev.category === state.filterCategory);
+      if (state.filterCategory === "savas") {
+        return state.events.filter(ev => isWarRecord(ev));
+      }
+      return state.events.filter(ev => {
+        if (isWarRecord(ev)) return state.showWars;
+        return state.filterCategory === "all" || ev.category === state.filterCategory;
+      });
+    }
+
+    // Vektörel çapraz kılıç savaş sembolü (⚔)
+    function drawSwordEmblem(x, y, r, isWarLine, isFocus) {
+      ctx.save();
+      ctx.translate(x, y);
+      if (isFocus) {
+        ctx.beginPath();
+        ctx.arc(0, 0, r + 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(239, 68, 68, 0.30)";
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.fillStyle = isWarLine ? "#b91c1c" : "#dc2626";
+      ctx.fill();
+      ctx.lineWidth = isFocus ? 2.2 : 1.5;
+      ctx.strokeStyle = theme.card;
+      ctx.stroke();
+
+      // Çapraz kılıçlar
+      const s = r * 0.56;
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = Math.max(1.3, r * 0.17);
+      ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(-s, s); ctx.lineTo(s, -s); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(s, s); ctx.lineTo(-s, -s); ctx.stroke();
+
+      // Kabza siperleri
+      ctx.lineWidth = Math.max(1.1, r * 0.14);
+      const o = s * 0.48, g = s * 0.44;
+      ctx.beginPath(); ctx.moveTo(-o - g * 0.55, o - g * 0.55); ctx.lineTo(-o + g * 0.55, o + g * 0.55); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(o - g * 0.55, o + g * 0.55); ctx.lineTo(o + g * 0.55, o - g * 0.55); ctx.stroke();
+      ctx.restore();
+    }
+
+    // Tıklanabilir "W ↗" Wikipedia (EN) rozeti çizer ve hit-box kaydeder
+    function drawWikiPill(x, y, ev) {
+      if (!ev || !ev.wiki) return 0;
+      const w = 32, h = 16;
+      const isHover = state.hoveredWikiId === ev.id;
+      ctx.save();
+      roundRect(ctx, x, y, w, h, 4);
+      ctx.fillStyle = isHover ? theme.primary : theme.accent;
+      ctx.fill();
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = isHover ? theme.primary : theme.border;
+      ctx.stroke();
+      ctx.font = "700 10.5px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillStyle = isHover ? theme.primaryFg : theme.primary;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("W ↗", x + w / 2, y + h / 2 + 0.5);
+      ctx.restore();
+      state.wikiHitTargets.push({ id: ev.id, url: ev.wiki, box: { x, y, w, h } });
+      return w;
+    }
+
+    // Ana iskelet üzerinde süregelen savaş çizgileri (⚔━━) ve tekil muharebe sembolleri (⚔)
+    function drawWarsAndBattles(visibleIntervals) {
+      if (!state.showWars && state.filterCategory !== "savas") return;
+      const k = PX_PER_CM * state.cam.zoom;
+      const visMinS = visibleIntervals.length ? Math.min(...visibleIntervals.map(v => v.s0)) : 0;
+      const visMaxS = visibleIntervals.length ? Math.max(...visibleIntervals.map(v => v.s1)) : state.geom.totalCm;
+
+      const wars = state.events.filter(ev => isWarRecord(ev));
+      const ordered = [...wars].sort((a, b) => {
+        const aHi = (a.id === state.selectedEventId || a.id === state.hoveredEventId) ? 1 : 0;
+        const bHi = (b.id === state.selectedEventId || b.id === state.hoveredEventId) ? 1 : 0;
+        if (aHi !== bHi) return aHi - bHi;
+        // Önce süregelen savaş şeritleri, üstüne tekil muharebe sembolleri
+        return (isSingleBattle(a) ? 1 : 0) - (isSingleBattle(b) ? 1 : 0);
+      });
+
+      const warColor = "#ef4444";
+      const warDark = "#dc2626";
+
+      for (const ev of ordered) {
+        const isFocus = ev.id === state.selectedEventId || ev.id === state.hoveredEventId;
+        const s0 = yearToArcCm(dateToDecimalYear(ev.year, ev.month, ev.day));
+
+        if (isOngoingWar(ev)) {
+          const s1 = yearToArcCm(dateToDecimalYear(ev.endYear, ev.endMonth, ev.endDay));
+          if (s1 < visMinS - 10 || s0 > visMaxS + 10) continue;
+
+          const offsetPx = getWarLaneOffsetPx(ev);
+          ctx.save();
+          ctx.beginPath();
+          drawRibbonSubpath(Math.max(s0, visMinS - 30), Math.min(s1, visMaxS + 30), offsetPx, 8);
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+
+          // Kırmızı savaş şeridi parıltısı
+          ctx.lineWidth = isFocus ? 11 : 7;
+          ctx.strokeStyle = warColor;
+          ctx.globalAlpha = isFocus ? 0.34 : 0.22;
+          ctx.stroke();
+
+          // Ana savaş çizgisi
+          ctx.lineWidth = isFocus ? 4.4 : 3.0;
+          ctx.strokeStyle = isFocus ? warColor : warDark;
+          ctx.globalAlpha = isFocus ? 1 : 0.92;
+          ctx.stroke();
+
+          // Bitiş ucu işareti
+          const ptEnd = evalCurveAtCm(state.geom, s1);
+          const spEnd = worldToScreen(ptEnd.x + ptEnd.ty * (offsetPx / k), ptEnd.y - ptEnd.tx * (offsetPx / k));
+          if (spEnd.x >= -20 && spEnd.x <= canvasW + 20 && spEnd.y >= -20 && spEnd.y <= canvasH + 20) {
+            ctx.beginPath();
+            ctx.arc(spEnd.x, spEnd.y, isFocus ? 4.5 : 3.2, 0, Math.PI * 2);
+            ctx.fillStyle = theme.card;
+            ctx.globalAlpha = 1;
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = warColor;
+            ctx.stroke();
+          }
+
+          // Başlangıçta aynı özel çapraz kılıç (⚔) sembolü!
+          const ptStart = evalCurveAtCm(state.geom, s0);
+          const spStart = worldToScreen(ptStart.x + ptStart.ty * (offsetPx / k), ptStart.y - ptStart.tx * (offsetPx / k));
+          if (spStart.x >= -24 && spStart.x <= canvasW + 24 && spStart.y >= -24 && spStart.y <= canvasH + 24) {
+            const rad = isFocus ? 9.5 : (state.cam.zoom < 0.01 ? 5.5 : 7.2);
+            drawSwordEmblem(spStart.x, spStart.y, rad, true, isFocus);
+            state.hitTargets.push({ id: ev.id, box: null, dotX: spStart.x, dotY: spStart.y, dotR: rad + 4 });
+          }
+
+          // Yakınlaşınca savaş şeridinin üstünde adı + tıklanabilir W ↗ rozeti
+          const visS0 = Math.max(s0, visMinS);
+          const visS1 = Math.min(s1, visMaxS);
+          const visLenPx = (visS1 - visS0) * k;
+          if (visLenPx >= 110) {
+            const midPt = evalCurveAtCm(state.geom, (visS0 + visS1) / 2);
+            if (midPt.kind === "straight") {
+              const spMid = worldToScreen(midPt.x + midPt.ty * (offsetPx / k), midPt.y - midPt.tx * (offsetPx / k));
+              if (spMid.x >= 50 && spMid.x <= canvasW - 50 && spMid.y >= 24 && spMid.y <= canvasH - 24) {
+                const label = `⚔ ${ev.title} (${formatYearLabel(ev.year)}–${ev.status === "ongoing" ? "Günümüz" : formatYearLabel(ev.endYear)})`;
+                ctx.font = isFocus ? "700 12px system-ui, -apple-system, sans-serif" : "600 12px system-ui, -apple-system, sans-serif";
+                const maxChars = Math.max(10, Math.floor((visLenPx - 54) / 7));
+                const shortLbl = label.length > maxChars ? label.slice(0, maxChars - 1) + "…" : label;
+                const tw = ctx.measureText(shortLbl).width;
+                const totalW = tw + (ev.wiki ? 38 : 0);
+                const leftX = spMid.x - totalW / 2;
+                ctx.fillStyle = theme.card;
+                ctx.globalAlpha = 0.90;
+                ctx.fillRect(leftX - 5, spMid.y - 20, totalW + 10, 17);
+                ctx.textAlign = "left";
+                ctx.textBaseline = "middle";
+                ctx.fillStyle = isFocus ? warColor : theme.fg;
+                ctx.globalAlpha = 1;
+                ctx.fillText(shortLbl, leftX, spMid.y - 11.5);
+                if (ev.wiki) drawWikiPill(leftX + tw + 5, spMid.y - 19.5, ev);
+              }
+            }
+          }
+          ctx.restore();
+        } else {
+          // Tek seferlik muharebe (battle): ana iskelet üzerinde doğrudan çapraz kılıç sembolü (⚔)
+          if (s0 < visMinS - 5 || s0 > visMaxS + 5) continue;
+          const pt = evalCurveAtCm(state.geom, s0);
+          const sp = worldToScreen(pt.x, pt.y);
+          if (sp.x < -24 || sp.x > canvasW + 24 || sp.y < -24 || sp.y > canvasH + 24) continue;
+          const rad = isFocus ? 10.5 : (state.cam.zoom < 0.01 ? 5.8 : 8.0);
+          drawSwordEmblem(sp.x, sp.y, rad, false, isFocus);
+          state.hitTargets.push({ id: ev.id, box: null, dotX: sp.x, dotY: sp.y, dotR: rad + 5 });
+        }
+      }
     }
 
     function drawSpans(visibleIntervals) {
@@ -2208,6 +4127,7 @@
       });
 
       for (const ev of ordered) {
+        if (isWarRecord(ev)) continue;
         const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
         if (!hasEnd) continue;
 
@@ -2282,29 +4202,33 @@
           }
         }
 
-        // Şeritler arası boşluk yeterince açıldığında medeniyet adını doğrudan şerit üstüne yaz
+        // Medeniyet adını ve tıklanabilir Wikipedia (EN) rozetini doğrudan çizginin üstüne yerleştir
         const laneStep = getLaneStepPx();
         const visS0 = Math.max(s0, visMinS);
         const visS1 = Math.min(s1, visMaxS);
         const visLenPx = (visS1 - visS0) * k;
-        if (laneStep >= 13 && visLenPx >= 95) {
+        if (laneStep >= 11 && visLenPx >= 85) {
           const midPt = evalCurveAtCm(state.geom, (visS0 + visS1) / 2);
           if (midPt.kind === "straight") {
             const spMid = worldToScreen(midPt.x + midPt.ty * (offsetPx / k), midPt.y - midPt.tx * (offsetPx / k));
             if (spMid.x >= 40 && spMid.x <= canvasW - 40 && spMid.y >= 20 && spMid.y <= canvasH - 20) {
               const label = `${ev.title} (${formatYearLabel(ev.year)}–${ev.status === "ongoing" ? "Günümüz" : formatYearLabel(ev.endYear)})`;
               ctx.font = isFocus ? "700 12px system-ui, -apple-system, sans-serif" : "600 12px system-ui, -apple-system, sans-serif";
-              const maxChars = Math.max(10, Math.floor((visLenPx - 18) / 7));
+              const wikiReserve = ev.wiki ? 40 : 0;
+              const maxChars = Math.max(8, Math.floor((visLenPx - 18 - wikiReserve) / 7));
               const shortLbl = label.length > maxChars ? label.slice(0, maxChars - 1) + "…" : label;
-              ctx.textAlign = "center";
-              ctx.textBaseline = "bottom";
-              ctx.fillStyle = theme.card;
-              ctx.globalAlpha = 0.85;
               const tw = ctx.measureText(shortLbl).width;
-              ctx.fillRect(spMid.x - tw / 2 - 4, spMid.y - 16, tw + 8, 14);
+              const totalW = tw + (ev.wiki ? 38 : 0);
+              const leftX = spMid.x - totalW / 2;
+              ctx.fillStyle = theme.card;
+              ctx.globalAlpha = 0.88;
+              ctx.fillRect(leftX - 5, spMid.y - 20, totalW + 10, 17);
+              ctx.textAlign = "left";
+              ctx.textBaseline = "middle";
               ctx.fillStyle = isFocus ? col : theme.fg;
-              ctx.globalAlpha = isFocus ? 1 : 0.88;
-              ctx.fillText(shortLbl, spMid.x, spMid.y - 3);
+              ctx.globalAlpha = isFocus ? 1 : 0.92;
+              ctx.fillText(shortLbl, leftX, spMid.y - 11.5);
+              if (ev.wiki) drawWikiPill(leftX + tw + 5, spMid.y - 19.5, ev);
             }
           }
         }
@@ -2336,7 +4260,6 @@
     }
 
     function drawEvents(visibleIntervals) {
-      state.hitTargets = [];
       const k = PX_PER_CM * state.cam.zoom;
       const activeEvents = getActiveEvents();
       const visMinS = visibleIntervals.length ? Math.min(...visibleIntervals.map(v => v.s0)) : 0;
@@ -2366,27 +4289,34 @@
           : sStart;
 
         const pt = evalCurveAtCm(state.geom, sAnchor);
-        const offsetPx = hasEnd ? getEventLaneOffsetPx(ev) : 0;
+        const isWar = isWarRecord(ev);
+        const offsetPx = isWar ? getWarLaneOffsetPx(ev) : (hasEnd ? getEventLaneOffsetPx(ev) : 0);
         const sp = worldToScreen(pt.x + pt.ty * (offsetPx / k), pt.y - pt.tx * (offsetPx / k));
         if (sp.x < -220 || sp.x > canvasW + 220 || sp.y < -160 || sp.y > canvasH + 160) continue;
 
-        const col = theme.catColors[ev.category] || theme.primary;
+        const col = isWar ? "#ef4444" : (theme.catColors[ev.category] || theme.primary);
         const isSelected = ev.id === state.selectedEventId;
         const isHovered = ev.id === state.hoveredEventId;
-        const badge = statusBadgeInfo(ev.status);
+        const badge = isWar ? { symbol: "⚔" } : statusBadgeInfo(ev.status);
+
+        // Yakınlaşınca çizgi üstünde zaten adı + W ↗ rozeti görünen şeritler için (seçili/hover değilse) ek yüzen kart çizme
+        const visSpanPx = (Math.min(sEnd, visMaxS) - Math.max(sStart, visMinS)) * k;
+        if (!isSelected && !isHovered && hasEnd && ((isWar && visSpanPx >= 110) || (!isWar && getLaneStepPx() >= 11 && visSpanPx >= 85))) {
+          continue;
+        }
 
         const dateStr = hasEnd
-          ? `${formatYearLabel(ev.year)}–${ev.status === "ongoing" ? "Günümüz" : formatYearLabel(ev.endYear)} ${badge.symbol}`
-          : formatEventDate(ev);
+          ? `${isWar ? "⚔ " : ""}${formatYearLabel(ev.year)}–${ev.status === "ongoing" ? "Günümüz" : formatYearLabel(ev.endYear)} ${isWar ? "" : badge.symbol}`.trim()
+          : `${isWar ? "⚔ " : ""}${formatEventDate(ev)}`;
         const titleStr = ev.title.length > 26 ? ev.title.slice(0, 25) + "…" : ev.title;
 
         ctx.font = "600 12px system-ui, -apple-system, sans-serif";
         const titleW = ctx.measureText(titleStr).width;
         ctx.font = "500 12px ui-monospace, SFMono-Regular, Menlo, monospace";
-        const dateW = ctx.measureText(dateStr).width;
+        const dateW = ctx.measureText(dateStr).width + (ev.wiki ? 38 : 0);
 
-        const cardW = Math.max(108, Math.min(228, Math.max(titleW, dateW) + 24));
-        const cardH = 40;
+        const cardW = Math.max(124, Math.min(254, Math.max(titleW + 22, dateW + 26)));
+        const cardH = 42;
 
         let chosenBox = null;
         const distA = Math.max(24, Math.min(54, maxStemPx * 0.55));
@@ -2416,13 +4346,13 @@
               w: cardW, h: cardH
             };
           } else {
-            if (!hasEnd) {
+            if (!hasEnd && !isWar) {
               ctx.save();
               ctx.beginPath(); ctx.arc(sp.x, sp.y, 4.5, 0, Math.PI * 2);
               ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = theme.card; ctx.stroke();
               ctx.restore();
             }
-            state.hitTargets.push({ id: ev.id, box: null, dotX: sp.x, dotY: sp.y });
+            if (!isWar) state.hitTargets.push({ id: ev.id, box: null, dotX: sp.x, dotY: sp.y });
             continue;
           }
         }
@@ -2437,9 +4367,13 @@
         ctx.globalAlpha = isSelected || isHovered ? 1 : 0.65;
         ctx.stroke();
 
-        ctx.beginPath(); ctx.arc(sp.x, sp.y, isSelected || isHovered ? 5.5 : 4, 0, Math.PI * 2);
-        ctx.fillStyle = col; ctx.globalAlpha = 1; ctx.fill();
-        ctx.lineWidth = 1.8; ctx.strokeStyle = theme.card; ctx.stroke();
+        if (isWar) {
+          drawSwordEmblem(sp.x, sp.y, isSelected || isHovered ? 10 : 8, isOngoingWar(ev), isSelected || isHovered);
+        } else {
+          ctx.beginPath(); ctx.arc(sp.x, sp.y, isSelected || isHovered ? 5.5 : 4, 0, Math.PI * 2);
+          ctx.fillStyle = col; ctx.globalAlpha = 1; ctx.fill();
+          ctx.lineWidth = 1.8; ctx.strokeStyle = theme.card; ctx.stroke();
+        }
 
         roundRect(ctx, chosenBox.x, chosenBox.y, chosenBox.w, chosenBox.h, 8);
         ctx.fillStyle = theme.card;
@@ -2461,10 +4395,11 @@
 
         ctx.font = "600 12px system-ui, -apple-system, sans-serif";
         ctx.fillStyle = theme.fg;
-        ctx.fillText(titleStr, chosenBox.x + 10, chosenBox.y + 28);
+        ctx.fillText(titleStr, chosenBox.x + 10, chosenBox.y + 29);
         ctx.restore();
 
-        state.hitTargets.push({ id: ev.id, box: chosenBox, dotX: sp.x, dotY: sp.y });
+        if (ev.wiki) drawWikiPill(chosenBox.x + chosenBox.w - 38, chosenBox.y + 4, ev);
+        state.hitTargets.push({ id: ev.id, box: chosenBox, dotX: sp.x, dotY: sp.y, dotR: 9 });
       }
     }
 
@@ -2580,9 +4515,12 @@
       const vb = getViewportWorldBounds(220);
       const visibleIntervals = getVisibleArcIntervals(state.geom, vb.minX, vb.maxX, vb.minY, vb.maxY);
 
+      state.hitTargets = [];
+      state.wikiHitTargets = [];
       drawFullTrack(visibleIntervals);
       drawSpans(visibleIntervals);
       drawTicks(visibleIntervals);
+      drawWarsAndBattles(visibleIntervals);
       drawMeasurement();
       drawEvents(visibleIntervals);
       drawHoverIndicator();
@@ -2606,12 +4544,22 @@
     const activePointers = new Map();
     let lastPinchDist = null, lastPinchMid = null;
 
+    function hitTestWikiPill(sx, sy) {
+      for (let i = state.wikiHitTargets.length - 1; i >= 0; i--) {
+        const wt = state.wikiHitTargets[i];
+        const b = wt.box;
+        if (sx >= b.x - 2 && sx <= b.x + b.w + 2 && sy >= b.y - 2 && sy <= b.y + b.h + 2) return wt;
+      }
+      return null;
+    }
+
     function hitTestEvents(sx, sy, closestCurve) {
       for (let i = state.hitTargets.length - 1; i >= 0; i--) {
         const ht = state.hitTargets[i];
         const b = ht.box;
         if (b && sx >= b.x && sx <= b.x + b.w && sy >= b.y && sy <= b.y + b.h) return ht.id;
-        if ((sx - ht.dotX) ** 2 + (sy - ht.dotY) ** 2 <= 81) return ht.id;
+        const r = ht.dotR || 9;
+        if ((sx - ht.dotX) ** 2 + (sy - ht.dotY) ** 2 <= r * r) return ht.id;
       }
 
       if (closestCurve) {
@@ -2625,7 +4573,7 @@
           const s0 = yearToArcCm(dateToDecimalYear(ev.year, ev.month, ev.day));
           const s1 = yearToArcCm(dateToDecimalYear(ev.endYear, ev.endMonth, ev.endDay));
           if (s < s0 - (8 / k) || s > s1 + (8 / k)) continue;
-          const lanePx = getEventLaneOffsetPx(ev);
+          const lanePx = isWarRecord(ev) ? getWarLaneOffsetPx(ev) : getEventLaneOffsetPx(ev);
           const d = Math.abs(normalPx - lanePx);
           if (d < bestDist) { bestDist = d; bestId = ev.id; }
         }
@@ -2640,16 +4588,26 @@
       const ev = state.events.find(e => e.id === eventId);
       if (!ev) { tip.classList.add("hidden"); return; }
 
-      const col = theme.catColors[ev.category] || theme.primary;
+      const isWar = isWarRecord(ev);
+      const col = isWar ? "#ef4444" : (theme.catColors[ev.category] || theme.primary);
       const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
       const durYears = hasEnd ? Math.abs(dateToDecimalYear(ev.endYear, ev.endMonth, ev.endDay) - dateToDecimalYear(ev.year, ev.month, ev.day)) : 0;
 
       document.getElementById("htDot").style.background = col;
-      document.getElementById("htTitle").textContent = ev.title;
+      document.getElementById("htTitle").textContent = (isWar ? "⚔ " : "") + ev.title;
       document.getElementById("htDates").textContent = hasEnd
         ? `${formatEventDate(ev)} – ${formatEventDate(ev, true)} · ${formatCmLength(durYears * state.config.cmPerYear)}`
-        : formatEventDate(ev);
-      document.getElementById("htTransition").textContent = ev.transition || (ev.note ? ev.note.slice(0, 110) + "…" : "");
+        : `${isSingleBattle(ev) ? "Tekil Muharebe · " : ""}${formatEventDate(ev)}`;
+      document.getElementById("htTransition").textContent = ev.transition || (ev.note ? ev.note.slice(0, 125) + (ev.note.length > 125 ? "…" : "") : "");
+      const wikiHint = document.getElementById("htWikiHint");
+      if (ev.wiki) {
+        wikiHint.classList.remove("hidden");
+        wikiHint.textContent = state.hoveredWikiId === ev.id
+          ? "↗ Wikipedia (EN) makalesini yeni sekmede açmak için tıklayın"
+          : "W Wikipedia (EN) bağlantısı için W ↗ rozetine veya karta tıklayın";
+      } else {
+        wikiHint.classList.add("hidden");
+      }
       tip.classList.remove("hidden");
     }
 
@@ -2664,7 +4622,9 @@
       const distPx = closest.distCm * PX_PER_CM * state.cam.zoom;
       const maxBand = getMaxBandPx();
 
-      const hitId = hitTestEvents(sx, sy, distPx <= maxBand ? closest : null);
+      const wikiHit = hitTestWikiPill(sx, sy);
+      state.hoveredWikiId = wikiHit ? wikiHit.id : null;
+      const hitId = wikiHit ? wikiHit.id : hitTestEvents(sx, sy, distPx <= maxBand ? closest : null);
       state.hoveredEventId = hitId;
       updateHoverTooltip(hitId);
 
@@ -2804,6 +4764,11 @@
         return;
       }
 
+      const wikiHit = hitTestWikiPill(sx, sy);
+      if (wikiHit && wikiHit.url) {
+        window.open(wikiHit.url, "_blank", "noopener,noreferrer");
+        return;
+      }
       const hitId = hitTestEvents(sx, sy, distPx <= getMaxBandPx() ? closest : null);
       if (hitId) selectEvent(hitId, true);
       else {
@@ -2862,29 +4827,49 @@
     // =========================================================================
     function renderRegionBar() {
       const bar = document.getElementById("regionBar");
+      const civCount = state.events.filter(e => !isWarRecord(e)).length;
+      const warCount = state.events.filter(e => isWarRecord(e)).length;
       const items = [
-        { id: "all", label: `Tüm Bölgeler (${state.events.length})`, color: null },
+        { id: "all", label: `Tüm Bölgeler (${civCount})`, color: null },
         ...CATEGORIES.map(c => ({
           id: c.id,
-          label: `${c.short} (${state.events.filter(e => e.category === c.id).length})`,
+          label: `${c.short} (${state.events.filter(e => !isWarRecord(e) && e.category === c.id).length})`,
           color: theme.catColors[c.id] || c.fallback
-        }))
+        })),
+        { id: "savas", label: `⚔ Sadece Savaşlar (${warCount})`, color: "#ef4444" }
       ];
-      bar.innerHTML = items.map(item => {
+      const buttonsHtml = items.map(item => {
         const active = state.filterCategory === item.id;
         return `<button type="button" data-region="${item.id}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs whitespace-nowrap border transition cursor-pointer ${
           active ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent font-medium"
                  : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
-        }">${item.color ? `<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${item.color}"></span>` : ""}<span>${item.label}</span></button>`;
+        }">${item.color && item.id !== "savas" ? `<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${item.color}"></span>` : ""}<span>${item.label}</span></button>`;
       }).join("");
+
+      const warToggleHtml = `<button id="btnToggleWarsSpine" type="button" class="ml-auto inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs whitespace-nowrap border transition cursor-pointer ${
+        state.showWars
+          ? "bg-red-600/15 text-red-500 border-red-500/40 font-medium"
+          : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
+      }" title="Ana iskeletteki savaş ve muharebeleri göster/gizle">⚔ Savaşlar: ${state.showWars ? "Açık" : "Kapalı"}</button>`;
+
+      bar.innerHTML = buttonsHtml + warToggleHtml;
 
       bar.querySelectorAll("button[data-region]").forEach(btn => {
         btn.addEventListener("click", () => {
           state.filterCategory = btn.dataset.region;
+          if (state.filterCategory === "savas") state.showWars = true;
           renderRegionBar(); renderCategoryFilters();
           if (state.drawerOpen) renderEventList();
           requestRender();
         });
+      });
+
+      document.getElementById("btnToggleWarsSpine").addEventListener("click", () => {
+        state.showWars = !state.showWars;
+        if (!state.showWars && state.filterCategory === "savas") state.filterCategory = "all";
+        renderRegionBar(); renderCategoryFilters();
+        if (state.drawerOpen) renderEventList();
+        requestRender();
       });
     }
 
@@ -2937,7 +4922,7 @@
 
     function renderCategoryFilters() {
       const wrap = document.getElementById("categoryFilters");
-      const items = [{ id: "all", label: "Tümü" }, ...CATEGORIES.map(c => ({ id: c.id, label: c.short }))];
+      const items = [{ id: "all", label: "Tümü" }, { id: "savas", label: "⚔ Savaşlar" }, ...CATEGORIES.map(c => ({ id: c.id, label: c.short }))];
       wrap.innerHTML = items.map(c => {
         const active = state.filterCategory === c.id;
         return `<button type="button" data-cat="${c.id}" class="px-2 py-1 rounded-md text-xs whitespace-nowrap cursor-pointer border transition ${
@@ -2957,7 +4942,11 @@
       const containerEl = document.getElementById("eventListContainer");
       const q = state.listSearch.trim().toLowerCase();
       const filtered = [...state.events]
-        .filter(ev => state.filterCategory === "all" || ev.category === state.filterCategory)
+        .filter(ev => {
+          if (state.filterCategory === "savas") return isWarRecord(ev);
+          if (state.filterCategory === "all") return true;
+          return !isWarRecord(ev) && ev.category === state.filterCategory;
+        })
         .filter(ev => !q || ev.title.toLowerCase().includes(q) || (ev.note || "").toLowerCase().includes(q) || (ev.transition || "").toLowerCase().includes(q) || String(ev.year).includes(q) || formatEventDate(ev).toLowerCase().includes(q))
         .sort((a, b) => dateToDecimalYear(a.year, a.month, a.day) - dateToDecimalYear(b.year, b.month, b.day));
 
@@ -2967,23 +4956,29 @@
       }
 
       containerEl.innerHTML = filtered.map(ev => {
-        const col = theme.catColors[ev.category] || theme.primary;
+        const isWar = isWarRecord(ev);
+        const col = isWar ? "#ef4444" : (theme.catColors[ev.category] || theme.primary);
         const active = ev.id === state.selectedEventId;
         const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
         const dateText = hasEnd ? `${formatEventDate(ev)} – ${formatEventDate(ev, true)}` : formatEventDate(ev);
-        const badge = statusBadgeInfo(ev.status);
+        const badgeSym = isSingleBattle(ev) ? "⚔" : (isOngoingWar(ev) ? "⚔━━" : statusBadgeInfo(ev.status).symbol);
         return `
-          <button type="button" data-id="${ev.id}" class="w-full text-left p-2.5 rounded-xl border transition cursor-pointer ${active ? "bg-[var(--accent)] border-[var(--primary)]" : "bg-[var(--background)] border-[var(--border)] hover:bg-[var(--accent)]"}">
+          <div class="p-2.5 rounded-xl border transition ${active ? "bg-[var(--accent)] border-[var(--primary)]" : "bg-[var(--background)] border-[var(--border)] hover:bg-[var(--accent)]"}">
             <div class="flex items-center justify-between gap-2 mb-0.5">
-              <span class="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--muted-foreground)]">
+              <button type="button" data-id="${ev.id}" class="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--muted-foreground)] cursor-pointer text-left">
                 <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${col}"></span>
                 ${escapeHtml(dateText)}
-              </span>
-              <span class="text-xs font-mono text-[var(--muted-foreground)]">${badge.symbol}</span>
+              </button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="text-xs font-mono text-[var(--muted-foreground)]">${badgeSym}</span>
+                ${ev.wiki ? `<a href="${escapeHtml(ev.wiki)}" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded text-xs font-mono font-semibold bg-[var(--accent)] text-[var(--primary)] border border-[var(--border)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition" title="Wikipedia (EN)">W ↗</a>` : ""}
+              </div>
             </div>
-            <div class="text-xs font-semibold text-[var(--foreground)]">${escapeHtml(ev.title)}</div>
-            ${ev.transition ? `<p class="text-xs text-[var(--muted-foreground)] mt-1 line-clamp-2">${escapeHtml(ev.transition)}</p>` : ""}
-          </button>`;
+            <button type="button" data-id="${ev.id}" class="w-full text-left cursor-pointer">
+              <div class="text-xs font-semibold text-[var(--foreground)]">${isWar ? "⚔ " : ""}${escapeHtml(ev.title)}</div>
+              ${ev.transition ? `<p class="text-xs text-[var(--muted-foreground)] mt-1 line-clamp-2">${escapeHtml(ev.transition)}</p>` : (ev.note ? `<p class="text-xs text-[var(--muted-foreground)] mt-1 line-clamp-2">${escapeHtml(ev.note)}</p>` : "")}
+            </button>
+          </div>`;
       }).join("");
 
       containerEl.querySelectorAll("button[data-id]").forEach(btn => {
@@ -3004,9 +4999,14 @@
         el.innerHTML = `<div class="text-center py-12 text-xs text-[var(--muted-foreground)]">Detaylarını görmek için doğru üzerindeki bir şeride veya karta tıklayın.</div>`;
         return;
       }
-      const cat = CATEGORY_MAP[ev.category] || CATEGORIES[0];
-      const col = theme.catColors[ev.category] || theme.primary;
-      const badge = statusBadgeInfo(ev.status);
+      const isWar = isWarRecord(ev);
+      const cat = isWar
+        ? { label: isSingleBattle(ev) ? "Tekil Muharebe (Battle)" : "Süregelen Savaş (War)" }
+        : (CATEGORY_MAP[ev.category] || CATEGORIES[0]);
+      const col = isWar ? "#ef4444" : (theme.catColors[ev.category] || theme.primary);
+      const badge = isWar
+        ? (isSingleBattle(ev) ? { symbol: "⚔", text: "Muharebe" } : { symbol: "⚔━━", text: "Savaş Dönemi" })
+        : statusBadgeInfo(ev.status);
       const decStart = dateToDecimalYear(ev.year, ev.month, ev.day);
       const cmStart = yearToArcCm(decStart);
       const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
@@ -3028,8 +5028,9 @@
               </span>
               <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs bg-[var(--accent)] text-[var(--foreground)]">${badge.symbol} ${escapeHtml(badge.text)}</span>
             </div>
-            <h3 class="text-base font-semibold leading-snug">${escapeHtml(ev.title)}</h3>
+            <h3 class="text-base font-semibold leading-snug">${isWar ? "⚔ " : ""}${escapeHtml(ev.title)}</h3>
             <p class="text-xs font-mono text-[var(--muted-foreground)] mt-1">${escapeHtml(formatEventDate(ev))}${hasEnd ? " – " + escapeHtml(formatEventDate(ev, true)) : ""}</p>
+            ${ev.wiki ? `<a href="${escapeHtml(ev.wiki)}" target="_blank" rel="noopener noreferrer" class="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 transition">Wikipedia'da Oku (English) ↗</a>` : ""}
           </div>
           ${ev.transition ? `<div class="p-3 rounded-xl bg-[var(--accent)] border border-[var(--border)] text-xs leading-relaxed"><div class="text-xs font-semibold text-[var(--primary)] mb-0.5">Tarihsel Geçiş / Dönüşüm</div><div>${escapeHtml(ev.transition)}</div></div>` : ""}
           <div class="grid grid-cols-2 gap-2 text-xs">
@@ -3038,8 +5039,8 @@
           </div>
           <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs leading-relaxed whitespace-pre-wrap min-h-20">${ev.note ? escapeHtml(ev.note) : '<span class="text-[var(--muted-foreground)] italic">Henüz not eklenmedi.</span>'}</div>
           <div class="flex flex-wrap items-center gap-1.5">
-            <button id="btnFocusStart" type="button" class="flex-1 px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">Kuruluşa Git</button>
-            ${hasEnd ? `<button id="btnFocusEnd" type="button" class="flex-1 px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">Yıkılışa Git</button>` : ""}
+            <button id="btnFocusStart" type="button" class="flex-1 px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">${isWar ? "Başlangıca Git" : "Kuruluşa Git"}</button>
+            ${hasEnd ? `<button id="btnFocusEnd" type="button" class="flex-1 px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">${isWar ? "Bitişe Git" : "Yıkılışa Git"}</button>` : ""}
             <button id="btnFocusDaySelected" type="button" class="px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">Gün</button>
             <button id="btnEditSelected" type="button" class="px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 cursor-pointer">Düzenle</button>
           </div>
@@ -3081,7 +5082,9 @@
         document.getElementById("evYear").value = ev.year;
         document.getElementById("evMonth").value = ev.month || "";
         document.getElementById("evDay").value = ev.day || "";
-        document.getElementById("evCategory").value = ev.category || "mezopotamya";
+        document.getElementById("evCategory").value = isWarRecord(ev) ? "mezopotamya" : (ev.category || "mezopotamya");
+        document.getElementById("evRecordType").value = ev.recordType || "civilization";
+        document.getElementById("evWiki").value = ev.wiki || "";
         document.getElementById("evStatus").value = ev.status || "transformed";
         document.getElementById("evTransition").value = ev.transition || "";
         document.getElementById("evNote").value = ev.note || "";
@@ -3099,7 +5102,9 @@
         document.getElementById("evYear").value = prefillDate ? prefillDate.year : 0;
         document.getElementById("evMonth").value = prefillDate ? prefillDate.month : "";
         document.getElementById("evDay").value = prefillDate ? prefillDate.day : "";
-        document.getElementById("evCategory").value = state.filterCategory !== "all" ? state.filterCategory : "mezopotamya";
+        document.getElementById("evCategory").value = (state.filterCategory !== "all" && state.filterCategory !== "savas") ? state.filterCategory : "mezopotamya";
+        document.getElementById("evRecordType").value = state.filterCategory === "savas" ? "battle" : "civilization";
+        document.getElementById("evWiki").value = "";
         document.getElementById("evStatus").value = "transformed";
         document.getElementById("evTransition").value = "";
         document.getElementById("evNote").value = "";
@@ -3128,10 +5133,13 @@
       const isSpan = document.getElementById("evIsSpan").checked;
       const endYearVal = document.getElementById("evEndYear").value;
 
+      const recType = document.getElementById("evRecordType").value || "civilization";
       const evObj = {
         id, title: document.getElementById("evTitle").value.trim(),
         year, month, day,
-        category: document.getElementById("evCategory").value,
+        recordType: recType,
+        category: (recType === "war" || recType === "battle") ? "savas" : document.getElementById("evCategory").value,
+        wiki: document.getElementById("evWiki").value.trim() || undefined,
         status: document.getElementById("evStatus").value,
         transition: document.getElementById("evTransition").value.trim(),
         note: document.getElementById("evNote").value.trim(),
