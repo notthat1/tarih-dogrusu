@@ -143,6 +143,26 @@
       </button>
 
       <button
+        id="btnToggleWarsHeader"
+        type="button"
+        aria-pressed="true"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer bg-red-600/15 text-red-500 border-red-500/40 hover:bg-red-600/25"
+        title="Ana iskeletteki savaş ve muharebeleri göster veya gizle (S)"
+      >
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.5 17.5 3 6V3h3l11.5 11.5" />
+          <path d="M13 19l6-6" />
+          <path d="M16 16l4 4" />
+          <path d="M19 21l2-2" />
+          <path d="M9.5 17.5 21 6V3h-3L6.5 14.5" />
+          <path d="M11 19l-6-6" />
+          <path d="M8 16l-4 4" />
+          <path d="M5 21l-2-2" />
+        </svg>
+        <span id="btnToggleWarsLabel" class="whitespace-nowrap">Savaşlar: Açık</span>
+      </button>
+
+      <button
         id="btnMeasure"
         type="button"
         class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] hover:bg-[var(--accent)] transition cursor-pointer"
@@ -219,6 +239,9 @@
 
       <!-- Tam Ekran / Tam Tuval Modu Minimal Yüzen Bar -->
       <div id="zenFloatingBar" class="hidden absolute top-3 right-3 z-20 items-center gap-1.5 bg-[var(--card)]/95 backdrop-blur border border-[var(--border)] shadow-lg rounded-xl p-1.5 text-xs">
+        <button id="btnZenWars" type="button" class="px-2.5 py-1 rounded-lg border border-red-500/40 bg-red-600/15 text-red-500 font-medium hover:bg-red-600/25 cursor-pointer" title="Savaşları göster/gizle (S)">
+          ⚔ Savaşlar: Açık
+        </button>
         <button id="btnZenRegions" type="button" class="px-2.5 py-1 rounded-lg hover:bg-[var(--accent)] text-[var(--foreground)] cursor-pointer">
           Medeniyetler
         </button>
@@ -3396,7 +3419,8 @@
       listSearch: "",
       zenMode: false,
       hitTargets: [],
-      wikiHitTargets: []
+      wikiHitTargets: [],
+      wikiMediaCache: {} // Wikipedia bayrak ve temsili görsel önbelleği
     };
 
     function isWarRecord(ev) { return ev && (ev.recordType === "war" || ev.recordType === "battle" || ev.category === "savas"); }
@@ -4980,6 +5004,45 @@
     document.getElementById("btnZenRegions").addEventListener("click", () => setDrawer(!state.drawerOpen, "list"));
     document.getElementById("btnZenAdd").addEventListener("click", () => openEventModal());
 
+    function updateWarToggleButtons() {
+      const on = state.showWars;
+      const hdrBtn = document.getElementById("btnToggleWarsHeader");
+      const hdrLbl = document.getElementById("btnToggleWarsLabel");
+      if (hdrBtn && hdrLbl) {
+        hdrBtn.setAttribute("aria-pressed", String(on));
+        hdrLbl.textContent = on ? "Savaşlar: Açık" : "Savaşlar: Kapalı";
+        hdrBtn.className = `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
+          on
+            ? "bg-red-600/15 text-red-500 border-red-500/40 hover:bg-red-600/25"
+            : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:bg-[var(--accent)] opacity-85"
+        }`;
+      }
+      const zenBtn = document.getElementById("btnZenWars");
+      if (zenBtn) {
+        zenBtn.textContent = on ? "⚔ Savaşlar: Açık" : "⚔ Savaşlar: Kapalı";
+        zenBtn.className = `px-2.5 py-1 rounded-lg border transition cursor-pointer ${
+          on
+            ? "border-red-500/40 bg-red-600/15 text-red-500 font-medium hover:bg-red-600/25"
+            : "border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:bg-[var(--accent)]"
+        }`;
+      }
+    }
+
+    function toggleWarsVisibility(force = null) {
+      state.showWars = force !== null ? Boolean(force) : !state.showWars;
+      if (!state.showWars && state.filterCategory === "savas") {
+        state.filterCategory = "all";
+      }
+      updateWarToggleButtons();
+      renderRegionBar();
+      renderCategoryFilters();
+      if (state.drawerOpen) renderEventList();
+      requestRender();
+    }
+
+    document.getElementById("btnToggleWarsHeader").addEventListener("click", () => toggleWarsVisibility());
+    document.getElementById("btnZenWars").addEventListener("click", () => toggleWarsVisibility());
+
     // =========================================================================
     // 10. BÖLGE FİLTRESİ, ÇEKMECE, LİSTE & DETAY
     // =========================================================================
@@ -4996,7 +5059,7 @@
         })),
         { id: "savas", label: `⚔ Sadece Savaşlar (${warCount})`, color: "#ef4444" }
       ];
-      const buttonsHtml = items.map(item => {
+      bar.innerHTML = items.map(item => {
         const active = state.filterCategory === item.id;
         return `<button type="button" data-region="${item.id}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs whitespace-nowrap border transition cursor-pointer ${
           active ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent font-medium"
@@ -5004,30 +5067,15 @@
         }">${item.color && item.id !== "savas" ? `<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${item.color}"></span>` : ""}<span>${item.label}</span></button>`;
       }).join("");
 
-      const warToggleHtml = `<button id="btnToggleWarsSpine" type="button" class="ml-auto inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs whitespace-nowrap border transition cursor-pointer ${
-        state.showWars
-          ? "bg-red-600/15 text-red-500 border-red-500/40 font-medium"
-          : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
-      }" title="Ana iskeletteki savaş ve muharebeleri göster/gizle">⚔ Savaşlar: ${state.showWars ? "Açık" : "Kapalı"}</button>`;
-
-      bar.innerHTML = buttonsHtml + warToggleHtml;
-
       bar.querySelectorAll("button[data-region]").forEach(btn => {
         btn.addEventListener("click", () => {
           state.filterCategory = btn.dataset.region;
           if (state.filterCategory === "savas") state.showWars = true;
+          updateWarToggleButtons();
           renderRegionBar(); renderCategoryFilters();
           if (state.drawerOpen) renderEventList();
           requestRender();
         });
-      });
-
-      document.getElementById("btnToggleWarsSpine").addEventListener("click", () => {
-        state.showWars = !state.showWars;
-        if (!state.showWars && state.filterCategory === "savas") state.filterCategory = "all";
-        renderRegionBar(); renderCategoryFilters();
-        if (state.drawerOpen) renderEventList();
-        requestRender();
       });
     }
 
@@ -5150,6 +5198,204 @@
       });
     }
 
+    // =========================================================================
+    // 10b. WIKIPEDIA BAYRAK / TEMSİLİ GÖRSEL YÜKLEYİCİ
+    // =========================================================================
+    function getWikiTitleFromUrl(url) {
+      if (!url) return null;
+      const m = String(url).match(/wikipedia\.org\/wiki\/([^#?]+)/i);
+      if (!m) return null;
+      try { return decodeURIComponent(m[1]).replace(/_/g, " "); } catch (_) { return m[1].replace(/_/g, " "); }
+    }
+
+    function cleanWikiFileName(raw) {
+      if (!raw) return null;
+      let s = String(raw)
+        .replace(/<!--[\s\S]*?-->/g, "")
+        .replace(/<ref[\s\S]*?<\/ref>/gi, "")
+        .replace(/<ref[^>]*\/?>/gi, "")
+        .trim();
+      const fileLink = s.match(/\[\[\s*(?:File|Image)\s*:\s*([^|\]]+)/i);
+      if (fileLink) {
+        s = fileLink[1].trim();
+      } else {
+        s = s.replace(/^(?:File|Image)\s*:\s*/i, "").trim();
+        const extMatch = s.match(/([^|{}=<>\[\]\n]+?\.(?:svg|png|jpe?g|webp|gif))/i);
+        if (!extMatch) return null;
+        s = extMatch[1].trim();
+      }
+      s = s.split("|")[0].split("}}")[0].trim();
+      if (!/\.(svg|png|jpe?g|webp|gif)$/i.test(s)) return null;
+      if (/(blank|none|missing|placeholder|question|ambox|commons-logo|no_flag|transparent|flag_icon|stub|red_pog|blue_pog|padlock|speaker|wikisource|wikiquote|wiktionary)/i.test(s)) {
+        return null;
+      }
+      return s;
+    }
+
+    function extractInfoboxFlagOrEmblem(wikitext) {
+      if (!wikitext) return null;
+      const clean = wikitext.replace(/<!--[\s\S]*?-->/g, "");
+      const patterns = [
+        { re: /^\s*\|\s*(?:image_flag|flag_image|flag)\s*=\s*(.+)$/im, kind: "flag" },
+        { re: /^\s*\|\s*(?:image_coat|image_symbol|image_emblem|coat_of_arms|symbol)\s*=\s*(.+)$/im, kind: "emblem" }
+      ];
+      for (const p of patterns) {
+        const m = clean.match(p.re);
+        if (m) {
+          const fileName = cleanWikiFileName(m[1]);
+          if (fileName) return { fileName, kind: p.kind };
+        }
+      }
+      return null;
+    }
+
+    async function resolveWikiFileThumb(fileName) {
+      const url = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent("File:" + fileName)}&prop=imageinfo&iiprop=url&iiurlwidth=640&format=json&origin=*`;
+      const res = await fetch(url);
+      if (!res.ok) return null;
+      const data = await res.json();
+      const pages = data && data.query && data.query.pages;
+      if (!pages) return null;
+      const page = Object.values(pages)[0];
+      const ii = page && page.imageinfo && page.imageinfo[0];
+      return ii ? (ii.thumburl || ii.url || null) : null;
+    }
+
+    async function fetchWikiMediaListFallback(canonicalTitle) {
+      try {
+        const slug = encodeURIComponent(canonicalTitle.replace(/ /g, "_"));
+        const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/media-list/${slug}`);
+        if (!res.ok) return null;
+        const data = await res.json();
+        const items = (data && Array.isArray(data.items)) ? data.items : [];
+        const noiseRe = /(commons-logo|ambox|question_book|padlock|speaker|symbol_|stub|disambig|folder|crystal_|nuvola_|gnome-|oojs_|wiki|flag_icon|red_pog|blue_pog|location_dot)/i;
+        for (const item of items) {
+          if (item.type !== "image" || !item.title) continue;
+          if (noiseRe.test(item.title)) continue;
+          if (/\.(ogg|ogv|webm|pdf|djvu|tif|tiff)$/i.test(item.title)) continue;
+          const srcset = Array.isArray(item.srcset) ? item.srcset : [];
+          if (!srcset.length) continue;
+          const pick = srcset.length > 1 ? srcset[1].src : srcset[0].src;
+          if (!pick) continue;
+          const url = pick.startsWith("//") ? "https:" + pick : pick;
+          const caption = item.caption && item.caption.text ? item.caption.text.trim() : "";
+          return { url, kind: "image", caption };
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    async function fetchWikiVisual(ev) {
+      if (!ev || !ev.wiki) return null;
+      const title = getWikiTitleFromUrl(ev.wiki);
+      if (!title) return null;
+      const preferFlag = !isWarRecord(ev);
+      const cacheKey = `${preferFlag ? "civ" : "war"}:${title}`;
+
+      if (Object.prototype.hasOwnProperty.call(state.wikiMediaCache, cacheKey)) {
+        return state.wikiMediaCache[cacheKey];
+      }
+      try {
+        const stored = sessionStorage.getItem("wiki_vis_v1_" + cacheKey);
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          state.wikiMediaCache[cacheKey] = parsed;
+          return parsed;
+        }
+      } catch (_) {}
+
+      const saveCache = (val) => {
+        state.wikiMediaCache[cacheKey] = val;
+        try { sessionStorage.setItem("wiki_vis_v1_" + cacheKey, JSON.stringify(val)); } catch (_) {}
+        return val;
+      };
+
+      try {
+        const apiUrl = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(title)}&redirects=1&prop=revisions|pageimages&rvprop=content&rvslots=main&rvsection=0&piprop=thumbnail&pithumbsize=640&format=json&origin=*`;
+        const res = await fetch(apiUrl);
+        if (!res.ok) return saveCache(null);
+        const data = await res.json();
+        const pages = data && data.query && data.query.pages;
+        if (!pages) return saveCache(null);
+        const page = Object.values(pages)[0];
+        if (!page || page.missing !== undefined) return saveCache(null);
+
+        const canonicalTitle = page.title || title;
+        const pageThumb = page.thumbnail && page.thumbnail.source ? page.thumbnail.source : null;
+        const wikitext = (page.revisions && page.revisions[0] && page.revisions[0].slots && page.revisions[0].slots.main && page.revisions[0].slots.main["*"]) || "";
+
+        // 1) Medeniyetler için önce Wikipedia bilgi kutusundaki (Infobox) resmi Bayrak / Arma / Sembol
+        if (preferFlag && wikitext) {
+          const flagInfo = extractInfoboxFlagOrEmblem(wikitext);
+          if (flagInfo) {
+            const flagUrl = await resolveWikiFileThumb(flagInfo.fileName);
+            if (flagUrl) {
+              return saveCache({
+                url: flagUrl,
+                fallbackUrl: pageThumb,
+                kind: flagInfo.kind,
+                caption: ""
+              });
+            }
+          }
+        }
+
+        // 2) Wikipedia'nın ana temsili görseli (pageimages thumbnail)
+        if (pageThumb) {
+          return saveCache({ url: pageThumb, fallbackUrl: null, kind: "image", caption: "" });
+        }
+
+        // 3) pageimages boşsa (ör. Seljuk Empire) REST media-list üzerinden ilk temiz görsel
+        const mediaFallback = await fetchWikiMediaListFallback(canonicalTitle);
+        if (mediaFallback) return saveCache(mediaFallback);
+      } catch (_) {}
+
+      return saveCache(null);
+    }
+
+    function renderWikiVisualInto(containerEl, ev, visual) {
+      if (!containerEl) return;
+      if (!visual || !visual.url) {
+        containerEl.classList.add("hidden");
+        containerEl.innerHTML = "";
+        return;
+      }
+      const badgeLabel = visual.kind === "flag"
+        ? "Bayrak · Wikipedia"
+        : (visual.kind === "emblem" ? "Arma / Sembol · Wikipedia" : "Temsili Görsel · Wikipedia");
+      const isEmblemOrFlag = visual.kind === "flag" || visual.kind === "emblem";
+
+      containerEl.classList.remove("hidden");
+      containerEl.innerHTML = `
+        <a href="${escapeHtml(ev.wiki)}" target="_blank" rel="noopener noreferrer" class="group block rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition">
+          <div class="relative flex items-center justify-center ${isEmblemOrFlag ? "p-3 min-h-[108px]" : "p-2 min-h-[120px]"} bg-[var(--accent)]/40">
+            <img
+              id="wikiVisualImg"
+              src="${escapeHtml(visual.url)}"
+              alt="${escapeHtml(ev.title)}"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              class="${isEmblemOrFlag ? "max-h-32 w-auto rounded shadow-sm" : "max-h-44 w-full rounded-lg"} object-contain transition duration-200 group-hover:scale-[1.02]"
+            />
+          </div>
+          <div class="px-2.5 py-1.5 flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] border-t border-[var(--border)] bg-[var(--card)]">
+            <span class="font-medium truncate">${escapeHtml(badgeLabel)}</span>
+            <span class="font-mono text-[var(--primary)] shrink-0">W ↗</span>
+          </div>
+        </a>`;
+
+      const img = containerEl.querySelector("#wikiVisualImg");
+      if (img) {
+        img.addEventListener("error", () => {
+          if (visual.fallbackUrl && img.src !== visual.fallbackUrl) {
+            img.src = visual.fallbackUrl;
+          } else {
+            containerEl.classList.add("hidden");
+          }
+        });
+      }
+    }
+
     function renderDetailView() {
       const el = document.getElementById("drawerDetailView");
       const ev = state.events.find(e => e.id === state.selectedEventId);
@@ -5188,6 +5434,7 @@
             </div>
             <h3 class="text-base font-semibold leading-snug">${isWar ? "⚔ " : ""}${escapeHtml(ev.title)}</h3>
             <p class="text-xs font-mono text-[var(--muted-foreground)] mt-1">${escapeHtml(formatEventDate(ev))}${hasEnd ? " – " + escapeHtml(formatEventDate(ev, true)) : ""}</p>
+            ${ev.wiki ? `<div id="wikiVisualContainer" class="mt-2.5"><div class="h-28 rounded-xl border border-[var(--border)] bg-[var(--accent)]/60 animate-pulse flex items-center justify-center text-xs text-[var(--muted-foreground)]">Wikipedia görseli yükleniyor...</div></div>` : ""}
             ${ev.wiki ? `<a href="${escapeHtml(ev.wiki)}" target="_blank" rel="noopener noreferrer" class="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 transition">Wikipedia'da Oku (English) ↗</a>` : ""}
           </div>
           ${ev.transition ? `<div class="p-3 rounded-xl bg-[var(--accent)] border border-[var(--border)] text-xs leading-relaxed"><div class="text-xs font-semibold text-[var(--primary)] mb-0.5">Tarihsel Geçiş / Dönüşüm</div><div>${escapeHtml(ev.transition)}</div></div>` : ""}
@@ -5207,6 +5454,15 @@
             <button id="btnNextEv" type="button" ${!nextEv ? "disabled" : ""} class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] disabled:opacity-40 hover:bg-[var(--accent)] cursor-pointer truncate max-w-[48%]">${nextEv ? escapeHtml(nextEv.title) : "Sonraki"} →</button>
           </div>
         </div>`;
+
+      if (ev.wiki) {
+        const visualBox = el.querySelector("#wikiVisualContainer");
+        const requestedId = ev.id;
+        fetchWikiVisual(ev).then(visual => {
+          if (state.selectedEventId !== requestedId) return;
+          renderWikiVisualInto(visualBox, ev, visual);
+        });
+      }
 
       document.getElementById("btnFocusStart").addEventListener("click", () => flyToYear(decStart, Math.max(state.cam.zoom, 0.2)));
       if (hasEnd) document.getElementById("btnFocusEnd").addEventListener("click", () => flyToYear(decEnd, Math.max(state.cam.zoom, 0.2)));
@@ -5518,6 +5774,7 @@
       else if (e.key === "f" || e.key === "F") toggleFullscreen();
       else if (e.key === "m" || e.key === "M") toggleMeasureMode();
       else if (e.key === "n" || e.key === "N") openEventModal();
+      else if (e.key === "s" || e.key === "S") toggleWarsVisibility();
       else if (e.key === "Escape") {
         closeEventModal(); closeSettingsModal();
         if (state.measureMode) toggleMeasureMode(false);
@@ -5559,6 +5816,7 @@
     });
 
     rebuildGeometry();
+    updateWarToggleButtons();
     renderRegionBar();
     renderCategoryFilters();
     resizeCanvas();
