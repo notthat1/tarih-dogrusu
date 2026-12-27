@@ -1,0 +1,3421 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tarih Doğrusu — Sümerlerden Günümüze Dünya Medeniyetleri</title>
+  <meta name="description" content="Tarım Devrimi'nden günümüze birebir orantılı, S şeklinde bükülebilen, geniş aralıklı paralel medeniyet şeritli, kolay yakınlaştırmalı ve tam ekran destekli tarih doğrusu." />
+  <meta property="og:title" content="Tarih Doğrusu — Sümerlerden Günümüze Dünya Medeniyetleri" />
+  <meta property="og:description" content="Tarım Devrimi'nden günümüze birebir orantılı (2 cm = 1 yıl), S-kıvrımlı, gün numaralarına kadar yakınlaştırılabilir etkileşimli tarih doğrusu." />
+  <meta property="og:type" content="website" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --content: #ffffff;
+      --card: #ffffff;
+      --sidebar: #f1f5f9;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --placeholder: #94a3b8;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --accent: #e2e8f0;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #059669;
+      --chart-3: #d97706;
+      --chart-4: #7c3aed;
+      --chart-5: #dc2626;
+      --chart-6: #0891b2;
+    }
+    html.dark {
+      --background: #0b1120;
+      --content: #0f172a;
+      --card: #111c33;
+      --sidebar: #0f172a;
+      --border: #273449;
+      --card-border: #1e293b;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --accent: #1e293b;
+      --error: #f87171;
+      --chart-1: #60a5fa;
+      --chart-2: #34d399;
+      --chart-3: #fbbf24;
+      --chart-4: #a78bfa;
+      --chart-5: #f87171;
+      --chart-6: #22d3ee;
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+    }
+    html, body {
+      height: 100%;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+    #timelineCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+    }
+    #timelineCanvas.dragging { cursor: grabbing; }
+    #timelineCanvas.pointer-mode { cursor: pointer; }
+    #timelineCanvas.measure-mode { cursor: crosshair; }
+    .thin-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9999px; }
+    .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+
+    /* Tam Tuval (Zen / Tam Ekran) Modu */
+    body.zen-mode #topHeader,
+    body.zen-mode #regionBar {
+      display: none !important;
+    }
+    body.zen-mode #zenFloatingBar {
+      display: flex !important;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased flex flex-col h-full w-full select-none">
+
+  <!-- Üst Kontrol Çubuğu -->
+  <header id="topHeader" class="shrink-0 z-20 bg-[var(--card)] border-b border-[var(--border)] px-3 py-2 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0" aria-hidden="true">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 6h12a4 4 0 0 1 0 8H8a4 4 0 0 0 0 8h12" />
+          <circle cx="9" cy="6" r="1.6" fill="currentColor" stroke="none" />
+          <circle cx="15" cy="14" r="1.6" fill="currentColor" stroke="none" />
+          <circle cx="11" cy="22" r="1.6" fill="currentColor" stroke="none" />
+        </svg>
+      </div>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <h1 class="text-sm font-semibold tracking-tight truncate">Tarih Doğrusu</h1>
+          <span id="scaleBadge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-xs font-mono bg-[var(--accent)] text-[var(--foreground)] border border-[var(--border)] whitespace-nowrap">
+            2 cm = 1 yıl
+          </span>
+        </div>
+        <p id="rangeSubtitle" class="text-xs text-[var(--muted-foreground)] truncate hidden md:block">
+          MÖ 10.000 – 2030 · Toplam 24.060 cm (240,6 m)
+        </p>
+      </div>
+    </div>
+
+    <!-- Tarihe Git / Medeniyet Ara -->
+    <form id="jumpForm" class="hidden sm:flex items-center relative flex-1 max-w-xs mx-2">
+      <svg class="w-3.5 h-3.5 text-[var(--muted-foreground)] absolute left-2.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </svg>
+      <input
+        id="jumpInput"
+        type="text"
+        placeholder="Medeniyet veya tarih ara (ör. Sümer, 1453, MÖ 3100)..."
+        class="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+      />
+    </form>
+
+    <!-- Aksiyon Butonları -->
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button
+        id="btnAddEvent"
+        type="button"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer"
+        title="Yeni tarih ve not ekle (N)"
+      >
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+        <span class="hidden sm:inline">Not Ekle</span>
+      </button>
+
+      <button
+        id="btnMeasure"
+        type="button"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] hover:bg-[var(--accent)] transition cursor-pointer"
+        title="İki tarih arası orantılı mesafeyi ölç (M)"
+      >
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" />
+          <path d="m14.5 12.5 2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2" />
+        </svg>
+        <span class="hidden lg:inline">Ölçüm</span>
+      </button>
+
+      <button
+        id="btnToggleList"
+        type="button"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] hover:bg-[var(--accent)] transition cursor-pointer"
+        title="Medeniyetler ve notlar listesi"
+      >
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+        </svg>
+        <span class="hidden md:inline">Medeniyetler</span>
+        <span id="eventCountBadge" class="px-1.5 py-0.2 rounded-full text-xs font-mono bg-[var(--accent)] text-[var(--foreground)]">0</span>
+      </button>
+
+      <button
+        id="btnFullscreen"
+        type="button"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] hover:bg-[var(--accent)] transition cursor-pointer"
+        title="Tam Ekran / Tam Tuval Modu (F)"
+      >
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+        </svg>
+        <span class="hidden sm:inline">Tam Ekran</span>
+      </button>
+
+      <button
+        id="btnThemeToggle"
+        type="button"
+        class="inline-flex items-center justify-center p-1.5 rounded-lg text-xs bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] hover:bg-[var(--accent)] transition cursor-pointer"
+        title="Açık / Koyu Tema Değiştir"
+        aria-label="Tema Değiştir"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+      </button>
+
+      <button
+        id="btnSettings"
+        type="button"
+        class="inline-flex items-center justify-center p-1.5 rounded-lg text-xs bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] hover:bg-[var(--accent)] transition cursor-pointer"
+        title="Ölçek, tarih aralığı ve S-kıvrım ayarları"
+        aria-label="Ayarlar"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Bölge Filtresi Şeridi -->
+  <div id="regionBar" class="shrink-0 z-10 bg-[var(--card)]/95 border-b border-[var(--border)] px-3 py-1.5 flex items-center gap-1.5 overflow-x-auto thin-scroll"></div>
+
+  <!-- Ana Çalışma Alanı -->
+  <main class="relative flex-1 min-h-0 flex overflow-hidden">
+    <!-- Etkileşimli Tuval -->
+    <div id="canvasContainer" class="relative flex-1 min-w-0 h-full overflow-hidden">
+      <canvas id="timelineCanvas"></canvas>
+
+      <!-- Tam Ekran / Tam Tuval Modu Minimal Yüzen Bar -->
+      <div id="zenFloatingBar" class="hidden absolute top-3 right-3 z-20 items-center gap-1.5 bg-[var(--card)]/95 backdrop-blur border border-[var(--border)] shadow-lg rounded-xl p-1.5 text-xs">
+        <button id="btnZenRegions" type="button" class="px-2.5 py-1 rounded-lg hover:bg-[var(--accent)] text-[var(--foreground)] cursor-pointer">
+          Medeniyetler
+        </button>
+        <button id="btnZenAdd" type="button" class="px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">
+          + Not
+        </button>
+        <button id="btnExitFullscreen" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[var(--border)] hover:bg-[var(--accent)] text-[var(--foreground)] cursor-pointer" title="Tam ekrandan çık (F veya Esc)">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3" />
+          </svg>
+          <span>Çık</span>
+        </button>
+      </div>
+
+      <!-- Ölçüm Modu Üst Bildirim Şeridi -->
+      <div id="measureBanner" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-10 bg-[var(--card)] border border-[var(--border)] shadow-lg rounded-xl px-3.5 py-2 flex items-center gap-3 text-xs max-w-[92%]">
+        <span class="w-2 h-2 rounded-full bg-[var(--primary)] shrink-0"></span>
+        <div id="measureText" class="text-[var(--foreground)] font-medium">
+          Ölçüm modu: Doğru üzerinde başlangıç noktasını seçin.
+        </div>
+        <button id="btnClearMeasure" type="button" class="text-xs px-2 py-0.5 rounded bg-[var(--accent)] text-[var(--foreground)] hover:opacity-80 cursor-pointer shrink-0">
+          Kapat
+        </button>
+      </div>
+
+      <!-- Hover Medeniyet Bilgi Kartı -->
+      <div id="hoverTooltip" class="hidden pointer-events-none absolute top-3 left-3 z-10 bg-[var(--card)]/95 backdrop-blur border border-[var(--border)] shadow-md rounded-xl px-3 py-2 text-xs max-w-xs">
+        <div class="flex items-center gap-1.5 mb-0.5">
+          <span id="htDot" class="w-2.5 h-2.5 rounded-full shrink-0"></span>
+          <span id="htTitle" class="font-semibold text-[var(--foreground)] truncate"></span>
+        </div>
+        <div id="htDates" class="font-mono text-[var(--muted-foreground)]"></div>
+        <div id="htTransition" class="text-[var(--foreground)] mt-1 leading-snug"></div>
+      </div>
+
+      <!-- Sol Alt: Fiziksel Ölçek Cetveli & Canlı İmleç Tarihi -->
+      <div class="pointer-events-none absolute bottom-3 left-3 z-10 flex flex-col gap-1.5 max-w-[calc(100%-15rem)]">
+        <div id="cursorReadout" class="hidden bg-[var(--card)]/95 backdrop-blur border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs shadow-sm">
+          <div class="flex items-center gap-2 font-mono">
+            <span id="cursorDate" class="font-semibold text-[var(--foreground)]">—</span>
+            <span class="text-[var(--muted-foreground)]">·</span>
+            <span id="cursorCm" class="text-[var(--muted-foreground)]">0.00 cm</span>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5 hidden sm:block">
+            Yakınlaşmak için tekerlek / çift tık · Not eklemek için sağ tık
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)]/95 backdrop-blur border border-[var(--border)] rounded-lg px-3 py-2 text-xs shadow-sm">
+          <div class="flex items-center justify-between gap-3 mb-1">
+            <span id="rulerPhysicalLabel" class="font-mono font-semibold text-[var(--foreground)]">2 cm</span>
+            <span id="rulerTimeLabel" class="font-mono text-[var(--muted-foreground)]">= 1 yıl</span>
+          </div>
+          <div class="flex items-end">
+            <div id="rulerBar" class="h-2 border-l-2 border-r-2 border-b-2 border-[var(--foreground)] transition-all duration-75" style="width: 75px;"></div>
+          </div>
+          <div class="flex items-center justify-between gap-3 mt-1 text-xs text-[var(--muted-foreground)]">
+            <span id="zoomPercentLabel" class="font-mono">100%</span>
+            <span id="lodLevelLabel" class="font-medium text-[var(--foreground)]">Yüzyıl ölçeği</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sağ Alt: Akıcı Yakınlaştırma Sürgüsü & Hızlı Ölçek Butonları -->
+      <div class="absolute bottom-3 right-3 z-10 flex flex-col items-end gap-1.5">
+        <div class="bg-[var(--card)]/95 backdrop-blur border border-[var(--border)] rounded-xl shadow-md px-2.5 py-2 flex flex-col gap-2">
+          <!-- Hızlı Odak Butonları -->
+          <div class="flex items-center gap-1">
+            <button id="btnZoomOut" type="button" class="w-7 h-7 rounded-lg flex items-center justify-center hover:bg-[var(--accent)] text-[var(--foreground)] transition cursor-pointer" title="Uzaklaştır (-)" aria-label="Uzaklaştır">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14" /></svg>
+            </button>
+            <input
+              id="zoomSlider"
+              type="range"
+              min="0"
+              max="1000"
+              step="1"
+              value="200"
+              title="Yakınlaştırma sürgüsü (Binyıl ↔ Gün)"
+              class="w-28 sm:w-36 accent-[var(--primary)] cursor-pointer"
+            />
+            <button id="btnZoomIn" type="button" class="w-7 h-7 rounded-lg flex items-center justify-center hover:bg-[var(--accent)] text-[var(--foreground)] transition cursor-pointer" title="Yakınlaştır (+)" aria-label="Yakınlaştır">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" /></svg>
+            </button>
+          </div>
+          <div class="flex items-center justify-between gap-1 text-xs">
+            <button id="btnFitAll" type="button" class="px-2 py-1 rounded-md hover:bg-[var(--accent)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer" title="Tüm doğruyu sığdır (0)">
+              Tümü
+            </button>
+            <button id="btnFocusSumer" type="button" class="px-2 py-1 rounded-md hover:bg-[var(--accent)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer" title="Sümerler (MÖ 4500) ve medeniyetler çağına odaklan">
+              Sümer→
+            </button>
+            <button id="btnZoomReal" type="button" class="px-2 py-1 rounded-md hover:bg-[var(--accent)] font-mono text-[var(--foreground)] border border-[var(--border)] cursor-pointer" title="Gerçek 1:1 ölçek (1)">
+              1:1
+            </button>
+            <button id="btnZoomDay" type="button" class="px-2 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 cursor-pointer" title="Gün numaraları (1–31) ölçeğine yakınlaş (G)">
+              Gün
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sağ Çekmece (Medeniyetler Listesi ve Seçili Detay) -->
+    <aside
+      id="sideDrawer"
+      class="hidden fixed inset-x-0 bottom-0 top-24 sm:static sm:inset-auto sm:w-80 md:w-96 shrink-0 z-30 bg-[var(--card)] border-t sm:border-t-0 sm:border-l border-[var(--border)] flex flex-col overflow-hidden shadow-xl sm:shadow-none"
+    >
+      <div class="px-3.5 py-2.5 border-b border-[var(--border)] flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-1 bg-[var(--background)] p-0.5 rounded-lg border border-[var(--border)]">
+          <button id="tabList" type="button" class="px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+            Tüm Medeniyetler
+          </button>
+          <button id="tabDetail" type="button" class="px-2.5 py-1 rounded-md text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+            Seçili Detay
+          </button>
+        </div>
+        <button id="btnCloseDrawer" type="button" class="p-1 rounded-lg hover:bg-[var(--accent)] text-[var(--muted-foreground)] cursor-pointer" aria-label="Paneli kapat">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Liste Görünümü -->
+      <div id="drawerListView" class="flex-1 min-h-0 flex flex-col">
+        <div class="p-3 border-b border-[var(--border)] space-y-2 shrink-0">
+          <input
+            id="listSearchInput"
+            type="text"
+            placeholder="Medeniyet, dönüşüm, tarih veya not ara..."
+            class="w-full px-3 py-1.5 text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+          />
+          <div id="categoryFilters" class="flex items-center gap-1 overflow-x-auto pb-0.5 thin-scroll"></div>
+        </div>
+        <div id="eventListContainer" class="flex-1 overflow-y-auto thin-scroll p-2.5 space-y-2"></div>
+      </div>
+
+      <!-- Detay Görünümü -->
+      <div id="drawerDetailView" class="hidden flex-1 min-h-0 overflow-y-auto thin-scroll p-4 space-y-4"></div>
+    </aside>
+  </main>
+
+  <!-- Not / Medeniyet Ekleme & Düzenleme Modalı -->
+  <div id="eventModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-3">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-2xl w-full max-w-md max-h-[92vh] overflow-y-auto thin-scroll">
+      <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between">
+        <h2 id="eventModalTitle" class="text-sm font-semibold">Yeni Tarih / Medeniyet Ekle</h2>
+        <button id="btnCloseEventModal" type="button" class="p-1 rounded-lg hover:bg-[var(--accent)] text-[var(--muted-foreground)] cursor-pointer" aria-label="Kapat">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="eventForm" class="p-4 space-y-3.5 text-xs">
+        <input type="hidden" id="evId" />
+
+        <div>
+          <label for="evTitle" class="block font-medium mb-1">Başlık / Medeniyet Adı</label>
+          <input id="evTitle" type="text" required placeholder="Örn. Sümer Medeniyeti" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label for="evYear" class="block font-medium mb-1">Başlangıç Yılı (MÖ -)</label>
+            <input id="evYear" type="number" required step="1" placeholder="-4500" class="w-full px-2.5 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </div>
+          <div>
+            <label for="evMonth" class="block font-medium mb-1">Ay (ops.)</label>
+            <select id="evMonth" class="w-full px-2 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="">—</option>
+              <option value="1">Ocak</option><option value="2">Şubat</option><option value="3">Mart</option>
+              <option value="4">Nisan</option><option value="5">Mayıs</option><option value="6">Haziran</option>
+              <option value="7">Temmuz</option><option value="8">Ağustos</option><option value="9">Eylül</option>
+              <option value="10">Ekim</option><option value="11">Kasım</option><option value="12">Aralık</option>
+            </select>
+          </div>
+          <div>
+            <label for="evDay" class="block font-medium mb-1">Gün (ops.)</label>
+            <input id="evDay" type="number" min="1" max="31" placeholder="—" class="w-full px-2.5 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
+          </div>
+        </div>
+
+        <div class="pt-1 border-t border-[var(--border)]">
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input id="evIsSpan" type="checkbox" class="accent-[var(--primary)]" />
+            <span class="font-medium">Bitiş / Yıkılış tarihi ekle (dönem şeridi olarak çiz)</span>
+          </label>
+          <div id="evEndDateFields" class="hidden grid grid-cols-3 gap-2 mt-2">
+            <div>
+              <label for="evEndYear" class="block text-[var(--muted-foreground)] mb-1">Bitiş Yılı</label>
+              <input id="evEndYear" type="number" step="1" placeholder="-2004" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
+            </div>
+            <div>
+              <label for="evEndMonth" class="block text-[var(--muted-foreground)] mb-1">Ay</label>
+              <select id="evEndMonth" class="w-full px-2 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+                <option value="">—</option>
+                <option value="1">Ocak</option><option value="2">Şubat</option><option value="3">Mart</option>
+                <option value="4">Nisan</option><option value="5">Mayıs</option><option value="6">Haziran</option>
+                <option value="7">Temmuz</option><option value="8">Ağustos</option><option value="9">Eylül</option>
+                <option value="10">Ekim</option><option value="11">Kasım</option><option value="12">Aralık</option>
+              </select>
+            </div>
+            <div>
+              <label for="evEndDay" class="block text-[var(--muted-foreground)] mb-1">Gün</label>
+              <input id="evEndDay" type="number" min="1" max="31" placeholder="—" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="evCategory" class="block font-medium mb-1">Bölge / Kategori</label>
+            <select id="evCategory" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]"></select>
+          </div>
+          <div>
+            <label for="evStatus" class="block font-medium mb-1">Sonuç Durumu</label>
+            <select id="evStatus" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="transformed">Dönüştü (A yıkıldı → B kuruldu)</option>
+              <option value="collapsed">Yıkıldı / Sona Erdi</option>
+              <option value="ongoing">Devam Ediyor</option>
+              <option value="milestone">Tekil Dönüm Noktası</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="evTransition" class="block font-medium mb-1">Dönüşüm / Geçiş Özeti (opsiyonel)</label>
+          <input id="evTransition" type="text" placeholder="Örn. Osmanlı yıkıldı → Türkiye Cumhuriyeti kuruldu" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+        </div>
+
+        <div>
+          <label for="evNote" class="block font-medium mb-1">Notlar</label>
+          <textarea id="evNote" rows="4" placeholder="Bu medeniyet veya tarihle ilgili detaylı notlarınız..." class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)] resize-y"></textarea>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-[var(--border)]">
+          <button id="btnDeleteEventModal" type="button" class="hidden px-3 py-1.5 rounded-lg text-xs font-medium text-[var(--error)] hover:bg-[var(--accent)] cursor-pointer">
+            Sil
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button id="btnCancelEventModal" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--accent)] cursor-pointer">
+              İptal
+            </button>
+            <button type="submit" class="px-4 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">
+              Kaydet
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Ayarlar Modalı -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-3">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-2xl w-full max-w-md max-h-[92vh] overflow-y-auto thin-scroll">
+      <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between">
+        <h2 class="text-sm font-semibold">Ölçek, Aralık ve S-Kıvrım Ayarları</h2>
+        <button id="btnCloseSettings" type="button" class="p-1 rounded-lg hover:bg-[var(--accent)] text-[var(--muted-foreground)] cursor-pointer" aria-label="Kapat">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="settingsForm" class="p-4 space-y-3.5 text-xs">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="cfgStartYear" class="block font-medium mb-1">Başlangıç Yılı (MÖ -)</label>
+            <input id="cfgStartYear" type="number" step="1" required class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
+          </div>
+          <div>
+            <label for="cfgEndYear" class="block font-medium mb-1">Bitiş Yılı</label>
+            <input id="cfgEndYear" type="number" step="1" required class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
+          </div>
+        </div>
+
+        <div>
+          <label for="cfgCmPerYear" class="block font-medium mb-1">Sabit Ölçek (Her yıl kaç cm?)</label>
+          <div class="flex items-center gap-2">
+            <input id="cfgCmPerYear" type="number" step="0.1" min="0.05" max="50" required class="flex-1 px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
+            <span class="text-[var(--muted-foreground)] font-mono">cm / yıl</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">
+            Tarihler arasını açmak için artırabilirsiniz (ör. 2 cm/yıl); tutarlılık hem düz hem S-kıvrımlı hatlarda birebir korunur.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="cfgRowLengthCm" class="block font-medium mb-1">Düz Satır Uzunluğu (cm)</label>
+            <input id="cfgRowLengthCm" type="number" step="50" min="10" max="10000" required class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
+          </div>
+          <div>
+            <label for="cfgBendRadiusCm" class="block font-medium mb-1">Satır Arası Kıvrım Yarıçapı (cm)</label>
+            <input id="cfgBendRadiusCm" type="number" step="2" min="4" max="300" required class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
+          </div>
+        </div>
+
+        <div>
+          <label for="cfgCustomBends" class="block font-medium mb-1">Özel Büküm Yılları (opsiyonel, virgülle ayırın)</label>
+          <input id="cfgCustomBends" type="text" placeholder="Boş bırakırsanız eşit aralıklarla bükülür (ör. -4500, 0, 1453)" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
+        </div>
+
+        <div class="pt-3 border-t border-[var(--border)] space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnExportJson" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--accent)] cursor-pointer">
+              JSON İndir / Kopyala
+            </button>
+            <label class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--accent)] cursor-pointer">
+              JSON İçe Aktar
+              <input id="inputImportJson" type="file" accept="application/json" class="hidden" />
+            </label>
+            <button id="btnDownloadHtml" type="button" class="px-2.5 py-1.5 rounded-lg bg-[var(--accent)] border border-[var(--border)] hover:opacity-85 font-medium cursor-pointer ml-auto" title="HTML dosyasını indir veya panoya kopyala">
+              HTML İndir / Kopyala
+            </button>
+          </div>
+          <div id="exportFeedback" class="hidden p-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--muted-foreground)] leading-snug"></div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--border)]">
+          <button id="btnCancelSettings" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--accent)] cursor-pointer">
+            İptal
+          </button>
+          <button type="submit" class="px-4 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">
+            Uygula
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. KANONİK VERİ: TARIM DEVRİMİ + SÜMERLERDEN GÜNÜMÜZE TÜM MEDENİYETLER
+    // =========================================================================
+    const DATA_REVISION = "rev-2026-12-27-v5-ferah-seritler";
+
+    const CATEGORIES = [
+      { id: "mezopotamya", label: "Mezopotamya & Yakın Doğu",     short: "Mezopotamya",      cssVar: "--chart-1", fallback: "#3b82f6", lane: -2.5 },
+      { id: "afrika",      label: "Mısır & Afrika",               short: "Mısır & Afrika",   cssVar: "--chart-2", fallback: "#10b981", lane: -1.5 },
+      { id: "avrupa",      label: "Anadolu, Akdeniz & Avrupa",    short: "Anadolu & Avrupa", cssVar: "--chart-3", fallback: "#f59e0b", lane: -0.5 },
+      { id: "asya_bati",   label: "İran, Orta Asya & Türk-İslam", short: "İran & Türk-İslam", cssVar: "--chart-4", fallback: "#8b5cf6", lane: 0.5 },
+      { id: "asya_dogu",   label: "Hindistan & Doğu Asya",        short: "Hint & Doğu Asya", cssVar: "--chart-5", fallback: "#ef4444", lane: 1.5 },
+      { id: "amerika",     label: "Amerika Kıtası",               short: "Amerika",          cssVar: "--chart-6", fallback: "#06b6d4", lane: 2.5 }
+    ];
+
+    const CANONICAL_CONFIG = {
+      startYear: -10000,   // Tarım Devrimi (MÖ 10.000)
+      endYear: 2030,       // Günümüz + yakın gelecek
+      cmPerYear: 2.0,      // Sabit orantı: 2 cm = 1 yıl
+      rowLengthCm: 1300,   // Düz satır uzunluğu 1300 cm (= 650 yıl)
+      bendRadiusCm: 105,   // Çok ferah satır aralığı: 2R = 210 cm (yoğun dönemlerde bile geniş şerit boşlukları!)
+      customBendYears: []
+    };
+
+    const CANONICAL_EVENTS = [
+      {
+        id: "ev-tarim-devrimi",
+        year: -10000,
+        title: "Tarım Devrimi (Neolitik Devrim)",
+        category: "mezopotamya",
+        status: "milestone",
+        priority: 10,
+        transition: "Avcı-toplayıcılık sona erdi → Yerleşik tarım ve ilk köyler başladı",
+        note: "Bereketli Hilal'de tarımın ve evcilleştirmenin başlamasıyla insanlık yerleşik yaşama geçti. Tarih doğrumuzun 0,00 cm başlangıç noktasıdır."
+      },
+      // --- 1. MEZOPOTAMYA & YAKIN DOĞU ---
+      {
+        id: "civ-sumer",
+        year: -4500, endYear: -2004,
+        title: "Sümer Medeniyeti",
+        category: "mezopotamya",
+        status: "transformed",
+        priority: 10,
+        transition: "MÖ 2004'te III. Ur Sümer Hanedanı yıkıldı → Mezopotamya liderliği Babil ve Asur'a geçti",
+        note: "Uruk, Ur, Lagaş ve Eridu kent devletleriyle tarihin ilk yazısı (çivi yazısı), tekerlek, hukuk ve şehir uygarlığı doğdu. MÖ 2334'te Akad egemenliğine girse de III. Ur döneminde yeniden yükseldi; MÖ 2004'te Elam/Amorit baskısıyla yıkılarak kültürel mirasını Babil ve Asur'a devretti."
+      },
+      {
+        id: "civ-elam",
+        year: -3200, endYear: -539,
+        title: "Elam Medeniyeti",
+        category: "mezopotamya",
+        status: "transformed",
+        priority: 5,
+        transition: "MÖ 539'da bağımsız Elam sona erdi → Ahameniş Pers İmparatorluğu'na katıldı",
+        note: "Susa merkezli Güneybatı İran uygarlığı. Sümer, Akad, Babil ve Asur ile çağdaş olarak binlerce yıl varlığını sürdürdü; sonunda Pers İmparatorluğu'nun idari merkezlerinden biri oldu."
+      },
+      {
+        id: "civ-akad",
+        year: -2334, endYear: -2154,
+        title: "Akad İmparatorluğu",
+        category: "mezopotamya",
+        status: "transformed",
+        priority: 8,
+        transition: "Sümer kent devletleri birleştirildi → MÖ 2154'te Akad yıkıldı, Gutiler sonrası III. Ur Sümer dönemi kuruldu",
+        note: "Büyük Sargon tarafından kurulan tarihin ilk çok uluslu imparatorluğu. Akadca, yüzyıllar boyunca Yakın Doğu'nun diplomasi dili oldu."
+      },
+      {
+        id: "civ-asur",
+        year: -2025, endYear: -609,
+        title: "Asur İmparatorluğu",
+        category: "mezopotamya",
+        status: "transformed",
+        priority: 8,
+        transition: "MÖ 609'da Asur İmparatorluğu yıkıldı → Yeni Babil ve Med İmparatorluğu topraklarını paylaştı",
+        note: "Asur ve Ninova merkezli askeri ve ticari imparatorluk; Anadolu'ya (Kültepe) yazıyı taşıdı ve Ninova'da Asurbanipal Kütüphanesi'ni kurdu."
+      },
+      {
+        id: "civ-babil",
+        year: -1894, endYear: -539,
+        title: "Babil Medeniyeti (Eski & Yeni Babil)",
+        category: "mezopotamya",
+        status: "transformed",
+        priority: 9,
+        transition: "MÖ 539'da Babil yıkıldı → Büyük Kiros ile Ahameniş Pers İmparatorluğu hâkim oldu",
+        note: "Hammurabi Kanunları ile Eski Babil, Nebukadnezar ve İştar Kapısı ile Yeni Babil (Keldani) dönemlerinde astronomi, matematik ve hukukta zirveye ulaştı."
+      },
+      {
+        id: "civ-fenike",
+        year: -1500, endYear: -332,
+        title: "Fenike Medeniyeti",
+        category: "mezopotamya",
+        status: "transformed",
+        priority: 7,
+        transition: "MÖ 332'de Sur düştü (İskender fethi) → Fenike deniz gücü batıda Kartaca olarak sürdü",
+        note: "Sur, Sayda ve Biblos liman kentleriyle Akdeniz'i kolonileştirdi ve bugünkü Latin/Yunan/Arap alfabelerinin atası olan Fenike alfabesini yaydı."
+      },
+      {
+        id: "civ-israil-yahuda",
+        year: -1050, endYear: -586,
+        title: "İsrail ve Yahuda Krallıkları",
+        category: "mezopotamya",
+        status: "collapsed",
+        priority: 6,
+        transition: "MÖ 722'de İsrail (Asur), MÖ 586'da Yahuda (Yeni Babil) tarafından yıkıldı",
+        note: "Doğu Akdeniz'de tek tanrılı inanç ve yazılı geleneğin şekillendiği krallıklar dönemi; Babil Sürgünü ile bağımsızlık sona erdi."
+      },
+      // --- 2. MISIR & AFRİKA ---
+      {
+        id: "civ-misir",
+        year: -3100, endYear: -332,
+        title: "Antik Mısır (Firavunlar Medeniyeti)",
+        category: "afrika",
+        status: "transformed",
+        priority: 10,
+        transition: "MÖ 332'de Firavunlar dönemi sona erdi → Büyük İskender sonrası Ptolemaios (Helenistik Mısır) kuruldu",
+        note: "Narmer'in Yukarı ve Aşağı Mısır'ı birleştirmesiyle başlayan Eski, Orta ve Yeni Krallık dönemleri; piramitler, hiyeroglif ve Nil tarım uygarlığı."
+      },
+      {
+        id: "civ-kus",
+        year: -1070, endYear: 350,
+        title: "Kuş (Nubya) Krallığı",
+        category: "afrika",
+        status: "collapsed",
+        priority: 6,
+        transition: "MS 350'de Kuş (Meroe) yıkıldı → Bölge hâkimiyeti Aksum İmparatorluğu'na geçti",
+        note: "Yukarı Nil'de (Sudan) Napata ve Meroe merkezli güçlü Afrika uygarlığı; bir dönem 25. Hanedan olarak Mısır'ı da yönetti."
+      },
+      {
+        id: "civ-kartaca",
+        year: -814, endYear: -146,
+        title: "Kartaca Medeniyeti",
+        category: "afrika",
+        status: "transformed",
+        priority: 8,
+        transition: "MÖ 146'da III. Pön Savaşı'nda Kartaca yıkıldı → Roma Cumhuriyeti'nin Afrika eyaletine dönüştü",
+        note: "Fenikeli denizcilerce Tunus'ta kuruldu; Hannibal ile Roma'ya meydan okuyan Batı Akdeniz'in en büyük deniz imparatorluğu oldu."
+      },
+      {
+        id: "civ-ptolemaios",
+        year: -305, endYear: -30,
+        title: "Ptolemaios Krallığı (Helenistik Mısır)",
+        category: "afrika",
+        status: "transformed",
+        priority: 7,
+        transition: "MÖ 30'da Kleopatra ile Ptolemaios yıkıldı → Roma İmparatorluğu Mısır eyaleti kuruldu",
+        note: "İskenderiye Kütüphanesi ve Feneri ile antik dünyanın bilim başkenti olan Yunan-Mısır hanedanı."
+      },
+      {
+        id: "civ-aksum",
+        year: 100, endYear: 940,
+        title: "Aksum İmparatorluğu",
+        category: "afrika",
+        status: "transformed",
+        priority: 7,
+        transition: "940'ta Aksum yıkıldı → Etiyopya Zagwe ve Süleymanî Krallığı'na dönüştü",
+        note: "Kızıldeniz ticaret yollarını kontrol eden, kendi alfabesi (Ge'ez) ve sikkesi olan Doğu Afrika imparatorluğu."
+      },
+      {
+        id: "civ-gana",
+        year: 300, endYear: 1235,
+        title: "Gana İmparatorluğu (Wagadu)",
+        category: "afrika",
+        status: "transformed",
+        priority: 6,
+        transition: "1235'te Gana yıkıldı → Mali İmparatorluğu kuruldu",
+        note: "Sahra ötesi altın ve tuz ticaretiyle zenginleşen Batı Afrika'nın ilk büyük imparatorluğu."
+      },
+      {
+        id: "civ-zimbabve",
+        year: 1100, endYear: 1450,
+        title: "Büyük Zimbabve Uygarlığı",
+        category: "afrika",
+        status: "transformed",
+        priority: 5,
+        transition: "1450'de Büyük Zimbabve terk edildi → Mutapa Krallığı kuruldu",
+        note: "Harçsız anıtsal taş mimarisi ve Hint Okyanusu altın ticaretiyle öne çıkan Güney Afrika uygarlığı."
+      },
+      {
+        id: "civ-mali",
+        year: 1235, endYear: 1600,
+        title: "Mali İmparatorluğu",
+        category: "afrika",
+        status: "transformed",
+        priority: 7,
+        transition: "1235'te Gana yerine kuruldu → 15. yy sonunda Batı Afrika liderliği Songhay'a geçti",
+        note: "Sundiata Keita'nın kurduğu, Mansa Musa döneminde Timbuktu ve Sankore medreseleriyle ilim merkezine dönüşen imparatorluk."
+      },
+      {
+        id: "civ-songhay",
+        year: 1464, endYear: 1591,
+        title: "Songhay İmparatorluğu",
+        category: "afrika",
+        status: "collapsed",
+        priority: 6,
+        transition: "Mali'nin ardından yükseldi → 1591 Tondibi Savaşı'nda Fas Saadi ordusu tarafından yıkıldı",
+        note: "Gao merkezli, Batı Afrika tarihinin yüzölçümü bakımından en büyük imparatorluğu."
+      },
+      // --- 3. ANADOLU, AKDENİZ & AVRUPA ---
+      {
+        id: "civ-minos",
+        year: -2700, endYear: -1450,
+        title: "Minos (Girit) Medeniyeti",
+        category: "avrupa",
+        status: "transformed",
+        priority: 7,
+        transition: "MÖ 1450'de Minos geriledi → Ege hâkimiyeti Miken Medeniyeti'ne geçti",
+        note: "Knossos sarayı, Linear A yazısı ve gelişmiş denizcilik ağıyla Avrupa'nın ilk büyük Tunç Çağı uygarlığı."
+      },
+      {
+        id: "civ-miken",
+        year: -1750, endYear: -1100,
+        title: "Miken Medeniyeti",
+        category: "avrupa",
+        status: "transformed",
+        priority: 7,
+        transition: "MÖ 1100'de Tunç Çağı Çöküşüyle Miken yıkıldı → Karanlık Çağ sonrası Antik Yunan Polisleri kuruldu",
+        note: "Homeros destanlarına ilham veren, Linear B yazısını kullanan Tunç Çağı Yunan krallıkları."
+      },
+      {
+        id: "civ-hitit",
+        year: -1650, endYear: -1178,
+        title: "Hitit İmparatorluğu",
+        category: "avrupa",
+        status: "transformed",
+        priority: 9,
+        transition: "MÖ 1178'de Hitit yıkıldı → Geç Hitit Beylikleri, Frigya ve Urartu ortaya çıktı",
+        note: "Hattuşa merkezli, Kadeş Antlaşması'nı (MÖ 1259) imzalayan ve Anadolu'yu ilk kez büyük bir imparatorluk altında birleştiren uygarlık."
+      },
+      {
+        id: "civ-frig-lidya",
+        year: -1200, endYear: -546,
+        title: "Frigya ve Lidya Krallıkları",
+        category: "avrupa",
+        status: "transformed",
+        priority: 7,
+        transition: "MÖ 546'da Lidya yıkıldı → Anadolu, Ahameniş Pers İmparatorluğu'na katıldı",
+        note: "Hitit sonrası Batı ve Orta Anadolu uygarlıkları; Lidya Krallığı (Sardes) tarihte ilk madeni parayı bastı."
+      },
+      {
+        id: "civ-etrusk",
+        year: -900, endYear: -264,
+        title: "Etrüsk Medeniyeti",
+        category: "avrupa",
+        status: "transformed",
+        priority: 6,
+        transition: "MÖ 264'e kadar Etrüsk kentleri Roma Cumhuriyeti'ne katılarak Roma kültürüne dönüştü",
+        note: "Roma'nın mimari, din ve kent kültürüne derin miras bırakan Kuzey/Orta İtalya uygarlığı."
+      },
+      {
+        id: "civ-urartu",
+        year: -860, endYear: -590,
+        title: "Urartu Krallığı",
+        category: "avrupa",
+        status: "collapsed",
+        priority: 6,
+        transition: "MÖ 590'da Urartu yıkıldı → Bölge Med İmparatorluğu hâkimiyetine geçti",
+        note: "Van (Tuşpa) merkezli; sulama kanalları, kaleleri ve madenciliğiyle tanınan Doğu Anadolu uygarlığı."
+      },
+      {
+        id: "civ-antik-yunan",
+        year: -800, endYear: -338,
+        title: "Antik Yunan Medeniyeti (Polisler Çağı)",
+        category: "avrupa",
+        status: "transformed",
+        priority: 10,
+        transition: "MÖ 338 Heroneya Savaşı ile bağımsız polis çağı bitti → Makedonya İmparatorluğu ve Helenizm başladı",
+        note: "Atina demokrasisi, Sparta, felsefe, tiyatro, geometri ve olimpiyatlarla Batı ve Akdeniz düşüncesinin temelini atan kent devletleri çağı."
+      },
+      {
+        id: "civ-roma-cumhuriyet",
+        year: -509, endYear: -27,
+        title: "Roma Cumhuriyeti",
+        category: "avrupa",
+        status: "transformed",
+        priority: 9,
+        transition: "MÖ 27'de Roma Cumhuriyeti sona erdi → Augustus ile Roma İmparatorluğu kuruldu",
+        note: "Roma Krallığı'nın devrilmesiyle kuruldu; Pön Savaşları ve Doğu fetihleriyle tüm Akdeniz'e hâkim oldu."
+      },
+      {
+        id: "civ-makedonya-helenistik",
+        year: -336, endYear: -30,
+        title: "Makedonya İmparatorluğu & Helenistik Krallıklar",
+        category: "avrupa",
+        status: "transformed",
+        priority: 9,
+        transition: "MÖ 330'da Pers yıkılıp kuruldu → MÖ 323 sonrası Selevkos/Antigonos/Ptolemaios'a bölünüp Roma'ya katıldı",
+        note: "Büyük İskender'in Yunanistan'dan Hindistan'a uzanan fethiyle Yunan ve Doğu kültürlerini birleştiren Helenistik çağ."
+      },
+      {
+        id: "civ-roma-imp",
+        year: -27, endYear: 476,
+        title: "Roma İmparatorluğu (Birleşik & Batı Roma)",
+        category: "avrupa",
+        status: "transformed",
+        priority: 10,
+        transition: "395'te Doğu/Batı ayrıldı → 476'da Batı Roma yıkıldı (Germen krallıkları kuruldu), Doğu'da Bizans sürdü",
+        note: "Hukuk, yollar, su kemerleri ve şehirleşmeyle Avrupa ve Akdeniz'i şekillendirdi. 476'da Romulus Augustulus'un tahttan indirilmesiyle Batı Roma yıkıldı."
+      },
+      {
+        id: "civ-bizans",
+        year: 395, endYear: 1453, endMonth: 5, endDay: 29,
+        title: "Doğu Roma (Bizans) İmparatorluğu",
+        category: "avrupa",
+        status: "transformed",
+        priority: 10,
+        transition: "29 Mayıs 1453'te Bizans yıkıldı → İstanbul'un fethiyle Osmanlı İmparatorluğu yeni çağ açtı",
+        note: "Roma hukukunu ve Yunan kültürünü Konstantinopolis merkezinde bin yıldan fazla yaşatan imparatorluk (Ayasofya, Justinianus Kanunları)."
+      },
+      {
+        id: "civ-frank-karolenj",
+        year: 481, endYear: 843,
+        title: "Frank Krallığı & Karolenj İmparatorluğu",
+        category: "avrupa",
+        status: "transformed",
+        priority: 8,
+        transition: "Batı Roma sonrası kuruldu → 843 Verdun Antlaşması ile bölünerek Fransa ve Kutsal Roma-Germen'in temeli oldu",
+        note: "Clovis ile başlayan ve 800'de Şarlman'ın taç giymesiyle zirveye çıkan erken Orta Çağ Batı Avrupa imparatorluğu."
+      },
+      {
+        id: "civ-venedik",
+        year: 697, endYear: 1797,
+        title: "Venedik Cumhuriyeti",
+        category: "avrupa",
+        status: "collapsed",
+        priority: 6,
+        transition: "1797'de Napolyon tarafından yıkıldı → Avusturya ve ardından İtalya'ya katıldı",
+        note: "1100 yıl boyunca Doğu-Batı Akdeniz ticaretini yöneten denizci cumhuriyet."
+      },
+      {
+        id: "civ-viking",
+        year: 793, endYear: 1066,
+        title: "Viking (İskandinav) Çağı",
+        category: "avrupa",
+        status: "transformed",
+        priority: 7,
+        transition: "1066 sonrası Viking çağı sona erdi → Hristiyan Danimarka, Norveç ve İsveç krallıklarına dönüştü",
+        note: "İngiltere'den İzlanda, Grönland, Kuzey Amerika (Vinland) ve Kiev'e uzanan denizci uygarlık."
+      },
+      {
+        id: "civ-kiev",
+        year: 882, endYear: 1240,
+        title: "Kiev Knezliği",
+        category: "avrupa",
+        status: "transformed",
+        priority: 6,
+        transition: "1240'ta Moğol istilasıyla yıkıldı → Moskova Knezliği ve Rus Çarlığı'na dönüştü",
+        note: "Doğu Slav dünyasının, Ukrayna, Rusya ve Belarus tarihinin ortak kültürel çekirdeği."
+      },
+      {
+        id: "civ-kutsal-roma",
+        year: 962, endYear: 1806,
+        title: "Kutsal Roma-Germen İmparatorluğu",
+        category: "avrupa",
+        status: "transformed",
+        priority: 8,
+        transition: "1806'da yıkıldı → Avusturya İmparatorluğu ve 1871'de Alman İmparatorluğu'na giden süreç başladı",
+        note: "I. Otto ile kurulan ve 844 yıl boyunca Orta Avrupa'nın siyasi çatısını oluşturan imparatorluk."
+      },
+      {
+        id: "civ-ispanya-imp",
+        year: 1492, endYear: 1898,
+        title: "İspanyol İmparatorluğu",
+        category: "avrupa",
+        status: "transformed",
+        priority: 8,
+        transition: "1810–1898 sömürge bağımsızlıklarıyla imparatorluk sona erdi → Modern İspanya ve Latin Amerika cumhuriyetleri kuruldu",
+        note: "1492 Amerika keşfiyle başlayan, Aztek ve İnka topraklarını kapsayan ilk küresel sömürge imparatorluğu."
+      },
+      {
+        id: "civ-rus-imp",
+        year: 1547, endYear: 1917,
+        title: "Rus Çarlığı & Rus İmparatorluğu",
+        category: "avrupa",
+        status: "transformed",
+        priority: 9,
+        transition: "1917 Devrimi ile Rus İmparatorluğu yıkıldı → Sovyetler Birliği (SSCB) kuruldu",
+        note: "Korkunç İvan ve Büyük Petro dönemleriyle Sibirya'dan Doğu Avrupa'ya uzanan Avrasya imparatorluğu."
+      },
+      {
+        id: "civ-britanya-imp",
+        year: 1607, endYear: 1997,
+        title: "Britanya İmparatorluğu",
+        category: "avrupa",
+        status: "transformed",
+        priority: 9,
+        transition: "20. yy dekolonizasyonu ve 1997 Hong Kong devriyle sona erdi → Birleşik Krallık & Milletler Topluluğu'na dönüştü",
+        note: "Sanayi Devrimi ve deniz üstünlüğüyle tarihin en geniş yüzölçümüne ulaşan küresel imparatorluk."
+      },
+      {
+        id: "civ-alman-imp",
+        year: 1871, endYear: 1945,
+        title: "Alman İmparatorluğu & Üçüncü Reich",
+        category: "avrupa",
+        status: "transformed",
+        priority: 7,
+        transition: "1871'de kuruldu (1918 Weimar, 1933 Nazi) → 1945'te yıkıldı, Batı/Doğu Almanya ve 1990 Federal Almanya kuruldu",
+        note: "Orta Avrupa'da ulusal birliğin ardından iki dünya savaşına sahne olan dönem."
+      },
+      {
+        id: "civ-sscb",
+        year: 1922, month: 12, day: 30, endYear: 1991, endMonth: 12, endDay: 26,
+        title: "Sovyetler Birliği (SSCB)",
+        category: "avrupa",
+        status: "transformed",
+        priority: 9,
+        transition: "1917 Rus İmparatorluğu yıkılışı sonrası kuruldu → 26 Aralık 1991'de SSCB dağıldı, Rusya Federasyonu ve 14 cumhuriyet kuruldu",
+        note: "20. yüzyıl Soğuk Savaş döneminin iki süper gücünden biri; uzay yarışında ilk uydu (Sputnik) ve ilk insanlı uçuşu gerçekleştirdi."
+      },
+      {
+        id: "civ-ab",
+        year: 1957, endYear: 2026,
+        title: "Avrupa Birliği",
+        category: "avrupa",
+        status: "ongoing",
+        priority: 8,
+        transition: "1957 Roma Antlaşması ile AET kuruldu → 1993'te Avrupa Birliği'ne dönüştü (devam ediyor)",
+        note: "İkinci Dünya Savaşı sonrası Avrupa'da kalıcı barış ve ekonomik/siyasi entegrasyon için kurulan uluslarüstü birlik."
+      },
+      // --- 4. İRAN, ORTA ASYA & TÜRK-İSLAM DÜNYASI ---
+      {
+        id: "civ-iskit",
+        year: -800, endYear: -200,
+        title: "İskit Medeniyeti",
+        category: "asya_bati",
+        status: "transformed",
+        priority: 7,
+        transition: "MÖ 200'lerde İskitler geriledi → Bozkır hâkimiyeti Sarmatlara ve Hunlara geçti",
+        note: "Karadeniz kuzeyinden Orta Asya'ya uzanan atlı göçebe kültür ve hayvan üslubu sanatı."
+      },
+      {
+        id: "civ-med",
+        year: -678, endYear: -550,
+        title: "Med İmparatorluğu",
+        category: "asya_bati",
+        status: "transformed",
+        priority: 8,
+        transition: "MÖ 550'de Med İmparatorluğu yıkıldı → Büyük Kiros ile Ahameniş (Pers) İmparatorluğu kuruldu",
+        note: "Asur ve Urartu'nun yıkılışında başrol oynayan, İran yaylasının ilk büyük imparatorluğu."
+      },
+      {
+        id: "civ-ahamenis",
+        year: -550, endYear: -330,
+        title: "Ahameniş (Pers) İmparatorluğu",
+        category: "asya_bati",
+        status: "transformed",
+        priority: 10,
+        transition: "MÖ 550'de Med yıkılıp kuruldu → MÖ 330'da Ahameniş yıkıldı, Büyük İskender (Makedonya) kuruldu",
+        note: "Büyük Kiros ve Darius dönemlerinde satraplık yönetimi, Kral Yolu ve Persepolis ile Hindistan'dan Yunanistan sınırına uzanan ilk süper güç."
+      },
+      {
+        id: "civ-part",
+        year: -247, endYear: 224,
+        title: "Part (Arşaklı) İmparatorluğu",
+        category: "asya_bati",
+        status: "transformed",
+        priority: 8,
+        transition: "Selevkoslardan İran'ı aldı → MS 224'te Partlar yıkıldı, Sasani İmparatorluğu kuruldu",
+        note: "Yüzyıllar boyunca Roma İmparatorluğu'nun doğudaki en büyük rakibi olan ve İpek Yolu'nu kontrol eden İran imparatorluğu."
+      },
+      {
+        id: "civ-buyuk-hun",
+        year: -209, endYear: 216,
+        title: "Büyük Hun (Hiung-nu) İmparatorluğu",
+        category: "asya_bati",
+        status: "transformed",
+        priority: 9,
+        transition: "MS 216'da dağıldı → Batıya göçlerle Avrupa Hunlarına ve bozkır kağanlıklarına dönüştü",
+        note: "Mete Han ile onlu askeri sistemin kurulduğu, Orta Asya'daki ilk büyük Türk-bozkır imparatorluğu."
+      },
+      {
+        id: "civ-sasani",
+        year: 224, endYear: 651,
+        title: "Sasani İmparatorluğu",
+        category: "asya_bati",
+        status: "transformed",
+        priority: 9,
+        transition: "224'te Part yıkılıp kuruldu → 651'de Sasani yıkıldı, İslam Halifeliği'ne (Raşidun/Emevî) geçti",
+        note: "İslam öncesi son büyük Pers imparatorluğu; bilim, mimari ve devlet teşkilatında İslam uygarlığını derinden etkiledi."
+      },
+      {
+        id: "civ-avrupa-hun",
+        year: 370, endYear: 469,
+        title: "Avrupa Hun İmparatorluğu",
+        category: "asya_bati",
+        status: "collapsed",
+        priority: 7,
+        transition: "Kavimler Göçü'nü başlattı → Attila sonrası 469'da dağıldı",
+        note: "Roma dünyasının dengesini değiştiren ve Avrupa'nın etnik haritasının oluşmasında büyük rol oynayan imparatorluk."
+      },
+      {
+        id: "civ-gokturk",
+        year: 552, endYear: 744,
+        title: "Göktürk Kağanlığı (I. ve II.)",
+        category: "asya_bati",
+        status: "transformed",
+        priority: 9,
+        transition: "744'te Göktürk Kağanlığı yıkıldı → Uygur Kağanlığı kuruldu",
+        note: "Orhun Yazıtları'nı bırakan ve tarihte 'Türk' adını resmi devlet adı olarak kullanan ilk büyük kağanlık."
+      },
+      {
+        id: "civ-rasidun-emevi",
+        year: 632, endYear: 750,
+        title: "Raşidun & Emevî Halifeliği",
+        category: "asya_bati",
+        status: "transformed",
+        priority: 9,
+        transition: "651'de Sasani'nin yerini aldı → 750'de Emevîler yıkıldı, Abbâsî Halifeliği kuruldu (batıda Endülüs Emevîleri 756–1031 sürdü)",
+        note: "Arabistan'dan İspanya'ya ve Orta Asya'ya uzanan ilk büyük İslam imparatorluğu."
+      },
+      {
+        id: "civ-uygur",
+        year: 744, endYear: 840,
+        title: "Uygur Kağanlığı",
+        category: "asya_bati",
+        status: "transformed",
+        priority: 7,
+        transition: "744'te Göktürk yıkılıp kuruldu → 840'ta Kırgız akınlarıyla yıkıldı, Hoço/Gansu Uygur devletlerine dönüştü",
+        note: "Karabalgasun merkezli; yerleşik şehir yaşamı, sanat ve hareketli harf matbaasıyla öne çıkan Türk kağanlığı."
+      },
+      {
+        id: "civ-abbasi",
+        year: 750, endYear: 1258,
+        title: "Abbâsî Halifeliği",
+        category: "asya_bati",
+        status: "transformed",
+        priority: 9,
+        transition: "750'de Emevî yıkılıp kuruldu → 1258'de Moğollar Bağdat'ı yıktı, halifelik Memlûk himayesine geçti",
+        note: "Bağdat'taki Beytü'l-Hikme ile matematik (cebir), tıp, optik ve astronomide İslam Altın Çağı'na öncülük etti."
+      },
+      {
+        id: "civ-karahanli-gazneli",
+        year: 840, endYear: 1212,
+        title: "Karahanlı & Gazneli Devletleri",
+        category: "asya_bati",
+        status: "transformed",
+        priority: 6,
+        transition: "Orta Asya'da ilk Türk-İslam devletleri → Bölge gücü Büyük Selçuklu ve Harzemşahlara geçti",
+        note: "Kutadgu Bilig ve Divânu Lugâti't-Türk gibi temel eserlerin verildiği erken Türk-İslam dönemi."
+      },
+      {
+        id: "civ-selcuklu",
+        year: 1037, endYear: 1308,
+        title: "Büyük Selçuklu & Anadolu Selçuklu",
+        category: "asya_bati",
+        status: "transformed",
+        priority: 9,
+        transition: "1308'de Anadolu Selçuklu dağıldı → Anadolu Beylikleri ve Osmanlı Devleti kuruldu",
+        note: "1071 Malazgirt ile Anadolu'yu Türk yurdu haline getiren, Nizamiye Medreseleri ve kervansaraylarla bilim ve ticareti geliştiren imparatorluk."
+      },
+      {
+        id: "civ-mogol",
+        year: 1206, endYear: 1368,
+        title: "Moğol İmparatorluğu",
+        category: "asya_bati",
+        status: "transformed",
+        priority: 10,
+        transition: "1260'lardan sonra Altın Orda, İlhanlı, Çağatay ve Yuan'a ayrıldı → 1368'de Yuan yıkılıp Ming kuruldu",
+        note: "Cengiz Han ile kurulan, Pasifik'ten Doğu Avrupa'ya kadar uzanan tarihin en büyük bitişik kara imparatorluğu (Pax Mongolica)."
+      },
+      {
+        id: "civ-memluk",
+        year: 1250, endYear: 1517,
+        title: "Memlûk Sultanlığı",
+        category: "asya_bati",
+        status: "transformed",
+        priority: 7,
+        transition: "1517 Ridaniye Savaşı'nda Memlûk yıkıldı → Mısır, Suriye ve Hicaz Osmanlı İmparatorluğu'na katıldı",
+        note: "Ayn Calut'ta Moğol ilerleyişini durduran Kahire merkezli güçlü sultanlık."
+      },
+      {
+        id: "civ-osmanli",
+        year: 1299, endYear: 1922, endMonth: 11, endDay: 1,
+        title: "Osmanlı İmparatorluğu",
+        category: "asya_bati",
+        status: "transformed",
+        priority: 10,
+        transition: "1453'te Bizans'ın yerini aldı → 1 Kasım 1922'de Osmanlı yıkıldı, 29 Ekim 1923'te Türkiye Cumhuriyeti kuruldu",
+        note: "623 yıl boyunca Balkanlar, Anadolu, Orta Doğu ve Kuzey Afrika'da hüküm süren; üç kıtaya yayılmış cihan imparatorluğu."
+      },
+      {
+        id: "civ-timur",
+        year: 1370, endYear: 1507,
+        title: "Timur İmparatorluğu",
+        category: "asya_bati",
+        status: "transformed",
+        priority: 7,
+        transition: "1507'de Orta Asya'da yıkıldı → 1526'da Hindistan'da Babür İmparatorluğu olarak devam etti",
+        note: "Semerkant ve Herat'ta Uluğ Bey ve Ali Kuşçu ile Timurlu Rönesansı'nı doğuran imparatorluk."
+      },
+      {
+        id: "civ-safevi",
+        year: 1501, endYear: 1736,
+        title: "Safevi İmparatorluğu",
+        category: "asya_bati",
+        status: "transformed",
+        priority: 7,
+        transition: "1736'da Safevi yıkıldı → Afşar, Kaçar ve çağdaş İran devletine dönüştü",
+        note: "Şah İsmail ile kurulan ve İsfahan'da mimari zirveye ulaşarak modern İran'ın sınırlarını ve kimliğini belirleyen imparatorluk."
+      },
+      {
+        id: "civ-turkiye",
+        year: 1923, month: 10, day: 29, endYear: 2026,
+        title: "Türkiye Cumhuriyeti",
+        category: "asya_bati",
+        status: "ongoing",
+        priority: 10,
+        transition: "Osmanlı İmparatorluğu yıkıldı → 29 Ekim 1923'te Mustafa Kemal Atatürk önderliğinde Türkiye Cumhuriyeti kuruldu (devam ediyor)",
+        note: "Kurtuluş Savaşı'nın ardından çağdaş, laik ve demokratik cumhuriyet olarak kuruldu."
+      },
+      // --- 5. HİNDİSTAN & DOĞU ASYA ---
+      {
+        id: "civ-indus",
+        year: -3300, endYear: -1300,
+        title: "İndus Vadisi (Harappa) Medeniyeti",
+        category: "asya_dogu",
+        status: "transformed",
+        priority: 9,
+        transition: "MÖ 1300'lerde iklim ve göçlerle geriledi → Hindistan'da Vedik Medeniyet'e dönüştü",
+        note: "Harappa ve Mohenjo-Daro kentlerinde planlı ızgara sokaklar, kanalizasyon sistemleri ve standart ağırlık ölçüleriyle öne çıkan erken uygarlık."
+      },
+      {
+        id: "civ-sang-cou",
+        year: -1600, endYear: -256,
+        title: "Şang ve Çou Hanedanları (Antik Çin)",
+        category: "asya_dogu",
+        status: "transformed",
+        priority: 9,
+        transition: "MÖ 256'da Çou sona erdi → Savaşan Devletler sonrası MÖ 221'de Qin İmparatorluğu kuruldu",
+        note: "Çin yazısının (fal kemikleri), tunç dökümünün, Konfüçyüsçülük ve Taoizm'in doğduğu antik çağ."
+      },
+      {
+        id: "civ-vedik",
+        year: -1500, endYear: -500,
+        title: "Vedik Medeniyet & Mahacanapadalar",
+        category: "asya_dogu",
+        status: "transformed",
+        priority: 7,
+        transition: "MÖ 500 sonrası krallıklar birleşti → MÖ 322'de Maurya İmparatorluğu kuruldu",
+        note: "Vedalar, Upanişadlar, Budizm ve Jainizm'in ortaya çıktığı Hint alt kıtası uygarlık dönemi."
+      },
+      {
+        id: "civ-maurya",
+        year: -322, endYear: -185,
+        title: "Maurya İmparatorluğu",
+        category: "asya_dogu",
+        status: "collapsed",
+        priority: 8,
+        transition: "MÖ 185'te Maurya yıkıldı → Şunga Hanedanı ve bölgesel krallıklara bölündü",
+        note: "Çandragupta ve Büyük Aşoka yönetiminde Hint alt kıtasını ilk kez büyük ölçüde birleştiren imparatorluk."
+      },
+      {
+        id: "civ-qin",
+        year: -221, endYear: -206,
+        title: "Qin (Çin) İmparatorluğu",
+        category: "asya_dogu",
+        status: "transformed",
+        priority: 8,
+        transition: "Çin'i ilk kez birleştirdi → MÖ 206'da Qin yıkıldı, Han Hanedanı kuruldu",
+        note: "Qin Shi Huang döneminde yazı, ölçü ve para birimi standartlaştırıldı; Çin Seddi birleştirildi ve Terracotta Ordusu yapıldı."
+      },
+      {
+        id: "civ-han",
+        year: -202, endYear: 220,
+        title: "Han Hanedanı",
+        category: "asya_dogu",
+        status: "transformed",
+        priority: 10,
+        transition: "MÖ 206'da Qin yıkılıp kuruldu → MS 220'de Han yıkıldı, Üç Krallık dönemine bölündü",
+        note: "Roma ile çağdaş olan, İpek Yolu'nu açan, kâğıdı icat eden ve Çin'in etnik/kültürel kimliğini kalıcı kılan hanedan."
+      },
+      {
+        id: "civ-kore",
+        year: -57, endYear: 1910,
+        title: "Kore Krallıkları (Üç Krallık, Goryeo & Joseon)",
+        category: "asya_dogu",
+        status: "transformed",
+        priority: 7,
+        transition: "1392'de Goryeo yıkılıp Joseon kuruldu → 1910'da sona erdi, 1945 sonrası modern Kore devletlerine dönüştü",
+        note: "Metal hareketli matbaa ve Hangul alfabesini (1443) geliştiren kesintisiz yarımada uygarlığı."
+      },
+      {
+        id: "civ-kusan",
+        year: 30, endYear: 375,
+        title: "Kuşan İmparatorluğu",
+        category: "asya_dogu",
+        status: "collapsed",
+        priority: 6,
+        transition: "375'te Sasani ve Gupta baskısıyla yıkıldı",
+        note: "Orta Asya, Afganistan ve Kuzey Hindistan arasında İpek Yolu'nu ve Gandhara sanatını birleştiren imparatorluk."
+      },
+      {
+        id: "civ-japonya",
+        year: 300, endYear: 1945,
+        title: "Japonya (Yamato, Şogunluklar & Meiji İmparatorluğu)",
+        category: "asya_dogu",
+        status: "transformed",
+        priority: 8,
+        transition: "1868'de Tokugawa Şogunluğu yıkılıp Meiji İmparatorluğu kuruldu → 1945'te imparatorluk sona erdi, modern Japonya kuruldu",
+        note: "Heian saray kültürü, samuray şogunlukları ve 1868 Meiji modernleşmesiyle Doğu Asya'nın ada uygarlığı."
+      },
+      {
+        id: "civ-gupta",
+        year: 320, endYear: 550,
+        title: "Gupta İmparatorluğu",
+        category: "asya_dogu",
+        status: "collapsed",
+        priority: 8,
+        transition: "550'de Ak Hun akınları ve parçalanmayla yıkıldı",
+        note: "Sıfır kavramı, ondalık sayı sistemi, astronomi ve edebiyatla Hindistan'ın Altın Çağı."
+      },
+      {
+        id: "civ-sui-tang",
+        year: 581, endYear: 907,
+        title: "Sui & Tang Hanedanları",
+        category: "asya_dogu",
+        status: "transformed",
+        priority: 9,
+        transition: "Çin yeniden birleşti → 907'de Tang yıkıldı, Beş Hanedan sonrası Song Hanedanı kuruldu",
+        note: "Chang'an başkentinde dünya ticaretinin ve sanatının merkezi olan kozmopolit Çin altın çağı."
+      },
+      {
+        id: "civ-khmer",
+        year: 802, endYear: 1431,
+        title: "Khmer (Angkor) İmparatorluğu",
+        category: "asya_dogu",
+        status: "transformed",
+        priority: 7,
+        transition: "1431'de Angkor düştü → Kamboçya krallıklarına dönüştü",
+        note: "Angkor Wat tapınak kompleksi ve dev hidrolik tarım sistemiyle Güneydoğu Asya'nın en güçlü uygarlığı."
+      },
+      {
+        id: "civ-chola",
+        year: 848, endYear: 1279,
+        title: "Chola İmparatorluğu",
+        category: "asya_dogu",
+        status: "collapsed",
+        priority: 6,
+        transition: "1279'da Pandya Krallığı tarafından yıkıldı",
+        note: "Güney Hindistan'dan Güneydoğu Asya'ya uzanan güçlü deniz ticareti ve bronz sanat imparatorluğu."
+      },
+      {
+        id: "civ-song",
+        year: 960, endYear: 1279,
+        title: "Song Hanedanı",
+        category: "asya_dogu",
+        status: "transformed",
+        priority: 8,
+        transition: "1279'da Moğol fethiyle Song yıkıldı → Yuan Hanedanı kuruldu",
+        note: "Matbaa, barut, manyetik pusula ve tarihin ilk kâğıt parasının yaygınlaştığı teknolojik sıçrama çağı."
+      },
+      {
+        id: "civ-delhi",
+        year: 1206, endYear: 1526,
+        title: "Delhi Sultanlığı",
+        category: "asya_dogu",
+        status: "transformed",
+        priority: 7,
+        transition: "1526 Panipat Savaşı'nda Delhi Sultanlığı yıkıldı → Babür İmparatorluğu kuruldu",
+        note: "Kuzey Hindistan'da 320 yıl hüküm süren ve Hint-İslam mimarisini doğuran sultanlıklar dönemi."
+      },
+      {
+        id: "civ-ming",
+        year: 1368, endYear: 1644,
+        title: "Ming Hanedanı",
+        category: "asya_dogu",
+        status: "transformed",
+        priority: 9,
+        transition: "1368'de Moğol Yuan yıkılıp Ming kuruldu → 1644'te Ming yıkıldı, Qing Hanedanı kuruldu",
+        note: "Yasak Şehir'i inşa eden, Çin Seddi'ni yenileyen ve Amiral Zheng He'nin Hint Okyanusu seferlerini düzenleyen hanedan."
+      },
+      {
+        id: "civ-babur",
+        year: 1526, endYear: 1857,
+        title: "Babür (Mughal) İmparatorluğu",
+        category: "asya_dogu",
+        status: "transformed",
+        priority: 9,
+        transition: "1526'da Delhi Sultanlığı yıkılıp kuruldu → 1857'de Babür yıkıldı, Britanya Hindistanı (1947'de Hindistan/Pakistan) kuruldu",
+        note: "Timurlu kökenli Babür Şah'ın kurduğu, Ekber ve Şah Cihan dönemlerinde Tac Mahal ile sanat ve ekonomide zirveye çıkan imparatorluk."
+      },
+      {
+        id: "civ-qing",
+        year: 1644, endYear: 1912,
+        title: "Qing (Mançu) İmparatorluğu",
+        category: "asya_dogu",
+        status: "transformed",
+        priority: 9,
+        transition: "1644'te Ming yıkılıp kuruldu → 1912'de Qing yıkıldı, Çin Cumhuriyeti (1949'da Çin Halk Cumhuriyeti) kuruldu",
+        note: "Çin'in son imparatorluk hanedanı; günümüz Çin sınırlarının büyük bölümünü belirledi."
+      },
+      {
+        id: "civ-chc",
+        year: 1949, month: 10, day: 1, endYear: 2026,
+        title: "Çin Halk Cumhuriyeti",
+        category: "asya_dogu",
+        status: "ongoing",
+        priority: 9,
+        transition: "1949'da Çin İç Savaşı sonrası kuruldu (devam ediyor)",
+        note: "1 Ekim 1949'da ilan edilen ve 21. yüzyılın en büyük ekonomik/teknolojik güçlerinden biri haline gelen çağdaş Çin."
+      },
+      // --- 6. AMERİKA KITASI ---
+      {
+        id: "civ-maya",
+        year: -2000, endYear: 1697,
+        title: "Maya Medeniyeti",
+        category: "amerika",
+        status: "collapsed",
+        priority: 10,
+        transition: "MS 900'de Klasik kentler geriledi → 1697'de son bağımsız Maya kenti Nojpetén'in İspanya'ya düşmesiyle sona erdi",
+        note: "Yüksek hassasiyetli astronomik takvim, sıfır kavramı, hiyeroglif yazı ve Tikal/Chichen Itza piramitleriyle Mezoamerika'nın en uzun soluklu uygarlığı."
+      },
+      {
+        id: "civ-olmek",
+        year: -1500, endYear: -400,
+        title: "Olmek Medeniyeti",
+        category: "amerika",
+        status: "transformed",
+        priority: 8,
+        transition: "MÖ 400'de sona erdi → Kültürel mirası Maya ve Teotihuacan uygarlıklarında sürdü",
+        note: "Dev bazalt taş başlarıyla tanınan Mezoamerika'nın 'ana uygarlığı'."
+      },
+      {
+        id: "civ-teotihuacan-toltek",
+        year: -100, endYear: 1150,
+        title: "Teotihuacan & Toltek Uygarlığı",
+        category: "amerika",
+        status: "transformed",
+        priority: 7,
+        transition: "1150'de Toltek yıkıldı → Orta Meksika'da Aztek İmparatorluğu'na zemin hazırladı",
+        note: "Güneş ve Ay Piramitleriyle antik dünyanın en kalabalık şehirlerinden biri olan Teotihuacan ve ardılı Toltek kültürü."
+      },
+      {
+        id: "civ-aztek",
+        year: 1428, endYear: 1521,
+        title: "Aztek (Mexica) İmparatorluğu",
+        category: "amerika",
+        status: "transformed",
+        priority: 9,
+        transition: "1521'de İspanyol fethiyle Aztek yıkıldı → Yeni İspanya (İspanyol İmparatorluğu / Meksika) kuruldu",
+        note: "Göl üzerindeki görkemli Tenochtitlan başkentiyle Mezoamerika'nın son büyük yerli imparatorluğu."
+      },
+      {
+        id: "civ-inka",
+        year: 1438, endYear: 1533,
+        title: "İnka (Tawantinsuyu) İmparatorluğu",
+        category: "amerika",
+        status: "transformed",
+        priority: 9,
+        transition: "1533'te İspanyol fethiyle İnka yıkıldı → Peru Genel Valiliği'ne dönüştü",
+        note: "Cusco ve Machu Picchu merkezli, And Dağları boyunca 40.000 km yol ağı ve kipu kayıt sistemi kuran Kolomb öncesi Amerika'nın en büyük imparatorluğu."
+      },
+      {
+        id: "civ-abd",
+        year: 1776, month: 7, day: 4, endYear: 2026,
+        title: "Amerika Birleşik Devletleri",
+        category: "amerika",
+        status: "ongoing",
+        priority: 9,
+        transition: "4 Temmuz 1776'da Britanya kolonilerinden bağımsızlıkla kuruldu (devam ediyor)",
+        note: "Anayasal cumhuriyet olarak kuruldu; 20. ve 21. yüzyıllarda küresel bilim, teknoloji ve siyasetin başat güçlerinden biri oldu."
+      }
+    ];
+
+    // =========================================================================
+    // 2. FİZİKSEL ÖLÇEK VE TARİH MATEMATİĞİ
+    // =========================================================================
+    const PX_PER_CM = 96 / 2.54;
+    const MONTHS_TR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+    const MONTHS_SHORT_TR = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
+    const CATEGORY_MAP = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
+
+    function isLeapYear(y) { return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0); }
+    function monthLengths(y) { return [31, isLeapYear(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]; }
+
+    function dateToDecimalYear(year, month, day) {
+      const y = Number(year);
+      if (!month) return y;
+      const m = Math.max(1, Math.min(12, Number(month)));
+      const ml = monthLengths(y);
+      const d = day ? Math.max(1, Math.min(ml[m - 1], Number(day))) : 1;
+      let dayOfYear = d - 1;
+      for (let i = 0; i < m - 1; i++) dayOfYear += ml[i];
+      return y + dayOfYear / (isLeapYear(y) ? 366 : 365);
+    }
+
+    function decimalYearToDate(dec) {
+      const y = Math.floor(dec);
+      const totalDays = isLeapYear(y) ? 366 : 365;
+      let dayIndex = Math.min(totalDays - 1, Math.max(0, Math.floor((dec - y) * totalDays)));
+      const ml = monthLengths(y);
+      let m = 1;
+      for (let i = 0; i < 12; i++) {
+        if (dayIndex < ml[i]) { m = i + 1; break; }
+        dayIndex -= ml[i];
+      }
+      return { year: y, month: m, day: dayIndex + 1 };
+    }
+
+    function formatYearLabel(y) {
+      const yi = Math.round(y);
+      if (yi < 0) {
+        const abs = Math.abs(yi);
+        return `MÖ ${abs >= 1000 ? abs.toLocaleString("tr-TR") : abs}`;
+      }
+      return String(yi);
+    }
+
+    function formatEventDate(ev, useEnd = false) {
+      const y = useEnd ? ev.endYear : ev.year;
+      const m = useEnd ? ev.endMonth : ev.month;
+      const d = useEnd ? ev.endDay : ev.day;
+      if (useEnd && ev.status === "ongoing" && y >= 2026) return "Günümüz";
+      const yStr = formatYearLabel(y);
+      if (m && d) return `${d} ${MONTHS_TR[m - 1]} ${yStr}`;
+      if (m) return `${MONTHS_TR[m - 1]} ${yStr}`;
+      return yStr;
+    }
+
+    function formatFullDateFromDecimal(dec) {
+      const { year, month, day } = decimalYearToDate(dec);
+      return `${day} ${MONTHS_TR[month - 1]} ${formatYearLabel(year)}`;
+    }
+
+    function formatDurationYears(deltaYears) {
+      const absY = Math.abs(deltaYears);
+      const years = Math.floor(absY);
+      const remMonths = (absY - years) * 12;
+      const months = Math.floor(remMonths);
+      const days = Math.round((remMonths - months) * 30.4375);
+      const parts = [];
+      if (years > 0) parts.push(`${years.toLocaleString("tr-TR")} yıl`);
+      if (months > 0) parts.push(`${months} ay`);
+      if ((days > 0 && years < 5) || parts.length === 0) parts.push(`${days} gün`);
+      return parts.join(", ");
+    }
+
+    function formatCmLength(cm) {
+      if (cm >= 100) {
+        return `${cm.toLocaleString("tr-TR", { maximumFractionDigits: 1 })} cm (${(cm / 100).toLocaleString("tr-TR", { maximumFractionDigits: 2 })} m)`;
+      }
+      return `${cm.toFixed(2)} cm`;
+    }
+
+    function statusBadgeInfo(status) {
+      if (status === "transformed") return { text: "Dönüştü (A → B)", symbol: "→" };
+      if (status === "collapsed") return { text: "Yıkıldı / Sona Erdi", symbol: "✕" };
+      if (status === "ongoing") return { text: "Devam Ediyor", symbol: "▶" };
+      return { text: "Dönüm Noktası", symbol: "●" };
+    }
+
+    // =========================================================================
+    // 3. BİREBİR YAY UZUNLUĞU PARAMETRELİ S-KIVRIM GEOMETRİ MOTORU
+    // =========================================================================
+    function buildSerpentineGeometry(cfg) {
+      const totalYears = Math.max(1, cfg.endYear - cfg.startYear);
+      const totalCm = totalYears * cfg.cmPerYear;
+      const R = Math.max(4, Number(cfg.bendRadiusCm) || 52);
+      const defaultL = Math.max(10, Number(cfg.rowLengthCm) || 1200);
+      const bendArcCm = Math.PI * R;
+
+      const customBendCms = (cfg.customBendYears || [])
+        .map(y => (Number(y) - cfg.startYear) * cfg.cmPerYear)
+        .filter(cm => Number.isFinite(cm) && cm > 4 && cm < totalCm - 4)
+        .sort((a, b) => a - b);
+
+      const segments = [];
+      let s = 0, curX = 0, curY = 0, dir = 1, rowIndex = 0, bendCursor = 0, safety = 0;
+
+      while (s < totalCm - 1e-6 && safety < 5000) {
+        safety++;
+        let straightLen = defaultL;
+        if (customBendCms.length > 0) {
+          while (bendCursor < customBendCms.length && customBendCms[bendCursor] <= s + 4) bendCursor++;
+          if (bendCursor < customBendCms.length) {
+            straightLen = customBendCms[bendCursor] - s;
+            bendCursor++;
+          } else {
+            straightLen = Math.min(defaultL, totalCm - s);
+            if (totalCm - s <= defaultL * 1.35) straightLen = totalCm - s;
+          }
+        }
+
+        const actualStraight = Math.min(straightLen, totalCm - s);
+        const x1 = curX, y1 = curY;
+        const x2 = curX + dir * actualStraight, y2 = curY;
+        segments.push({ kind: "straight", rowIndex, dir, s0: s, s1: s + actualStraight, length: actualStraight, x1, y1, x2, y2 });
+        s += actualStraight;
+        curX = x2; curY = y2;
+        if (s >= totalCm - 1e-6) break;
+
+        const actualBend = Math.min(bendArcCm, totalCm - s);
+        const cx = curX, cy = curY + R;
+        const startAngle = -Math.PI / 2;
+        const sweepDir = dir;
+        const sweepAngle = sweepDir * (actualBend / R);
+        segments.push({ kind: "arc", rowIndex, dir, sweepDir, s0: s, s1: s + actualBend, length: actualBend, cx, cy, R, startAngle, endAngle: startAngle + sweepAngle });
+
+        const endAng = startAngle + sweepAngle;
+        curX = cx + R * Math.cos(endAng);
+        curY = cy + R * Math.sin(endAng);
+        s += actualBend;
+        dir = -dir;
+        rowIndex++;
+      }
+
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (const seg of segments) {
+        if (seg.kind === "straight") {
+          minX = Math.min(minX, seg.x1, seg.x2); maxX = Math.max(maxX, seg.x1, seg.x2);
+          minY = Math.min(minY, seg.y1, seg.y2); maxY = Math.max(maxY, seg.y1, seg.y2);
+        } else {
+          minX = Math.min(minX, seg.cx - seg.R); maxX = Math.max(maxX, seg.cx + seg.R);
+          minY = Math.min(minY, seg.cy - seg.R); maxY = Math.max(maxY, seg.cy + seg.R);
+        }
+      }
+      return { totalCm, totalYears, cmPerYear: cfg.cmPerYear, R, segments, bounds: { minX, maxX, minY, maxY } };
+    }
+
+    function evalCurveAtCm(geom, rawS) {
+      const s = Math.max(0, Math.min(geom.totalCm, rawS));
+      const segs = geom.segments;
+      let lo = 0, hi = segs.length - 1;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (segs[mid].s1 < s) lo = mid + 1; else hi = mid;
+      }
+      const seg = segs[lo];
+      const u = Math.max(0, Math.min(seg.length, s - seg.s0));
+
+      if (seg.kind === "straight") {
+        return { x: seg.x1 + seg.dir * u, y: seg.y1, tx: seg.dir, ty: 0, nx: 0, ny: -1, kind: "straight", dir: seg.dir, rowIndex: seg.rowIndex, s };
+      } else {
+        const angle = seg.startAngle + seg.sweepDir * (u / seg.R);
+        const cosA = Math.cos(angle), sinA = Math.sin(angle);
+        return { x: seg.cx + seg.R * cosA, y: seg.cy + seg.R * sinA, tx: -seg.sweepDir * sinA, ty: seg.sweepDir * cosA, nx: cosA, ny: sinA, kind: "arc", dir: seg.dir, sweepDir: seg.sweepDir, rowIndex: seg.rowIndex, s };
+      }
+    }
+
+    function getVisibleArcIntervals(geom, vMinX, vMaxX, vMinY, vMaxY) {
+      const intervals = [];
+      const vCx = (vMinX + vMaxX) / 2, vCy = (vMinY + vMaxY) / 2;
+      const vDiag = Math.hypot(vMaxX - vMinX, vMaxY - vMinY);
+
+      for (const seg of geom.segments) {
+        if (seg.kind === "straight") {
+          if (seg.y1 < vMinY || seg.y1 > vMaxY) continue;
+          const segMinX = Math.min(seg.x1, seg.x2), segMaxX = Math.max(seg.x1, seg.x2);
+          if (segMaxX < vMinX || segMinX > vMaxX) continue;
+          const xLo = Math.max(segMinX, vMinX), xHi = Math.min(segMaxX, vMaxX);
+          const uA = (xLo - seg.x1) * seg.dir, uB = (xHi - seg.x1) * seg.dir;
+          const u0 = Math.max(0, Math.min(uA, uB)), u1 = Math.min(seg.length, Math.max(uA, uB));
+          if (u1 > u0) intervals.push({ seg, s0: seg.s0 + u0, s1: seg.s0 + u1, u0, u1 });
+        } else {
+          if (seg.cx + seg.R < vMinX || seg.cx - seg.R > vMaxX || seg.cy + seg.R < vMinY || seg.cy - seg.R > vMaxY) continue;
+          const span = Math.abs(seg.endAngle - seg.startAngle);
+          const ang = Math.atan2(vCy - seg.cy, vCx - seg.cx);
+          let rel = (ang - seg.startAngle) * seg.sweepDir;
+          while (rel < -Math.PI) rel += 2 * Math.PI;
+          while (rel > Math.PI) rel -= 2 * Math.PI;
+          let clampedRel;
+          if (rel < 0) clampedRel = (Math.abs(rel) < Math.abs(2 * Math.PI + rel - span)) ? 0 : span;
+          else if (rel > span) clampedRel = (rel - span < 2 * Math.PI - rel) ? span : 0;
+          else clampedRel = rel;
+          const uCenter = clampedRel * seg.R;
+          const halfU = 1.65 * vDiag + 1;
+          const u0 = Math.max(0, uCenter - halfU), u1 = Math.min(seg.length, uCenter + halfU);
+          if (u1 > u0) intervals.push({ seg, s0: seg.s0 + u0, s1: seg.s0 + u1, u0, u1 });
+        }
+      }
+      return intervals;
+    }
+
+    function closestPointOnCurve(geom, wx, wy) {
+      let bestDistSq = Infinity, bestS = 0, bestX = 0, bestY = 0;
+      for (const seg of geom.segments) {
+        if (seg.kind === "straight") {
+          const u = Math.max(0, Math.min(seg.length, (wx - seg.x1) * seg.dir));
+          const px = seg.x1 + seg.dir * u, py = seg.y1;
+          const dSq = (wx - px) ** 2 + (wy - py) ** 2;
+          if (dSq < bestDistSq) { bestDistSq = dSq; bestS = seg.s0 + u; bestX = px; bestY = py; }
+        } else {
+          const ang = Math.atan2(wy - seg.cy, wx - seg.cx);
+          const span = Math.abs(seg.endAngle - seg.startAngle);
+          let rel = (ang - seg.startAngle) * seg.sweepDir;
+          while (rel < -Math.PI) rel += 2 * Math.PI;
+          while (rel > Math.PI) rel -= 2 * Math.PI;
+          let clampedRel;
+          if (rel < 0) clampedRel = (Math.abs(rel) < Math.abs(2 * Math.PI + rel - span)) ? 0 : span;
+          else if (rel > span) clampedRel = (rel - span < 2 * Math.PI - rel) ? span : 0;
+          else clampedRel = rel;
+          const u = clampedRel * seg.R;
+          const clampedAng = seg.startAngle + seg.sweepDir * clampedRel;
+          const px = seg.cx + seg.R * Math.cos(clampedAng), py = seg.cy + seg.R * Math.sin(clampedAng);
+          const dSq = (wx - px) ** 2 + (wy - py) ** 2;
+          if (dSq < bestDistSq) { bestDistSq = dSq; bestS = seg.s0 + u; bestX = px; bestY = py; }
+        }
+      }
+      const pt = evalCurveAtCm(geom, bestS);
+      const signedNormalCm = (wx - bestX) * pt.ty + (wy - bestY) * (-pt.tx);
+      return { s: bestS, x: bestX, y: bestY, distCm: Math.sqrt(bestDistSq), signedNormalCm };
+    }
+
+    // =========================================================================
+    // 4. BÖLGE İÇİ ÇAKIŞMASIZ ALT-ŞERİT YERLEŞİMİ & DURUM YÖNETİMİ
+    // =========================================================================
+    const STORAGE_KEY = "tarih_dogrusu_state_v4";
+
+    function loadInitialState() {
+      let config = { ...CANONICAL_CONFIG, customBendYears: [...CANONICAL_CONFIG.customBendYears] };
+      let events = CANONICAL_EVENTS.map(e => ({ ...e }));
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          if (saved && saved.revision === DATA_REVISION) {
+            if (saved.config) config = { ...config, ...saved.config };
+            if (Array.isArray(saved.events)) events = saved.events;
+          }
+        }
+      } catch (_) {}
+      return { config, events };
+    }
+
+    const loaded = loadInitialState();
+
+    const state = {
+      config: loaded.config,
+      events: loaded.events,
+      geom: null,
+      subLaneMeta: {}, // { [eventId]: { subIndex, subCount } }
+      cam: { zoom: 0.02, panX: 80, panY: 80 },
+      targetCam: null,
+      targetCamSpeed: 0.22,
+      selectedEventId: null,
+      hoveredEventId: null,
+      hoverCurve: null,
+      measureMode: false,
+      measureA: null,
+      measureB: null,
+      drawerOpen: false,
+      drawerTab: "list",
+      filterCategory: "all",
+      listSearch: "",
+      zenMode: false,
+      hitTargets: []
+    };
+
+    // Her medeniyete bölge içinde çakışmasız alt-şerit ve tüm bölgeler arası ferah global konum atar
+    function computeSubLanes() {
+      const meta = {};
+      let globalCursor = 0;
+      const REGION_GAP_SLOTS = 1.25; // Farklı renkli bölgeler arasında ekstra ferah boşluk
+
+      for (let ci = 0; ci < CATEGORIES.length; ci++) {
+        const cat = CATEGORIES[ci];
+        const spans = state.events
+          .filter(ev => ev.category === cat.id && ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "")
+          .sort((a, b) => a.year - b.year);
+
+        const laneEndYears = [];
+        for (const ev of spans) {
+          let assigned = -1;
+          for (let i = 0; i < laneEndYears.length; i++) {
+            if (ev.year >= laneEndYears[i] + 35) {
+              assigned = i;
+              laneEndYears[i] = ev.endYear;
+              break;
+            }
+          }
+          if (assigned === -1) {
+            assigned = laneEndYears.length;
+            laneEndYears.push(ev.endYear);
+          }
+          meta[ev.id] = { subIndex: assigned, subCount: 1, globalSlot: globalCursor + assigned };
+        }
+        const total = Math.max(1, laneEndYears.length);
+        for (const ev of spans) meta[ev.id].subCount = total;
+        globalCursor += total + (ci < CATEGORIES.length - 1 ? REGION_GAP_SLOTS : 0);
+      }
+
+      const totalSlots = Math.max(1, globalCursor);
+      const centerSlot = (totalSlots - 1) / 2;
+      for (const id of Object.keys(meta)) {
+        meta[id].centeredGlobal = meta[id].globalSlot - centerSlot;
+      }
+      state.subLaneMeta = meta;
+      state.totalGlobalSlots = totalSlots;
+    }
+
+    function getZoomBounds() {
+      const minZoom = 0.001;
+      const maxZoom = Math.max(600, (64 * 365.25) / (Math.max(0.05, state.config.cmPerYear) * PX_PER_CM));
+      return { minZoom, maxZoom };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          revision: DATA_REVISION,
+          config: state.config,
+          events: state.events
+        }));
+      } catch (_) {}
+    }
+
+    function rebuildGeometry() {
+      state.geom = buildSerpentineGeometry(state.config);
+      computeSubLanes();
+      updateHeaderInfo();
+    }
+
+    // =========================================================================
+    // 5. TEMA RENKLERİ
+    // =========================================================================
+    function readThemeColors() {
+      const cs = getComputedStyle(document.documentElement);
+      const get = (name, fb) => cs.getPropertyValue(name).trim() || fb;
+      const isLight = document.documentElement.classList.contains("light") ||
+        (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches && !document.documentElement.classList.contains("dark"));
+      const catColors = {};
+      for (const c of CATEGORIES) catColors[c.id] = get(c.cssVar, c.fallback);
+      return {
+        isLight,
+        bg: get("--background", isLight ? "#f8fafc" : "#0f172a"),
+        card: get("--card", isLight ? "#ffffff" : "#1e293b"),
+        border: get("--border", isLight ? "#cbd5e1" : "#334155"),
+        fg: get("--foreground", isLight ? "#0f172a" : "#f1f5f9"),
+        muted: get("--muted-foreground", isLight ? "#64748b" : "#94a3b8"),
+        primary: get("--primary", "#2563eb"),
+        primaryFg: get("--primary-foreground", "#ffffff"),
+        accent: get("--accent", isLight ? "#f1f5f9" : "#1e293b"),
+        catColors
+      };
+    }
+
+    let theme = readThemeColors();
+
+    // =========================================================================
+    // 6. KOORDİNATLAR, GENİŞ ŞERİT ARALIKLARI & KAMERA
+    // =========================================================================
+    const canvas = document.getElementById("timelineCanvas");
+    const ctx = canvas.getContext("2d");
+    const container = document.getElementById("canvasContainer");
+    let canvasW = 800, canvasH = 600, dpr = 1;
+
+    function worldToScreen(wx, wy) {
+      const k = PX_PER_CM * state.cam.zoom;
+      return { x: wx * k + state.cam.panX, y: wy * k + state.cam.panY };
+    }
+
+    function screenToWorld(sx, sy) {
+      const k = PX_PER_CM * state.cam.zoom;
+      return { x: (sx - state.cam.panX) / k, y: (sy - state.cam.panY) / k };
+    }
+
+    function yearToArcCm(yearDec) { return (yearDec - state.config.startYear) * state.config.cmPerYear; }
+    function arcCmToYear(s) { return state.config.startYear + s / state.config.cmPerYear; }
+
+    function getViewportWorldBounds(padPx = 240) {
+      const tl = screenToWorld(-padPx, -padPx);
+      const br = screenToWorld(canvasW + padPx, canvasH + padPx);
+      return { minX: Math.min(tl.x, br.x), maxX: Math.max(tl.x, br.x), minY: Math.min(tl.y, br.y), maxY: Math.max(tl.y, br.y) };
+    }
+
+    // Her medeniyet çizgisine çakışmasız, ferah ve yakınlaştırmayla genişleyen şerit aralığı verir
+    function getLaneStepPx() {
+      const rowSpacingPx = state.geom.R * 2 * PX_PER_CM * state.cam.zoom;
+      if (state.filterCategory !== "all") {
+        return Math.max(12, Math.min(34, rowSpacingPx * 0.14));
+      }
+      const totalSlots = Math.max(10, state.totalGlobalSlots || 26);
+      // Satır aralığının %80'ini tüm medeniyet şeritlerine cömertçe dağıt, yakınlaşınca 22 px'e kadar aç
+      return Math.max(2.2, Math.min(22, (rowSpacingPx * 0.80) / totalSlots));
+    }
+
+    function getEventLaneOffsetPx(ev) {
+      const meta = state.subLaneMeta[ev.id] || { subIndex: 0, subCount: 1, centeredGlobal: 0 };
+      const step = getLaneStepPx();
+
+      if (state.filterCategory !== "all") {
+        const centeredSub = meta.subIndex - (meta.subCount - 1) / 2;
+        return centeredSub * step;
+      }
+      return meta.centeredGlobal * step;
+    }
+
+    function fitAll(animate = true) {
+      const b = state.geom.bounds;
+      const padCmX = Math.max(20, state.geom.R * 1.3);
+      const padCmY = Math.max(20, state.geom.R * 1.4);
+      const worldW = Math.max(20, (b.maxX - b.minX) + padCmX * 2);
+      const worldH = Math.max(20, (b.maxY - b.minY) + padCmY * 2);
+
+      const availW = Math.max(200, canvasW - 40);
+      const availH = Math.max(200, canvasH - 90);
+      const { minZoom, maxZoom } = getZoomBounds();
+      const zoom = Math.max(minZoom, Math.min(maxZoom, Math.min(availW / (worldW * PX_PER_CM), availH / (worldH * PX_PER_CM))));
+
+      const cx = (b.minX + b.maxX) / 2;
+      const cy = (b.minY + b.maxY) / 2;
+      const panX = canvasW / 2 - cx * PX_PER_CM * zoom;
+      const panY = canvasH / 2 - cy * PX_PER_CM * zoom - 6;
+
+      if (animate) {
+        state.targetCamSpeed = 0.22;
+        state.targetCam = { zoom, panX, panY };
+        requestRender();
+      } else {
+        state.cam = { zoom, panX, panY };
+        state.targetCam = null;
+        requestRender();
+      }
+    }
+
+    function flyToYear(yearDec, desiredZoom = null) {
+      const s = yearToArcCm(yearDec);
+      const pt = evalCurveAtCm(state.geom, s);
+      const { minZoom, maxZoom } = getZoomBounds();
+      const zoom = Math.max(minZoom, Math.min(maxZoom, desiredZoom !== null ? desiredZoom : Math.max(state.cam.zoom, 0.16)));
+      const panX = canvasW / 2 - pt.x * PX_PER_CM * zoom;
+      const panY = canvasH / 2 - pt.y * PX_PER_CM * zoom;
+      state.targetCamSpeed = 0.22;
+      state.targetCam = { zoom, panX, panY };
+      requestRender();
+    }
+
+    // Mıknatıslı akıcı yakınlaştırma: fare doğruya yakınsa yakınlaşırken doğruyu imleçte sabit tutar
+    function zoomAround(screenX, screenY, factor, smooth = false, magnetic = false) {
+      const { minZoom, maxZoom } = getZoomBounds();
+      const baseCam = (smooth && state.targetCam) ? state.targetCam : state.cam;
+      let anchorX = screenX, anchorY = screenY;
+
+      if (magnetic && factor > 1) {
+        const kBase = PX_PER_CM * baseCam.zoom;
+        const wx = (screenX - baseCam.panX) / kBase;
+        const wy = (screenY - baseCam.panY) / kBase;
+        const closest = closestPointOnCurve(state.geom, wx, wy);
+        if (closest.distCm * kBase <= 52) {
+          anchorX = closest.x * kBase + baseCam.panX;
+          anchorY = closest.y * kBase + baseCam.panY;
+        }
+      }
+
+      const oldZoom = baseCam.zoom;
+      const newZoom = Math.max(minZoom, Math.min(maxZoom, oldZoom * factor));
+      const ratio = newZoom / oldZoom;
+      const nextPanX = anchorX - (anchorX - baseCam.panX) * ratio;
+      const nextPanY = anchorY - (anchorY - baseCam.panY) * ratio;
+
+      if (smooth) {
+        state.targetCamSpeed = 0.36;
+        state.targetCam = { zoom: newZoom, panX: nextPanX, panY: nextPanY };
+      } else {
+        state.targetCam = null;
+        state.cam = { zoom: newZoom, panX: nextPanX, panY: nextPanY };
+      }
+      requestRender();
+    }
+
+    // =========================================================================
+    // 7. ÇİZİM MOTORU
+    // =========================================================================
+    function drawRibbonSubpath(sStart, sEnd, offsetPx = 0, stepPx = 10) {
+      const a = Math.max(0, Math.min(state.geom.totalCm, Math.min(sStart, sEnd)));
+      const b = Math.max(0, Math.min(state.geom.totalCm, Math.max(sStart, sEnd)));
+      if (b - a < 1e-8) return;
+
+      const k = PX_PER_CM * state.cam.zoom;
+      const offsetCm = offsetPx / k;
+      const stepCm = Math.max(0.0005, Math.min(2.0, stepPx / Math.max(1, k)));
+
+      let started = false;
+      for (const seg of state.geom.segments) {
+        if (seg.s1 <= a || seg.s0 >= b) continue;
+        const u0 = Math.max(0, a - seg.s0);
+        const u1 = Math.min(seg.length, b - seg.s0);
+        if (seg.kind === "straight") {
+          const yOff = -seg.dir * offsetCm;
+          const p0 = worldToScreen(seg.x1 + seg.dir * u0, seg.y1 + yOff);
+          const p1 = worldToScreen(seg.x1 + seg.dir * u1, seg.y1 + yOff);
+          if (!started) { ctx.moveTo(p0.x, p0.y); started = true; }
+          else ctx.lineTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+        } else {
+          const effR = Math.max(1, seg.R + seg.sweepDir * offsetCm);
+          const steps = Math.max(8, Math.min(180, Math.ceil((u1 - u0) / stepCm)));
+          for (let i = 0; i <= steps; i++) {
+            const u = u0 + ((u1 - u0) * i) / steps;
+            const ang = seg.startAngle + seg.sweepDir * (u / seg.R);
+            const p = worldToScreen(seg.cx + effR * Math.cos(ang), seg.cy + effR * Math.sin(ang));
+            if (!started) { ctx.moveTo(p.x, p.y); started = true; }
+            else ctx.lineTo(p.x, p.y);
+          }
+        }
+      }
+    }
+
+    function drawFullTrack(visibleIntervals) {
+      const k = PX_PER_CM * state.cam.zoom;
+
+      ctx.save();
+      ctx.beginPath();
+      for (const iv of visibleIntervals) {
+        const seg = iv.seg;
+        if (seg.kind === "straight") {
+          const p0 = worldToScreen(seg.x1 + seg.dir * iv.u0, seg.y1);
+          const p1 = worldToScreen(seg.x1 + seg.dir * iv.u1, seg.y1);
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+        } else if (seg.R * k <= 2500) {
+          const c = worldToScreen(seg.cx, seg.cy);
+          const a0 = seg.startAngle + seg.sweepDir * (iv.u0 / seg.R);
+          const a1 = seg.startAngle + seg.sweepDir * (iv.u1 / seg.R);
+          ctx.moveTo(c.x + seg.R * k * Math.cos(a0), c.y + seg.R * k * Math.sin(a0));
+          ctx.arc(c.x, c.y, seg.R * k, a0, a1, seg.sweepDir < 0);
+        } else {
+          const steps = 64;
+          for (let i = 0; i <= steps; i++) {
+            const u = iv.u0 + ((iv.u1 - iv.u0) * i) / steps;
+            const ang = seg.startAngle + seg.sweepDir * (u / seg.R);
+            const p = worldToScreen(seg.cx + seg.R * Math.cos(ang), seg.cy + seg.R * Math.sin(ang));
+            if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+          }
+        }
+      }
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.lineWidth = Math.max(3.5, Math.min(9, 4.5 + Math.log10(Math.max(0.01, state.cam.zoom) * 100) * 1.0));
+      ctx.strokeStyle = theme.border;
+      ctx.globalAlpha = 0.35;
+      ctx.stroke();
+
+      ctx.lineWidth = Math.max(1.6, Math.min(3.2, 1.8 + Math.log10(Math.max(0.01, state.cam.zoom) * 100) * 0.32));
+      ctx.strokeStyle = theme.fg;
+      ctx.globalAlpha = 0.72;
+      ctx.stroke();
+      ctx.restore();
+
+      drawEndpointCap(evalCurveAtCm(state.geom, 0), formatYearLabel(state.config.startYear));
+      drawEndpointCap(evalCurveAtCm(state.geom, state.geom.totalCm), formatYearLabel(state.config.endYear));
+
+      // Yön okları
+      const arrowStepCm = Math.max(0.02, 300 / k);
+      ctx.save();
+      ctx.fillStyle = theme.muted;
+      ctx.globalAlpha = 0.38;
+      for (const iv of visibleIntervals) {
+        const firstArrow = Math.ceil(iv.s0 / arrowStepCm) * arrowStepCm;
+        for (let s = firstArrow; s <= iv.s1; s += arrowStepCm) {
+          if (s <= 0.1 || s >= state.geom.totalCm - 0.1) continue;
+          const pt = evalCurveAtCm(state.geom, s);
+          const sp = worldToScreen(pt.x, pt.y);
+          if (sp.x < -20 || sp.x > canvasW + 20 || sp.y < -20 || sp.y > canvasH + 20) continue;
+          ctx.save();
+          ctx.translate(sp.x, sp.y);
+          ctx.rotate(Math.atan2(pt.ty, pt.tx));
+          ctx.beginPath();
+          ctx.moveTo(5, 0); ctx.lineTo(-4, -3.2); ctx.lineTo(-2, 0); ctx.lineTo(-4, 3.2);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawEndpointCap(pt, label) {
+      const sp = worldToScreen(pt.x, pt.y);
+      if (sp.x < -100 || sp.x > canvasW + 100 || sp.y < -100 || sp.y > canvasH + 100) return;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(sp.x, sp.y, 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = theme.primary;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = theme.card;
+      ctx.stroke();
+
+      ctx.font = "600 12px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillStyle = theme.fg;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "bottom";
+      ctx.fillText(label, sp.x, sp.y - 10);
+      ctx.restore();
+    }
+
+    function getLodInfo() {
+      const pxPerYear = state.config.cmPerYear * PX_PER_CM * state.cam.zoom;
+      const pxPerMonth = pxPerYear / 12;
+      const pxPerDay = pxPerYear / 365.25;
+      if (pxPerDay >= 22)      return { label: "Gün ölçeği (tüm günler)", pxPerYear, pxPerMonth, pxPerDay };
+      if (pxPerDay >= 11)      return { label: "Gün ölçeği (2 günde bir)", pxPerYear, pxPerMonth, pxPerDay };
+      if (pxPerDay >= 5)       return { label: "Gün ölçeği (5 günde bir)", pxPerYear, pxPerMonth, pxPerDay };
+      if (pxPerDay >= 2.2)     return { label: "Ay & Gün çizgileri", pxPerYear, pxPerMonth, pxPerDay };
+      if (pxPerMonth >= 26)    return { label: "Ay ölçeği", pxPerYear, pxPerMonth, pxPerDay };
+      if (pxPerYear >= 20)     return { label: "Yıl ölçeği", pxPerYear, pxPerMonth, pxPerDay };
+      if (pxPerYear >= 2.5)    return { label: "On yıl ölçeği", pxPerYear, pxPerMonth, pxPerDay };
+      if (pxPerYear >= 0.35)   return { label: "Yüzyıl ölçeği", pxPerYear, pxPerMonth, pxPerDay };
+      return                          { label: "Binyıl ölçeği", pxPerYear, pxPerMonth, pxPerDay };
+    }
+
+    function drawTicks(visibleIntervals) {
+      const { pxPerYear, pxPerMonth, pxPerDay } = getLodInfo();
+      const startY = state.config.startYear;
+      const endY = state.config.endYear;
+
+      const yearWindows = visibleIntervals.map(iv => ({
+        y0: Math.max(startY, arcCmToYear(iv.s0)),
+        y1: Math.min(endY, arcCmToYear(iv.s1))
+      })).filter(w => w.y1 > w.y0);
+
+      let majorStep = 1000, minorStep = 200;
+      if (pxPerYear < 0.08) { majorStep = 1000; minorStep = 250; }
+      else if (pxPerYear < 0.18) { majorStep = 500; minorStep = 100; }
+      else if (pxPerYear < 0.42) { majorStep = 200; minorStep = 50; }
+      else if (pxPerYear < 1.1) { majorStep = 100; minorStep = 20; }
+      else if (pxPerYear < 2.6) { majorStep = 50; minorStep = 10; }
+      else if (pxPerYear < 8) { majorStep = 10; minorStep = 2; }
+      else if (pxPerYear < 22) { majorStep = 5; minorStep = 1; }
+      else { majorStep = 1; minorStep = pxPerYear < 65 ? 0.5 : 0; }
+
+      const showMonths = pxPerMonth >= 5.5;
+      const showMonthLabels = pxPerMonth >= 26;
+      const showDayTicks = pxPerDay >= 2.2;
+      let dayLabelMode = 0;
+      if (pxPerDay >= 22) dayLabelMode = 1;
+      else if (pxPerDay >= 11) dayLabelMode = 2;
+      else if (pxPerDay >= 5) dayLabelMode = 5;
+
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      const step = minorStep > 0 ? minorStep : 1;
+      for (const win of yearWindows) {
+        const yStart = Math.ceil(win.y0 / step) * step;
+        for (let y = yStart; y <= win.y1 + 1e-6; y += step) {
+          const pt = evalCurveAtCm(state.geom, yearToArcCm(y));
+          const sp = worldToScreen(pt.x, pt.y);
+          if (sp.x < -80 || sp.x > canvasW + 80 || sp.y < -80 || sp.y > canvasH + 80) continue;
+
+          const isMajor = Math.abs(y / majorStep - Math.round(y / majorStep)) < 1e-4;
+          const len = isMajor ? (dayLabelMode > 0 ? 15 : 8.5) : 4;
+
+          ctx.beginPath();
+          ctx.moveTo(sp.x - pt.nx * len, sp.y - pt.ny * len);
+          ctx.lineTo(sp.x + pt.nx * len, sp.y + pt.ny * len);
+          ctx.strokeStyle = isMajor ? theme.fg : theme.muted;
+          ctx.globalAlpha = isMajor ? 0.72 : 0.34;
+          ctx.lineWidth = isMajor ? 1.5 : 0.9;
+          ctx.stroke();
+
+          if (isMajor && Math.abs(y - startY) > 0.001 && Math.abs(y - endY) > 0.001) {
+            const labelOffset = dayLabelMode > 0 ? 48 : 22;
+            ctx.font = "700 12px ui-monospace, SFMono-Regular, Menlo, monospace";
+            ctx.fillStyle = dayLabelMode > 0 ? theme.primary : theme.muted;
+            ctx.globalAlpha = 0.92;
+            ctx.fillText(formatYearLabel(y), sp.x - pt.nx * labelOffset, sp.y - pt.ny * labelOffset);
+          }
+        }
+      }
+
+      if (showMonths) {
+        const drawnMonths = new Set();
+        for (const win of yearWindows) {
+          for (let y = Math.floor(win.y0); y <= Math.floor(win.y1); y++) {
+            const ml = monthLengths(y);
+            for (let m = 1; m <= 12; m++) {
+              const mStart = dateToDecimalYear(y, m, 1);
+              const mEnd = m < 12 ? dateToDecimalYear(y, m + 1, 1) : (y + 1);
+              if (mEnd < win.y0 || mStart > win.y1) continue;
+              const key = `${y}-${m}`;
+              if (drawnMonths.has(key)) continue;
+              drawnMonths.add(key);
+
+              if (mStart >= startY && mStart <= endY) {
+                const ptM = evalCurveAtCm(state.geom, yearToArcCm(mStart));
+                const spM = worldToScreen(ptM.x, ptM.y);
+                if (spM.x >= -100 && spM.x <= canvasW + 100 && spM.y >= -100 && spM.y <= canvasH + 100) {
+                  if (m > 1) {
+                    const mLen = dayLabelMode > 0 ? 12 : 6;
+                    ctx.beginPath();
+                    ctx.moveTo(spM.x - ptM.nx * mLen, spM.y - ptM.ny * mLen);
+                    ctx.lineTo(spM.x + ptM.nx * mLen, spM.y + ptM.ny * mLen);
+                    ctx.strokeStyle = dayLabelMode > 0 ? theme.fg : theme.muted;
+                    ctx.globalAlpha = dayLabelMode > 0 ? 0.72 : 0.5;
+                    ctx.lineWidth = dayLabelMode > 0 ? 1.5 : 1.1;
+                    ctx.stroke();
+                  }
+                  if (showMonthLabels) {
+                    const mOffset = dayLabelMode > 0 ? 34 : 20;
+                    const monthText = dayLabelMode > 0 ? `${MONTHS_TR[m - 1]} ${formatYearLabel(y)}` : (m === 1 ? "" : MONTHS_SHORT_TR[m - 1]);
+                    if (monthText) {
+                      ctx.font = dayLabelMode > 0 ? "600 12px system-ui, -apple-system, sans-serif" : "500 12px system-ui, -apple-system, sans-serif";
+                      ctx.fillStyle = dayLabelMode > 0 ? theme.fg : theme.muted;
+                      ctx.globalAlpha = dayLabelMode > 0 ? 0.92 : 0.82;
+                      ctx.fillText(monthText, spM.x - ptM.nx * mOffset, spM.y - ptM.ny * mOffset);
+                    }
+                  }
+                }
+              }
+
+              if (showDayTicks) {
+                const daysInM = ml[m - 1];
+                for (let d = 1; d <= daysInM; d++) {
+                  const decD = dateToDecimalYear(y, m, d);
+                  if (decD < Math.max(startY, win.y0 - 0.01) || decD > Math.min(endY, win.y1 + 0.01)) continue;
+                  const ptD = evalCurveAtCm(state.geom, yearToArcCm(decD));
+                  const spD = worldToScreen(ptD.x, ptD.y);
+                  if (spD.x < -30 || spD.x > canvasW + 30 || spD.y < -30 || spD.y > canvasH + 30) continue;
+
+                  const isFifth = d === 1 || d % 5 === 0;
+                  if (d > 1) {
+                    const tLen = isFifth ? 7 : 4;
+                    ctx.beginPath();
+                    ctx.moveTo(spD.x - ptD.nx * tLen, spD.y - ptD.ny * tLen);
+                    ctx.lineTo(spD.x + ptD.nx * tLen, spD.y + ptD.ny * tLen);
+                    ctx.strokeStyle = isFifth ? theme.fg : theme.muted;
+                    ctx.globalAlpha = isFifth ? 0.62 : 0.36;
+                    ctx.lineWidth = isFifth ? 1.2 : 0.9;
+                    ctx.stroke();
+                  }
+
+                  const showNum =
+                    dayLabelMode === 1 ||
+                    (dayLabelMode === 2 && (d === 1 || (d % 2 === 1 && d !== 31) || d === daysInM)) ||
+                    (dayLabelMode === 5 && (d === 1 || d === 5 || d === 10 || d === 15 || d === 20 || d === 25));
+
+                  if (showNum) {
+                    ctx.font = d === 1 ? "700 12px ui-monospace, SFMono-Regular, Menlo, monospace" : "500 12px ui-monospace, SFMono-Regular, Menlo, monospace";
+                    ctx.fillStyle = d === 1 ? theme.primary : theme.fg;
+                    ctx.globalAlpha = d === 1 ? 1 : 0.85;
+                    ctx.fillText(String(d), spD.x - ptD.nx * 18, spD.y - ptD.ny * 18);
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+      ctx.restore();
+    }
+
+    function getActiveEvents() {
+      return state.filterCategory === "all" ? state.events : state.events.filter(ev => ev.category === state.filterCategory);
+    }
+
+    function drawSpans(visibleIntervals) {
+      const k = PX_PER_CM * state.cam.zoom;
+      const activeEvents = getActiveEvents();
+      const visMinS = visibleIntervals.length ? Math.min(...visibleIntervals.map(v => v.s0)) : 0;
+      const visMaxS = visibleIntervals.length ? Math.max(...visibleIntervals.map(v => v.s1)) : state.geom.totalCm;
+
+      const ordered = [...activeEvents].sort((a, b) => {
+        const aHi = (a.id === state.selectedEventId || a.id === state.hoveredEventId) ? 1 : 0;
+        const bHi = (b.id === state.selectedEventId || b.id === state.hoveredEventId) ? 1 : 0;
+        return aHi - bHi;
+      });
+
+      for (const ev of ordered) {
+        const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
+        if (!hasEnd) continue;
+
+        const s0 = yearToArcCm(dateToDecimalYear(ev.year, ev.month, ev.day));
+        const s1 = yearToArcCm(dateToDecimalYear(ev.endYear, ev.endMonth, ev.endDay));
+        if (s1 < visMinS - 10 || s0 > visMaxS + 10) continue;
+
+        const col = theme.catColors[ev.category] || theme.primary;
+        const isFocus = ev.id === state.selectedEventId || ev.id === state.hoveredEventId;
+        const offsetPx = getEventLaneOffsetPx(ev);
+
+        ctx.save();
+        ctx.beginPath();
+        drawRibbonSubpath(Math.max(s0, visMinS - 30), Math.min(s1, visMaxS + 30), offsetPx, 10);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        if (isFocus) {
+          ctx.lineWidth = 11;
+          ctx.strokeStyle = col;
+          ctx.globalAlpha = 0.28;
+          ctx.stroke();
+        }
+
+        ctx.lineWidth = isFocus ? 5 : (state.cam.zoom < 0.03 ? 2.8 : 4.0);
+        ctx.strokeStyle = col;
+        ctx.globalAlpha = isFocus ? 1 : (state.selectedEventId ? 0.5 : 0.86);
+        ctx.stroke();
+
+        // Kuruluş (●) ve Yıkılış/Dönüşüm (◆ / ○) işaretleri
+        const ptStart = evalCurveAtCm(state.geom, s0);
+        const spStart = worldToScreen(ptStart.x + ptStart.ty * (offsetPx / k), ptStart.y - ptStart.tx * (offsetPx / k));
+        if (spStart.x >= -20 && spStart.x <= canvasW + 20 && spStart.y >= -20 && spStart.y <= canvasH + 20) {
+          ctx.beginPath();
+          ctx.arc(spStart.x, spStart.y, isFocus ? 5.5 : 3.6, 0, Math.PI * 2);
+          ctx.fillStyle = col;
+          ctx.globalAlpha = 1;
+          ctx.fill();
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = theme.card;
+          ctx.stroke();
+        }
+
+        const ptEnd = evalCurveAtCm(state.geom, s1);
+        const spEnd = worldToScreen(ptEnd.x + ptEnd.ty * (offsetPx / k), ptEnd.y - ptEnd.tx * (offsetPx / k));
+        if (spEnd.x >= -20 && spEnd.x <= canvasW + 20 && spEnd.y >= -20 && spEnd.y <= canvasH + 20) {
+          ctx.globalAlpha = 1;
+          if (ev.status === "transformed") {
+            const r = isFocus ? 6 : 4.2;
+            ctx.beginPath();
+            ctx.moveTo(spEnd.x, spEnd.y - r); ctx.lineTo(spEnd.x + r, spEnd.y);
+            ctx.lineTo(spEnd.x, spEnd.y + r); ctx.lineTo(spEnd.x - r, spEnd.y);
+            ctx.closePath();
+            ctx.fillStyle = theme.card;
+            ctx.fill();
+            ctx.lineWidth = 1.9;
+            ctx.strokeStyle = col;
+            ctx.stroke();
+          } else if (ev.status === "collapsed") {
+            ctx.beginPath();
+            ctx.arc(spEnd.x, spEnd.y, isFocus ? 5.5 : 3.6, 0, Math.PI * 2);
+            ctx.fillStyle = theme.card;
+            ctx.fill();
+            ctx.lineWidth = 1.9;
+            ctx.strokeStyle = col;
+            ctx.stroke();
+          } else {
+            ctx.beginPath();
+            ctx.arc(spEnd.x, spEnd.y, isFocus ? 5.5 : 3.8, 0, Math.PI * 2);
+            ctx.fillStyle = col;
+            ctx.fill();
+          }
+        }
+
+        // Şeritler arası boşluk yeterince açıldığında medeniyet adını doğrudan şerit üstüne yaz
+        const laneStep = getLaneStepPx();
+        const visS0 = Math.max(s0, visMinS);
+        const visS1 = Math.min(s1, visMaxS);
+        const visLenPx = (visS1 - visS0) * k;
+        if (laneStep >= 13 && visLenPx >= 95) {
+          const midPt = evalCurveAtCm(state.geom, (visS0 + visS1) / 2);
+          if (midPt.kind === "straight") {
+            const spMid = worldToScreen(midPt.x + midPt.ty * (offsetPx / k), midPt.y - midPt.tx * (offsetPx / k));
+            if (spMid.x >= 40 && spMid.x <= canvasW - 40 && spMid.y >= 20 && spMid.y <= canvasH - 20) {
+              const label = `${ev.title} (${formatYearLabel(ev.year)}–${ev.status === "ongoing" ? "Günümüz" : formatYearLabel(ev.endYear)})`;
+              ctx.font = isFocus ? "700 12px system-ui, -apple-system, sans-serif" : "600 12px system-ui, -apple-system, sans-serif";
+              const maxChars = Math.max(10, Math.floor((visLenPx - 18) / 7));
+              const shortLbl = label.length > maxChars ? label.slice(0, maxChars - 1) + "…" : label;
+              ctx.textAlign = "center";
+              ctx.textBaseline = "bottom";
+              ctx.fillStyle = theme.card;
+              ctx.globalAlpha = 0.85;
+              const tw = ctx.measureText(shortLbl).width;
+              ctx.fillRect(spMid.x - tw / 2 - 4, spMid.y - 16, tw + 8, 14);
+              ctx.fillStyle = isFocus ? col : theme.fg;
+              ctx.globalAlpha = isFocus ? 1 : 0.88;
+              ctx.fillText(shortLbl, spMid.x, spMid.y - 3);
+            }
+          }
+        }
+        ctx.restore();
+      }
+    }
+
+    function drawMeasurement() {
+      if (!state.measureA) return;
+      const a = state.measureA, b = state.measureB || state.hoverCurve;
+      if (b) {
+        ctx.save();
+        ctx.beginPath();
+        drawRibbonSubpath(a.s, b.s, 0, 8);
+        ctx.lineCap = "round"; ctx.lineJoin = "round";
+        ctx.lineWidth = 10; ctx.strokeStyle = theme.primary; ctx.globalAlpha = 0.35; ctx.stroke();
+        ctx.setLineDash([6, 4]); ctx.lineWidth = 2.5; ctx.globalAlpha = 1; ctx.stroke();
+        ctx.restore();
+      }
+      for (const m of (b ? [a, b] : [a])) {
+        const pt = evalCurveAtCm(state.geom, m.s);
+        const sp = worldToScreen(pt.x, pt.y);
+        ctx.save();
+        ctx.beginPath(); ctx.arc(sp.x, sp.y, 7, 0, Math.PI * 2);
+        ctx.fillStyle = theme.primary; ctx.fill();
+        ctx.lineWidth = 2.5; ctx.strokeStyle = theme.card; ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    function drawEvents(visibleIntervals) {
+      state.hitTargets = [];
+      const k = PX_PER_CM * state.cam.zoom;
+      const activeEvents = getActiveEvents();
+      const visMinS = visibleIntervals.length ? Math.min(...visibleIntervals.map(v => v.s0)) : 0;
+      const visMaxS = visibleIntervals.length ? Math.max(...visibleIntervals.map(v => v.s1)) : state.geom.totalCm;
+
+      const ordered = [...activeEvents].sort((a, b) => {
+        const aSel = (a.id === state.selectedEventId ? 100 : 0) + (a.id === state.hoveredEventId ? 50 : 0);
+        const bSel = (b.id === state.selectedEventId ? 100 : 0) + (b.id === state.hoveredEventId ? 50 : 0);
+        if (aSel !== bSel) return bSel - aSel;
+        const pDiff = (b.priority || 5) - (a.priority || 5);
+        return pDiff !== 0 ? pDiff : a.year - b.year;
+      });
+
+      const placedBoxes = [];
+      const rowSpacingPx = state.geom.R * 2 * k;
+      const maxStemPx = Math.max(28, Math.min(110, rowSpacingPx * 0.42));
+
+      for (const ev of ordered) {
+        const decStart = dateToDecimalYear(ev.year, ev.month, ev.day);
+        const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
+        const decEnd = hasEnd ? dateToDecimalYear(ev.endYear, ev.endMonth, ev.endDay) : decStart;
+        const sStart = yearToArcCm(decStart), sEnd = yearToArcCm(decEnd);
+        if (sEnd < visMinS - 10 || sStart > visMaxS + 10) continue;
+
+        const sAnchor = hasEnd
+          ? Math.max(sStart, Math.min(sEnd, (Math.max(sStart, visMinS) + Math.min(sEnd, visMaxS)) / 2))
+          : sStart;
+
+        const pt = evalCurveAtCm(state.geom, sAnchor);
+        const offsetPx = hasEnd ? getEventLaneOffsetPx(ev) : 0;
+        const sp = worldToScreen(pt.x + pt.ty * (offsetPx / k), pt.y - pt.tx * (offsetPx / k));
+        if (sp.x < -220 || sp.x > canvasW + 220 || sp.y < -160 || sp.y > canvasH + 160) continue;
+
+        const col = theme.catColors[ev.category] || theme.primary;
+        const isSelected = ev.id === state.selectedEventId;
+        const isHovered = ev.id === state.hoveredEventId;
+        const badge = statusBadgeInfo(ev.status);
+
+        const dateStr = hasEnd
+          ? `${formatYearLabel(ev.year)}–${ev.status === "ongoing" ? "Günümüz" : formatYearLabel(ev.endYear)} ${badge.symbol}`
+          : formatEventDate(ev);
+        const titleStr = ev.title.length > 26 ? ev.title.slice(0, 25) + "…" : ev.title;
+
+        ctx.font = "600 12px system-ui, -apple-system, sans-serif";
+        const titleW = ctx.measureText(titleStr).width;
+        ctx.font = "500 12px ui-monospace, SFMono-Regular, Menlo, monospace";
+        const dateW = ctx.measureText(dateStr).width;
+
+        const cardW = Math.max(108, Math.min(228, Math.max(titleW, dateW) + 24));
+        const cardH = 40;
+
+        let chosenBox = null;
+        const distA = Math.max(24, Math.min(54, maxStemPx * 0.55));
+        const distB = Math.max(52, Math.min(96, maxStemPx));
+        const candidates = pt.kind === "arc"
+          ? [{ sign: 1, dist: distA }, { sign: 1, dist: distB }]
+          : [{ sign: 1, dist: distA }, { sign: -1, dist: distA + 6 }, { sign: 1, dist: distB }, { sign: -1, dist: distB + 6 }];
+
+        for (const cand of candidates) {
+          const cx = sp.x + pt.nx * cand.sign * (cand.dist + cardH / 2);
+          const cy = sp.y + pt.ny * cand.sign * (cand.dist + cardH / 2);
+          const box = { x: cx - cardW / 2, y: cy - cardH / 2, w: cardW, h: cardH };
+          if (box.x < 4 || box.x + box.w > canvasW - 4 || box.y < 4 || box.y + box.h > canvasH - 4) {
+            if (!isSelected && !isHovered) continue;
+          }
+          const overlaps = placedBoxes.some(b =>
+            box.x < b.x + b.w + 6 && box.x + box.w + 6 > b.x && box.y < b.y + b.h + 6 && box.y + box.h + 6 > b.y
+          );
+          if (!overlaps) { chosenBox = box; break; }
+        }
+
+        if (!chosenBox) {
+          if (isSelected || isHovered) {
+            chosenBox = {
+              x: Math.max(8, Math.min(canvasW - cardW - 8, sp.x + pt.nx * (distA + cardH / 2) - cardW / 2)),
+              y: Math.max(8, Math.min(canvasH - cardH - 8, sp.y + pt.ny * (distA + cardH / 2) - cardH / 2)),
+              w: cardW, h: cardH
+            };
+          } else {
+            if (!hasEnd) {
+              ctx.save();
+              ctx.beginPath(); ctx.arc(sp.x, sp.y, 4.5, 0, Math.PI * 2);
+              ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = theme.card; ctx.stroke();
+              ctx.restore();
+            }
+            state.hitTargets.push({ id: ev.id, box: null, dotX: sp.x, dotY: sp.y });
+            continue;
+          }
+        }
+
+        placedBoxes.push(chosenBox);
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(sp.x, sp.y);
+        ctx.lineTo(chosenBox.x + chosenBox.w / 2, chosenBox.y + chosenBox.h / 2);
+        ctx.strokeStyle = col;
+        ctx.lineWidth = isSelected || isHovered ? 2.2 : 1.25;
+        ctx.globalAlpha = isSelected || isHovered ? 1 : 0.65;
+        ctx.stroke();
+
+        ctx.beginPath(); ctx.arc(sp.x, sp.y, isSelected || isHovered ? 5.5 : 4, 0, Math.PI * 2);
+        ctx.fillStyle = col; ctx.globalAlpha = 1; ctx.fill();
+        ctx.lineWidth = 1.8; ctx.strokeStyle = theme.card; ctx.stroke();
+
+        roundRect(ctx, chosenBox.x, chosenBox.y, chosenBox.w, chosenBox.h, 8);
+        ctx.fillStyle = theme.card;
+        ctx.shadowColor = theme.isLight ? "rgba(15,23,42,0.10)" : "rgba(0,0,0,0.35)";
+        ctx.shadowBlur = isSelected || isHovered ? 14 : 5;
+        ctx.shadowOffsetY = 2;
+        ctx.fill();
+        ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+        ctx.lineWidth = isSelected ? 2 : 1;
+        ctx.strokeStyle = isSelected || isHovered ? col : theme.border;
+        ctx.stroke();
+
+        ctx.beginPath(); ctx.arc(chosenBox.x + 10, chosenBox.y + 12, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = col; ctx.fill();
+
+        ctx.font = "600 12px ui-monospace, SFMono-Regular, Menlo, monospace";
+        ctx.fillStyle = theme.muted; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+        ctx.fillText(dateStr, chosenBox.x + 18, chosenBox.y + 12);
+
+        ctx.font = "600 12px system-ui, -apple-system, sans-serif";
+        ctx.fillStyle = theme.fg;
+        ctx.fillText(titleStr, chosenBox.x + 10, chosenBox.y + 28);
+        ctx.restore();
+
+        state.hitTargets.push({ id: ev.id, box: chosenBox, dotX: sp.x, dotY: sp.y });
+      }
+    }
+
+    function drawHoverIndicator() {
+      if (!state.hoverCurve) return;
+      const pt = evalCurveAtCm(state.geom, state.hoverCurve.s);
+      const sp = worldToScreen(pt.x, pt.y);
+      ctx.save();
+      ctx.beginPath(); ctx.arc(sp.x, sp.y, 7.5, 0, Math.PI * 2);
+      ctx.strokeStyle = theme.primary; ctx.lineWidth = 2; ctx.globalAlpha = 0.85; ctx.stroke();
+      ctx.beginPath(); ctx.arc(sp.x, sp.y, 2.8, 0, Math.PI * 2);
+      ctx.fillStyle = theme.primary; ctx.fill();
+      ctx.restore();
+    }
+
+    function roundRect(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
+      c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r);
+      c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y);
+      c.closePath();
+    }
+
+    const zoomSlider = document.getElementById("zoomSlider");
+    let sliderDragging = false;
+
+    function syncZoomSlider() {
+      if (sliderDragging) return;
+      const { minZoom, maxZoom } = getZoomBounds();
+      const t = (Math.log(state.cam.zoom) - Math.log(minZoom)) / (Math.log(maxZoom) - Math.log(minZoom));
+      zoomSlider.value = String(Math.round(Math.max(0, Math.min(1, t)) * 1000));
+    }
+
+    function updateRulerHUD() {
+      const pxPerCm = PX_PER_CM * state.cam.zoom;
+      const niceCms = [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000];
+      let chosenCm = 1;
+      for (const cm of niceCms) {
+        const w = cm * pxPerCm;
+        if (w >= 55 && w <= 155) { chosenCm = cm; break; }
+        if (w < 55) chosenCm = cm;
+      }
+      const barPx = Math.max(36, Math.min(180, chosenCm * pxPerCm));
+      const yearsEq = chosenCm / state.config.cmPerYear;
+
+      let physLabel;
+      if (chosenCm >= 100) physLabel = `${+(chosenCm / 100).toFixed(2)} m`;
+      else if (chosenCm >= 1) physLabel = `${chosenCm} cm`;
+      else physLabel = `${+(chosenCm * 10).toFixed(2)} mm`;
+
+      let timeLabel;
+      if (yearsEq >= 1) timeLabel = `= ${yearsEq.toLocaleString("tr-TR", { maximumFractionDigits: 2 })} yıl`;
+      else if (yearsEq * 12 >= 1) timeLabel = `≈ ${+(yearsEq * 12).toFixed(1)} ay`;
+      else {
+        const dVal = yearsEq * 365.25;
+        timeLabel = dVal >= 1 ? `≈ ${+dVal.toFixed(1)} gün` : `≈ ${Math.round(dVal * 24)} saat`;
+      }
+
+      document.getElementById("rulerBar").style.width = `${barPx.toFixed(1)}px`;
+      document.getElementById("rulerPhysicalLabel").textContent = physLabel;
+      document.getElementById("rulerTimeLabel").textContent = timeLabel;
+
+      const pct = state.cam.zoom * 100;
+      document.getElementById("zoomPercentLabel").textContent = pct >= 10
+        ? `${Math.round(pct).toLocaleString("tr-TR")}%`
+        : `${pct.toFixed(1)}%`;
+      document.getElementById("lodLevelLabel").textContent = getLodInfo().label;
+      syncZoomSlider();
+    }
+
+    let rafId = null;
+    function requestRender() {
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(renderFrame);
+    }
+
+    function renderFrame() {
+      rafId = null;
+
+      if (state.targetCam) {
+        const t = state.targetCamSpeed || 0.25;
+        const logZ = Math.log(state.cam.zoom);
+        const logTarget = Math.log(state.targetCam.zoom);
+        const nextZoom = Math.exp(logZ + (logTarget - logZ) * t);
+
+        const curCenter = screenToWorld(canvasW / 2, canvasH / 2);
+        const targetCenterX = (canvasW / 2 - state.targetCam.panX) / (PX_PER_CM * state.targetCam.zoom);
+        const targetCenterY = (canvasH / 2 - state.targetCam.panY) / (PX_PER_CM * state.targetCam.zoom);
+        const nextCx = curCenter.x + (targetCenterX - curCenter.x) * t;
+        const nextCy = curCenter.y + (targetCenterY - curCenter.y) * t;
+
+        state.cam.zoom = nextZoom;
+        state.cam.panX = canvasW / 2 - nextCx * PX_PER_CM * nextZoom;
+        state.cam.panY = canvasH / 2 - nextCy * PX_PER_CM * nextZoom;
+
+        if (
+          Math.abs(logTarget - logZ) < 0.003 &&
+          Math.abs(state.targetCam.panX - state.cam.panX) < 0.8 &&
+          Math.abs(state.targetCam.panY - state.cam.panY) < 0.8
+        ) {
+          state.cam = { ...state.targetCam };
+          state.targetCam = null;
+        } else {
+          requestRender();
+        }
+      }
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = theme.bg;
+      ctx.fillRect(0, 0, canvasW, canvasH);
+
+      const vb = getViewportWorldBounds(220);
+      const visibleIntervals = getVisibleArcIntervals(state.geom, vb.minX, vb.maxX, vb.minY, vb.maxY);
+
+      drawFullTrack(visibleIntervals);
+      drawSpans(visibleIntervals);
+      drawTicks(visibleIntervals);
+      drawMeasurement();
+      drawEvents(visibleIntervals);
+      drawHoverIndicator();
+      updateRulerHUD();
+    }
+
+    function resizeCanvas() {
+      const rect = container.getBoundingClientRect();
+      canvasW = Math.max(100, rect.width);
+      canvasH = Math.max(100, rect.height);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(canvasW * dpr);
+      canvas.height = Math.round(canvasH * dpr);
+      requestRender();
+    }
+
+    // =========================================================================
+    // 8. ETKİLEŞİM (KOLAY FARE YAKINLAŞTIRMA, ÇİFT TIK ZOOM, SAĞ TIK NOT)
+    // =========================================================================
+    let isDragging = false, dragMoved = false, dragStartX = 0, dragStartY = 0, panStartX = 0, panStartY = 0;
+    const activePointers = new Map();
+    let lastPinchDist = null, lastPinchMid = null;
+
+    function hitTestEvents(sx, sy, closestCurve) {
+      for (let i = state.hitTargets.length - 1; i >= 0; i--) {
+        const ht = state.hitTargets[i];
+        const b = ht.box;
+        if (b && sx >= b.x && sx <= b.x + b.w && sy >= b.y && sy <= b.y + b.h) return ht.id;
+        if ((sx - ht.dotX) ** 2 + (sy - ht.dotY) ** 2 <= 81) return ht.id;
+      }
+
+      if (closestCurve) {
+        const k = PX_PER_CM * state.cam.zoom;
+        const normalPx = closestCurve.signedNormalCm * k;
+        const s = closestCurve.s;
+        let bestId = null, bestDist = 11;
+
+        for (const ev of getActiveEvents()) {
+          if (ev.endYear === undefined || ev.endYear === null || ev.endYear === "") continue;
+          const s0 = yearToArcCm(dateToDecimalYear(ev.year, ev.month, ev.day));
+          const s1 = yearToArcCm(dateToDecimalYear(ev.endYear, ev.endMonth, ev.endDay));
+          if (s < s0 - (8 / k) || s > s1 + (8 / k)) continue;
+          const lanePx = getEventLaneOffsetPx(ev);
+          const d = Math.abs(normalPx - lanePx);
+          if (d < bestDist) { bestDist = d; bestId = ev.id; }
+        }
+        if (bestId) return bestId;
+      }
+      return null;
+    }
+
+    function updateHoverTooltip(eventId) {
+      const tip = document.getElementById("hoverTooltip");
+      if (!eventId) { tip.classList.add("hidden"); return; }
+      const ev = state.events.find(e => e.id === eventId);
+      if (!ev) { tip.classList.add("hidden"); return; }
+
+      const col = theme.catColors[ev.category] || theme.primary;
+      const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
+      const durYears = hasEnd ? Math.abs(dateToDecimalYear(ev.endYear, ev.endMonth, ev.endDay) - dateToDecimalYear(ev.year, ev.month, ev.day)) : 0;
+
+      document.getElementById("htDot").style.background = col;
+      document.getElementById("htTitle").textContent = ev.title;
+      document.getElementById("htDates").textContent = hasEnd
+        ? `${formatEventDate(ev)} – ${formatEventDate(ev, true)} · ${formatCmLength(durYears * state.config.cmPerYear)}`
+        : formatEventDate(ev);
+      document.getElementById("htTransition").textContent = ev.transition || (ev.note ? ev.note.slice(0, 110) + "…" : "");
+      tip.classList.remove("hidden");
+    }
+
+    function getMaxBandPx() {
+      const slots = state.filterCategory === "all" ? (state.totalGlobalSlots || 28) : 8;
+      return Math.max(90, (slots / 2) * getLaneStepPx() + 30);
+    }
+
+    function updateHoverFromScreen(sx, sy) {
+      const w = screenToWorld(sx, sy);
+      const closest = closestPointOnCurve(state.geom, w.x, w.y);
+      const distPx = closest.distCm * PX_PER_CM * state.cam.zoom;
+      const maxBand = getMaxBandPx();
+
+      const hitId = hitTestEvents(sx, sy, distPx <= maxBand ? closest : null);
+      state.hoveredEventId = hitId;
+      updateHoverTooltip(hitId);
+
+      const readout = document.getElementById("cursorReadout");
+      if (distPx <= maxBand || state.measureMode) {
+        const yearDec = arcCmToYear(closest.s);
+        state.hoverCurve = { s: closest.s, x: closest.x, y: closest.y, yearDec };
+        readout.classList.remove("hidden");
+        document.getElementById("cursorDate").textContent = formatFullDateFromDecimal(yearDec);
+        document.getElementById("cursorCm").textContent = formatCmLength(closest.s);
+      } else {
+        state.hoverCurve = null;
+        readout.classList.add("hidden");
+      }
+
+      canvas.classList.toggle("pointer-mode", !isDragging && !state.measureMode && Boolean(hitId));
+      canvas.classList.toggle("measure-mode", state.measureMode);
+      if (state.measureMode && state.measureA && !state.measureB && state.hoverCurve) updateMeasureBanner();
+      requestRender();
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      if (e.button === 2) return; // Sağ tık ayrı ele alınır
+      canvas.setPointerCapture(e.pointerId);
+      const rect = canvas.getBoundingClientRect();
+      const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+      activePointers.set(e.pointerId, { x: sx, y: sy });
+
+      if (activePointers.size === 1) {
+        isDragging = true; dragMoved = false;
+        dragStartX = sx; dragStartY = sy;
+        panStartX = state.cam.panX; panStartY = state.cam.panY;
+        state.targetCam = null;
+        canvas.classList.add("dragging");
+      } else if (activePointers.size === 2) {
+        isDragging = false;
+        const pts = [...activePointers.values()];
+        lastPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        lastPinchMid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+      }
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+      if (activePointers.has(e.pointerId)) activePointers.set(e.pointerId, { x: sx, y: sy });
+
+      if (activePointers.size === 2) {
+        const pts = [...activePointers.values()];
+        const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        const mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+        if (lastPinchDist && dist > 10) zoomAround(mid.x, mid.y, dist / lastPinchDist, false, true);
+        if (lastPinchMid) { state.cam.panX += mid.x - lastPinchMid.x; state.cam.panY += mid.y - lastPinchMid.y; }
+        lastPinchDist = dist; lastPinchMid = mid;
+        requestRender();
+        return;
+      }
+
+      if (isDragging) {
+        const dx = sx - dragStartX, dy = sy - dragStartY;
+        if (Math.hypot(dx, dy) > 4) dragMoved = true;
+        state.cam.panX = panStartX + dx;
+        state.cam.panY = panStartY + dy;
+        requestRender();
+      } else {
+        updateHoverFromScreen(sx, sy);
+      }
+    });
+
+    canvas.addEventListener("pointerup", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+      activePointers.delete(e.pointerId);
+      if (activePointers.size < 2) { lastPinchDist = null; lastPinchMid = null; }
+      if (isDragging) {
+        isDragging = false;
+        canvas.classList.remove("dragging");
+        if (!dragMoved) handleCanvasClick(sx, sy);
+      }
+    });
+
+    canvas.addEventListener("pointercancel", (e) => {
+      activePointers.delete(e.pointerId);
+      isDragging = false;
+      canvas.classList.remove("dragging");
+    });
+
+    canvas.addEventListener("pointerleave", () => {
+      if (!state.measureMode) {
+        state.hoverCurve = null; state.hoveredEventId = null;
+        document.getElementById("cursorReadout").classList.add("hidden");
+        document.getElementById("hoverTooltip").classList.add("hidden");
+        requestRender();
+      }
+    });
+
+    // Güçlendirilmiş, akıcı ve doğruya mıknatıslı fare tekerleği yakınlaştırması
+    canvas.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+      let dy = e.deltaY;
+      if (e.deltaMode === 1) dy *= 32;
+      else if (e.deltaMode === 2) dy *= 300;
+      const factor = Math.max(0.42, Math.min(2.35, Math.exp(-dy * 0.0055)));
+      zoomAround(sx, sy, factor, true, true);
+    }, { passive: false });
+
+    // Çift tıklama: her zaman o noktaya 4x akıcı yakınlaşır!
+    canvas.addEventListener("dblclick", (e) => {
+      if (state.measureMode) return;
+      const rect = canvas.getBoundingClientRect();
+      const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+      zoomAround(sx, sy, 4.0, true, true);
+    });
+
+    // Sağ tıklama: o tarihe doğrudan yeni not ekle
+    canvas.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      const w = screenToWorld(e.clientX - rect.left, e.clientY - rect.top);
+      const closest = closestPointOnCurve(state.geom, w.x, w.y);
+      openEventModal(null, decimalYearToDate(arcCmToYear(closest.s)));
+    });
+
+    function handleCanvasClick(sx, sy) {
+      const w = screenToWorld(sx, sy);
+      const closest = closestPointOnCurve(state.geom, w.x, w.y);
+      const distPx = closest.distCm * PX_PER_CM * state.cam.zoom;
+
+      if (state.measureMode) {
+        const point = { s: closest.s, yearDec: arcCmToYear(closest.s) };
+        if (!state.measureA || (state.measureA && state.measureB)) { state.measureA = point; state.measureB = null; }
+        else state.measureB = point;
+        updateMeasureBanner();
+        requestRender();
+        return;
+      }
+
+      const hitId = hitTestEvents(sx, sy, distPx <= getMaxBandPx() ? closest : null);
+      if (hitId) selectEvent(hitId, true);
+      else {
+        state.selectedEventId = null;
+        if (state.drawerOpen && state.drawerTab === "detail") renderDetailView();
+        requestRender();
+      }
+    }
+
+    // Zoom sürgüsü (logaritmik: Binyıl ↔ Gün)
+    zoomSlider.addEventListener("pointerdown", () => { sliderDragging = true; });
+    zoomSlider.addEventListener("pointerup", () => { sliderDragging = false; });
+    zoomSlider.addEventListener("input", () => {
+      const { minZoom, maxZoom } = getZoomBounds();
+      const t = Number(zoomSlider.value) / 1000;
+      const targetZoom = Math.exp(Math.log(minZoom) + t * (Math.log(maxZoom) - Math.log(minZoom)));
+      const factor = targetZoom / state.cam.zoom;
+      zoomAround(canvasW / 2, canvasH / 2, factor, false, true);
+    });
+
+    // =========================================================================
+    // 9. TAM EKRAN / TAM TUVAL MODU
+    // =========================================================================
+    async function toggleFullscreen(force = null) {
+      const wantOn = force !== null ? force : !state.zenMode;
+      state.zenMode = wantOn;
+      document.body.classList.toggle("zen-mode", wantOn);
+
+      try {
+        if (wantOn && !document.fullscreenElement && document.documentElement.requestFullscreen) {
+          await document.documentElement.requestFullscreen();
+        } else if (!wantOn && document.fullscreenElement && document.exitFullscreen) {
+          await document.exitFullscreen();
+        }
+      } catch (_) {
+        // Iframe içinde native Fullscreen izinli değilse bile Tam Tuval (Zen) modu %100 alanı açar
+      }
+      setTimeout(resizeCanvas, 40);
+    }
+
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement && state.zenMode) {
+        state.zenMode = false;
+        document.body.classList.remove("zen-mode");
+        setTimeout(resizeCanvas, 40);
+      }
+    });
+
+    document.getElementById("btnFullscreen").addEventListener("click", () => toggleFullscreen(true));
+    document.getElementById("btnExitFullscreen").addEventListener("click", () => toggleFullscreen(false));
+    document.getElementById("btnZenRegions").addEventListener("click", () => setDrawer(!state.drawerOpen, "list"));
+    document.getElementById("btnZenAdd").addEventListener("click", () => openEventModal());
+
+    // =========================================================================
+    // 10. BÖLGE FİLTRESİ, ÇEKMECE, LİSTE & DETAY
+    // =========================================================================
+    function renderRegionBar() {
+      const bar = document.getElementById("regionBar");
+      const items = [
+        { id: "all", label: `Tüm Bölgeler (${state.events.length})`, color: null },
+        ...CATEGORIES.map(c => ({
+          id: c.id,
+          label: `${c.short} (${state.events.filter(e => e.category === c.id).length})`,
+          color: theme.catColors[c.id] || c.fallback
+        }))
+      ];
+      bar.innerHTML = items.map(item => {
+        const active = state.filterCategory === item.id;
+        return `<button type="button" data-region="${item.id}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs whitespace-nowrap border transition cursor-pointer ${
+          active ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent font-medium"
+                 : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
+        }">${item.color ? `<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${item.color}"></span>` : ""}<span>${item.label}</span></button>`;
+      }).join("");
+
+      bar.querySelectorAll("button[data-region]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.filterCategory = btn.dataset.region;
+          renderRegionBar(); renderCategoryFilters();
+          if (state.drawerOpen) renderEventList();
+          requestRender();
+        });
+      });
+    }
+
+    function updateHeaderInfo() {
+      const c = state.config;
+      document.getElementById("scaleBadge").textContent = `${c.cmPerYear} cm = 1 yıl`;
+      const totalCm = state.geom ? state.geom.totalCm : 0;
+      document.getElementById("rangeSubtitle").textContent = `${formatYearLabel(c.startYear)} – ${formatYearLabel(c.endYear)} · Toplam ${formatCmLength(totalCm)}`;
+      document.getElementById("eventCountBadge").textContent = String(state.events.length);
+    }
+
+    function updateMeasureBanner() {
+      const banner = document.getElementById("measureBanner");
+      const textEl = document.getElementById("measureText");
+      if (!state.measureMode) { banner.classList.add("hidden"); return; }
+      banner.classList.remove("hidden");
+      if (!state.measureA) { textEl.textContent = "Ölçüm modu: Doğru üzerinde başlangıç noktasını tıklayın."; return; }
+      const b = state.measureB || state.hoverCurve;
+      if (!b) { textEl.textContent = `Başlangıç: ${formatFullDateFromDecimal(state.measureA.yearDec)} — Bitiş noktasını tıklayın.`; return; }
+      const dCm = Math.abs(b.s - state.measureA.s);
+      const dYears = Math.abs(b.yearDec - state.measureA.yearDec);
+      const t1 = Math.min(state.measureA.yearDec, b.yearDec), t2 = Math.max(state.measureA.yearDec, b.yearDec);
+      textEl.innerHTML = `<span class="font-mono">${formatFullDateFromDecimal(t1)}</span> → <span class="font-mono">${formatFullDateFromDecimal(t2)}</span> · <strong>${formatDurationYears(dYears)}</strong> · <span class="font-mono font-semibold text-[var(--primary)]">${formatCmLength(dCm)}</span>`;
+    }
+
+    function setDrawer(open, tab = null) {
+      state.drawerOpen = open;
+      if (tab) state.drawerTab = tab;
+      document.getElementById("sideDrawer").classList.toggle("hidden", !open);
+      const isList = state.drawerTab === "list";
+      document.getElementById("drawerListView").classList.toggle("hidden", !isList);
+      document.getElementById("drawerDetailView").classList.toggle("hidden", isList);
+      document.getElementById("tabList").className = isList
+        ? "px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer"
+        : "px-2.5 py-1 rounded-md text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer";
+      document.getElementById("tabDetail").className = !isList
+        ? "px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer"
+        : "px-2.5 py-1 rounded-md text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer";
+      if (open) { if (isList) renderEventList(); else renderDetailView(); }
+      setTimeout(resizeCanvas, 20);
+    }
+
+    function selectEvent(id, openDrawer = false) {
+      state.selectedEventId = id;
+      const ev = state.events.find(e => e.id === id);
+      if (ev && openDrawer) setDrawer(true, "detail");
+      else if (state.drawerOpen) { renderEventList(); renderDetailView(); }
+      requestRender();
+    }
+
+    function renderCategoryFilters() {
+      const wrap = document.getElementById("categoryFilters");
+      const items = [{ id: "all", label: "Tümü" }, ...CATEGORIES.map(c => ({ id: c.id, label: c.short }))];
+      wrap.innerHTML = items.map(c => {
+        const active = state.filterCategory === c.id;
+        return `<button type="button" data-cat="${c.id}" class="px-2 py-1 rounded-md text-xs whitespace-nowrap cursor-pointer border transition ${
+          active ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent"
+                 : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]"
+        }">${c.label}</button>`;
+      }).join("");
+      wrap.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.filterCategory = btn.dataset.cat;
+          renderRegionBar(); renderCategoryFilters(); renderEventList(); requestRender();
+        });
+      });
+    }
+
+    function renderEventList() {
+      const containerEl = document.getElementById("eventListContainer");
+      const q = state.listSearch.trim().toLowerCase();
+      const filtered = [...state.events]
+        .filter(ev => state.filterCategory === "all" || ev.category === state.filterCategory)
+        .filter(ev => !q || ev.title.toLowerCase().includes(q) || (ev.note || "").toLowerCase().includes(q) || (ev.transition || "").toLowerCase().includes(q) || String(ev.year).includes(q) || formatEventDate(ev).toLowerCase().includes(q))
+        .sort((a, b) => dateToDecimalYear(a.year, a.month, a.day) - dateToDecimalYear(b.year, b.month, b.day));
+
+      if (filtered.length === 0) {
+        containerEl.innerHTML = `<div class="text-center py-10 px-4 text-xs text-[var(--muted-foreground)]">Eşleşen kayıt bulunamadı.</div>`;
+        return;
+      }
+
+      containerEl.innerHTML = filtered.map(ev => {
+        const col = theme.catColors[ev.category] || theme.primary;
+        const active = ev.id === state.selectedEventId;
+        const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
+        const dateText = hasEnd ? `${formatEventDate(ev)} – ${formatEventDate(ev, true)}` : formatEventDate(ev);
+        const badge = statusBadgeInfo(ev.status);
+        return `
+          <button type="button" data-id="${ev.id}" class="w-full text-left p-2.5 rounded-xl border transition cursor-pointer ${active ? "bg-[var(--accent)] border-[var(--primary)]" : "bg-[var(--background)] border-[var(--border)] hover:bg-[var(--accent)]"}">
+            <div class="flex items-center justify-between gap-2 mb-0.5">
+              <span class="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--muted-foreground)]">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${col}"></span>
+                ${escapeHtml(dateText)}
+              </span>
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">${badge.symbol}</span>
+            </div>
+            <div class="text-xs font-semibold text-[var(--foreground)]">${escapeHtml(ev.title)}</div>
+            ${ev.transition ? `<p class="text-xs text-[var(--muted-foreground)] mt-1 line-clamp-2">${escapeHtml(ev.transition)}</p>` : ""}
+          </button>`;
+      }).join("");
+
+      containerEl.querySelectorAll("button[data-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const ev = state.events.find(e => e.id === btn.dataset.id);
+          if (!ev) return;
+          state.selectedEventId = ev.id;
+          flyToYear(dateToDecimalYear(ev.year, ev.month, ev.day), ev.day ? getDayViewZoom() : Math.max(state.cam.zoom, 0.16));
+          setDrawer(true, "detail");
+        });
+      });
+    }
+
+    function renderDetailView() {
+      const el = document.getElementById("drawerDetailView");
+      const ev = state.events.find(e => e.id === state.selectedEventId);
+      if (!ev) {
+        el.innerHTML = `<div class="text-center py-12 text-xs text-[var(--muted-foreground)]">Detaylarını görmek için doğru üzerindeki bir şeride veya karta tıklayın.</div>`;
+        return;
+      }
+      const cat = CATEGORY_MAP[ev.category] || CATEGORIES[0];
+      const col = theme.catColors[ev.category] || theme.primary;
+      const badge = statusBadgeInfo(ev.status);
+      const decStart = dateToDecimalYear(ev.year, ev.month, ev.day);
+      const cmStart = yearToArcCm(decStart);
+      const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
+      const decEnd = hasEnd ? dateToDecimalYear(ev.endYear, ev.endMonth, ev.endDay) : null;
+      const spanYears = hasEnd ? Math.abs(decEnd - decStart) : null;
+      const spanCm = hasEnd ? spanYears * state.config.cmPerYear : null;
+
+      const sorted = [...getActiveEvents()].sort((a, b) => dateToDecimalYear(a.year, a.month, a.day) - dateToDecimalYear(b.year, b.month, b.day));
+      const pos = sorted.findIndex(e => e.id === ev.id);
+      const prevEv = pos > 0 ? sorted[pos - 1] : null;
+      const nextEv = pos < sorted.length - 1 ? sorted[pos + 1] : null;
+
+      el.innerHTML = `
+        <div class="space-y-3.5">
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5 mb-2">
+              <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs bg-[var(--background)] border border-[var(--border)]">
+                <span class="w-2 h-2 rounded-full" style="background:${col}"></span>${escapeHtml(cat.label)}
+              </span>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs bg-[var(--accent)] text-[var(--foreground)]">${badge.symbol} ${escapeHtml(badge.text)}</span>
+            </div>
+            <h3 class="text-base font-semibold leading-snug">${escapeHtml(ev.title)}</h3>
+            <p class="text-xs font-mono text-[var(--muted-foreground)] mt-1">${escapeHtml(formatEventDate(ev))}${hasEnd ? " – " + escapeHtml(formatEventDate(ev, true)) : ""}</p>
+          </div>
+          ${ev.transition ? `<div class="p-3 rounded-xl bg-[var(--accent)] border border-[var(--border)] text-xs leading-relaxed"><div class="text-xs font-semibold text-[var(--primary)] mb-0.5">Tarihsel Geçiş / Dönüşüm</div><div>${escapeHtml(ev.transition)}</div></div>` : ""}
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Kuruluş Konumu</div><div class="font-mono font-semibold mt-0.5">${formatCmLength(cmStart)}</div></div>
+            <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">${hasEnd ? "Ömür / Şerit Uzunluğu" : "Başlangıçtan Fark"}</div><div class="font-mono font-semibold mt-0.5">${hasEnd ? `${formatCmLength(spanCm)}<div class="text-[var(--muted-foreground)] font-normal">${formatDurationYears(spanYears)}</div>` : formatDurationYears(decStart - state.config.startYear)}</div></div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs leading-relaxed whitespace-pre-wrap min-h-20">${ev.note ? escapeHtml(ev.note) : '<span class="text-[var(--muted-foreground)] italic">Henüz not eklenmedi.</span>'}</div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btnFocusStart" type="button" class="flex-1 px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">Kuruluşa Git</button>
+            ${hasEnd ? `<button id="btnFocusEnd" type="button" class="flex-1 px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">Yıkılışa Git</button>` : ""}
+            <button id="btnFocusDaySelected" type="button" class="px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">Gün</button>
+            <button id="btnEditSelected" type="button" class="px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 cursor-pointer">Düzenle</button>
+          </div>
+          <div class="pt-3 border-t border-[var(--border)] flex items-center justify-between gap-2 text-xs">
+            <button id="btnPrevEv" type="button" ${!prevEv ? "disabled" : ""} class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] disabled:opacity-40 hover:bg-[var(--accent)] cursor-pointer truncate max-w-[48%]">← ${prevEv ? escapeHtml(prevEv.title) : "Önceki"}</button>
+            <button id="btnNextEv" type="button" ${!nextEv ? "disabled" : ""} class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] disabled:opacity-40 hover:bg-[var(--accent)] cursor-pointer truncate max-w-[48%]">${nextEv ? escapeHtml(nextEv.title) : "Sonraki"} →</button>
+          </div>
+        </div>`;
+
+      document.getElementById("btnFocusStart").addEventListener("click", () => flyToYear(decStart, Math.max(state.cam.zoom, 0.2)));
+      if (hasEnd) document.getElementById("btnFocusEnd").addEventListener("click", () => flyToYear(decEnd, Math.max(state.cam.zoom, 0.2)));
+      document.getElementById("btnFocusDaySelected").addEventListener("click", () => flyToYear(decStart, getDayViewZoom()));
+      document.getElementById("btnEditSelected").addEventListener("click", () => openEventModal(ev.id));
+      if (prevEv) document.getElementById("btnPrevEv").addEventListener("click", () => { selectEvent(prevEv.id, true); flyToYear(dateToDecimalYear(prevEv.year, prevEv.month, prevEv.day), Math.max(state.cam.zoom, 0.16)); });
+      if (nextEv) document.getElementById("btnNextEv").addEventListener("click", () => { selectEvent(nextEv.id, true); flyToYear(dateToDecimalYear(nextEv.year, nextEv.month, nextEv.day), Math.max(state.cam.zoom, 0.16)); });
+    }
+
+    function getDayViewZoom() { return (28 * 365.25) / (Math.max(0.05, state.config.cmPerYear) * PX_PER_CM); }
+    function escapeHtml(str) { return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+    // =========================================================================
+    // 11. MODALLAR & DIŞA AKTARIM
+    // =========================================================================
+    document.getElementById("evCategory").innerHTML = CATEGORIES.map(c => `<option value="${c.id}">${c.label}</option>`).join("");
+
+    function openEventModal(editId = null, prefillDate = null) {
+      const modal = document.getElementById("eventModal");
+      const titleEl = document.getElementById("eventModalTitle");
+      const delBtn = document.getElementById("btnDeleteEventModal");
+      const isSpanCb = document.getElementById("evIsSpan");
+      const endFields = document.getElementById("evEndDateFields");
+
+      if (editId) {
+        const ev = state.events.find(e => e.id === editId);
+        if (!ev) return;
+        titleEl.textContent = "Medeniyet / Tarih Notunu Düzenle";
+        document.getElementById("evId").value = ev.id;
+        document.getElementById("evTitle").value = ev.title;
+        document.getElementById("evYear").value = ev.year;
+        document.getElementById("evMonth").value = ev.month || "";
+        document.getElementById("evDay").value = ev.day || "";
+        document.getElementById("evCategory").value = ev.category || "mezopotamya";
+        document.getElementById("evStatus").value = ev.status || "transformed";
+        document.getElementById("evTransition").value = ev.transition || "";
+        document.getElementById("evNote").value = ev.note || "";
+        const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
+        isSpanCb.checked = hasEnd;
+        endFields.classList.toggle("hidden", !hasEnd);
+        document.getElementById("evEndYear").value = hasEnd ? ev.endYear : "";
+        document.getElementById("evEndMonth").value = ev.endMonth || "";
+        document.getElementById("evEndDay").value = ev.endDay || "";
+        delBtn.classList.remove("hidden");
+      } else {
+        titleEl.textContent = "Yeni Tarih / Medeniyet Ekle";
+        document.getElementById("evId").value = "";
+        document.getElementById("evTitle").value = "";
+        document.getElementById("evYear").value = prefillDate ? prefillDate.year : 0;
+        document.getElementById("evMonth").value = prefillDate ? prefillDate.month : "";
+        document.getElementById("evDay").value = prefillDate ? prefillDate.day : "";
+        document.getElementById("evCategory").value = state.filterCategory !== "all" ? state.filterCategory : "mezopotamya";
+        document.getElementById("evStatus").value = "transformed";
+        document.getElementById("evTransition").value = "";
+        document.getElementById("evNote").value = "";
+        isSpanCb.checked = false;
+        endFields.classList.add("hidden");
+        document.getElementById("evEndYear").value = "";
+        document.getElementById("evEndMonth").value = "";
+        document.getElementById("evEndDay").value = "";
+        delBtn.classList.add("hidden");
+      }
+      modal.classList.remove("hidden");
+      setTimeout(() => document.getElementById("evTitle").focus(), 30);
+    }
+
+    function closeEventModal() { document.getElementById("eventModal").classList.add("hidden"); }
+    document.getElementById("evIsSpan").addEventListener("change", (e) => {
+      document.getElementById("evEndDateFields").classList.toggle("hidden", !e.target.checked);
+    });
+
+    document.getElementById("eventForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = document.getElementById("evId").value || `ev-${Date.now()}`;
+      const year = Number(document.getElementById("evYear").value);
+      const month = document.getElementById("evMonth").value ? Number(document.getElementById("evMonth").value) : null;
+      const day = document.getElementById("evDay").value ? Number(document.getElementById("evDay").value) : null;
+      const isSpan = document.getElementById("evIsSpan").checked;
+      const endYearVal = document.getElementById("evEndYear").value;
+
+      const evObj = {
+        id, title: document.getElementById("evTitle").value.trim(),
+        year, month, day,
+        category: document.getElementById("evCategory").value,
+        status: document.getElementById("evStatus").value,
+        transition: document.getElementById("evTransition").value.trim(),
+        note: document.getElementById("evNote").value.trim(),
+        priority: 9
+      };
+      if (isSpan && endYearVal !== "") {
+        evObj.endYear = Number(endYearVal);
+        evObj.endMonth = document.getElementById("evEndMonth").value ? Number(document.getElementById("evEndMonth").value) : null;
+        evObj.endDay = document.getElementById("evEndDay").value ? Number(document.getElementById("evEndDay").value) : null;
+      }
+
+      const idx = state.events.findIndex(x => x.id === id);
+      if (idx >= 0) state.events[idx] = evObj; else state.events.push(evObj);
+
+      let expanded = false;
+      const minNeeded = Math.min(year, evObj.endYear ?? year);
+      const maxNeeded = Math.max(year, evObj.endYear ?? year);
+      if (minNeeded < state.config.startYear) { state.config.startYear = Math.floor(minNeeded / 100) * 100; expanded = true; }
+      if (maxNeeded > state.config.endYear) { state.config.endYear = Math.ceil((maxNeeded + 1) / 10) * 10; expanded = true; }
+      if (expanded) rebuildGeometry(); else computeSubLanes();
+
+      saveState(); updateHeaderInfo(); renderRegionBar(); closeEventModal();
+      selectEvent(id, state.drawerOpen);
+      flyToYear(dateToDecimalYear(evObj.year, evObj.month, evObj.day), evObj.day ? getDayViewZoom() : Math.max(state.cam.zoom, 0.2));
+    });
+
+    document.getElementById("btnDeleteEventModal").addEventListener("click", () => {
+      const id = document.getElementById("evId").value;
+      state.events = state.events.filter(e => e.id !== id);
+      if (state.selectedEventId === id) state.selectedEventId = null;
+      computeSubLanes(); saveState(); updateHeaderInfo(); renderRegionBar(); closeEventModal();
+      if (state.drawerOpen) { renderEventList(); renderDetailView(); }
+      requestRender();
+    });
+
+    function openSettingsModal() {
+      const c = state.config;
+      document.getElementById("cfgStartYear").value = c.startYear;
+      document.getElementById("cfgEndYear").value = c.endYear;
+      document.getElementById("cfgCmPerYear").value = c.cmPerYear;
+      document.getElementById("cfgRowLengthCm").value = c.rowLengthCm;
+      document.getElementById("cfgBendRadiusCm").value = c.bendRadiusCm;
+      document.getElementById("cfgCustomBends").value = (c.customBendYears || []).join(", ");
+      document.getElementById("settingsModal").classList.remove("hidden");
+    }
+
+    function closeSettingsModal() { document.getElementById("settingsModal").classList.add("hidden"); }
+
+    document.getElementById("settingsForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const sY = Number(document.getElementById("cfgStartYear").value);
+      const eY = Number(document.getElementById("cfgEndYear").value);
+      if (eY <= sY) { alert("Bitiş yılı başlangıç yılından büyük olmalıdır."); return; }
+      const bendsRaw = document.getElementById("cfgCustomBends").value.trim();
+      const customBendYears = bendsRaw ? bendsRaw.split(",").map(x => Number(x.trim())).filter(Number.isFinite) : [];
+      state.config = {
+        startYear: sY, endYear: eY,
+        cmPerYear: Math.max(0.05, Number(document.getElementById("cfgCmPerYear").value) || 2),
+        rowLengthCm: Math.max(10, Number(document.getElementById("cfgRowLengthCm").value) || 1200),
+        bendRadiusCm: Math.max(4, Number(document.getElementById("cfgBendRadiusCm").value) || 52),
+        customBendYears
+      };
+      rebuildGeometry(); saveState(); closeSettingsModal(); fitAll(true);
+      if (state.drawerOpen) renderEventList();
+    });
+
+    async function exportOrCopyFile(content, filename, mimeType, labelTr) {
+      const fb = document.getElementById("exportFeedback");
+      let copied = false;
+      try {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        a.style.display = "none";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1500);
+      } catch (_) {}
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(content);
+          copied = true;
+        }
+      } catch (_) {}
+
+      if (!copied) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = content;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          copied = document.execCommand("copy");
+          ta.remove();
+        } catch (_) {}
+      }
+
+      fb.classList.remove("hidden");
+      fb.textContent = copied
+        ? `${labelTr} indirme başlatıldı ve yedek olarak panoya da kopyalandı. (Önizleme penceresi indirmeyi engellerse bilgisayarınızda "${filename}" dosyası açıp Ctrl+V ile yapıştırabilirsiniz.)`
+        : `${labelTr} indirme tetiklendi. Önizleme penceresi dosya indirmeyi kısıtlıyorsa canlı web sitesi yayınlandığında doğrudan indirilebilir olacaktır.`;
+    }
+
+    document.getElementById("btnExportJson").addEventListener("click", () => {
+      const jsonStr = JSON.stringify({ config: state.config, events: state.events }, null, 2);
+      exportOrCopyFile(jsonStr, "tarih-dogrusu-medeniyetler.json", "application/json", "JSON verisi");
+    });
+
+    document.getElementById("inputImportJson").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (parsed.config) state.config = { ...state.config, ...parsed.config };
+          if (Array.isArray(parsed.events)) state.events = parsed.events;
+          rebuildGeometry(); saveState(); renderRegionBar(); closeSettingsModal(); fitAll(true);
+          if (state.drawerOpen) renderEventList();
+        } catch (_) { alert("Geçerli bir JSON dosyası seçin."); }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    document.getElementById("btnDownloadHtml").addEventListener("click", () => {
+      const htmlStr = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      exportOrCopyFile(htmlStr, "tarih_dogrusu.html", "text/html;charset=utf-8", "HTML dosyası");
+    });
+
+    // =========================================================================
+    // 12. BUTONLAR & KLAVYE KISAYOLLARI
+    // =========================================================================
+    document.getElementById("btnAddEvent").addEventListener("click", () => openEventModal());
+    document.getElementById("btnCloseEventModal").addEventListener("click", closeEventModal);
+    document.getElementById("btnCancelEventModal").addEventListener("click", closeEventModal);
+    document.getElementById("btnSettings").addEventListener("click", openSettingsModal);
+    document.getElementById("btnCloseSettings").addEventListener("click", closeSettingsModal);
+    document.getElementById("btnCancelSettings").addEventListener("click", closeSettingsModal);
+
+    document.getElementById("btnToggleList").addEventListener("click", () => setDrawer(!state.drawerOpen, "list"));
+    document.getElementById("btnCloseDrawer").addEventListener("click", () => setDrawer(false));
+    document.getElementById("tabList").addEventListener("click", () => setDrawer(true, "list"));
+    document.getElementById("tabDetail").addEventListener("click", () => setDrawer(true, "detail"));
+    document.getElementById("listSearchInput").addEventListener("input", (e) => { state.listSearch = e.target.value; renderEventList(); });
+
+    document.getElementById("jumpForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const raw = document.getElementById("jumpInput").value.trim();
+      if (!raw) return;
+      const dmy = raw.match(/^(\d{1,2})[./-](\d{1,2})[./-](-?\d{1,5})$/);
+      if (dmy) { flyToYear(dateToDecimalYear(Number(dmy[3]), Number(dmy[2]), Number(dmy[1])), getDayViewZoom()); return; }
+      const moMatch = raw.match(/^(?:mö|m\.ö\.?)\s*([\d.]+)$/i);
+      if (moMatch) { flyToYear(-Number(moMatch[1].replace(/\./g, "")), Math.max(state.cam.zoom, 0.2)); return; }
+      if (/^-?[\d.]+$/.test(raw)) { flyToYear(Number(raw.replace(/\./g, "")), Math.max(state.cam.zoom, 0.2)); return; }
+      const q = raw.toLowerCase();
+      const match = state.events.find(ev => ev.title.toLowerCase().includes(q) || (ev.transition || "").toLowerCase().includes(q) || (ev.note || "").toLowerCase().includes(q));
+      if (match) {
+        if (state.filterCategory !== "all" && state.filterCategory !== match.category) {
+          state.filterCategory = "all"; renderRegionBar(); renderCategoryFilters();
+        }
+        selectEvent(match.id, true);
+        flyToYear(dateToDecimalYear(match.year, match.month, match.day), Math.max(state.cam.zoom, 0.18));
+      } else {
+        state.listSearch = raw; document.getElementById("listSearchInput").value = raw; setDrawer(true, "list");
+      }
+    });
+
+    function toggleMeasureMode(force = null) {
+      state.measureMode = force !== null ? force : !state.measureMode;
+      if (!state.measureMode) { state.measureA = null; state.measureB = null; }
+      const btn = document.getElementById("btnMeasure");
+      btn.classList.toggle("bg-[var(--primary)]", state.measureMode);
+      btn.classList.toggle("text-[var(--primary-foreground)]", state.measureMode);
+      btn.classList.toggle("bg-[var(--background)]", !state.measureMode);
+      canvas.classList.toggle("measure-mode", state.measureMode);
+      updateMeasureBanner();
+      requestRender();
+    }
+
+    document.getElementById("btnMeasure").addEventListener("click", () => toggleMeasureMode());
+    document.getElementById("btnClearMeasure").addEventListener("click", () => toggleMeasureMode(false));
+
+    document.getElementById("btnZoomIn").addEventListener("click", () => zoomAround(canvasW / 2, canvasH / 2, 2.2, true, true));
+    document.getElementById("btnZoomOut").addEventListener("click", () => zoomAround(canvasW / 2, canvasH / 2, 1 / 2.2, true, false));
+    document.getElementById("btnFocusSumer").addEventListener("click", () => flyToYear(-4500, 0.14));
+    document.getElementById("btnZoomDay").addEventListener("click", () => {
+      const selEv = state.events.find(e => e.id === state.selectedEventId);
+      if (selEv) flyToYear(dateToDecimalYear(selEv.year, selEv.month, selEv.day), getDayViewZoom());
+      else {
+        const w = screenToWorld(canvasW / 2, canvasH / 2);
+        const closest = closestPointOnCurve(state.geom, w.x, w.y);
+        flyToYear(arcCmToYear(closest.s), getDayViewZoom());
+      }
+    });
+    document.getElementById("btnZoomReal").addEventListener("click", () => {
+      const w = screenToWorld(canvasW / 2, canvasH / 2);
+      const closest = closestPointOnCurve(state.geom, w.x, w.y);
+      flyToYear(arcCmToYear(closest.s), 1.0);
+    });
+    document.getElementById("btnFitAll").addEventListener("click", () => fitAll(true));
+
+    window.addEventListener("keydown", (e) => {
+      if (e.target && ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) {
+        if (e.key === "Escape") { closeEventModal(); closeSettingsModal(); }
+        return;
+      }
+      if (e.key === "+" || e.key === "=") zoomAround(canvasW / 2, canvasH / 2, 2.0, true, true);
+      else if (e.key === "-") zoomAround(canvasW / 2, canvasH / 2, 1 / 2.0, true, false);
+      else if (e.key === "0") fitAll(true);
+      else if (e.key === "1") document.getElementById("btnZoomReal").click();
+      else if (e.key === "g" || e.key === "G") document.getElementById("btnZoomDay").click();
+      else if (e.key === "f" || e.key === "F") toggleFullscreen();
+      else if (e.key === "m" || e.key === "M") toggleMeasureMode();
+      else if (e.key === "n" || e.key === "N") openEventModal();
+      else if (e.key === "Escape") {
+        closeEventModal(); closeSettingsModal();
+        if (state.measureMode) toggleMeasureMode(false);
+        else if (state.zenMode) toggleFullscreen(false);
+      }
+    });
+
+    window.addEventListener("themechange", () => {
+      theme = readThemeColors();
+      renderRegionBar();
+      if (state.drawerOpen) { renderEventList(); renderDetailView(); }
+      requestRender();
+    });
+    window.addEventListener("resize", resizeCanvas);
+    new ResizeObserver(resizeCanvas).observe(container);
+
+    // Tema başlatma (sistem teması veya kayıtlı tercih)
+    function applyThemeMode(mode) {
+      const isDark = mode === "dark";
+      document.documentElement.classList.toggle("dark", isDark);
+      document.documentElement.classList.toggle("light", !isDark);
+      try { localStorage.setItem("tarih_dogrusu_theme", mode); } catch (_) {}
+      theme = readThemeColors();
+      renderRegionBar();
+      if (state.drawerOpen) { renderEventList(); renderDetailView(); }
+      requestRender();
+    }
+    (function initTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem("tarih_dogrusu_theme"); } catch (_) {}
+      if (!saved) {
+        saved = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+      }
+      applyThemeMode(saved);
+    })();
+    document.getElementById("btnThemeToggle").addEventListener("click", () => {
+      const next = document.documentElement.classList.contains("dark") ? "light" : "dark";
+      applyThemeMode(next);
+    });
+
+    rebuildGeometry();
+    renderRegionBar();
+    renderCategoryFilters();
+    resizeCanvas();
+    fitAll(false);
+
+    // Canlı veri dosyası (./data/medeniyetler.json) güncellendiyse otomatik senkronize et
+    fetch("./data/medeniyetler.json?v=" + Date.now(), { cache: "no-store" })
+      .then(r => r.ok ? r.json() : null)
+      .then(remote => {
+        if (!remote || !Array.isArray(remote.events)) return;
+        let savedRev = null;
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) savedRev = JSON.parse(raw).revision;
+        } catch (_) {}
+        if (remote.revision && remote.revision !== savedRev && remote.revision !== DATA_REVISION) {
+          if (remote.config) state.config = { ...state.config, ...remote.config };
+          state.events = remote.events;
+          rebuildGeometry();
+          renderRegionBar();
+          if (state.drawerOpen) renderEventList();
+          fitAll(false);
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
