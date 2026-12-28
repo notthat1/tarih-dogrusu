@@ -13,8 +13,9 @@ const mapState = {
   citiesLayerGroup: null,
   eventsLayerGroup: null,
   focusCivId: null,
+  focusFigureId: null,
   currentYear: 0,
-  rangeMode: "civ", // "civ" | "all" | "prehistory"
+  rangeMode: "civ", // "civ" | "all" | "prehistory" | "figure"
   playing: false,
   playTimer: null,
   playSpeed: 1,
@@ -317,7 +318,9 @@ function getMapYearsPerSec() {
   const minY = slider ? Number(slider.min) : -4500;
   const maxY = slider ? Number(slider.max) : 2026;
   const span = Math.max(10, maxY - minY);
-  const baseRate = Math.max(2, span / 18);
+  const baseRate = mapState.rangeMode === "figure"
+    ? Math.max(1.5, span / 16)
+    : Math.max(2, span / 18);
   return Math.max(0.5, baseRate * (mapState.playSpeed || 1));
 }
 
@@ -403,12 +406,28 @@ function syncMapSliderBounds() {
   const btnCiv = document.getElementById("btnMapRangeCiv");
   const btnAll = document.getElementById("btnMapRangeAll");
   const btnPre = document.getElementById("btnMapRangePrehistory");
+  const btnFig = document.getElementById("btnMapRangeFigure");
   const focusEv = state.events.find(e => e.id === mapState.focusCivId);
+  const focusFig = state.events.find(e => e.id === mapState.focusFigureId && isFigureRecord(e));
 
-  const usePre = mapState.rangeMode === "prehistory";
-  const useCiv = !usePre && mapState.rangeMode === "civ" && focusEv && focusEv.endYear !== undefined && focusEv.endYear !== null;
+  if (btnFig) btnFig.classList.toggle("hidden", !focusFig);
 
-  if (usePre) {
+  const useFig = mapState.rangeMode === "figure" && Boolean(focusFig);
+  const usePre = !useFig && mapState.rangeMode === "prehistory";
+  const useCiv = !useFig && !usePre && mapState.rangeMode === "civ" && focusEv && focusEv.endYear !== undefined && focusEv.endYear !== null;
+
+  if (useFig) {
+    const minY = Math.floor(focusFig.year);
+    const maxY = Math.ceil((focusFig.endYear !== undefined && focusFig.endYear !== null) ? focusFig.endYear : focusFig.year + 50);
+    slider.min = String(minY);
+    slider.max = String(maxY);
+    slider.step = "1";
+    if (mapState.currentYear < minY) mapState.currentYear = minY;
+    if (mapState.currentYear > maxY) mapState.currentYear = maxY;
+    slider.value = String(Math.round(mapState.currentYear));
+    minLbl.textContent = formatYearLabel(minY);
+    maxLbl.textContent = formatYearLabel(maxY);
+  } else if (usePre) {
     slider.min = "0";
     slider.max = "1000";
     slider.step = "1";
@@ -432,8 +451,9 @@ function syncMapSliderBounds() {
   const clsActive = "px-2.5 py-1 rounded-md font-medium cursor-pointer transition bg-[var(--primary)] text-[var(--primary-foreground)]";
   const clsIdle = "px-2.5 py-1 rounded-md font-medium cursor-pointer transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
   if (btnCiv) btnCiv.className = useCiv ? clsActive : clsIdle;
-  if (btnAll) btnAll.className = (!useCiv && !usePre) ? clsActive : clsIdle;
+  if (btnAll) btnAll.className = (!useFig && !useCiv && !usePre) ? clsActive : clsIdle;
   if (btnPre) btnPre.className = usePre ? clsActive : clsIdle;
+  if (btnFig) btnFig.className = `${focusFig ? "" : "hidden "}px-2.5 py-1 rounded-md font-medium cursor-pointer transition ${useFig ? "bg-rose-600 text-white" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}`;
   updateMapSpeedUI();
 }
 
@@ -547,6 +567,265 @@ function renderPrehistoryMapAtYear() {
   if (otherBar) otherBar.innerHTML = "";
 }
 
+function renderFigureJourneyMapAtYear() {
+  const fig = state.events.find(e => e.id === mapState.focusFigureId && isFigureRecord(e));
+  if (!fig) return;
+  const Y = mapState.currentYear;
+  const lang = getLang();
+  const fg = getFigureGroupInfo(fig);
+  const col = fg.color || "#dc2626";
+  const flagEl = document.getElementById("mapFocusFlag");
+  const stageCap = document.getElementById("mapStageCaption");
+  const outsideNotice = document.getElementById("mapOutsideNotice");
+  const eventsOverlay = document.getElementById("mapYearEventsOverlay");
+  const legendDot = document.getElementById("mapLegendFocusDot");
+  if (flagEl) flagEl.classList.add("hidden");
+  if (outsideNotice) outsideNotice.classList.add("hidden");
+  if (legendDot) {
+    legendDot.style.background = col;
+    legendDot.style.borderColor = col;
+  }
+
+  const figTitle = getLocalizedTitle(fig);
+  document.getElementById("mapModalTitle").textContent = `${fg.icon} ${figTitle}`;
+  document.getElementById("mapYearBadge").textContent = formatYearLabel(Y);
+
+  // 1) Subtle background civilizations active at year Y for geopolitical context
+  const terrMap = window.CIVILIZATION_TERRITORIES || {};
+  const civEvents = state.events.filter(e => isCivilizationRecord(e) && terrMap[e.id]);
+  for (const ev of civEvents) {
+    const startY = ev.year;
+    const endY = (ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "") ? ev.endYear : ev.year + 50;
+    if (Y < startY || Y > endY) continue;
+    const snap = getTerritoryAtYear(terrMap[ev.id], Y);
+    if (!snap || !snap.rings || !snap.rings.length) continue;
+    const cCol = theme.catColors[ev.category] || theme.muted;
+    for (const ring of snap.rings) {
+      const poly = L.polygon(ring, {
+        color: cCol,
+        weight: 1,
+        opacity: 0.28,
+        dashArray: "4 4",
+        fillColor: cCol,
+        fillOpacity: 0.08,
+        smoothFactor: 0.4,
+        interactive: true
+      });
+      poly.bindTooltip(`<div class="font-semibold">${escapeHtml(getLocalizedTitle(ev))}</div><div class="text-[11px] opacity-75">${escapeHtml(formatYearLabel(ev.year))}–${ev.status === "ongoing" ? escapeHtml(t("present")) : escapeHtml(formatYearLabel(ev.endYear))}</div>`, { sticky: true, className: "map-civ-tooltip" });
+      poly.addTo(mapState.otherLayerGroup);
+    }
+  }
+
+  // 2) Sort chronological geocoded milestones
+  const stops = (Array.isArray(fig.milestones) ? fig.milestones : [])
+    .filter(m => Number.isFinite(m.lat) && Number.isFinite(m.lng))
+    .map((m, idx) => ({ ...m, idx, decYear: dateToDecimalYear(m.year, m.month, m.day) }))
+    .sort((a, b) => a.decYear - b.decYear);
+
+  if (stops.length === 0) {
+    stageCap.textContent = `${getFigureGroupLabel(fg)} · ${formatYearLabel(fig.year)}–${formatYearLabel(fig.endYear ?? fig.year)}`;
+    if (eventsOverlay) { eventsOverlay.classList.add("hidden"); eventsOverlay.innerHTML = ""; }
+    return;
+  }
+
+  const allPts = stops.map(s => [s.lat, s.lng]);
+
+  // 2a) Full route dashed backdrop
+  if (mapState.routesLayerGroup && typeof L.polyline === "function" && allPts.length > 1) {
+    L.polyline(allPts, {
+      color: col,
+      weight: 2.5,
+      opacity: 0.34,
+      dashArray: "7 7",
+      lineJoin: "round",
+      lineCap: "round"
+    }).addTo(mapState.routesLayerGroup);
+  }
+
+  // 2b) Compute elapsed path & smoothly interpolated moving position at year Y
+  let curPos = [stops[0].lat, stops[0].lng];
+  let activeIdx = 0;
+  const elapsedPts = [[stops[0].lat, stops[0].lng]];
+
+  for (let i = 0; i < stops.length; i++) {
+    if (Y >= stops[i].year) {
+      activeIdx = i;
+      if (i > 0) elapsedPts.push([stops[i].lat, stops[i].lng]);
+      curPos = [stops[i].lat, stops[i].lng];
+    } else {
+      if (i > 0) {
+        const prev = stops[i - 1], next = stops[i];
+        const span = Math.max(0.5, next.year - prev.year);
+        const frac = Math.max(0, Math.min(1, (Y - prev.year) / span));
+        curPos = [
+          prev.lat + (next.lat - prev.lat) * frac,
+          prev.lng + (next.lng - prev.lng) * frac
+        ];
+        elapsedPts.push(curPos);
+      }
+      break;
+    }
+  }
+
+  if (mapState.routesLayerGroup && typeof L.polyline === "function" && elapsedPts.length > 1) {
+    L.polyline(elapsedPts, {
+      color: col,
+      weight: 4,
+      opacity: 0.94,
+      lineJoin: "round",
+      lineCap: "round"
+    }).addTo(mapState.routesLayerGroup);
+  }
+
+  // 3) Draw numbered stop markers (with small offset when two stops share the exact same city!)
+  const kindIconMap = { birth: "🎂", work: "✍", action: "✊", exile: "⛓", death: "🕊" };
+  const coordCounts = new Map();
+  const stopCoords = stops.map(st => {
+    const key = `${Math.round(st.lat * 10)}:${Math.round(st.lng * 10)}`;
+    const dup = coordCounts.get(key) || 0;
+    coordCounts.set(key, dup + 1);
+    if (dup === 0) return [st.lat, st.lng];
+    const ang = dup * 1.9;
+    const rad = 0.22 + dup * 0.11;
+    return [st.lat + Math.sin(ang) * rad, st.lng + Math.cos(ang) * rad * 1.25];
+  });
+
+  stops.forEach((st, i) => {
+    const reached = Y >= st.year;
+    const isCurrent = i === activeIdx;
+    const ic = kindIconMap[st.kind] || "•";
+    const mTitle = (st.title && typeof st.title === "object") ? (st.title[lang] || st.title.tr || st.title.en || "") : String(st.title || "");
+    const mPlace = (st.place && typeof st.place === "object") ? (st.place[lang] || st.place.tr || st.place.en || "") : String(st.place || "");
+    const mNote = (st.note && typeof st.note === "object") ? (st.note[lang] || st.note.tr || st.note.en || "") : String(st.note || "");
+    const dateStr = formatEventDate({ year: st.year, month: st.month, day: st.day });
+    const pinBg = isCurrent ? col : (reached ? "#0f172a" : "rgba(51,65,85,0.58)");
+    const pinBorder = isCurrent ? "#fef08a" : (reached ? col : "rgba(255,255,255,0.45)");
+
+    const icon = L.divIcon({
+      className: "map-focus-badge",
+      html: `<div style="transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:3px;padding:${isCurrent ? "3px 8px" : "2px 6px"};border-radius:999px;background:${pinBg};color:#fff;font-size:${isCurrent ? "11px" : "10px"};font-weight:${isCurrent ? "700" : "600"};opacity:${reached ? "1" : "0.68"};border:2px solid ${pinBorder};box-shadow:0 2px 8px rgba(0,0,0,0.42);white-space:nowrap;">
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:999px;background:rgba(255,255,255,0.2);font-size:9.5px;font-family:monospace;">${i + 1}</span>
+        <span>${ic}</span>
+        <span>${escapeHtml(mPlace.split(",")[0].slice(0, 18))}</span>
+      </div>`,
+      iconSize: [0, 0]
+    });
+    const mk = L.marker(stopCoords[i], { icon, zIndexOffset: isCurrent ? 760 : (reached ? 520 : 320) }).addTo(mapState.eventsLayerGroup);
+    mk.bindTooltip(
+      `<div class="font-bold">${i + 1}. ${ic} ${escapeHtml(mTitle)}</div>
+       <div class="text-[10.5px] font-semibold text-emerald-500">📍 ${escapeHtml(mPlace)} · ${escapeHtml(dateStr)}</div>
+       <div class="text-[10px] opacity-75">${escapeHtml(getMilestoneKindLabel(st.kind))}</div>
+       ${mNote ? `<div class="text-[11px] mt-0.5 max-w-[250px] whitespace-normal">${escapeHtml(mNote)}</div>` : ""}`,
+      { direction: "top", offset: [0, -8], className: "map-civ-tooltip" }
+    );
+    mk.on("click", () => {
+      stopMapAnimation();
+      setMapYear(st.year);
+    });
+  });
+
+  // 4) Animated live-position traveler marker along the path
+  const activeStop = stops[activeIdx] || stops[0];
+  const activePlace = (activeStop.place && typeof activeStop.place === "object") ? (activeStop.place[lang] || activeStop.place.tr || "") : String(activeStop.place || "");
+  const travelerIcon = L.divIcon({
+    className: "map-focus-badge",
+    html: `<div style="transform:translate(-50%,-135%);display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:${col};color:#ffffff;font-size:11.5px;font-weight:800;border:2px solid #ffffff;box-shadow:0 4px 14px rgba(0,0,0,0.45);white-space:nowrap;">
+      <span>${fg.icon}</span>
+      <span>${escapeHtml(figTitle.split("(")[0].trim())}</span>
+      <span style="font-family:monospace;font-size:10px;background:rgba(0,0,0,0.28);padding:1px 5px;border-radius:999px;">${escapeHtml(formatYearLabel(Y))}</span>
+    </div>`,
+    iconSize: [0, 0]
+  });
+  L.marker(curPos, { icon: travelerIcon, interactive: false, zIndexOffset: 950 }).addTo(mapState.focusLayerGroup);
+
+  stageCap.textContent = `${t("mapFigureCaption")} · ${getFigureGroupLabel(fg)} · ${formatYearLabel(fig.year)}–${formatYearLabel(fig.endYear ?? fig.year)} · 📍 ${activePlace}`;
+
+  // 5) Left-bottom overlay: current stop details + clickable chronological itinerary
+  if (eventsOverlay) {
+    const aTitle = (activeStop.title && typeof activeStop.title === "object") ? (activeStop.title[lang] || activeStop.title.tr || "") : String(activeStop.title || "");
+    const aNote = (activeStop.note && typeof activeStop.note === "object") ? (activeStop.note[lang] || activeStop.note.tr || "") : String(activeStop.note || "");
+    const aDate = formatEventDate({ year: activeStop.year, month: activeStop.month, day: activeStop.day });
+    const wUrl = getWikiUrl(fig);
+    eventsOverlay.innerHTML = `
+      <div class="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b border-[var(--border)]">
+        <span class="font-bold text-[11px] text-[var(--foreground)] truncate">${fg.icon} ${escapeHtml(figTitle)} · ${escapeHtml(formatYearLabel(Y))}</span>
+        ${wUrl ? `<a href="${escapeHtml(wUrl)}" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-[var(--accent)] text-[var(--primary)] hover:bg-[var(--primary)] hover:text-white shrink-0">W↗</a>` : ""}
+      </div>
+      <div class="p-2 rounded-lg border mb-1.5" style="border-color:${col}66;background:${col}14;">
+        <div class="flex items-center gap-1.5 text-[11px] font-bold text-[var(--foreground)]">
+          <span>${kindIconMap[activeStop.kind] || "•"}</span>
+          <span>${escapeHtml(aTitle)}</span>
+        </div>
+        <div class="text-[10.5px] font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">📍 ${escapeHtml(activePlace)} · <span class="font-mono">${escapeHtml(aDate)}</span></div>
+        ${aNote ? `<p class="text-[10.5px] text-[var(--muted-foreground)] mt-0.5 leading-snug">${escapeHtml(aNote)}</p>` : ""}
+      </div>
+      <div class="space-y-1 max-h-36 overflow-y-auto thin-scroll pr-0.5">
+        ${stops.map((st, idx) => {
+          const isAct = idx === activeIdx;
+          const stPlace = (st.place && typeof st.place === "object") ? (st.place[lang] || st.place.tr || "") : String(st.place || "");
+          const stTitle = (st.title && typeof st.title === "object") ? (st.title[lang] || st.title.tr || "") : String(st.title || "");
+          return `<button type="button" data-fig-stop-idx="${idx}" class="w-full text-left flex items-center gap-1.5 px-1.5 py-1 rounded-md text-[10.5px] transition cursor-pointer ${
+            isAct ? "bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold"
+                  : "hover:bg-[var(--accent)] text-[var(--foreground)]"
+          }">
+            <span class="font-mono text-[9.5px] opacity-80 shrink-0">${idx + 1}.</span>
+            <span class="shrink-0">${kindIconMap[st.kind] || "•"}</span>
+            <span class="font-mono text-[10px] shrink-0">${escapeHtml(formatYearLabel(st.year))}</span>
+            <span class="truncate flex-1">${escapeHtml(stPlace.split(",")[0])} — ${escapeHtml(stTitle)}</span>
+          </button>`;
+        }).join("")}
+      </div>`;
+    eventsOverlay.querySelectorAll("button[data-fig-stop-idx]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const st = stops[Number(btn.dataset.figStopIdx)];
+        if (!st) return;
+        stopMapAnimation();
+        setMapYear(st.year);
+        if (mapState.map) mapState.map.panTo([st.lat, st.lng], { animate: true, duration: 0.45 });
+      });
+    });
+    eventsOverlay.classList.remove("hidden");
+  }
+
+  // 6) Bottom epoch chips: every stop as a quick-jump pill
+  const epochBox = document.getElementById("mapEpochChips");
+  if (epochBox) {
+    epochBox.innerHTML = `<span class="text-[var(--muted-foreground)] shrink-0 font-medium">${escapeHtml(t("lifeMilestonesTitle"))}:</span>` +
+      stops.map((st, idx) => {
+        const isAct = idx === activeIdx;
+        const stPlace = (st.place && typeof st.place === "object") ? (st.place[lang] || st.place.tr || "") : String(st.place || "");
+        return `<button type="button" data-fig-ep-idx="${idx}" class="px-2 py-0.5 rounded-md border whitespace-nowrap cursor-pointer transition ${
+          isAct ? "bg-rose-600 text-white border-transparent font-semibold"
+                : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
+        }">${idx + 1}. ${escapeHtml(formatYearLabel(st.year))} · ${escapeHtml(stPlace.split(",")[0])}</button>`;
+      }).join("");
+    epochBox.querySelectorAll("button[data-fig-ep-idx]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const st = stops[Number(btn.dataset.figEpIdx)];
+        if (!st) return;
+        stopMapAnimation();
+        setMapYear(st.year);
+      });
+    });
+  }
+
+  // 7) Bottom bar: quick switch to other Historical Figures' routes
+  const otherBar = document.getElementById("mapOtherCivsBar");
+  if (otherBar) {
+    const otherFigs = state.events.filter(e => isFigureRecord(e) && e.id !== fig.id);
+    otherBar.innerHTML = `<span class="text-[var(--muted-foreground)] shrink-0">👤 ${escapeHtml(t("figuresShort"))}:</span>` +
+      otherFigs.map(of => {
+        const ofg = getFigureGroupInfo(of);
+        return `<button type="button" data-other-fig="${of.id}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] whitespace-nowrap cursor-pointer transition">
+          <span>${ofg.icon}</span><span>${escapeHtml(getLocalizedTitle(of).split("(")[0].trim())}</span>
+        </button>`;
+      }).join("");
+    otherBar.querySelectorAll("button[data-other-fig]").forEach(btn => {
+      btn.addEventListener("click", () => openFigureJourneyMap(btn.dataset.otherFig));
+    });
+  }
+}
+
 function renderMapAtYear() {
   if (!mapState.map || !window.CIVILIZATION_TERRITORIES) return;
   const Y = mapState.currentYear;
@@ -556,6 +835,11 @@ function renderMapAtYear() {
   if (mapState.citiesLayerGroup) mapState.citiesLayerGroup.clearLayers();
   if (mapState.eventsLayerGroup) mapState.eventsLayerGroup.clearLayers();
   if (mapState.routesLayerGroup) mapState.routesLayerGroup.clearLayers();
+
+  if (mapState.rangeMode === "figure" && mapState.focusFigureId) {
+    renderFigureJourneyMapAtYear();
+    return;
+  }
 
   if (mapState.rangeMode === "prehistory") {
     renderPrehistoryMapAtYear();
@@ -587,7 +871,7 @@ function renderMapAtYear() {
 
   // 1) Aynı tarihte (Y) yaşayan DİĞER medeniyetleri daha silik şekilde çiz
   const otherActiveCivs = [];
-  const civEvents = state.events.filter(e => !isWarRecord(e) && !isWorkRecord(e) && !isUprisingRecord(e) && !isReligionRecord(e) && !isPrehistoryRecord(e) && terrMap[e.id]);
+  const civEvents = state.events.filter(e => !isWarRecord(e) && !isWorkRecord(e) && !isUprisingRecord(e) && !isReligionRecord(e) && !isPrehistoryRecord(e) && !isFigureRecord(e) && terrMap[e.id]);
 
   for (const ev of civEvents) {
     if (ev.id === mapState.focusCivId) continue;
@@ -898,13 +1182,48 @@ function focusCivOnMap(civId, keepYear = null, panToCiv = true) {
   }
 }
 
+function openFigureJourneyMap(figId, initialYear = null) {
+  const fig = state.events.find(e => e.id === figId && isFigureRecord(e));
+  if (!fig) return;
+  const modal = document.getElementById("mapModal");
+  modal.classList.remove("hidden");
+  mapState.open = true;
+  stopMapAnimation();
+  ensureLeafletMap();
+
+  mapState.focusFigureId = fig.id;
+  mapState.rangeMode = "figure";
+  const minY = Math.floor(fig.year);
+  const maxY = Math.ceil((fig.endYear !== undefined && fig.endYear !== null) ? fig.endYear : fig.year + 50);
+  mapState.currentYear = (initialYear !== null && Number.isFinite(Number(initialYear)))
+    ? Math.max(minY, Math.min(maxY, Math.round(Number(initialYear))))
+    : minY;
+
+  syncMapSliderBounds();
+  renderMapAtYear();
+
+  const stops = (Array.isArray(fig.milestones) ? fig.milestones : []).filter(m => Number.isFinite(m.lat) && Number.isFinite(m.lng));
+  if (mapState.map && stops.length) {
+    if (stops.length === 1) {
+      mapState.map.setView([stops[0].lat, stops[0].lng], 5);
+    } else if (typeof mapState.map.fitBounds === "function") {
+      mapState.map.fitBounds(stops.map(s => [s.lat, s.lng]), { padding: [55, 55], maxZoom: 6 });
+    }
+  }
+  setTimeout(() => { if (mapState.map) mapState.map.invalidateSize(); }, 60);
+}
+
 function openHistoryMap(civId = null) {
+  const evById = civId ? state.events.find(e => e.id === civId) : null;
+  if (evById && isFigureRecord(evById)) {
+    openFigureJourneyMap(evById.id);
+    return;
+  }
   const modal = document.getElementById("mapModal");
   modal.classList.remove("hidden");
   mapState.open = true;
   ensureLeafletMap();
 
-  const evById = civId ? state.events.find(e => e.id === civId) : null;
   if (evById && isPrehistoryRecord(evById)) {
     mapState.focusCivId = null;
     mapState.rangeMode = "prehistory";
@@ -996,6 +1315,14 @@ if (btnMapRangePrehistory) {
     syncMapSliderBounds();
     renderMapAtYear();
     if (mapState.map) mapState.map.setView([18, 30], 2);
+  });
+}
+const btnMapRangeFigure = document.getElementById("btnMapRangeFigure");
+if (btnMapRangeFigure) {
+  btnMapRangeFigure.addEventListener("click", () => {
+    if (mapState.focusFigureId) {
+      openFigureJourneyMap(mapState.focusFigureId, mapState.currentYear);
+    }
   });
 }
 document.getElementById("btnMapReturnFocus").addEventListener("click", () => {

@@ -34,7 +34,7 @@ function hitTestEvents(sx, sy, closestCurve) {
       const s0 = yearToArcCm(dateToDecimalYear(ev.year, ev.month, ev.day));
       const s1 = yearToArcCm(dateToDecimalYear(ev.endYear, ev.endMonth, ev.endDay));
       if (s < s0 - (8 / k) || s > s1 + (8 / k)) continue;
-      const lanePx = isWarRecord(ev) ? getWarLaneOffsetPx(ev) : (isUprisingRecord(ev) ? getUprisingLaneOffsetPx(ev) : (isReligionRecord(ev) ? getReligionLaneOffsetPx(ev) : (isPrehistoryRecord(ev) ? getPrehistoryLaneOffsetPx(ev) : (isMilestoneRecord(ev) ? getMilestoneLaneOffsetPx(ev) : getEventLaneOffsetPx(ev)))));
+      const lanePx = isWarRecord(ev) ? getWarLaneOffsetPx(ev) : (isUprisingRecord(ev) ? getUprisingLaneOffsetPx(ev) : (isReligionRecord(ev) ? getReligionLaneOffsetPx(ev) : (isPrehistoryRecord(ev) ? getPrehistoryLaneOffsetPx(ev) : (isMilestoneRecord(ev) ? getMilestoneLaneOffsetPx(ev) : (isFigureRecord(ev) ? getFigureLaneOffsetPx(ev) : getEventLaneOffsetPx(ev))))));
       const d = Math.abs(normalPx - lanePx);
       if (d < bestDist) { bestDist = d; bestId = ev.id; }
     }
@@ -55,17 +55,19 @@ function updateHoverTooltip(eventId) {
   const isRel = isReligionRecord(ev);
   const isPre = isPrehistoryRecord(ev);
   const isMs = isMilestoneRecord(ev);
+  const isFig = isFigureRecord(ev);
   const wg = isWork ? getWorkGroupInfo(ev) : null;
+  const fg = isFig ? getFigureGroupInfo(ev) : null;
   const relSym = isRel ? getReligionSymbolChar(ev) : "";
   const preSym = isPre ? getPrehistorySymbolChar(ev) : "";
-  const col = isWar ? getWarColorInfo(ev).main : (isWork ? wg.bright : (isUp ? UPRISING_COLOR.main : (isRel ? getReligionColor(ev) : (isPre ? getPrehistoryColor(ev) : (isMs ? MILESTONE_COLOR.bright : (theme.catColors[ev.category] || theme.primary))))));
+  const col = isWar ? getWarColorInfo(ev).main : (isWork ? wg.bright : (isUp ? UPRISING_COLOR.main : (isRel ? getReligionColor(ev) : (isPre ? getPrehistoryColor(ev) : (isMs ? MILESTONE_COLOR.bright : (isFig ? fg.color : (theme.catColors[ev.category] || theme.primary)))))));
   const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
   const durYears = hasEnd ? Math.abs(dateToDecimalYear(ev.endYear, ev.endMonth, ev.endDay) - dateToDecimalYear(ev.year, ev.month, ev.day)) : 0;
 
   document.getElementById("htDot").style.background = col;
-  document.getElementById("htTitle").textContent = (isWar ? "⚔ " : (isWork ? wg.icon + " " : (isUp ? "✊ " : (isRel ? relSym + " " : (isPre ? preSym + " " : (isMs ? "⭐ " : "")))))) + getLocalizedTitle(ev);
+  document.getElementById("htTitle").textContent = (isWar ? "⚔ " : (isWork ? wg.icon + " " : (isUp ? "✊ " : (isRel ? relSym + " " : (isPre ? preSym + " " : (isMs ? "⭐ " : (isFig ? fg.icon + " " : ""))))))) + getLocalizedTitle(ev);
   document.getElementById("htDates").textContent = hasEnd
-    ? `${(isUp || isRel || isPre || isMs) && ev.genre ? ev.genre + " · " : ""}${formatEventDate(ev)} – ${formatEventDate(ev, true)} · ${formatCmLength(durYears * state.config.cmPerYear)}`
+    ? `${isFig ? getFigureGroupLabel(fg) + " · " : ((isUp || isRel || isPre || isMs) && ev.genre ? ev.genre + " · " : "")}${formatEventDate(ev)} – ${formatEventDate(ev, true)} · ${formatCmLength(durYears * state.config.cmPerYear)}`
     : `${isSingleBattle(ev) ? t("battleShort") + " · " : (isWork ? `${getWorkGroupLabel(wg)}${ev.genre ? " · " + ev.genre : ""} · ` : ((isUp || isRel || isPre || isMs) ? ((ev.genre || "") + " · ") : ""))}${formatEventDate(ev)}`;
   const locNote = getLocalizedNote(ev);
   document.getElementById("htTransition").textContent = ev.transition || (locNote ? locNote.slice(0, 125) + (locNote.length > 125 ? "…" : "") : "");
@@ -461,6 +463,7 @@ function positionCivsDropdown() {
 function openCivsDropdown(anchorId = "btnToggleCivsHeader") {
   closeWorksDropdown();
   if (typeof closeUprisingsDropdown === "function") closeUprisingsDropdown();
+  if (typeof closeFiguresDropdown === "function") closeFiguresDropdown();
   state.civsMenuOpen = true;
   state.civsMenuAnchorId = anchorId;
   renderCivsDropdownMenu();
@@ -713,7 +716,93 @@ function inferMilestoneWorkGroup(ms) {
   return "edebi";
 }
 
+function inferFigureWorkGroup(fig, ms) {
+  const txt = `${(ms.title && (ms.title.tr || ms.title.en)) || ""} ${(ms.note && (ms.note.tr || ms.note.en)) || ""}`.toLowerCase();
+  if (fig && fig.figureGroup === "peygamber_inanc") return "dinsel";
+  if (fig && fig.figureGroup === "edebiyat_sanat") return "edebi";
+  if (/(nutuk|tarih|anı|hatıra|memoir|chronicle)/.test(txt)) return "tarih";
+  if (/(teori|manifesto|kapital|karşılıklı|devlet|devrim|anayasa|felsefe|ekonomi|bilim|sosyalizm|anarşizm|komün|emperyalizm|sermaye|kök|varidat)/.test(txt)) return "felsefi";
+  return (fig && fig.figureGroup === "devrimci_teorisyen") ? "felsefi" : "edebi";
+}
+
+function buildFigureFocusData(fig) {
+  const fg = getFigureGroupInfo(fig);
+  const fStart = fig.year;
+  const fEnd = (fig.endYear !== undefined && fig.endYear !== null && fig.endYear !== "") ? fig.endYear : fStart + 60;
+  const periods = (Array.isArray(fig.periods) && fig.periods.length)
+    ? fig.periods.map((p, idx) => ({
+        id: `${fig.id}-p${idx + 1}`,
+        title: p.title,
+        startYear: p.startYear,
+        endYear: p.endYear,
+        color: p.color || fg.color,
+        summary: (p.summary && typeof p.summary === "object") ? (p.summary[getLang()] || p.summary.tr || "") : (p.summary || "")
+      }))
+    : [{
+        id: `${fig.id}-p1`,
+        title: fig.titleI18n || fig.title,
+        startYear: fStart,
+        endYear: fEnd,
+        color: fg.color,
+        summary: getLocalizedNote(fig)
+      }];
+
+  const events = (Array.isArray(fig.milestones) ? fig.milestones : []).map((ms, idx) => {
+    const kind = ms.kind || "action";
+    const placeObj = (ms.place && typeof ms.place === "object") ? ms.place : { tr: String(ms.place || ""), en: String(ms.place || ""), ru: String(ms.place || "") };
+    const titleObj = (ms.title && typeof ms.title === "object") ? ms.title : { tr: String(ms.title || ""), en: String(ms.title || ""), ru: String(ms.title || "") };
+    const noteObj = (ms.note && typeof ms.note === "object") ? ms.note : { tr: String(ms.note || ""), en: String(ms.note || ""), ru: String(ms.note || "") };
+
+    let recordType = "milestone";
+    let category = "olay";
+    const extra = {};
+    if (kind === "work") {
+      recordType = "work";
+      category = "eser";
+      extra.workGroup = inferFigureWorkGroup(fig, ms);
+    } else if (kind === "action" && (fig.figureGroup === "devrimci_teorisyen" || fig.figureGroup === "devrimci_onder")) {
+      recordType = "uprising";
+      category = "isyan";
+      extra.uprisingGroup = "devrim";
+    } else if (kind === "action" && fig.figureGroup === "peygamber_inanc") {
+      recordType = "religion";
+      category = "din";
+      extra.religionSymbol = "yinyang";
+      extra.religionColor = fg.color;
+    }
+
+    const kindIcon = kind === "birth" ? "🎂" : (kind === "work" ? "✍" : (kind === "exile" ? "⛓" : (kind === "death" ? "🕊" : "✊")));
+    return {
+      id: `${fig.id}-ms-${idx + 1}`,
+      parentFigureId: fig.id,
+      milestoneIndex: idx,
+      milestoneKind: kind,
+      title: titleObj.tr || titleObj.en || "",
+      titleI18n: titleObj,
+      note: noteObj.tr || noteObj.en || "",
+      noteI18n: noteObj,
+      placeI18n: placeObj,
+      lat: ms.lat,
+      lng: ms.lng,
+      year: ms.year,
+      month: ms.month || null,
+      day: ms.day || null,
+      recordType,
+      category,
+      genre: `${kindIcon} ${placeObj[getLang()] || placeObj.tr || ""}`,
+      wiki: fig.wiki || "",
+      ruWiki: fig.ruWiki || "",
+      priority: (kind === "birth" || kind === "death" || kind === "work") ? 9 : 8,
+      isFigureMilestone: true,
+      ...extra
+    };
+  }).sort((a, b) => dateToDecimalYear(a.year, a.month, a.day) - dateToDecimalYear(b.year, b.month, b.day));
+
+  return { civ: fig, periods, events, isFigure: true };
+}
+
 function buildCivFocusData(civ) {
+  if (isFigureRecord(civ)) return buildFigureFocusData(civ);
   const spec = (window.CIVILIZATION_TIMELINES && window.CIVILIZATION_TIMELINES[civ.id]) || null;
   const civStart = civ.year;
   const civEnd = (civ.endYear !== undefined && civ.endYear !== null && civ.endYear !== "") ? civ.endYear : 2026;
@@ -816,8 +905,10 @@ function computeCivFocusConfig(civ, baseCmPerYear) {
   const cStart = civ.year;
   const cEnd = (civ.endYear !== undefined && civ.endYear !== null && civ.endYear !== "") ? civ.endYear : 2026;
   const dur = Math.max(10, cEnd - cStart);
-  const pad = Math.max(4, Math.min(80, Math.round(dur * 0.06)));
-  const roundUnit = dur > 1000 ? 25 : (dur > 200 ? 10 : 5);
+  const pad = isFigureRecord(civ)
+    ? Math.max(2, Math.min(10, Math.round(dur * 0.08)))
+    : Math.max(4, Math.min(80, Math.round(dur * 0.06)));
+  const roundUnit = dur > 1000 ? 25 : (dur > 200 ? 10 : (dur > 100 ? 5 : 2));
   const startYear = Math.floor((cStart - pad) / roundUnit) * roundUnit;
   const endYear = Math.ceil((cEnd + pad) / roundUnit) * roundUnit;
   const totalCm = Math.max(20, (endYear - startYear) * cmPerYear);
@@ -856,7 +947,9 @@ function renderCivFocusBanner() {
     return;
   }
   const { civ, periods, events } = state.civFocusData;
-  const col = theme.catColors[civ.category] || theme.primary;
+  const isFig = isFigureRecord(civ);
+  const fg = isFig ? getFigureGroupInfo(civ) : null;
+  const col = isFig ? fg.color : (theme.catColors[civ.category] || theme.primary);
   const cEnd = (civ.endYear !== undefined && civ.endYear !== null && civ.endYear !== "") ? civ.endYear : 2026;
   const durYears = Math.max(1, cEnd - civ.year);
   const cntMs = events.filter(isMilestoneRecord).length;
@@ -864,17 +957,19 @@ function renderCivFocusBanner() {
   const cntWork = events.filter(isWorkRecord).length;
   const cntUp = events.filter(isUprisingRecord).length;
   const cntRel = events.filter(isReligionRecord).length;
-  const hasTerritory = window.CIVILIZATION_TERRITORIES && Boolean(window.CIVILIZATION_TERRITORIES[civ.id]);
-  const beliefSpec = (typeof getLocalizedBelief === "function") ? getLocalizedBelief(civ.id) : (window.CIVILIZATION_BELIEFS && window.CIVILIZATION_BELIEFS[civ.id]);
+  const hasTerritory = !isFig && window.CIVILIZATION_TERRITORIES && Boolean(window.CIVILIZATION_TERRITORIES[civ.id]);
+  const hasFigureRoute = isFig && Array.isArray(civ.milestones) && civ.milestones.length > 0;
+  const beliefSpec = (!isFig && typeof getLocalizedBelief === "function") ? getLocalizedBelief(civ.id) : (!isFig && window.CIVILIZATION_BELIEFS && window.CIVILIZATION_BELIEFS[civ.id]);
 
-  const layers = [
-    { key: "periods",    label: `📊 ${t("periodsLabel")} (${periods.length})` },
-    { key: "milestones", label: `⭐ ${t("eventsShort")} (${cntMs})` },
-    { key: "wars",       label: `⚔ ${t("warsShort")} (${cntWar})` },
-    { key: "works",      label: `📜 ${t("worksShort")} (${cntWork})` },
-    { key: "uprisings",  label: `✊ ${t("uprisingsShort")} (${cntUp})` },
-    { key: "religions",  label: `☯ ${t("religionsShort")} (${cntRel})` }
+  const allLayers = [
+    { key: "periods",    label: `📊 ${t("periodsLabel")} (${periods.length})`, count: periods.length },
+    { key: "milestones", label: `⭐ ${t("eventsShort")} (${cntMs})`, count: cntMs },
+    { key: "wars",       label: `⚔ ${t("warsShort")} (${cntWar})`, count: cntWar },
+    { key: "works",      label: `📜 ${t("worksShort")} (${cntWork})`, count: cntWork },
+    { key: "uprisings",  label: `✊ ${t("uprisingsShort")} (${cntUp})`, count: cntUp },
+    { key: "religions",  label: `☯ ${t("religionsShort")} (${cntRel})`, count: cntRel }
   ];
+  const layers = isFig ? allLayers.filter(l => l.key === "periods" || l.key === "milestones" || l.count > 0) : allLayers;
 
   banner.classList.remove("hidden");
   banner.className = "shrink-0 z-10 bg-indigo-500/10 border-b border-indigo-500/35 px-3 py-1.5 flex flex-col gap-1.5";
@@ -885,7 +980,7 @@ function renderCivFocusBanner() {
         <span>${escapeHtml(t("backToWorld"))}</span>
       </button>
       <div class="flex items-center gap-2 min-w-0 shrink-0 pl-1">
-        <span class="w-3 h-3 rounded-full shrink-0" style="background:${col}"></span>
+        ${isFig ? `<span class="text-sm leading-none shrink-0">${fg.icon}</span>` : `<span class="w-3 h-3 rounded-full shrink-0" style="background:${col}"></span>`}
         <span class="text-xs font-bold text-[var(--foreground)] whitespace-nowrap">${escapeHtml(getLocalizedTitle(civ))}</span>
         <span class="text-[11px] font-mono text-[var(--muted-foreground)] whitespace-nowrap">${escapeHtml(formatYearLabel(civ.year))}–${civ.status === "ongoing" ? escapeHtml(t("present")) : escapeHtml(formatYearLabel(cEnd))} · ${durYears.toLocaleString(getLocaleCode())} ${escapeHtml(t("yearUnitShort"))} (${formatCmLength(durYears * state.config.cmPerYear)})</span>
       </div>
@@ -901,6 +996,7 @@ function renderCivFocusBanner() {
       </div>
       <div class="ml-auto flex items-center gap-1.5 shrink-0">
         ${beliefSpec ? `<button id="btnCivFocusBelief" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-violet-600 text-white hover:bg-violet-700 transition cursor-pointer shrink-0 shadow-xs" title="${escapeHtml(beliefSpec.summary || beliefSpec.title)}">⚡ ${escapeHtml(beliefSpec.title.length > 26 ? beliefSpec.title.slice(0, 25) + "…" : beliefSpec.title)}</button>` : ""}
+        ${hasFigureRoute ? `<button id="btnCivFocusFigureMap" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-600 text-white hover:bg-rose-700 transition cursor-pointer shrink-0 shadow-xs">🧭 ${escapeHtml(t("viewLifeRouteMap"))}</button>` : ""}
         ${hasTerritory ? `<button id="btnCivFocusMap" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-600 text-white hover:bg-emerald-700 transition cursor-pointer shrink-0">🗺 ${escapeHtml(t("viewOnMap"))}</button>` : ""}
       </div>
     </div>
@@ -910,7 +1006,7 @@ function renderCivFocusBanner() {
         ${periods.map(p => {
           const pCol = p.color || col;
           const pTitle = getLocalizedPeriodTitle(p);
-          return `<button type="button" data-focus-period-mid="${(p.startYear + p.endYear) / 2}" data-focus-period-span="${Math.max(10, p.endYear - p.startYear)}" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[var(--card)]/90 border border-[var(--border)] hover:border-[var(--primary)] text-[var(--foreground)] whitespace-nowrap cursor-pointer transition" title="${escapeHtml(p.summary || pTitle)}">
+          return `<button type="button" data-focus-period-mid="${(p.startYear + p.endYear) / 2}" data-focus-period-span="${Math.max(4, p.endYear - p.startYear)}" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[var(--card)]/90 border border-[var(--border)] hover:border-[var(--primary)] text-[var(--foreground)] whitespace-nowrap cursor-pointer transition" title="${escapeHtml(p.summary || pTitle)}">
             <span class="w-2 h-2 rounded-full shrink-0" style="background:${pCol}"></span>
             <span class="font-semibold">${escapeHtml(pTitle)}</span>
             <span class="font-mono text-[10px] text-[var(--muted-foreground)]">${escapeHtml(formatYearLabel(p.startYear))}–${escapeHtml(formatYearLabel(p.endYear))}</span>
@@ -925,6 +1021,8 @@ function renderCivFocusBanner() {
   if (exitBtn) exitBtn.addEventListener("click", () => exitCivilizationTimeline());
   const beliefBtn = document.getElementById("btnCivFocusBelief");
   if (beliefBtn) beliefBtn.addEventListener("click", () => openBeliefModal(civ.id));
+  const figMapBtn = document.getElementById("btnCivFocusFigureMap");
+  if (figMapBtn) figMapBtn.addEventListener("click", () => openFigureJourneyMap(civ.id));
   const mapBtn = document.getElementById("btnCivFocusMap");
   if (mapBtn) mapBtn.addEventListener("click", () => openHistoryMap(civ.id));
   banner.querySelectorAll("button[data-focus-layer]").forEach(btn => {
@@ -933,8 +1031,8 @@ function renderCivFocusBanner() {
   banner.querySelectorAll("button[data-focus-period-mid]").forEach(btn => {
     btn.addEventListener("click", () => {
       const mid = Number(btn.dataset.focusPeriodMid);
-      const span = Number(btn.dataset.focusPeriodSpan) || 100;
-      const z = Math.max(0.02, Math.min(0.45, (canvasW * 0.6) / (span * state.config.cmPerYear * PX_PER_CM)));
+      const span = Number(btn.dataset.focusPeriodSpan) || 20;
+      const z = Math.max(0.02, Math.min(2.5, (canvasW * 0.6) / (span * state.config.cmPerYear * PX_PER_CM)));
       flyToYear(mid, z);
     });
   });
@@ -954,6 +1052,8 @@ function enterCivilizationTimeline(civId) {
   if (!civ) return;
   closeCivsDropdown();
   closeWorksDropdown();
+  if (typeof closeUprisingsDropdown === "function") closeUprisingsDropdown();
+  if (typeof closeFiguresDropdown === "function") closeFiguresDropdown();
   if (!state.savedWorldState) {
     state.savedWorldState = {
       config: { ...state.config },
@@ -973,6 +1073,8 @@ function enterCivilizationTimeline(civId) {
   rebuildGeometry();
   updateCivToggleButtons();
   renderCivsDropdownMenu();
+  if (typeof updateFigureToggleButtons === "function") updateFigureToggleButtons();
+  if (typeof renderFiguresDropdownMenu === "function") renderFiguresDropdownMenu();
   renderRegionBar();
   renderCivFocusBanner();
   renderCategoryFilters();
@@ -997,6 +1099,8 @@ function exitCivilizationTimeline(restoreCam = true) {
   rebuildGeometry();
   updateCivToggleButtons();
   renderCivsDropdownMenu();
+  if (typeof updateFigureToggleButtons === "function") updateFigureToggleButtons();
+  if (typeof renderFiguresDropdownMenu === "function") renderFiguresDropdownMenu();
   renderCivFocusBanner();
   renderRegionBar();
   renderCategoryFilters();
@@ -1166,6 +1270,7 @@ function positionWorksDropdown() {
 function openWorksDropdown(anchorId = "btnToggleWorksHeader") {
   closeCivsDropdown();
   if (typeof closeUprisingsDropdown === "function") closeUprisingsDropdown();
+  if (typeof closeFiguresDropdown === "function") closeFiguresDropdown();
   state.worksMenuOpen = true;
   state.worksMenuAnchorId = anchorId;
   renderWorksDropdownMenu();
@@ -1466,6 +1571,7 @@ function positionUprisingsDropdown() {
 function openUprisingsDropdown(anchorId = "btnToggleUprisingsHeader") {
   closeCivsDropdown();
   closeWorksDropdown();
+  if (typeof closeFiguresDropdown === "function") closeFiguresDropdown();
   state.uprisingsMenuAnchorId = anchorId;
   state.uprisingsMenuOpen = true;
   renderUprisingsDropdownMenu();
@@ -1521,6 +1627,360 @@ document.addEventListener("pointerdown", (e) => {
   if (hdrBtn && hdrBtn.contains(e.target)) return;
   if (arrowBtn && arrowBtn.contains(e.target)) return;
   closeUprisingsDropdown();
+});
+
+// =========================================================================
+// 9b-2. TARİHİ FİGÜRLER AÇ/KAPA + KİMLİK GRUPLARI & KİŞİ SEÇİCİ MENÜSÜ
+// =========================================================================
+function updateFigureToggleButtons() {
+  const on = state.showFigures;
+  const groups = window.FIGURE_GROUPS || [];
+  const enabledGroups = getEnabledFigureGroups();
+  const isPartial = on && enabledGroups.length > 0 && enabledGroups.length < groups.length;
+  const labelSuffix = !on ? t("offLabel") : (isPartial ? `${enabledGroups.length}/${groups.length}` : t("onLabel"));
+  const hdrBtn = document.getElementById("btnToggleFiguresHeader");
+  const hdrLbl = document.getElementById("btnToggleFiguresLabel");
+  const arrowBtn = document.getElementById("btnFiguresMenuArrow");
+  const activeCls = on
+    ? "bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/40 hover:bg-rose-500/25"
+    : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:bg-[var(--accent)] opacity-85";
+  if (hdrBtn && hdrLbl) {
+    hdrBtn.setAttribute("aria-pressed", String(on));
+    hdrLbl.textContent = `${t("figuresShort")}: ${labelSuffix}`;
+    hdrBtn.className = `inline-flex items-center gap-1.5 pl-2.5 pr-2 py-1 rounded-l-lg text-xs font-medium border transition cursor-pointer ${activeCls}`;
+  }
+  if (arrowBtn) {
+    arrowBtn.setAttribute("aria-expanded", String(state.figuresMenuOpen));
+    arrowBtn.className = `inline-flex items-center justify-center px-1.5 py-1 rounded-r-lg text-xs font-medium border border-l-0 transition cursor-pointer ${activeCls}`;
+  }
+  const zenBtn = document.getElementById("btnZenFigures");
+  if (zenBtn) {
+    zenBtn.textContent = `👤 ${t("figuresShort")}: ${labelSuffix}`;
+    zenBtn.className = `px-2.5 py-1 rounded-lg border transition cursor-pointer ${
+      on
+        ? "border-rose-500/40 bg-rose-500/15 text-rose-600 dark:text-rose-400 font-medium hover:bg-rose-500/25"
+        : "border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:bg-[var(--accent)]"
+    }`;
+  }
+}
+
+function positionFiguresDropdown() {
+  const menu = document.getElementById("figuresDropdownMenu");
+  if (!menu) return;
+  const anchor = document.getElementById(state.figuresMenuAnchorId || "btnToggleFiguresHeader") || document.getElementById("btnToggleFiguresHeader");
+  if (!anchor || !anchor.getBoundingClientRect) return;
+  const r = anchor.getBoundingClientRect();
+  const menuW = Math.min(384, Math.max(290, window.innerWidth - 16));
+  menu.style.width = `${menuW}px`;
+  const left = Math.max(8, Math.min(window.innerWidth - menuW - 8, r.left));
+  menu.style.left = `${Math.round(left)}px`;
+  menu.style.top = `${Math.round(Math.min(window.innerHeight - 80, r.bottom + 6))}px`;
+}
+
+function openFiguresDropdown(anchorId = "btnToggleFiguresHeader") {
+  closeCivsDropdown();
+  closeWorksDropdown();
+  closeUprisingsDropdown();
+  state.figuresMenuAnchorId = anchorId;
+  state.figuresMenuOpen = true;
+  renderFiguresDropdownMenu();
+  const menu = document.getElementById("figuresDropdownMenu");
+  if (menu) menu.classList.remove("hidden");
+  positionFiguresDropdown();
+  updateFigureToggleButtons();
+}
+
+function closeFiguresDropdown() {
+  if (!state.figuresMenuOpen) return;
+  state.figuresMenuOpen = false;
+  const menu = document.getElementById("figuresDropdownMenu");
+  if (menu) menu.classList.add("hidden");
+  updateFigureToggleButtons();
+}
+
+function applyFigureFilterChange() {
+  updateFigureToggleButtons();
+  renderFiguresDropdownMenu();
+  renderRegionBar();
+  renderCategoryFilters();
+  if (state.drawerOpen) renderEventList();
+  requestRender();
+}
+
+function toggleFiguresVisibility(force = null) {
+  state.showFigures = force !== null ? Boolean(force) : !state.showFigures;
+  const groups = window.FIGURE_GROUPS || [];
+  if (state.showFigures && getEnabledFigureGroups().length === 0) {
+    groups.forEach(g => { state.figureGroupFilters[g.id] = true; });
+  }
+  if (!state.showFigures && state.filterCategory === "figur") {
+    state.filterCategory = "all";
+  }
+  applyFigureFilterChange();
+}
+
+function setAllFigureGroups(on) {
+  const groups = window.FIGURE_GROUPS || [];
+  state.showFigures = Boolean(on);
+  if (on) {
+    groups.forEach(g => { state.figureGroupFilters[g.id] = true; });
+  } else if (state.filterCategory === "figur") {
+    state.filterCategory = "all";
+  }
+  applyFigureFilterChange();
+}
+
+function toggleFigureGroup(gid) {
+  const groups = window.FIGURE_GROUPS || [];
+  if (!state.showFigures) {
+    state.showFigures = true;
+    groups.forEach(g => { state.figureGroupFilters[g.id] = (g.id === gid); });
+  } else {
+    state.figureGroupFilters[gid] = !state.figureGroupFilters[gid];
+    if (getEnabledFigureGroups().length === 0) state.showFigures = false;
+  }
+  applyFigureFilterChange();
+}
+
+function isolateFigureGroup(gid) {
+  const groups = window.FIGURE_GROUPS || [];
+  const enabled = getEnabledFigureGroups();
+  const isAlreadySole = state.showFigures && enabled.length === 1 && enabled[0].id === gid;
+  state.showFigures = true;
+  if (isAlreadySole) {
+    groups.forEach(g => { state.figureGroupFilters[g.id] = true; });
+  } else {
+    groups.forEach(g => { state.figureGroupFilters[g.id] = (g.id === gid); });
+  }
+  applyFigureFilterChange();
+}
+
+function selectSingleFigure(figId) {
+  const fig = state.events.find(e => e.id === figId && isFigureRecord(e));
+  if (!fig) return;
+  if (state.civFocusId) exitCivilizationTimeline(false);
+  state.showFigures = true;
+  if (fig.figureGroup) state.figureGroupFilters[fig.figureGroup] = true;
+  state.isolatedEventId = (state.isolatedEventId === fig.id) ? null : fig.id;
+  state.selectedEventId = fig.id;
+  closeFiguresDropdown();
+  updateFigureToggleButtons();
+  renderFiguresDropdownMenu();
+  renderRegionBar();
+  renderCategoryFilters();
+  setDrawer(true, "detail");
+  const midY = (fig.year + (fig.endYear ?? fig.year)) / 2;
+  const spanY = Math.max(20, Math.abs((fig.endYear ?? fig.year) - fig.year));
+  const z = Math.max(0.18, Math.min(2.2, (canvasW * 0.45) / (spanY * state.config.cmPerYear * PX_PER_CM)));
+  flyToYear(midY, z);
+}
+
+function renderFigurePickerList() {
+  const listEl = document.getElementById("figurePickerList");
+  if (!listEl) return;
+  const q = (state.figurePickerSearch || "").trim().toLowerCase();
+  const groups = window.FIGURE_GROUPS || [];
+  const groupOrder = new Map(groups.map((g, i) => [g.id, i]));
+  const allFigs = state.events
+    .filter(e => isFigureRecord(e))
+    .sort((a, b) => {
+      const ga = groupOrder.has(a.figureGroup) ? groupOrder.get(a.figureGroup) : 99;
+      const gb = groupOrder.has(b.figureGroup) ? groupOrder.get(b.figureGroup) : 99;
+      if (ga !== gb) return ga - gb;
+      return a.year - b.year;
+    });
+  const filtered = q
+    ? allFigs.filter(f => matchesSearchQuery(f, q) || getFigureGroupLabel(getFigureGroupInfo(f)).toLowerCase().includes(q))
+    : allFigs.filter(f => !state.showFigures || isFigureGroupEnabled(f));
+
+  if (filtered.length === 0) {
+    listEl.innerHTML = `<div class="py-3 text-center text-[11px] text-[var(--muted-foreground)]">${escapeHtml(t("noMatch"))}</div>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(f => {
+    const fg = getFigureGroupInfo(f);
+    const isIso = state.isolatedEventId === f.id;
+    const isFoc = state.civFocusId === f.id;
+    const yrs = `${formatYearLabel(f.year)}–${formatYearLabel(f.endYear ?? f.year)}`;
+    return `
+      <div class="flex items-center gap-1 rounded-lg px-1.5 py-1 border transition ${
+        isFoc ? "bg-indigo-600/15 border-indigo-500/50" : (isIso ? "bg-rose-600/15 border-rose-500/50" : "border-transparent hover:bg-[var(--accent)]")
+      }">
+        <button type="button" data-fig-pick="${f.id}" class="flex-1 min-w-0 flex items-center gap-1.5 text-left cursor-pointer">
+          <span class="text-xs leading-none shrink-0">${fg.icon}</span>
+          <span class="truncate text-[11px] font-medium text-[var(--foreground)]">${escapeHtml(getLocalizedTitle(f))}</span>
+          <span class="shrink-0 text-[10px] font-mono text-[var(--muted-foreground)]">${escapeHtml(yrs)}</span>
+        </button>
+        <button type="button" data-fig-route="${f.id}" class="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-medium bg-rose-600/15 text-rose-600 dark:text-rose-400 border border-rose-500/30 hover:bg-rose-600 hover:text-white transition cursor-pointer" title="${escapeHtml(t("viewLifeRouteMap"))}">🧭</button>
+        <button type="button" data-fig-enter="${f.id}" class="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-medium bg-indigo-600/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 hover:bg-indigo-600 hover:text-white transition cursor-pointer" title="${escapeHtml(t("enterFigureTimeline"))}">🔭</button>
+      </div>`;
+  }).join("");
+
+  listEl.querySelectorAll("button[data-fig-pick]").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      selectSingleFigure(btn.dataset.figPick);
+    });
+  });
+  listEl.querySelectorAll("button[data-fig-route]").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeFiguresDropdown();
+      openFigureJourneyMap(btn.dataset.figRoute);
+    });
+  });
+  listEl.querySelectorAll("button[data-fig-enter]").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeFiguresDropdown();
+      enterCivilizationTimeline(btn.dataset.figEnter);
+    });
+  });
+}
+
+function renderFiguresDropdownMenu() {
+  const menu = document.getElementById("figuresDropdownMenu");
+  if (!menu) return;
+  const groups = window.FIGURE_GROUPS || [];
+  const allFigs = state.events.filter(isFigureRecord);
+  const enabled = getEnabledFigureGroups();
+  const activeTotal = state.showFigures ? allFigs.filter(isFigureGroupEnabled).length : 0;
+  const allOn = state.showFigures && enabled.length === groups.length;
+  const onlyFiguresMode = !state.isolatedEventId && state.filterCategory === "figur";
+
+  menu.innerHTML = `
+    <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-[var(--border)]">
+      <div class="font-semibold text-xs text-[var(--foreground)] flex items-center gap-1.5">
+        <span>👤</span>
+        <span>${escapeHtml(t("figuresMenuTitle"))}</span>
+      </div>
+      <span class="px-1.5 py-0.5 rounded-md font-mono text-[11px] bg-[var(--accent)] text-[var(--foreground)]">${state.showFigures ? `${activeTotal}/${allFigs.length}` : t("offLabel")}</span>
+    </div>
+    <div class="grid grid-cols-3 gap-1.5 mb-2">
+      <button type="button" data-fm-action="all" class="px-2 py-1.5 rounded-lg text-[11px] font-medium border transition cursor-pointer ${
+        allOn ? "bg-rose-600 text-white border-transparent" : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
+      }">✓ ${escapeHtml(t("allLabel"))}</button>
+      <button type="button" data-fm-action="hide" class="px-2 py-1.5 rounded-lg text-[11px] font-medium border transition cursor-pointer ${
+        !state.showFigures ? "bg-slate-700 text-white border-transparent" : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
+      }">✕ ${escapeHtml(t("hideLabel"))}</button>
+      <button type="button" data-fm-action="only-layer" class="px-2 py-1.5 rounded-lg text-[11px] font-medium border transition cursor-pointer ${
+        onlyFiguresMode ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent" : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
+      }">🎯 ${escapeHtml(t("onlyLabel"))}</button>
+    </div>
+    <div class="space-y-1 mb-2.5">
+      ${groups.map(fg => {
+        const cnt = allFigs.filter(e => e.figureGroup === fg.id).length;
+        const checked = state.showFigures && Boolean(state.figureGroupFilters[fg.id]);
+        const isSole = checked && enabled.length === 1;
+        return `
+          <div class="flex items-center gap-1.5 rounded-xl border px-2 py-1.5 transition ${
+            checked ? "bg-[var(--accent)]/70 border-[var(--border)]" : "bg-[var(--background)] border-[var(--border)]/70 opacity-75 hover:opacity-100"
+          }">
+            <button type="button" data-fg-toggle="${fg.id}" class="flex-1 min-w-0 flex items-center gap-2 text-left cursor-pointer">
+              <span class="w-4 h-4 rounded flex items-center justify-center text-[10px] font-bold shrink-0 border transition" style="${
+                checked ? `background:${fg.color};border-color:${fg.color};color:#fff;` : "border-color:var(--border);color:transparent;"
+              }">✓</span>
+              <span class="text-sm leading-none shrink-0">${fg.icon}</span>
+              <span class="min-w-0 flex-1 flex items-center gap-1 text-xs font-semibold text-[var(--foreground)] truncate">
+                <span class="truncate">${escapeHtml(getFigureGroupLabel(fg))}</span>
+                <span class="font-mono text-[11px] font-normal text-[var(--muted-foreground)] shrink-0">(${cnt})</span>
+              </span>
+            </button>
+            <button type="button" data-fg-only="${fg.id}" class="shrink-0 px-2 py-0.5 rounded-md text-[10px] font-medium border transition cursor-pointer ${
+              isSole
+                ? "text-white border-transparent"
+                : "bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] hover:border-transparent"
+            }" style="${isSole ? `background:${fg.color};` : ""}">${isSole ? escapeHtml(t("allLabel")) : escapeHtml(t("onlyLabel"))}</button>
+          </div>`;
+      }).join("")}
+    </div>
+    <div class="pt-2 border-t border-[var(--border)]">
+      <div class="flex items-center justify-between gap-2 mb-1.5">
+        <span class="text-[11px] font-semibold text-[var(--foreground)]">👤 ${escapeHtml(t("figurePickerTitle"))}</span>
+        <span class="text-[10px] text-[var(--muted-foreground)]">🧭 ${escapeHtml(t("routeBtnShort"))} · 🔭 ${escapeHtml(t("timelineBtnShort"))}</span>
+      </div>
+      <input id="figurePickerSearch" type="text" value="${escapeHtml(state.figurePickerSearch || "")}" placeholder="${escapeHtml(t("figureSearchPlaceholder"))}" class="w-full px-2.5 py-1.5 mb-1.5 text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-rose-500" />
+      <div id="figurePickerList" class="max-h-48 overflow-y-auto thin-scroll space-y-0.5 pr-0.5"></div>
+    </div>
+  `;
+
+  renderFigurePickerList();
+
+  const searchInp = menu.querySelector("#figurePickerSearch");
+  if (searchInp) {
+    searchInp.addEventListener("click", (e) => e.stopPropagation());
+    searchInp.addEventListener("input", (e) => {
+      state.figurePickerSearch = e.target.value;
+      renderFigurePickerList();
+    });
+  }
+
+  menu.querySelectorAll("button[data-fm-action]").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const act = btn.dataset.fmAction;
+      if (act === "all") setAllFigureGroups(true);
+      else if (act === "hide") setAllFigureGroups(false);
+      else if (act === "only-layer") {
+        state.isolatedEventId = null;
+        if (state.filterCategory === "figur") {
+          state.filterCategory = "all";
+        } else {
+          state.filterCategory = "figur";
+          state.showFigures = true;
+          if (getEnabledFigureGroups().length === 0) {
+            (window.FIGURE_GROUPS || []).forEach(g => { state.figureGroupFilters[g.id] = true; });
+          }
+        }
+        applyFigureFilterChange();
+      }
+    });
+  });
+
+  menu.querySelectorAll("button[data-fg-toggle]").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleFigureGroup(btn.dataset.fgToggle);
+    });
+  });
+
+  menu.querySelectorAll("button[data-fg-only]").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      isolateFigureGroup(btn.dataset.fgOnly);
+    });
+  });
+}
+
+const btnToggleFiguresHeader = document.getElementById("btnToggleFiguresHeader");
+if (btnToggleFiguresHeader) {
+  btnToggleFiguresHeader.addEventListener("click", (e) => {
+    e.stopPropagation();
+    toggleFiguresVisibility();
+  });
+}
+const btnFiguresMenuArrow = document.getElementById("btnFiguresMenuArrow");
+if (btnFiguresMenuArrow) {
+  btnFiguresMenuArrow.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (state.figuresMenuOpen) closeFiguresDropdown();
+    else openFiguresDropdown("btnToggleFiguresHeader");
+  });
+}
+const btnZenFigures = document.getElementById("btnZenFigures");
+if (btnZenFigures) {
+  btnZenFigures.addEventListener("click", () => toggleFiguresVisibility());
+}
+document.addEventListener("pointerdown", (e) => {
+  if (!state.figuresMenuOpen) return;
+  const menu = document.getElementById("figuresDropdownMenu");
+  const hdrBtn = document.getElementById("btnToggleFiguresHeader");
+  const arrowBtn = document.getElementById("btnFiguresMenuArrow");
+  if (menu && menu.contains(e.target)) return;
+  if (hdrBtn && hdrBtn.contains(e.target)) return;
+  if (arrowBtn && arrowBtn.contains(e.target)) return;
+  closeFiguresDropdown();
 });
 
 function updateReligionToggleButtons() {
@@ -1601,7 +2061,7 @@ function togglePrehistoryVisibility(force = null) {
 document.getElementById("btnTogglePrehistoryHeader").addEventListener("click", () => togglePrehistoryVisibility());
 document.getElementById("btnZenPrehistory").addEventListener("click", () => togglePrehistoryVisibility());
 document.getElementById("btnOpenMapHeader").addEventListener("click", () => {
-  const sel = state.events.find(e => e.id === state.selectedEventId && !isWarRecord(e) && !isWorkRecord(e) && !isUprisingRecord(e) && !isReligionRecord(e) && !isPrehistoryRecord(e));
+  const sel = state.events.find(e => e.id === state.selectedEventId && (isCivilizationRecord(e) || isFigureRecord(e) || isPrehistoryRecord(e)));
   openHistoryMap(state.civFocusId || (sel ? sel.id : null));
 });
 
@@ -1641,6 +2101,7 @@ function applyLanguageToUI() {
   setText("btnMapRangeCiv", "mapRangeCiv");
   setText("btnMapRangeAll", "mapRangeAll");
   setText("btnMapRangePrehistory", "mapRangePrehistory");
+  setText("btnMapRangeFigure", "mapRangeFigure");
   setText("btnMapBasemapAtlas", "mapBasemapAtlas");
   setText("btnMapBasemapSatellite", "mapBasemapSatellite");
   setText("btnMapModernLabels", "mapModernLabelsBtn");
@@ -1669,6 +2130,8 @@ function applyLanguageToUI() {
   renderWorksDropdownMenu();
   updateUprisingToggleButtons();
   renderUprisingsDropdownMenu();
+  updateFigureToggleButtons();
+  renderFiguresDropdownMenu();
   updateReligionToggleButtons();
   updatePrehistoryToggleButtons();
   renderRegionBar();
@@ -1708,6 +2171,14 @@ function renderRegionBar() {
   const upCount = state.events.filter(e => isUprisingRecord(e)).length;
   const relCount = state.events.filter(e => isReligionRecord(e)).length;
   const preCount = state.events.filter(e => isPrehistoryRecord(e)).length;
+  const allFigs = state.events.filter(e => isFigureRecord(e));
+  const figCount = allFigs.length;
+  const enabledFigGroups = getEnabledFigureGroups();
+  const enabledFigCount = allFigs.filter(e => isFigureGroupEnabled(e)).length;
+  const figGroups = window.FIGURE_GROUPS || [];
+  const figLabelCount = (enabledFigGroups.length > 0 && enabledFigGroups.length < figGroups.length)
+    ? `${enabledFigCount}/${figCount}`
+    : `${figCount}`;
   const workLabelCount = (enabledWorkGroups.length > 0 && enabledWorkGroups.length < WORK_GROUPS.length)
     ? `${enabledWorkCount}/${workCount}`
     : `${workCount}`;
@@ -1723,6 +2194,7 @@ function renderRegionBar() {
     { id: "savas", label: `⚔ ${t("warsShort")} (${warCount})`, color: "#ef4444" },
     { id: "eser", label: `📜 ${t("worksShort")} (${workLabelCount})`, color: WORK_COLOR.bright },
     { id: "isyan", label: `✊ ${t("uprisingsShort")} (${upCount})`, color: UPRISING_COLOR.main },
+    { id: "figur", label: `👤 ${t("figuresShort")} (${figLabelCount})`, color: "#dc2626" },
     { id: "din", label: `☯ ${t("religionsShort")} (${relCount})`, color: RELIGION_DEFAULT_COLOR }
   ];
 
@@ -1730,9 +2202,11 @@ function renderRegionBar() {
   if (state.isolatedEventId) {
     const isoEv = state.events.find(e => e.id === state.isolatedEventId);
     if (isoEv) {
-      const canEnter = isCivilizationRecord(isoEv) && isoEv.id.startsWith("civ-");
+      const canEnter = (isCivilizationRecord(isoEv) && isoEv.id.startsWith("civ-")) || isFigureRecord(isoEv);
+      const isIsoFig = isFigureRecord(isoEv);
       isolatedChipHtml = `<button id="btnClearIsolatedCiv" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs whitespace-nowrap border border-transparent bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition cursor-pointer">🎯 ${escapeHtml(getLocalizedTitle(isoEv))} <span class="opacity-90">✕</span></button>` +
-        (canEnter ? `<button id="btnEnterIsolatedCivTimeline" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs whitespace-nowrap border border-transparent bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition cursor-pointer shadow-sm">🔭 ${escapeHtml(t("timelineBtnShort"))}</button>` : "");
+        (canEnter ? `<button id="btnEnterIsolatedCivTimeline" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs whitespace-nowrap border border-transparent bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition cursor-pointer shadow-sm">🔭 ${escapeHtml(t("timelineBtnShort"))}</button>` : "") +
+        (isIsoFig ? `<button id="btnOpenIsolatedFigRoute" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs whitespace-nowrap border border-transparent bg-rose-600 text-white font-semibold hover:bg-rose-700 transition cursor-pointer shadow-sm">🧭 ${escapeHtml(t("routeBtnShort"))}</button>` : "");
     }
   }
 
@@ -1784,20 +2258,42 @@ function renderRegionBar() {
       }).join("");
   }
 
+  let figSubBarHtml = "";
+  if (!state.isolatedEventId && state.filterCategory === "figur") {
+    const allOn = enabledFigGroups.length === figGroups.length;
+    figSubBarHtml = `<span class="mx-1 h-4 w-px bg-[var(--border)] shrink-0"></span>` +
+      `<button type="button" data-fig-sub="all" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs whitespace-nowrap border transition cursor-pointer ${
+        allOn ? "bg-rose-600 text-white border-transparent font-medium"
+              : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
+      }">${escapeHtml(t("allLabel"))} (${figCount})</button>` +
+      figGroups.map(fg => {
+        const gOn = Boolean(state.figureGroupFilters[fg.id]);
+        const isSole = gOn && enabledFigGroups.length === 1;
+        const cnt = allFigs.filter(f => f.figureGroup === fg.id).length;
+        return `<button type="button" data-fig-sub="${fg.id}" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs whitespace-nowrap border transition cursor-pointer ${
+          isSole
+            ? "text-white border-transparent font-medium"
+            : (gOn ? "bg-[var(--accent)] text-[var(--foreground)] border-[var(--border)] font-medium"
+                   : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] opacity-60 hover:opacity-100")
+        }" style="${isSole ? `background:${fg.color};` : ""}"><span>${fg.icon}</span><span>${escapeHtml(getFigureGroupLabel(fg))} (${cnt})</span></button>`;
+      }).join("");
+  }
+
   bar.innerHTML = isolatedChipHtml + items.map(item => {
     const active = !state.isolatedEventId && state.filterCategory === item.id;
     const canToggleOff = active && item.id !== "all";
     return `<button type="button" data-region="${item.id}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs whitespace-nowrap border transition cursor-pointer ${
       active ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent font-medium"
              : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
-    }">${item.color && item.id !== "savas" && item.id !== "eser" && item.id !== "isyan" && item.id !== "din" && item.id !== "tarih_oncesi" && item.id !== "medeniyetler" ? `<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${item.color}"></span>` : ""}<span>${escapeHtml(item.label)}</span>${canToggleOff ? `<span class="ml-0.5 opacity-85 font-bold">✕</span>` : ""}</button>`;
-  }).join("") + civSubBarHtml + workSubBarHtml;
+    }">${item.color && item.id !== "savas" && item.id !== "eser" && item.id !== "isyan" && item.id !== "figur" && item.id !== "din" && item.id !== "tarih_oncesi" && item.id !== "medeniyetler" ? `<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${item.color}"></span>` : ""}<span>${escapeHtml(item.label)}</span>${canToggleOff ? `<span class="ml-0.5 opacity-85 font-bold">✕</span>` : ""}</button>`;
+  }).join("") + civSubBarHtml + workSubBarHtml + figSubBarHtml;
 
   const clearIsoBtn = document.getElementById("btnClearIsolatedCiv");
   if (clearIsoBtn) {
     clearIsoBtn.addEventListener("click", () => {
       state.isolatedEventId = null;
       updateCivToggleButtons(); renderCivsDropdownMenu();
+      updateFigureToggleButtons(); renderFiguresDropdownMenu();
       renderRegionBar(); renderCategoryFilters();
       if (state.drawerOpen) { renderEventList(); renderDetailView(); }
       requestRender();
@@ -1807,6 +2303,10 @@ function renderRegionBar() {
   const enterIsoBtn = document.getElementById("btnEnterIsolatedCivTimeline");
   if (enterIsoBtn && state.isolatedEventId) {
     enterIsoBtn.addEventListener("click", () => enterCivilizationTimeline(state.isolatedEventId));
+  }
+  const routeIsoBtn = document.getElementById("btnOpenIsolatedFigRoute");
+  if (routeIsoBtn && state.isolatedEventId) {
+    routeIsoBtn.addEventListener("click", () => openFigureJourneyMap(state.isolatedEventId));
   }
 
   bar.querySelectorAll("button[data-region]").forEach(btn => {
@@ -1831,6 +2331,12 @@ function renderRegionBar() {
           }
         }
         if (state.filterCategory === "isyan") state.showUprisings = true;
+        if (state.filterCategory === "figur") {
+          state.showFigures = true;
+          if (getEnabledFigureGroups().length === 0) {
+            for (const fg of figGroups) state.figureGroupFilters[fg.id] = true;
+          }
+        }
         if (state.filterCategory === "din") state.showReligions = true;
         if (state.filterCategory === "tarih_oncesi") state.showPrehistory = true;
       }
@@ -1840,6 +2346,8 @@ function renderRegionBar() {
       updateWorkToggleButtons();
       renderWorksDropdownMenu();
       updateUprisingToggleButtons();
+      updateFigureToggleButtons();
+      renderFiguresDropdownMenu();
       updateReligionToggleButtons();
       updatePrehistoryToggleButtons();
       renderRegionBar(); renderCategoryFilters();
@@ -1863,6 +2371,14 @@ function renderRegionBar() {
       else isolateWorkGroup(sub);
     });
   });
+
+  bar.querySelectorAll("button[data-fig-sub]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const sub = btn.dataset.figSub;
+      if (sub === "all") setAllFigureGroups(true);
+      else isolateFigureGroup(sub);
+    });
+  });
 }
 
 function updateHeaderInfo() {
@@ -1871,7 +2387,8 @@ function updateHeaderInfo() {
   const totalCm = state.geom ? state.geom.totalCm : 0;
   if (state.civFocusId && state.civFocusData) {
     const civ = state.civFocusData.civ;
-    document.getElementById("rangeSubtitle").textContent = `🏛 ${getLocalizedTitle(civ)} · ${formatYearLabel(c.startYear)} – ${formatYearLabel(c.endYear)} · ${t("totalLabel")} ${formatCmLength(totalCm)}`;
+    const icon = isFigureRecord(civ) ? getFigureGroupInfo(civ).icon : "🏛";
+    document.getElementById("rangeSubtitle").textContent = `${icon} ${getLocalizedTitle(civ)} · ${formatYearLabel(c.startYear)} – ${formatYearLabel(c.endYear)} · ${t("totalLabel")} ${formatCmLength(totalCm)}`;
     document.getElementById("eventCountBadge").textContent = String(state.civFocusData.events.length);
   } else {
     document.getElementById("rangeSubtitle").textContent = `${formatYearLabel(c.startYear)} – ${formatYearLabel(c.endYear)} · ${t("totalLabel")} ${formatCmLength(totalCm)}`;
@@ -1949,6 +2466,7 @@ function renderCategoryFilters() {
     { id: "savas", label: `⚔ ${t("warsShort")}` },
     { id: "eser", label: `📜 ${t("worksShort")}` },
     { id: "isyan", label: `✊ ${t("uprisingsShort")}` },
+    { id: "figur", label: `👤 ${t("figuresShort")}` },
     { id: "din", label: `☯ ${t("religionsShort")}` },
     ...CATEGORIES.map(c => ({ id: c.id, label: getCatShort(c) }))
   ];
@@ -1978,10 +2496,16 @@ function renderCategoryFilters() {
         }
       }
       if (state.filterCategory === "isyan") state.showUprisings = true;
+      if (state.filterCategory === "figur") {
+        state.showFigures = true;
+        if (getEnabledFigureGroups().length === 0) {
+          for (const fg of (window.FIGURE_GROUPS || [])) state.figureGroupFilters[fg.id] = true;
+        }
+      }
       if (state.filterCategory === "din") state.showReligions = true;
       if (state.filterCategory === "tarih_oncesi") state.showPrehistory = true;
       updateCivToggleButtons(); renderCivsDropdownMenu();
-      updateWarToggleButtons(); updateWorkToggleButtons(); renderWorksDropdownMenu(); updateUprisingToggleButtons(); updateReligionToggleButtons(); updatePrehistoryToggleButtons();
+      updateWarToggleButtons(); updateWorkToggleButtons(); renderWorksDropdownMenu(); updateUprisingToggleButtons(); updateFigureToggleButtons(); renderFiguresDropdownMenu(); updateReligionToggleButtons(); updatePrehistoryToggleButtons();
       renderRegionBar(); renderCategoryFilters(); renderEventList(); requestRender();
     });
   });
@@ -1998,6 +2522,7 @@ function renderEventList() {
         if (state.filterCategory === "savas") return isWarRecord(ev);
         if (state.filterCategory === "eser") return isWorkRecord(ev) && isWorkGroupEnabled(ev);
         if (state.filterCategory === "isyan") return isUprisingRecord(ev);
+        if (state.filterCategory === "figur") return isFigureRecord(ev) && isFigureGroupEnabled(ev);
         if (state.filterCategory === "din") return isReligionRecord(ev);
         if (state.filterCategory === "tarih_oncesi") return isPrehistoryRecord(ev);
         if (state.filterCategory === "all") return true;
@@ -2005,7 +2530,7 @@ function renderEventList() {
       });
 
   const filtered = basePool
-    .filter(ev => !q || matchesSearchQuery(ev, q) || (isWorkRecord(ev) && getWorkGroupInfo(ev).label.toLowerCase().includes(q)) || formatEventDate(ev).toLowerCase().includes(q))
+    .filter(ev => !q || matchesSearchQuery(ev, q) || (isWorkRecord(ev) && getWorkGroupInfo(ev).label.toLowerCase().includes(q)) || (isFigureRecord(ev) && getFigureGroupLabel(getFigureGroupInfo(ev)).toLowerCase().includes(q)) || formatEventDate(ev).toLowerCase().includes(q))
     .sort((a, b) => dateToDecimalYear(a.year, a.month, a.day) - dateToDecimalYear(b.year, b.month, b.day));
 
   if (filtered.length === 0) {
@@ -2020,17 +2545,20 @@ function renderEventList() {
     const isRel = isReligionRecord(ev);
     const isPre = isPrehistoryRecord(ev);
     const isMs = isMilestoneRecord(ev);
+    const isFig = isFigureRecord(ev);
     const isCiv = isCivilizationRecord(ev) && ev.id && ev.id.startsWith("civ-");
     const wg = isWork ? getWorkGroupInfo(ev) : null;
+    const fg = isFig ? getFigureGroupInfo(ev) : null;
     const relSym = isRel ? getReligionSymbolChar(ev) : "";
     const preSym = isPre ? getPrehistorySymbolChar(ev) : "";
-    const col = isWar ? getWarColorInfo(ev).main : (isWork ? wg.bright : (isUp ? UPRISING_COLOR.main : (isRel ? getReligionColor(ev) : (isPre ? getPrehistoryColor(ev) : (isMs ? MILESTONE_COLOR.bright : (theme.catColors[ev.category] || theme.primary))))));
+    const col = isWar ? getWarColorInfo(ev).main : (isWork ? wg.bright : (isUp ? UPRISING_COLOR.main : (isRel ? getReligionColor(ev) : (isPre ? getPrehistoryColor(ev) : (isMs ? MILESTONE_COLOR.bright : (isFig ? fg.color : (theme.catColors[ev.category] || theme.primary)))))));
     const active = ev.id === state.selectedEventId;
     const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
     const dateText = hasEnd ? `${formatEventDate(ev)} – ${formatEventDate(ev, true)}` : formatEventDate(ev);
-    const badgeSym = isSingleBattle(ev) ? "⚔" : (isOngoingWar(ev) ? "⚔━━" : (isWork ? `${wg.icon} ${getWorkGroupLabel(wg)}` : (isUp ? (hasEnd ? "✊━━" : "✊") : (isRel ? (hasEnd ? `${relSym}━━` : relSym) : (isPre ? (hasEnd ? `${preSym}━━` : preSym) : (isMs ? `⭐ ${t("eventShort")}` : statusBadgeInfo(ev.status).symbol))))));
+    const badgeSym = isSingleBattle(ev) ? "⚔" : (isOngoingWar(ev) ? "⚔━━" : (isWork ? `${wg.icon} ${getWorkGroupLabel(wg)}` : (isUp ? (hasEnd ? "✊━━" : "✊") : (isRel ? (hasEnd ? `${relSym}━━` : relSym) : (isPre ? (hasEnd ? `${preSym}━━` : preSym) : (isMs ? `⭐ ${t("eventShort")}` : (isFig ? `${fg.icon} ${getFigureGroupLabel(fg)}` : statusBadgeInfo(ev.status).symbol)))))));
     const genreColClass = isUp ? "text-fuchsia-600 dark:text-fuchsia-400" : (isRel ? "text-teal-600 dark:text-teal-400" : (isPre ? "text-orange-700 dark:text-orange-400" : (isMs ? "text-amber-600 dark:text-amber-400" : "")));
     const locTitle = getLocalizedTitle(ev);
+    const locNote = getLocalizedNote(ev);
     const wUrl = getWikiUrl(ev);
     return `
       <div class="p-2.5 rounded-xl border transition ${active ? "bg-[var(--accent)] border-[var(--primary)]" : "bg-[var(--background)] border-[var(--border)] hover:bg-[var(--accent)]"}">
@@ -2040,15 +2568,16 @@ function renderEventList() {
             ${escapeHtml(dateText)}
           </button>
           <div class="flex items-center gap-1.5 shrink-0">
-            <span class="text-xs font-mono text-[var(--muted-foreground)]">${badgeSym}</span>
-            ${!state.civFocusId && isCiv ? `<button type="button" data-enter-civ="${ev.id}" class="px-1.5 py-0.5 rounded text-[11px] font-medium bg-indigo-600/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 hover:bg-indigo-600 hover:text-white transition cursor-pointer" title="${escapeHtml(t("enterCivTimeline"))}">🔭</button>` : ""}
+            <span class="text-xs font-mono text-[var(--muted-foreground)] truncate max-w-[110px]">${badgeSym}</span>
+            ${!state.civFocusId && isFig ? `<button type="button" data-fig-map-list="${ev.id}" class="px-1.5 py-0.5 rounded text-[11px] font-medium bg-rose-600/15 text-rose-600 dark:text-rose-400 border border-rose-500/30 hover:bg-rose-600 hover:text-white transition cursor-pointer" title="${escapeHtml(t("viewLifeRouteMap"))}">🧭</button>` : ""}
+            ${!state.civFocusId && (isCiv || isFig) ? `<button type="button" data-enter-civ="${ev.id}" class="px-1.5 py-0.5 rounded text-[11px] font-medium bg-indigo-600/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 hover:bg-indigo-600 hover:text-white transition cursor-pointer" title="${escapeHtml(isFig ? t("enterFigureTimeline") : t("enterCivTimeline"))}">🔭</button>` : ""}
             ${wUrl ? `<a href="${escapeHtml(wUrl)}" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded text-xs font-mono font-semibold bg-[var(--accent)] text-[var(--primary)] border border-[var(--border)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition" title="${escapeHtml(t("wikiLinkLabel"))}">W ↗</a>` : ""}
           </div>
         </div>
         <button type="button" data-id="${ev.id}" class="w-full text-left cursor-pointer">
-          <div class="text-xs font-semibold text-[var(--foreground)]">${isWar ? "⚔ " : (isWork ? wg.icon + " " : (isUp ? "✊ " : (isRel ? relSym + " " : (isPre ? preSym + " " : (isMs ? "⭐ " : "")))))}${escapeHtml(locTitle)}</div>
+          <div class="text-xs font-semibold text-[var(--foreground)]">${isWar ? "⚔ " : (isWork ? wg.icon + " " : (isUp ? "✊ " : (isRel ? relSym + " " : (isPre ? preSym + " " : (isMs ? "⭐ " : (isFig ? fg.icon + " " : ""))))))}${escapeHtml(locTitle)}</div>
           ${ev.genre ? `<div class="text-[11px] ${genreColClass} mt-0.5 font-medium" ${isWork ? `style="color:${wg.main}"` : ""}>${escapeHtml(ev.genre)}</div>` : ""}
-          ${ev.transition ? `<p class="text-xs text-[var(--muted-foreground)] mt-1 line-clamp-2">${escapeHtml(ev.transition)}</p>` : (ev.note ? `<p class="text-xs text-[var(--muted-foreground)] mt-1 line-clamp-2">${escapeHtml(ev.note)}</p>` : "")}
+          ${ev.transition ? `<p class="text-xs text-[var(--muted-foreground)] mt-1 line-clamp-2">${escapeHtml(ev.transition)}</p>` : (locNote ? `<p class="text-xs text-[var(--muted-foreground)] mt-1 line-clamp-2">${escapeHtml(locNote)}</p>` : "")}
         </button>
       </div>`;
   }).join("");
@@ -2067,6 +2596,13 @@ function renderEventList() {
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
       enterCivilizationTimeline(btn.dataset.enterCiv);
+    });
+  });
+
+  containerEl.querySelectorAll("button[data-fig-map-list]").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openFigureJourneyMap(btn.dataset.figMapList);
     });
   });
 }
@@ -2175,7 +2711,7 @@ async function fetchWikiVisual(ev, skipEmbedded = false) {
   if (!ev.wiki) return null;
   const title = getWikiTitleFromUrl(ev.wiki);
   if (!title) return null;
-  const preferFlag = !isWarRecord(ev) && !isWorkRecord(ev) && !isUprisingRecord(ev) && !isReligionRecord(ev) && !isPrehistoryRecord(ev);
+  const preferFlag = !isWarRecord(ev) && !isWorkRecord(ev) && !isUprisingRecord(ev) && !isReligionRecord(ev) && !isPrehistoryRecord(ev) && !isFigureRecord(ev);
   const cacheKey = `${preferFlag ? "civ" : "other"}:${title}`;
 
   if (state.wikiMediaCache[cacheKey]) return state.wikiMediaCache[cacheKey];
@@ -2307,20 +2843,22 @@ function renderDetailView() {
   const isRel = isReligionRecord(ev);
   const isPre = isPrehistoryRecord(ev);
   const isMs = isMilestoneRecord(ev);
+  const isFig = isFigureRecord(ev);
   const isCiv = isCivilizationRecord(ev);
-  const canEnterCivTimeline = isCiv && ev.id && ev.id.startsWith("civ-");
+  const canEnterCivTimeline = (isCiv && ev.id && ev.id.startsWith("civ-")) || isFig;
   const hasBelief = isCiv && window.CIVILIZATION_BELIEFS && Boolean(window.CIVILIZATION_BELIEFS[ev.id]);
   const wg = isWork ? getWorkGroupInfo(ev) : null;
+  const fg = isFig ? getFigureGroupInfo(ev) : null;
   const relSym = isRel ? getReligionSymbolChar(ev) : "";
   const preSym = isPre ? getPrehistorySymbolChar(ev) : "";
   const cat = isWar
     ? { label: isSingleBattle(ev) ? t("singleBattle") : t("ongoingWar") }
-    : (isWork ? { label: ev.genre || getWorkGroupLabel(wg) } : (isUp ? { label: ev.genre || t("uprisingsShort") } : (isRel ? { label: ev.genre || t("religionsShort") } : (isPre ? { label: ev.genre || t("prehistoryShort") } : (isMs ? { label: ev.genre || t("eventShort") } : { label: getCatLabel(CATEGORY_MAP[ev.category] || CATEGORIES[0]) })))));
-  const col = isWar ? getWarColorInfo(ev).main : (isWork ? wg.bright : (isUp ? UPRISING_COLOR.main : (isRel ? getReligionColor(ev) : (isPre ? getPrehistoryColor(ev) : (isMs ? MILESTONE_COLOR.bright : (theme.catColors[ev.category] || theme.primary))))));
+    : (isWork ? { label: ev.genre || getWorkGroupLabel(wg) } : (isUp ? { label: ev.genre || t("uprisingsShort") } : (isRel ? { label: ev.genre || t("religionsShort") } : (isPre ? { label: ev.genre || t("prehistoryShort") } : (isMs ? { label: ev.genre || t("eventShort") } : (isFig ? { label: getFigureGroupLabel(fg) } : { label: getCatLabel(CATEGORY_MAP[ev.category] || CATEGORIES[0]) }))))));
+  const col = isWar ? getWarColorInfo(ev).main : (isWork ? wg.bright : (isUp ? UPRISING_COLOR.main : (isRel ? getReligionColor(ev) : (isPre ? getPrehistoryColor(ev) : (isMs ? MILESTONE_COLOR.bright : (isFig ? fg.color : (theme.catColors[ev.category] || theme.primary)))))));
   const ug = isUp ? UPRISING_GROUP_MAP[getUprisingGroupId(ev)] : null;
   const badge = isWar
     ? (isSingleBattle(ev) ? { symbol: "⚔", text: t("battleShort") } : { symbol: "⚔━━", text: t("warPeriodShort") })
-    : (isWork ? { symbol: wg.icon, text: getWorkGroupLabel(wg) } : (isUp ? { symbol: ug ? ug.icon : "✊", text: ug ? getUprisingGroupLabel(ug) : t("uprisingsShort") } : (isRel ? { symbol: relSym, text: t("religionsShort") } : (isPre ? { symbol: preSym, text: t("prehistoryShort") } : (isMs ? { symbol: "⭐", text: t("eventShort") } : statusBadgeInfo(ev.status))))));
+    : (isWork ? { symbol: wg.icon, text: getWorkGroupLabel(wg) } : (isUp ? { symbol: ug ? ug.icon : "✊", text: ug ? getUprisingGroupLabel(ug) : t("uprisingsShort") } : (isRel ? { symbol: relSym, text: t("religionsShort") } : (isPre ? { symbol: preSym, text: t("prehistoryShort") } : (isMs ? { symbol: "⭐", text: t("eventShort") } : (isFig ? { symbol: fg.icon, text: t("figureSingular") } : statusBadgeInfo(ev.status)))))));
   const decStart = dateToDecimalYear(ev.year, ev.month, ev.day);
   const cmStart = yearToArcCm(decStart);
   const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
@@ -2328,6 +2866,7 @@ function renderDetailView() {
   const spanYears = hasEnd ? Math.abs(decEnd - decStart) : null;
   const spanCm = hasEnd ? spanYears * state.config.cmPerYear : null;
   const hasTerritory = (isCiv && window.CIVILIZATION_TERRITORIES && Boolean(window.CIVILIZATION_TERRITORIES[ev.id])) || (isPre && window.EVENT_COORDS && Boolean(window.EVENT_COORDS[ev.id]));
+  const hasFigureRoute = (isFig && Array.isArray(ev.milestones) && ev.milestones.length > 0) || Boolean(ev.isFigureMilestone && ev.parentFigureId);
   const isIsolated = !state.civFocusId && state.isolatedEventId === ev.id;
   const isEditable = state.events.some(x => x.id === ev.id);
 
@@ -2342,10 +2881,54 @@ function renderDetailView() {
 
   let civTimelineMetaText = "";
   if (canEnterCivTimeline) {
-    const tlSpec = window.CIVILIZATION_TIMELINES && window.CIVILIZATION_TIMELINES[ev.id];
-    if (tlSpec) {
-      civTimelineMetaText = ` (${(tlSpec.periods || []).length} ${t("periodsCountUnit")})`;
+    if (isFig) {
+      civTimelineMetaText = ` (${(ev.milestones || []).length} ${t("eventsShort").toLowerCase()})`;
+    } else {
+      const tlSpec = window.CIVILIZATION_TIMELINES && window.CIVILIZATION_TIMELINES[ev.id];
+      if (tlSpec) {
+        civTimelineMetaText = ` (${(tlSpec.periods || []).length} ${t("periodsCountUnit")})`;
+      }
     }
+  }
+
+  let figureMilestonesHtml = "";
+  if (isFig && Array.isArray(ev.milestones) && ev.milestones.length > 0) {
+    const lang = getLang();
+    const kindIconMap = { birth: "🎂", work: "✍", action: "✊", exile: "⛓", death: "🕊" };
+    figureMilestonesHtml = `
+      <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--card)] space-y-2 text-xs">
+        <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-[var(--border)]">
+          <span class="font-bold text-[var(--foreground)] flex items-center gap-1.5"><span>📍</span><span>${escapeHtml(t("lifeMilestonesTitle"))}</span></span>
+          <span class="font-mono text-[10.5px] text-[var(--muted-foreground)]">${ev.milestones.length}</span>
+        </div>
+        <div class="space-y-1.5 max-h-72 overflow-y-auto thin-scroll pr-0.5">
+          ${ev.milestones.map((ms, idx) => {
+            const ic = kindIconMap[ms.kind] || "•";
+            const kLbl = getMilestoneKindLabel(ms.kind);
+            const mTitle = (ms.title && typeof ms.title === "object") ? (ms.title[lang] || ms.title.tr || ms.title.en || "") : String(ms.title || "");
+            const mNote = (ms.note && typeof ms.note === "object") ? (ms.note[lang] || ms.note.tr || ms.note.en || "") : String(ms.note || "");
+            const mPlace = (ms.place && typeof ms.place === "object") ? (ms.place[lang] || ms.place.tr || ms.place.en || "") : String(ms.place || "");
+            const dateStr = formatEventDate({ year: ms.year, month: ms.month, day: ms.day });
+            return `
+              <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]/60 transition">
+                <div class="flex items-center justify-between gap-1.5 mb-0.5">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="text-xs shrink-0">${ic}</span>
+                    <span class="font-mono text-[10.5px] font-semibold text-[var(--primary)] shrink-0">${escapeHtml(dateStr)}</span>
+                    <span class="px-1.5 py-0.2 rounded text-[9.5px] font-medium bg-[var(--accent)] text-[var(--muted-foreground)] shrink-0">${escapeHtml(kLbl)}</span>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" data-ms-map-idx="${idx}" class="px-1.5 py-0.5 rounded text-[10px] bg-rose-600/15 text-rose-600 dark:text-rose-400 border border-rose-500/30 hover:bg-rose-600 hover:text-white transition cursor-pointer" title="${escapeHtml(t("viewLifeRouteMap"))}">🧭</button>
+                    <button type="button" data-ms-fly-year="${dateToDecimalYear(ms.year, ms.month, ms.day)}" class="px-1.5 py-0.5 rounded text-[10px] bg-[var(--accent)] text-[var(--foreground)] border border-[var(--border)] hover:bg-[var(--primary)] hover:text-white transition cursor-pointer" title="${escapeHtml(t("goStart"))}">↗</button>
+                  </div>
+                </div>
+                <div class="font-semibold text-[11.5px] text-[var(--foreground)] leading-snug">${escapeHtml(mTitle)}</div>
+                ${mPlace ? `<div class="text-[10.5px] text-emerald-600 dark:text-emerald-400 font-medium mt-0.5">📍 ${escapeHtml(mPlace)}</div>` : ""}
+                ${mNote ? `<p class="text-[11px] text-[var(--muted-foreground)] mt-0.5 leading-relaxed">${escapeHtml(mNote)}</p>` : ""}
+              </div>`;
+          }).join("")}
+        </div>
+      </div>`;
   }
 
   let evidenceCardHtml = "";
@@ -2385,7 +2968,7 @@ function renderDetailView() {
           <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] italic leading-relaxed text-[11.5px] text-[var(--foreground)] space-y-0.5">
             <div class="not-italic font-semibold text-[10.5px] text-[var(--primary)] mb-1">${escapeHtml(firstSec.heading)}</div>
             ${firstSec.lines.slice(0, 4).map(ln => `<div>${escapeHtml(ln)}</div>`).join("")}
-            <div class="not-italic text-[10.5px] text-[var(--muted-foreground)] pt-0.5">…</div>
+            <div class="not-italic text-[10px] text-[var(--muted-foreground)] pt-0.5">…</div>
           </div>` : ""}
         <button id="btnOpenTextReaderInline" type="button" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition cursor-pointer shadow-xs">
           <span>📖</span>
@@ -2403,13 +2986,17 @@ function renderDetailView() {
           </span>
           <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs bg-[var(--accent)] text-[var(--foreground)]">${badge.symbol} ${escapeHtml(badge.text)}</span>
         </div>
-        <h3 class="text-base font-semibold leading-snug">${isWar ? "⚔ " : (isWork ? wg.icon + " " : (isUp ? "✊ " : (isRel ? relSym + " " : (isPre ? preSym + " " : (isMs ? "⭐ " : "")))))}${escapeHtml(locTitle)}</h3>
+        <h3 class="text-base font-semibold leading-snug">${isWar ? "⚔ " : (isWork ? wg.icon + " " : (isUp ? "✊ " : (isRel ? relSym + " " : (isPre ? preSym + " " : (isMs ? "⭐ " : (isFig ? fg.icon + " " : ""))))))}${escapeHtml(locTitle)}</h3>
         <p class="text-xs font-mono text-[var(--muted-foreground)] mt-1">${escapeHtml(formatEventDate(ev))}${hasEnd ? " – " + escapeHtml(formatEventDate(ev, true)) : ""}</p>
         ${hasVisual ? `<div id="wikiVisualContainer" class="mt-2.5"><div class="h-28 rounded-xl border border-[var(--border)] bg-[var(--accent)]/60 animate-pulse flex items-center justify-center text-xs text-[var(--muted-foreground)]">...</div></div>` : ""}
         <div class="mt-2.5 flex flex-wrap items-center gap-1.5">
           ${canEnterCivTimeline ? `<button id="btnEnterCivTimeline" type="button" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition cursor-pointer shadow-sm">
             <span>🔭</span>
-            <span>${state.civFocusId === ev.id ? `← ${t("backToWorld")}` : `${t("enterCivTimeline")}${civTimelineMetaText}`}</span>
+            <span>${state.civFocusId === ev.id ? `← ${t("backToWorld")}` : `${isFig ? t("enterFigureTimeline") : t("enterCivTimeline")}${civTimelineMetaText}`}</span>
+          </button>` : ""}
+          ${hasFigureRoute ? `<button id="btnViewFigureRouteMap" type="button" class="${isFig ? "w-full justify-center py-2 rounded-xl" : "px-2.5 py-1.5 rounded-lg"} inline-flex items-center gap-1.5 px-3 bg-rose-600 text-white text-xs font-semibold hover:bg-rose-700 transition cursor-pointer shadow-sm">
+            <span>🧭</span>
+            <span>${escapeHtml(t("viewLifeRouteMap"))}</span>
           </button>` : ""}
           ${readableEntry ? `<button id="btnOpenTextReaderTop" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-semibold hover:bg-amber-700 transition cursor-pointer shadow-xs">
             <span>${escapeHtml(t("readTextBtn"))}</span>
@@ -2432,10 +3019,11 @@ function renderDetailView() {
       ${readablePreviewHtml}
       ${ev.transition ? `<div class="p-3 rounded-xl bg-[var(--accent)] border border-[var(--border)] text-xs leading-relaxed"><div class="text-xs font-semibold text-[var(--primary)] mb-0.5">${escapeHtml(t("transitionTitle"))}</div><div>${escapeHtml(ev.transition)}</div></div>` : ""}
       <div class="grid grid-cols-2 gap-2 text-xs">
-        <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">${(isWork || isUp || isRel || isPre || isMs) ? escapeHtml(t("datePosLabel")) : escapeHtml(t("foundingPosLabel"))}</div><div class="font-mono font-semibold mt-0.5">${formatCmLength(cmStart)}</div></div>
+        <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">${(isWork || isUp || isRel || isPre || isMs || isFig) ? escapeHtml(t("datePosLabel")) : escapeHtml(t("foundingPosLabel"))}</div><div class="font-mono font-semibold mt-0.5">${formatCmLength(cmStart)}</div></div>
         <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">${hasEnd ? escapeHtml(t("spanLenLabel")) : escapeHtml(t("fromStartLabel"))}</div><div class="font-mono font-semibold mt-0.5">${hasEnd ? `${formatCmLength(spanCm)}<div class="text-[var(--muted-foreground)] font-normal">${formatDurationYears(spanYears)}</div>` : formatDurationYears(decStart - state.config.startYear)}</div></div>
       </div>
-      <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs leading-relaxed whitespace-pre-wrap min-h-20">${(() => { const g = window.EVENT_COORDS && window.EVENT_COORDS[ev.id]; const n = getLocalizedNote(ev); return (g && g.place ? `<div class="mb-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25 font-medium text-[11px]">📍 ${escapeHtml(g.place)}</div><br/>` : "") + (n ? escapeHtml(n) : `<span class="text-[var(--muted-foreground)] italic">${escapeHtml(t("noNote"))}</span>`); })()}</div>
+      <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs leading-relaxed whitespace-pre-wrap min-h-20">${(() => { const g = window.EVENT_COORDS && window.EVENT_COORDS[ev.id]; const msPlace = ev.placeI18n ? (ev.placeI18n[getLang()] || ev.placeI18n.tr || "") : ""; const placeTxt = msPlace || (g && g.place) || ""; const n = getLocalizedNote(ev); return (placeTxt ? `<div class="mb-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25 font-medium text-[11px]">📍 ${escapeHtml(placeTxt)}</div><br/>` : "") + (n ? escapeHtml(n) : `<span class="text-[var(--muted-foreground)] italic">${escapeHtml(t("noNote"))}</span>`); })()}</div>
+      ${figureMilestonesHtml}
       ${evidenceCardHtml}
       <div class="flex flex-wrap items-center gap-1.5">
         <button id="btnFocusStart" type="button" class="flex-1 px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">${escapeHtml(t("goStart"))}</button>
@@ -2476,6 +3064,29 @@ function renderDetailView() {
     });
   }
 
+  const figRouteBtn = document.getElementById("btnViewFigureRouteMap");
+  if (figRouteBtn) {
+    figRouteBtn.addEventListener("click", () => {
+      if (isFig) openFigureJourneyMap(ev.id);
+      else if (ev.parentFigureId) openFigureJourneyMap(ev.parentFigureId, ev.year);
+    });
+  }
+
+  if (isFig && Array.isArray(ev.milestones)) {
+    el.querySelectorAll("button[data-ms-map-idx]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const ms = ev.milestones[Number(btn.dataset.msMapIdx)];
+        openFigureJourneyMap(ev.id, ms ? ms.year : null);
+      });
+    });
+    el.querySelectorAll("button[data-ms-fly-year]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const y = Number(btn.dataset.msFlyYear);
+        if (Number.isFinite(y)) flyToYear(y, Math.max(state.cam.zoom, 0.45));
+      });
+    });
+  }
+
   const openReaderTop = document.getElementById("btnOpenTextReaderTop");
   if (openReaderTop) openReaderTop.addEventListener("click", () => openTextReaderModal(ev.id));
   const openReaderInline = document.getElementById("btnOpenTextReaderInline");
@@ -2492,6 +3103,7 @@ function renderDetailView() {
     isoBtn.addEventListener("click", () => {
       state.isolatedEventId = (state.isolatedEventId === ev.id) ? null : ev.id;
       updateCivToggleButtons(); renderCivsDropdownMenu();
+      updateFigureToggleButtons(); renderFiguresDropdownMenu();
       renderRegionBar(); renderCategoryFilters(); renderDetailView(); requestRender();
     });
   }
@@ -2643,7 +3255,7 @@ function openEventModal(editId = null, prefillDate = null) {
     document.getElementById("evYear").value = ev.year;
     document.getElementById("evMonth").value = ev.month || "";
     document.getElementById("evDay").value = ev.day || "";
-    document.getElementById("evCategory").value = (isWarRecord(ev) || isWorkRecord(ev) || isUprisingRecord(ev) || isReligionRecord(ev) || isPrehistoryRecord(ev)) ? "mezopotamya" : (ev.category || "mezopotamya");
+    document.getElementById("evCategory").value = (isWarRecord(ev) || isWorkRecord(ev) || isUprisingRecord(ev) || isReligionRecord(ev) || isPrehistoryRecord(ev) || isFigureRecord(ev)) ? "mezopotamya" : (ev.category || "mezopotamya");
     document.getElementById("evRecordType").value = ev.recordType || "civilization";
     document.getElementById("evWiki").value = ev.wiki || "";
     document.getElementById("evStatus").value = ev.status || "transformed";
@@ -2664,7 +3276,7 @@ function openEventModal(editId = null, prefillDate = null) {
     document.getElementById("evMonth").value = prefillDate ? prefillDate.month : "";
     document.getElementById("evDay").value = prefillDate ? prefillDate.day : "";
     document.getElementById("evCategory").value = isRegionFilterActive() ? state.filterCategory : "mezopotamya";
-    document.getElementById("evRecordType").value = state.filterCategory === "savas" ? "battle" : (state.filterCategory === "eser" ? "work" : (state.filterCategory === "isyan" ? "uprising" : (state.filterCategory === "din" ? "religion" : (state.filterCategory === "tarih_oncesi" ? "prehistory" : "civilization"))));
+    document.getElementById("evRecordType").value = state.filterCategory === "savas" ? "battle" : (state.filterCategory === "eser" ? "work" : (state.filterCategory === "isyan" ? "uprising" : (state.filterCategory === "din" ? "religion" : (state.filterCategory === "tarih_oncesi" ? "prehistory" : (state.filterCategory === "figur" ? "figure" : "civilization")))));
     document.getElementById("evWiki").value = "";
     document.getElementById("evStatus").value = "transformed";
     document.getElementById("evTransition").value = "";
@@ -2700,7 +3312,7 @@ document.getElementById("eventForm").addEventListener("submit", (e) => {
     id, title: document.getElementById("evTitle").value.trim(),
     year, month, day,
     recordType: recType,
-    category: (recType === "war" || recType === "battle") ? "savas" : (recType === "work" ? "eser" : (recType === "uprising" ? "isyan" : (recType === "religion" ? "din" : (recType === "prehistory" ? "tarih_oncesi" : document.getElementById("evCategory").value)))),
+    category: (recType === "war" || recType === "battle") ? "savas" : (recType === "work" ? "eser" : (recType === "uprising" ? "isyan" : (recType === "religion" ? "din" : (recType === "prehistory" ? "tarih_oncesi" : (recType === "figure" ? "figur" : document.getElementById("evCategory").value))))),
     wiki: document.getElementById("evWiki").value.trim() || undefined,
     status: document.getElementById("evStatus").value,
     transition: document.getElementById("evTransition").value.trim(),
@@ -2718,6 +3330,13 @@ document.getElementById("eventForm").addEventListener("submit", (e) => {
   if (existingEv && existingEv.religionColor) evObj.religionColor = existingEv.religionColor;
   if (existingEv && existingEv.prehistoryType) evObj.prehistoryType = existingEv.prehistoryType;
   if (existingEv && existingEv.prehistoryColor) evObj.prehistoryColor = existingEv.prehistoryColor;
+  if (recType === "figure") {
+    evObj.figureGroup = (existingEv && existingEv.figureGroup) || "devrimci_teorisyen";
+    if (existingEv && existingEv.milestones) evObj.milestones = existingEv.milestones;
+    if (existingEv && existingEv.periods) evObj.periods = existingEv.periods;
+    if (existingEv && existingEv.ruWiki) evObj.ruWiki = existingEv.ruWiki;
+    state.showFigures = true;
+  }
   if (isSpan && endYearVal !== "") {
     evObj.endYear = Number(endYearVal);
     evObj.endMonth = document.getElementById("evEndMonth").value ? Number(document.getElementById("evEndMonth").value) : null;

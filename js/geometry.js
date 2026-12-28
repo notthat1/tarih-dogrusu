@@ -155,9 +155,34 @@ function closestPointOnCurve(geom, wx, wy) {
 // =========================================================================
 const STORAGE_KEY = "tarih_dogrusu_state_v4";
 
+function buildHistoricalFigureEvents() {
+  if (!Array.isArray(window.HISTORICAL_FIGURES)) return [];
+  return window.HISTORICAL_FIGURES.map(f => ({
+    id: f.id,
+    title: (f.title && f.title.tr) || f.id,
+    titleI18n: f.title,
+    note: (f.summary && f.summary.tr) || "",
+    noteI18n: f.summary,
+    year: f.year,
+    month: f.month,
+    day: f.day,
+    endYear: f.endYear,
+    endMonth: f.endMonth,
+    endDay: f.endDay,
+    recordType: "figure",
+    category: "figur",
+    figureGroup: f.figureGroup || "devrimci_teorisyen",
+    wiki: f.wiki,
+    ruWiki: f.ruWiki,
+    priority: 9,
+    periods: f.periods || [],
+    milestones: f.milestones || []
+  }));
+}
+
 function loadInitialState() {
   let config = { ...CANONICAL_CONFIG, customBendYears: [...CANONICAL_CONFIG.customBendYears] };
-  let events = CANONICAL_EVENTS.map(e => ({ ...e }));
+  let events = [...CANONICAL_EVENTS.map(e => ({ ...e })), ...buildHistoricalFigureEvents()];
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
@@ -194,6 +219,7 @@ const state = {
   uprisingLaneMeta: {},
   religionLaneMeta: {},
   prehistoryLaneMeta: {},
+  figureLaneMeta: {},
   milestoneLaneMeta: {},
   cam: { zoom: 0.02, panX: 80, panY: 80 },
   targetCam: null,
@@ -248,6 +274,17 @@ const state = {
   uprisingsMenuAnchorId: "btnToggleUprisingsHeader",
   showReligions: false,
   showPrehistory: true,
+  showFigures: false,
+  figureGroupFilters: {
+    devrimci_teorisyen: true,
+    devrimci_onder: true,
+    edebiyat_sanat: true,
+    devlet_kurucu: true,
+    peygamber_inanc: true
+  },
+  figuresMenuOpen: false,
+  figuresMenuAnchorId: "btnToggleFiguresHeader",
+  figurePickerSearch: "",
   listSearch: "",
   zenMode: false,
   hitTargets: [],
@@ -265,9 +302,24 @@ function isReligionRecord(ev) { return ev && (ev.recordType === "religion" || ev
 function isOngoingReligion(ev) { return isReligionRecord(ev) && ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== ""; }
 function isPrehistoryRecord(ev) { return ev && (ev.recordType === "prehistory" || ev.category === "tarih_oncesi"); }
 function isOngoingPrehistory(ev) { return isPrehistoryRecord(ev) && ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== ""; }
+function isFigureRecord(ev) { return ev && (ev.recordType === "figure" || ev.category === "figur"); }
 function isMilestoneRecord(ev) { return ev && (ev.recordType === "milestone" || ev.category === "olay"); }
 function isCivilizationRecord(ev) {
-  return ev && !isWarRecord(ev) && !isWorkRecord(ev) && !isUprisingRecord(ev) && !isReligionRecord(ev) && !isPrehistoryRecord(ev) && !isMilestoneRecord(ev);
+  return ev && !isWarRecord(ev) && !isWorkRecord(ev) && !isUprisingRecord(ev) && !isReligionRecord(ev) && !isPrehistoryRecord(ev) && !isFigureRecord(ev) && !isMilestoneRecord(ev);
+}
+function getFigureGroupInfo(ev) {
+  const list = Array.isArray(window.FIGURE_GROUPS) ? window.FIGURE_GROUPS : [];
+  const gid = (ev && ev.figureGroup) || "devrimci_teorisyen";
+  return list.find(g => g.id === gid) || list[0] || { id: "devrimci_teorisyen", icon: "🚩", color: "#dc2626", tr: "Devrimci Teorisyenler", en: "Revolutionary Theorists", ru: "Революционные теоретики" };
+}
+function isFigureGroupEnabled(ev) {
+  if (!isFigureRecord(ev)) return true;
+  const gid = ev.figureGroup || "devrimci_teorisyen";
+  return Boolean(state.figureGroupFilters && state.figureGroupFilters[gid]);
+}
+function getEnabledFigureGroups() {
+  const list = Array.isArray(window.FIGURE_GROUPS) ? window.FIGURE_GROUPS : [];
+  return list.filter(g => state.figureGroupFilters && state.figureGroupFilters[g.id]);
 }
 function isCivCategoryEnabled(ev) {
   return Boolean(ev && state.civCategoryFilters && state.civCategoryFilters[ev.category]);
@@ -456,7 +508,7 @@ function computeSubLanes() {
     for (let gi = 0; gi < indices.length; gi++) {
       const cat = CATEGORIES[indices[gi]];
       const spans = state.events
-        .filter(ev => !isWarRecord(ev) && !isWorkRecord(ev) && !isUprisingRecord(ev) && !isReligionRecord(ev) && !isPrehistoryRecord(ev) && ev.category === cat.id && ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "")
+        .filter(ev => !isWarRecord(ev) && !isWorkRecord(ev) && !isUprisingRecord(ev) && !isReligionRecord(ev) && !isPrehistoryRecord(ev) && !isFigureRecord(ev) && ev.category === cat.id && ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "")
         .sort((a, b) => a.year - b.year);
 
       const byId = new Map(spans.map(e => [e.id, e]));
@@ -700,6 +752,34 @@ function computeSubLanes() {
   }
   state.prehistoryLaneMeta = preMeta;
 
+  // Tarihi figürleri (👤) çakışmasız biyografi şeritlerine yerleştir (1, -1, 2, -2, 3, -3...)
+  const figMeta = {};
+  const figures = srcEvents
+    .filter(ev => isFigureRecord(ev))
+    .sort((a, b) => dateToDecimalYear(a.year, a.month, a.day) - dateToDecimalYear(b.year, b.month, b.day));
+  const figEnds = [];
+  const figPattern = [1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 7, -7, 8, -8];
+  const figGapY = 6;
+  for (const f of figures) {
+    const y0 = dateToDecimalYear(f.year, f.month, f.day);
+    const y1 = (f.endYear !== undefined && f.endYear !== null) ? dateToDecimalYear(f.endYear, f.endMonth, f.endDay) : y0 + 60;
+    let assigned = -1;
+    for (let i = 0; i < figEnds.length; i++) {
+      if (y0 >= figEnds[i] + figGapY) {
+        assigned = i;
+        figEnds[i] = y1;
+        break;
+      }
+    }
+    if (assigned === -1) {
+      assigned = figEnds.length;
+      figEnds.push(y1);
+    }
+    const slot = assigned < figPattern.length ? figPattern[assigned] : ((assigned % 2 === 0 ? 1 : -1) * Math.ceil((assigned + 1) / 2));
+    figMeta[f.id] = { slot };
+  }
+  state.figureLaneMeta = figMeta;
+
   // Medeniyet iç doğrusundaki önemli olayları (⭐) çakışmasız şeritlere diz
   const msMeta = {};
   const milestones = srcEvents
@@ -762,6 +842,13 @@ function getPrehistoryLaneOffsetPx(ev) {
   const m = state.prehistoryLaneMeta[ev.id];
   if (!m) return 0;
   const step = Math.max(14, Math.min(30, getLaneStepPx() * 0.80));
+  return m.slot * step;
+}
+
+function getFigureLaneOffsetPx(ev) {
+  const m = state.figureLaneMeta[ev.id];
+  if (!m) return 0;
+  const step = Math.max(15, Math.min(26, getLaneStepPx() * 0.95));
   return m.slot * step;
 }
 

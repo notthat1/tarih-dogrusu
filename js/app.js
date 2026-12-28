@@ -64,6 +64,15 @@ function navigateToEvent(match) {
     if (isUprisingRecord(match) && !state.showUprisings) { state.showUprisings = true; updateUprisingToggleButtons(); }
     if (isReligionRecord(match) && !state.showReligions) { state.showReligions = true; updateReligionToggleButtons(); }
     if (isPrehistoryRecord(match) && !state.showPrehistory) { state.showPrehistory = true; updatePrehistoryToggleButtons(); }
+    if (isFigureRecord(match)) {
+      const fgId = match.figureGroup || "devrimci_teorisyen";
+      if (!state.showFigures || !state.figureGroupFilters[fgId]) {
+        state.showFigures = true;
+        state.figureGroupFilters[fgId] = true;
+        if (typeof updateFigureToggleButtons === "function") updateFigureToggleButtons();
+        if (typeof renderFiguresDropdownMenu === "function") renderFiguresDropdownMenu();
+      }
+    }
     state.isolatedEventId = null;
     if (state.filterCategory !== "all" && state.filterCategory !== match.category) {
       state.filterCategory = "all"; renderRegionBar(); renderCategoryFilters();
@@ -74,13 +83,16 @@ function navigateToEvent(match) {
     ? Math.max(state.cam.zoom, 0.16 / Math.max(0.25, state.config.cmPerYear))
     : (isPrehistoryRecord(match)
       ? Math.max(state.cam.zoom, 0.004 / Math.max(0.25, state.config.cmPerYear))
-      : Math.max(state.cam.zoom, 0.06 / Math.max(0.25, state.config.cmPerYear)));
+      : (isFigureRecord(match)
+        ? Math.max(state.cam.zoom, 0.25 / Math.max(0.25, state.config.cmPerYear))
+        : Math.max(state.cam.zoom, 0.06 / Math.max(0.25, state.config.cmPerYear))));
   flyToYear(dateToDecimalYear(match.year, match.month, match.day), targetZoom);
 }
 
 function matchesSearchQuery(ev, q) {
   const i18n = (window.I18N_TITLES && window.I18N_TITLES[ev.id]) || null;
   if ((ev.title || "").toLowerCase().includes(q)) return true;
+  if (ev.titleI18n && ((ev.titleI18n.en || "").toLowerCase().includes(q) || (ev.titleI18n.ru || "").toLowerCase().includes(q) || (ev.titleI18n.tr || "").toLowerCase().includes(q))) return true;
   if (i18n && ((i18n.en || "").toLowerCase().includes(q) || (i18n.ru || "").toLowerCase().includes(q))) return true;
   if ((ev.genre || "").toLowerCase().includes(q)) return true;
   if ((ev.transition || "").toLowerCase().includes(q)) return true;
@@ -148,10 +160,10 @@ function renderSearchDropdown() {
   }
 
   html += top.map(ev => {
-    const isWar = isWarRecord(ev), isWork = isWorkRecord(ev), isUp = isUprisingRecord(ev), isRel = isReligionRecord(ev), isPre = isPrehistoryRecord(ev), isMs = isMilestoneRecord(ev);
-    const icon = isWar ? "⚔" : (isWork ? getWorkGroupInfo(ev).icon : (isUp ? "✊" : (isRel ? getReligionSymbolChar(ev) : (isPre ? getPrehistorySymbolChar(ev) : (isMs ? "⭐" : "🏛")))));
-    const col = isWar ? getWarColorInfo(ev).main : (isWork ? getWorkGroupInfo(ev).bright : (isUp ? UPRISING_COLOR.main : (isRel ? getReligionColor(ev) : (isPre ? getPrehistoryColor(ev) : (isMs ? MILESTONE_COLOR.bright : (theme.catColors[ev.category] || theme.primary))))));
-    const canEnter = isCivilizationRecord(ev) && ev.id.startsWith("civ-");
+    const isWar = isWarRecord(ev), isWork = isWorkRecord(ev), isUp = isUprisingRecord(ev), isRel = isReligionRecord(ev), isPre = isPrehistoryRecord(ev), isFig = isFigureRecord(ev), isMs = isMilestoneRecord(ev);
+    const icon = isWar ? "⚔" : (isWork ? getWorkGroupInfo(ev).icon : (isUp ? "✊" : (isRel ? getReligionSymbolChar(ev) : (isPre ? getPrehistorySymbolChar(ev) : (isFig ? getFigureGroupInfo(ev).icon : (isMs ? "⭐" : "🏛"))))));
+    const col = isWar ? getWarColorInfo(ev).main : (isWork ? getWorkGroupInfo(ev).bright : (isUp ? UPRISING_COLOR.main : (isRel ? getReligionColor(ev) : (isPre ? getPrehistoryColor(ev) : (isFig ? getFigureGroupInfo(ev).color : (isMs ? MILESTONE_COLOR.bright : (theme.catColors[ev.category] || theme.primary)))))));
+    const canEnter = (isCivilizationRecord(ev) && ev.id.startsWith("civ-")) || isFig;
     return `<div class="flex items-center gap-1 rounded-lg hover:bg-[var(--accent)] px-1.5 py-1 transition">
       <button type="button" data-search-id="${ev.id}" class="flex-1 min-w-0 flex items-center gap-2 text-left cursor-pointer">
         <span class="w-2 h-2 rounded-full shrink-0" style="background:${col}"></span>
@@ -161,7 +173,8 @@ function renderSearchDropdown() {
           <span class="block text-[10px] font-mono text-[var(--muted-foreground)]">${escapeHtml(formatEventDate(ev))}${ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "" ? " – " + escapeHtml(formatEventDate(ev, true)) : ""}</span>
         </span>
       </button>
-      ${canEnter ? `<button type="button" data-search-enter="${ev.id}" class="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-medium bg-indigo-600/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 hover:bg-indigo-600 hover:text-white cursor-pointer" title="${escapeHtml(t("enterCivTimeline"))}">🔭</button>` : ""}
+      ${isFig ? `<button type="button" data-search-route="${ev.id}" class="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-medium bg-emerald-600/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 hover:bg-emerald-600 hover:text-white cursor-pointer" title="${escapeHtml(t("viewLifeRouteMap"))}">🧭</button>` : ""}
+      ${canEnter ? `<button type="button" data-search-enter="${ev.id}" class="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-medium bg-indigo-600/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 hover:bg-indigo-600 hover:text-white cursor-pointer" title="${escapeHtml(isFig ? t("enterFigureTimeline") : t("enterCivTimeline"))}">🔭</button>` : ""}
     </div>`;
   }).join("");
 
@@ -192,6 +205,13 @@ function renderSearchDropdown() {
       e.stopPropagation();
       closeSearchDropdown();
       enterCivilizationTimeline(btn.dataset.searchEnter);
+    });
+  });
+  dd.querySelectorAll("button[data-search-route]").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeSearchDropdown();
+      if (typeof openFigureJourneyMap === "function") openFigureJourneyMap(btn.dataset.searchRoute);
     });
   });
 }
@@ -292,11 +312,12 @@ window.addEventListener("keydown", (e) => {
   else if (e.key === "d" || e.key === "D") toggleUprisingsVisibility();
   else if (e.key === "r" || e.key === "R") toggleReligionsVisibility();
   else if (e.key === "p" || e.key === "P") togglePrehistoryVisibility();
+  else if (e.key === "k" || e.key === "K") { if (typeof toggleFiguresVisibility === "function") toggleFiguresVisibility(); }
   else if (e.key === "/") { e.preventDefault(); const inp = document.getElementById("jumpInput"); if (inp) inp.focus(); }
   else if (e.key === "h" || e.key === "H") {
     if (mapState.open) closeHistoryMap();
     else {
-      const targetId = state.civFocusId || (state.events.find(ev => ev.id === state.selectedEventId && isCivilizationRecord(ev))?.id || null);
+      const targetId = state.civFocusId || (state.events.find(ev => ev.id === state.selectedEventId && (isCivilizationRecord(ev) || isFigureRecord(ev)))?.id || null);
       openHistoryMap(targetId);
     }
   }
@@ -305,6 +326,7 @@ window.addEventListener("keydown", (e) => {
     if (state.beliefModalOpen) { closeBeliefModal(); return; }
     if (state.civsMenuOpen) { closeCivsDropdown(); return; }
     if (state.worksMenuOpen) { closeWorksDropdown(); return; }
+    if (state.figuresMenuOpen && typeof closeFiguresDropdown === "function") { closeFiguresDropdown(); return; }
     closeSearchDropdown(); closeEventModal(); closeSettingsModal();
     if (mapState.open) closeHistoryMap();
     else if (state.measureMode) toggleMeasureMode(false);
@@ -326,6 +348,7 @@ window.addEventListener("resize", () => {
   resizeCanvas();
   if (state.civsMenuOpen) positionCivsDropdown();
   if (state.worksMenuOpen) positionWorksDropdown();
+  if (state.figuresMenuOpen && typeof positionFiguresDropdown === "function") positionFiguresDropdown();
   positionSearchDropdown();
 });
 new ResizeObserver(resizeCanvas).observe(container);
@@ -372,12 +395,13 @@ async function bootTimelineApp() {
     if (res && res.ok) {
       const remote = await res.json();
       if (remote && Array.isArray(remote.events)) {
-        CANONICAL_EVENTS = remote.events;
+        const figEvents = buildHistoricalFigureEvents();
+        CANONICAL_EVENTS = [...remote.events, ...figEvents];
         if (remote.config && (!state.events || state.events.length === 0)) {
           state.config = { ...state.config, ...remote.config };
         }
         // Yerel kayıtlı özel notları/düzenlemeleri koruyarak kanonik veriyle birleştir
-        const mergedMap = new Map(remote.events.map(e => [e.id, { ...e }]));
+        const mergedMap = new Map(CANONICAL_EVENTS.map(e => [e.id, { ...e }]));
         try {
           const rawSaved = localStorage.getItem(STORAGE_KEY);
           if (rawSaved) {

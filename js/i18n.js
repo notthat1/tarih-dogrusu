@@ -1,7 +1,7 @@
 // =========================================================================
 // 1. KANONİK VERİ: TARIM DEVRİMİ + SÜMERLERDEN GÜNÜMÜZE TÜM MEDENİYETLER
 // =========================================================================
-const DATA_REVISION = "rev-2026-12-28-v20.3-gobekli-tepe";
+const DATA_REVISION = "rev-2026-12-28-v21-historical-figures";
 
 const CATEGORIES = [
   { id: "mezopotamya", label: "Mezopotamya & Yakın Doğu",     short: "Mezopotamya",      cssVar: "--chart-1", fallback: "#3b82f6", lane: -2.5 },
@@ -38,15 +38,17 @@ const I18N = {
   tr: {
     appTitle: "Tarih Doğrusu", addNote: "Not Ekle", mapBtn: "Harita", measureBtn: "Ölçüm", recordsBtn: "Kayıtlar", fullscreenBtn: "Tam Ekran",
     allRecordsTab: "Tüm Kayıtlar", detailTab: "Seçili Detay",
-    mapRangeCiv: "Medeniyet Dönemi", mapRangeAll: "Tüm Tarih", mapRangePrehistory: "🦴 Hominin & Göç", mapPrehistoryCaption: "İlk hominin fosilleri, Afrika'dan çıkış göçleri, mağara sanatı ve erken eşitlikçi yerleşimler", mapJumpTimeline: "Doğruda Bu Yıla Git", mapTitle: "Tarihsel Dünya Haritası", mapSpeed: "Hız", yearsPerSecUnit: "yıl/sn",
+    mapRangeCiv: "Medeniyet Dönemi", mapRangeAll: "Tüm Tarih", mapRangePrehistory: "🦴 Hominin & Göç", mapRangeFigure: "🧭 Yaşam Rotası", mapPrehistoryCaption: "İlk hominin fosilleri, Afrika'dan çıkış göçleri, mağara sanatı ve erken eşitlikçi yerleşimler", mapFigureCaption: "Doğumdan ölüme coğrafi hareket rotası, eserler ve dönüm noktaları", mapJumpTimeline: "Doğruda Bu Yıla Git", mapTitle: "Tarihsel Dünya Haritası", mapSpeed: "Hız", yearsPerSecUnit: "yıl/sn",
     mapYearEventsTitle: "Dönemin Eser & Olayları",
-    searchPlaceholder: "Tarih, medeniyet, eser veya savaş ara (ör. Sümer, Enlil, 1453)...",
-    listSearchPlaceholder: "Medeniyet, dönüşüm, tarih veya not ara...",
-    noMatch: "Eşleşen kayıt bulunamadı.", jumpToDate: "Tarihe Git", enterCivTimeline: "Medeniyet Doğrusuna Gir",
+    searchPlaceholder: "Tarih, medeniyet, figür, eser veya savaş ara (ör. Kropotkin, Sümer, 1453)...",
+    listSearchPlaceholder: "Medeniyet, figür, dönüşüm, tarih veya not ara...",
+    noMatch: "Eşleşen kayıt bulunamadı.", jumpToDate: "Tarihe Git", enterCivTimeline: "Medeniyet Doğrusuna Gir", enterFigureTimeline: "Yaşam Doğrusuna Gir", viewLifeRouteMap: "Haritada Yolculuğunu Gör",
     allLabel: "Tümü", hideLabel: "Gizle", onlyLabel: "Sadece", onLabel: "Açık", offLabel: "Kapalı", present: "Günümüz", totalLabel: "Toplam",
     civsShort: "Medeniyetler", civSingular: "Medeniyet", focusPrefix: "Doğru", singleShort: "Tekil",
     civsMenuTitle: "Medeniyetler & Kategoriler", singleCivPickerTitle: "Tekil Medeniyet Seç veya Doğrusuna Gir", clearSingle: "Tekili Kapat",
     civSearchPlaceholder: "Medeniyet ara (ör. Osmanlı, Roma, Sümer, Fransa)...", timelineBtnShort: "Doğrusu",
+    figuresShort: "Figürler", figureSingular: "Tarihi Figür", figuresMenuTitle: "Tarihi Figürler & Kimlik Grupları", figurePickerTitle: "Kişi Seç, Yaşam Doğrusuna Gir veya Rotasını İzle", figureSearchPlaceholder: "Kişi ara (ör. Kropotkin, Marx, Atatürk, Tolstoy)...", routeBtnShort: "Rota", lifeMilestonesTitle: "Yaşam Durakları (Doğum, Eserler, Eylemler & Ölüm)",
+    milestoneKinds: { birth: "Doğum", work: "Eser / Yazı", action: "Eylem / Dönüm Noktası", exile: "Sürgün / Hapis", death: "Ölüm" },
     warsShort: "Savaşlar", worksShort: "Eserler", worksMenuTitle: "Yazılı Eser Grupları",
     uprisingsShort: "İsyan & Devrim", uprisingsMenuTitle: "Halk Mücadeleleri & Alt Gruplar", religionsShort: "Din & İnanç", prehistoryShort: "Tarih Öncesi", eventsShort: "Olaylar", eventShort: "Olay",
     periodsLabel: "Dönemler", periodsCountUnit: "dönem", backToWorld: "Ana Doğruya Dön", viewOnMap: "Haritada Gör",
@@ -87,15 +89,17 @@ const I18N = {
   en: {
     appTitle: "Timeline of History", addNote: "Add Note", mapBtn: "Map", measureBtn: "Measure", recordsBtn: "Records", fullscreenBtn: "Fullscreen",
     allRecordsTab: "All Records", detailTab: "Details",
-    mapRangeCiv: "Civ Era", mapRangeAll: "All History", mapRangePrehistory: "🦴 Hominins & Routes", mapPrehistoryCaption: "Early hominin fossils, Out-of-Africa dispersals, cave art & early egalitarian settlements", mapJumpTimeline: "Go to Year on Line", mapTitle: "Historical World Map", mapSpeed: "Speed", yearsPerSecUnit: "yr/s",
+    mapRangeCiv: "Civ Era", mapRangeAll: "All History", mapRangePrehistory: "🦴 Hominins & Routes", mapRangeFigure: "🧭 Life Journey", mapPrehistoryCaption: "Early hominin fossils, Out-of-Africa dispersals, cave art & early egalitarian settlements", mapFigureCaption: "Geographic life movement route from birth to death, writings & key deeds", mapJumpTimeline: "Go to Year on Line", mapTitle: "Historical World Map", mapSpeed: "Speed", yearsPerSecUnit: "yr/s",
     mapYearEventsTitle: "Works & Events of Era",
-    searchPlaceholder: "Search date, civilization, work, or war (e.g. Sumer, Enlil, 1453)...",
-    listSearchPlaceholder: "Search civilization, transition, date, or note...",
-    noMatch: "No matching records found.", jumpToDate: "Jump to Date", enterCivTimeline: "Enter Civilization Timeline",
+    searchPlaceholder: "Search date, civilization, figure, work, or war (e.g. Kropotkin, Sumer, 1453)...",
+    listSearchPlaceholder: "Search civilization, figure, transition, date, or note...",
+    noMatch: "No matching records found.", jumpToDate: "Jump to Date", enterCivTimeline: "Enter Civilization Timeline", enterFigureTimeline: "Enter Life Timeline", viewLifeRouteMap: "View Life Route on Map",
     allLabel: "All", hideLabel: "Hide", onlyLabel: "Only", onLabel: "On", offLabel: "Off", present: "Present", totalLabel: "Total",
     civsShort: "Civilizations", civSingular: "Civ", focusPrefix: "Line", singleShort: "Single",
     civsMenuTitle: "Civilizations & Regions", singleCivPickerTitle: "Pick Single Civilization or Deep-Dive", clearSingle: "Clear Single",
     civSearchPlaceholder: "Search civilization (e.g. Ottoman, Rome, Sumer, France)...", timelineBtnShort: "Timeline",
+    figuresShort: "Figures", figureSingular: "Historical Figure", figuresMenuTitle: "Historical Figures & Identity Groups", figurePickerTitle: "Pick Figure, Enter Life Line, or Trace Map Route", figureSearchPlaceholder: "Search figure (e.g. Kropotkin, Marx, Atatürk, Tolstoy)...", routeBtnShort: "Route", lifeMilestonesTitle: "Life Milestones (Birth, Writings, Deeds & Death)",
+    milestoneKinds: { birth: "Birth", work: "Work / Writing", action: "Deed / Turning Point", exile: "Exile / Prison", death: "Death" },
     warsShort: "Wars", worksShort: "Works", worksMenuTitle: "Written Work Groups",
     uprisingsShort: "Uprisings & Revolutions", uprisingsMenuTitle: "Peoples' Struggles & Sub-Groups", religionsShort: "Religions", prehistoryShort: "Prehistory", eventsShort: "Events", eventShort: "Event",
     periodsLabel: "Periods", periodsCountUnit: "periods", backToWorld: "Back to World Line", viewOnMap: "View on Map",
@@ -136,15 +140,17 @@ const I18N = {
   ru: {
     appTitle: "Линия Истории", addNote: "Добавить", mapBtn: "Карта", measureBtn: "Замер", recordsBtn: "Записи", fullscreenBtn: "Полный экран",
     allRecordsTab: "Все записи", detailTab: "Детали",
-    mapRangeCiv: "Эпоха цив.", mapRangeAll: "Вся история", mapRangePrehistory: "🦴 Гоминины и пути", mapPrehistoryCaption: "Ископаемые гоминины, пути расселения из Африки, пещерная живопись и ранние эгалитарные поселения", mapJumpTimeline: "К году на линии", mapTitle: "Историческая карта мира", mapSpeed: "Скорость", yearsPerSecUnit: "л./с",
+    mapRangeCiv: "Эпоха цив.", mapRangeAll: "Вся история", mapRangePrehistory: "🦴 Гоминины и пути", mapRangeFigure: "🧭 Путь жизни", mapPrehistoryCaption: "Ископаемые гоминины, пути расселения из Африки, пещерная живопись и ранние эгалитарные поселения", mapFigureCaption: "Географический маршрут жизни от рождения до смерти, труды и события", mapJumpTimeline: "К году на линии", mapTitle: "Историческая карта мира", mapSpeed: "Скорость", yearsPerSecUnit: "л./с",
     mapYearEventsTitle: "Труды и события эпохи",
-    searchPlaceholder: "Поиск даты, цивилизации, труда или войны (напр. Шумер, 1453)...",
-    listSearchPlaceholder: "Поиск цивилизации, даты или заметки...",
-    noMatch: "Совпадений не найдено.", jumpToDate: "Перейти к дате", enterCivTimeline: "Войти в линию цивилизации",
+    searchPlaceholder: "Поиск даты, цивилизации, деятеля, труда или войны (напр. Кропоткин, 1453)...",
+    listSearchPlaceholder: "Поиск цивилизации, деятеля, даты или заметки...",
+    noMatch: "Совпадений не найдено.", jumpToDate: "Перейти к дате", enterCivTimeline: "Войти в линию цивилизации", enterFigureTimeline: "Линия жизни деятеля", viewLifeRouteMap: "Маршрут жизни на карте",
     allLabel: "Все", hideLabel: "Скрыть", onlyLabel: "Только", onLabel: "Вкл", offLabel: "Выкл", present: "Наши дни", totalLabel: "Всего",
     civsShort: "Цивилизации", civSingular: "Цив.", focusPrefix: "Линия", singleShort: "Одна",
     civsMenuTitle: "Цивилизации и регионы", singleCivPickerTitle: "Выбрать цивилизацию или её линию", clearSingle: "Сбросить",
     civSearchPlaceholder: "Поиск цивилизации (напр. Рим, Шумер, СССР, Франция)...", timelineBtnShort: "Линия",
+    figuresShort: "Деятели", figureSingular: "Исторический деятель", figuresMenuTitle: "Исторические деятели и группы", figurePickerTitle: "Выбрать деятеля, линию жизни или маршрут на карте", figureSearchPlaceholder: "Поиск деятеля (напр. Кропоткин, Маркс, Толстой, Пушкин)...", routeBtnShort: "Путь", lifeMilestonesTitle: "Вехи жизни (рождение, труды, деяния и смерть)",
+    milestoneKinds: { birth: "Рождение", work: "Труд / Книга", action: "Деяние / Веха", exile: "Ссылка / Тюрьма", death: "Смерть" },
     warsShort: "Войны", worksShort: "Труды", worksMenuTitle: "Группы письменных трудов",
     uprisingsShort: "Восстания и революции", uprisingsMenuTitle: "Народные движения и подгруппы", religionsShort: "Религии", prehistoryShort: "Предыстория", eventsShort: "События", eventShort: "Событие",
     periodsLabel: "Периоды", periodsCountUnit: "пер.", backToWorld: "К мировой линии", viewOnMap: "На карте",
@@ -227,9 +233,21 @@ function getUprisingGroupLabel(ug) {
   const m = I18N[getLang()] && I18N[getLang()].uprisingGroups;
   return (m && m[ug.id]) || ug.label;
 }
+function getFigureGroupLabel(fg) {
+  if (!fg) return "";
+  const lang = getLang();
+  return fg[lang] || fg.tr || fg.en || fg.id;
+}
+function getMilestoneKindLabel(kind) {
+  const m = I18N[getLang()] && I18N[getLang()].milestoneKinds;
+  return (m && m[kind]) || kind || "";
+}
 function getLocalizedTitle(ev) {
   if (!ev) return "";
   const lang = getLang();
+  if (ev.titleI18n && (ev.titleI18n[lang] || ev.titleI18n.tr)) {
+    return ev.titleI18n[lang] || ev.titleI18n.tr;
+  }
   if (lang === "tr") return ev.title || "";
   const entry = window.I18N_TITLES && window.I18N_TITLES[ev.id];
   if (lang === "ru") return (entry && (entry.ru || entry.en)) || ev.title || "";
@@ -239,6 +257,9 @@ function getLocalizedTitle(ev) {
 function getLocalizedNote(ev) {
   if (!ev) return "";
   const lang = getLang();
+  if (ev.noteI18n && !ev.isUserCustom && (ev.noteI18n[lang] || ev.noteI18n.tr)) {
+    return ev.noteI18n[lang] || ev.noteI18n.tr;
+  }
   if (lang !== "tr" && !ev.isUserCustom) {
     const bundle = localeBundles[lang];
     if (bundle && bundle.notes && bundle.notes[ev.id]) return bundle.notes[ev.id];
@@ -248,6 +269,9 @@ function getLocalizedNote(ev) {
 function getLocalizedPeriodTitle(period) {
   if (!period) return "";
   const lang = getLang();
+  if (period.title && typeof period.title === "object") {
+    return period.title[lang] || period.title.tr || "";
+  }
   if (lang !== "tr") {
     const bundle = localeBundles[lang];
     if (bundle && bundle.periods && bundle.periods[period.id]) return bundle.periods[period.id];
@@ -294,6 +318,7 @@ function getWikiUrl(ev) {
   if (!ev) return null;
   const lang = getLang();
   if (lang === "ru") {
+    if (ev.ruWiki) return ev.ruWiki;
     const entry = window.I18N_TITLES && window.I18N_TITLES[ev.id];
     if (entry && entry.ruWiki) return entry.ruWiki;
     if (ev.wiki) return `https://ru.wikipedia.org/w/index.php?search=${encodeURIComponent(getLocalizedTitle(ev))}&go=%D0%9F%D0%B5%D1%80%D0%B5%D0%B9%D1%82%D0%B8`;

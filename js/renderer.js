@@ -327,6 +327,9 @@ function getActiveEvents() {
   if (state.filterCategory === "tarih_oncesi") {
     return state.events.filter(ev => isPrehistoryRecord(ev));
   }
+  if (state.filterCategory === "figur") {
+    return state.events.filter(ev => isFigureRecord(ev) && isFigureGroupEnabled(ev));
+  }
   if (isRegionFilterActive()) {
     // Yukarıdan bir medeniyet bölgesi seçildiğinde SADECE o bölge görünsün
     return state.events.filter(ev => isCivilizationRecord(ev) && ev.category === state.filterCategory);
@@ -337,6 +340,7 @@ function getActiveEvents() {
     if (isUprisingRecord(ev)) return state.showUprisings && isUprisingGroupEnabled(ev);
     if (isReligionRecord(ev)) return state.showReligions;
     if (isPrehistoryRecord(ev)) return state.showPrehistory;
+    if (isFigureRecord(ev)) return state.showFigures && isFigureGroupEnabled(ev);
     return state.showCivs && isCivCategoryEnabled(ev);
   });
 }
@@ -1853,6 +1857,142 @@ function stableCardSide(id) {
   return (h & 1) === 0 ? 1 : -1;
 }
 
+// Tarihi figürlerin (👤) yaşam çizgilerini, doğum/ölüm noktalarını ve üzerlerindeki önemli eser/eylem duraklarını çizer
+function drawFigures(visibleIntervals) {
+  let figs = [];
+  if (state.civFocusId && state.civFocusData) {
+    return;
+  } else if (state.isolatedEventId) {
+    const iso = state.events.find(e => e.id === state.isolatedEventId);
+    if (!iso || !isFigureRecord(iso)) return;
+    figs = [iso];
+  } else {
+    if (!state.showFigures && state.filterCategory !== "figur") return;
+    figs = state.events.filter(ev => isFigureRecord(ev) && isFigureGroupEnabled(ev));
+  }
+  if (!figs.length) return;
+
+  const k = PX_PER_CM * state.cam.zoom;
+  const visMinS = visibleIntervals.length ? Math.min(...visibleIntervals.map(v => v.s0)) : 0;
+  const visMaxS = visibleIntervals.length ? Math.max(...visibleIntervals.map(v => v.s1)) : state.geom.totalCm;
+
+  for (const ev of figs) {
+    const decStart = dateToDecimalYear(ev.year, ev.month, ev.day);
+    const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
+    const decEnd = hasEnd ? dateToDecimalYear(ev.endYear, ev.endMonth, ev.endDay) : decStart + 60;
+    const s0 = yearToArcCm(decStart);
+    const s1 = yearToArcCm(decEnd);
+    if (s1 < visMinS - 30 || s0 > visMaxS + 30) continue;
+
+    const fg = getFigureGroupInfo(ev);
+    const col = fg.color || "#dc2626";
+    const offsetPx = getFigureLaneOffsetPx(ev);
+    const isFocus = state.selectedEventId === ev.id || state.hoveredEventId === ev.id;
+
+    ctx.save();
+    ctx.beginPath();
+    drawRibbonSubpath(Math.max(s0, visMinS - 20), Math.min(s1, visMaxS + 20), offsetPx, 8);
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    if (isFocus) {
+      ctx.lineWidth = 12;
+      ctx.strokeStyle = col;
+      ctx.globalAlpha = 0.25;
+      ctx.stroke();
+    }
+    ctx.lineWidth = isFocus ? 5.2 : 3.8;
+    ctx.strokeStyle = col;
+    ctx.globalAlpha = isFocus ? 1 : 0.9;
+    ctx.stroke();
+
+    const ptStart = evalCurveAtCm(state.geom, s0);
+    const spStart = worldToScreen(ptStart.x + ptStart.ty * (offsetPx / k), ptStart.y - ptStart.tx * (offsetPx / k));
+    if (spStart.x >= -24 && spStart.x <= canvasW + 24 && spStart.y >= -24 && spStart.y <= canvasH + 24) {
+      ctx.beginPath();
+      ctx.arc(spStart.x, spStart.y, isFocus ? 5.5 : 4.2, 0, Math.PI * 2);
+      ctx.fillStyle = col;
+      ctx.globalAlpha = 1;
+      ctx.fill();
+      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = "#ffffff";
+      ctx.stroke();
+    }
+
+    const ptEnd = evalCurveAtCm(state.geom, s1);
+    const spEnd = worldToScreen(ptEnd.x + ptEnd.ty * (offsetPx / k), ptEnd.y - ptEnd.tx * (offsetPx / k));
+    if (spEnd.x >= -24 && spEnd.x <= canvasW + 24 && spEnd.y >= -24 && spEnd.y <= canvasH + 24) {
+      ctx.beginPath();
+      ctx.arc(spEnd.x, spEnd.y, isFocus ? 5.5 : 4.0, 0, Math.PI * 2);
+      ctx.fillStyle = theme.card;
+      ctx.globalAlpha = 1;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = col;
+      ctx.stroke();
+    }
+
+    const visS0 = Math.max(s0, visMinS);
+    const visS1 = Math.min(s1, visMaxS);
+    const visLenPx = Math.max(0, (visS1 - visS0) * k);
+
+    if (Array.isArray(ev.milestones) && visLenPx >= 45) {
+      for (const ms of ev.milestones) {
+        if (ms.kind === "birth" || ms.kind === "death") continue;
+        const msS = yearToArcCm(dateToDecimalYear(ms.year, ms.month, ms.day));
+        if (msS < visMinS - 10 || msS > visMaxS + 10) continue;
+        const ptM = evalCurveAtCm(state.geom, msS);
+        const spM = worldToScreen(ptM.x + ptM.ty * (offsetPx / k), ptM.y - ptM.tx * (offsetPx / k));
+        if (spM.x < -12 || spM.x > canvasW + 12 || spM.y < -12 || spM.y > canvasH + 12) continue;
+        const r = isFocus ? 4.4 : 3.3;
+        ctx.beginPath();
+        ctx.moveTo(spM.x, spM.y - r); ctx.lineTo(spM.x + r, spM.y);
+        ctx.lineTo(spM.x, spM.y + r); ctx.lineTo(spM.x - r, spM.y);
+        ctx.closePath();
+        ctx.fillStyle = ms.kind === "work" ? "#f59e0b" : (ms.kind === "exile" ? "#6366f1" : "#ffffff");
+        ctx.globalAlpha = 1;
+        ctx.fill();
+        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = col;
+        ctx.stroke();
+      }
+    }
+
+    const sMid = visLenPx > 8 ? (visS0 + visS1) / 2 : (s0 + s1) / 2;
+    const midPt = evalCurveAtCm(state.geom, sMid);
+    const spMid = worldToScreen(midPt.x + midPt.ty * (offsetPx / k), midPt.y - midPt.tx * (offsetPx / k));
+    if (spMid.x >= -140 && spMid.x <= canvasW + 140 && spMid.y >= -30 && spMid.y <= canvasH + 30) {
+      const locName = getLocalizedTitle(ev);
+      const yrs = `(${formatYearLabel(ev.year)}–${formatYearLabel(ev.endYear)})`;
+      const fullLbl = visLenPx >= 100 || isFocus ? `${fg.icon} ${locName} ${yrs}` : `${fg.icon} ${locName}`;
+      ctx.font = `${isFocus ? 700 : 600} 11px system-ui, -apple-system, sans-serif`;
+      const tw = ctx.measureText(fullLbl).width;
+      const wikiW = ev.wiki ? 34 : 0;
+      const pillW = tw + wikiW + 12;
+      const pillH = 18;
+      const px = spMid.x - pillW / 2;
+      const py = spMid.y - pillH / 2;
+
+      ctx.fillStyle = theme.card;
+      ctx.globalAlpha = 0.96;
+      drawRoundedRect(px, py, pillW, pillH, 9);
+      ctx.fill();
+      ctx.lineWidth = isFocus ? 2.0 : 1.25;
+      ctx.strokeStyle = col;
+      ctx.stroke();
+
+      ctx.fillStyle = isFocus ? col : theme.fg;
+      ctx.globalAlpha = 1;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(fullLbl, px + 6, py + pillH / 2 + 0.5);
+      if (ev.wiki) drawWikiPill(px + tw + 9, py + 1, ev);
+
+      state.hitTargets.push({ id: ev.id, box: { x: px, y: py, w: pillW, h: pillH }, dotX: spMid.x, dotY: spMid.y, dotR: 14 });
+    }
+    ctx.restore();
+  }
+}
+
 function drawEvents(visibleIntervals) {
   const k = PX_PER_CM * state.cam.zoom;
   const activeEvents = getActiveEvents();
@@ -1884,22 +2024,24 @@ function drawEvents(visibleIntervals) {
     const isUp = isUprisingRecord(ev);
     const isRel = isReligionRecord(ev);
     const isPre = isPrehistoryRecord(ev);
+    const isFig = isFigureRecord(ev);
     const isMs = isMilestoneRecord(ev);
     const wg = isWork ? getWorkGroupInfo(ev) : null;
+    const fg = isFig ? getFigureGroupInfo(ev) : null;
     const relSym = isRel ? getReligionSymbolChar(ev) : "";
     const preSym = isPre ? getPrehistorySymbolChar(ev) : "";
     const sAnchor = hasEnd
-      ? ((isWar || isUp || isRel || isPre || isMs) ? getSpanCenterArc(sStart, sEnd, visMinS, visMaxS) : (sStart + sEnd) / 2)
+      ? ((isWar || isUp || isRel || isPre || isFig || isMs) ? getSpanCenterArc(sStart, sEnd, visMinS, visMaxS) : (sStart + sEnd) / 2)
       : sStart;
     const pt = evalCurveAtCm(state.geom, sAnchor);
-    const offsetPx = isWar ? getWarLaneOffsetPx(ev) : (isWork ? getWorkLaneOffsetPx(ev) : (isUp ? getUprisingLaneOffsetPx(ev) : (isRel ? getReligionLaneOffsetPx(ev) : (isPre ? getPrehistoryLaneOffsetPx(ev) : (isMs ? getMilestoneLaneOffsetPx(ev) : (hasEnd ? getEventLaneOffsetPx(ev) : 0))))));
+    const offsetPx = isWar ? getWarLaneOffsetPx(ev) : (isWork ? getWorkLaneOffsetPx(ev) : (isUp ? getUprisingLaneOffsetPx(ev) : (isRel ? getReligionLaneOffsetPx(ev) : (isPre ? getPrehistoryLaneOffsetPx(ev) : (isFig ? getFigureLaneOffsetPx(ev) : (isMs ? getMilestoneLaneOffsetPx(ev) : (hasEnd ? getEventLaneOffsetPx(ev) : 0)))))));
     const sp = worldToScreen(pt.x + pt.ty * (offsetPx / k), pt.y - pt.tx * (offsetPx / k));
     const wc = isWar ? getWarColorInfo(ev) : null;
-    const col = isWar ? wc.main : (isWork ? wg.bright : (isUp ? UPRISING_COLOR.main : (isRel ? getReligionColor(ev) : (isPre ? getPrehistoryColor(ev) : (isMs ? MILESTONE_COLOR.bright : (theme.catColors[ev.category] || theme.primary))))));
-    const badge = isWar ? { symbol: "⚔" } : (isWork ? { symbol: wg.icon } : (isUp ? { symbol: "✊" } : (isRel ? { symbol: relSym } : (isPre ? { symbol: preSym } : (isMs ? { symbol: "⭐" } : statusBadgeInfo(ev.status))))));
-    const prefix = isWar ? "⚔ " : (isWork ? wg.icon + " " : (isUp ? "✊ " : (isRel ? relSym + " " : (isPre ? preSym + " " : (isMs ? "⭐ " : "")))));
+    const col = isWar ? wc.main : (isWork ? wg.bright : (isUp ? UPRISING_COLOR.main : (isRel ? getReligionColor(ev) : (isPre ? getPrehistoryColor(ev) : (isFig ? fg.color : (isMs ? MILESTONE_COLOR.bright : (theme.catColors[ev.category] || theme.primary)))))));
+    const badge = isWar ? { symbol: "⚔" } : (isWork ? { symbol: wg.icon } : (isUp ? { symbol: "✊" } : (isRel ? { symbol: relSym } : (isPre ? { symbol: preSym } : (isFig ? { symbol: fg.icon } : (isMs ? { symbol: "⭐" } : statusBadgeInfo(ev.status)))))));
+    const prefix = isWar ? "⚔ " : (isWork ? wg.icon + " " : (isUp ? "✊ " : (isRel ? relSym + " " : (isPre ? preSym + " " : (isFig ? fg.icon + " " : (isMs ? "⭐ " : ""))))));
     const dateStr = hasEnd
-      ? `${prefix}${formatYearLabel(ev.year)}–${ev.status === "ongoing" ? t("present") : formatYearLabel(ev.endYear)} ${isWar || isWork || isUp || isRel || isPre || isMs ? "" : badge.symbol}`.trim()
+      ? `${prefix}${formatYearLabel(ev.year)}–${ev.status === "ongoing" ? t("present") : formatYearLabel(ev.endYear)} ${isWar || isWork || isUp || isRel || isPre || isFig || isMs ? "" : badge.symbol}`.trim()
       : `${prefix}${formatEventDate(ev)}`;
     const fullLocTitle = getLocalizedTitle(ev);
     const titleStr = fullLocTitle.length > 24 ? fullLocTitle.slice(0, 23) + "…" : fullLocTitle;
@@ -1911,7 +2053,7 @@ function drawEvents(visibleIntervals) {
 
     const cardW = Math.max(114, Math.min(218, Math.max(titleW + 20, dateW + 24)));
     const cardH = 34;
-    return { ev, hasEnd, sStart, sEnd, sAnchor, pt, sp, wc, col, isWar, isWork, isUp, isRel, isPre, isMs, dateStr, titleStr, cardW, cardH };
+    return { ev, hasEnd, sStart, sEnd, sAnchor, pt, sp, wc, col, isWar, isWork, isUp, isRel, isPre, isFig, isMs, dateStr, titleStr, cardW, cardH };
   }
 
   function paintCardItem(item, box, isSelected, isHovered) {
@@ -1987,7 +2129,7 @@ function drawEvents(visibleIntervals) {
     if (sEnd < visMinS - 10 || sStart > visMaxS + 10) continue;
 
     const item = buildCardVisualData(ev);
-    const { sp, pt, col, isWar, isWork, isUp, isRel, isPre, cardW, cardH } = item;
+    const { sp, pt, col, isWar, isWork, isUp, isRel, isPre, isFig, cardW, cardH } = item;
     if (sp.x < -240 || sp.x > canvasW + 240 || sp.y < -180 || sp.y > canvasH + 180) continue;
 
     if (ev.id === state.selectedEventId || ev.id === state.hoveredEventId) {
@@ -1995,10 +2137,10 @@ function drawEvents(visibleIntervals) {
     }
 
     const visSpanPx = (Math.min(sEnd, visMaxS) - Math.max(sStart, visMinS)) * k;
-    const hasInlineRibbonLabel = hasEnd && (
+    const hasInlineRibbonLabel = isFig || (hasEnd && (
       ((isWar || isUp || isRel || isPre) && visSpanPx >= 110) ||
       (!isWar && !isUp && !isRel && !isPre && getLaneStepPx() >= 10.5 && visSpanPx >= 80)
-    );
+    ));
 
     let chosenBox = null;
     if (!hasInlineRibbonLabel && staticCards.length < maxStaticCards) {
@@ -2033,13 +2175,13 @@ function drawEvents(visibleIntervals) {
       staticCards.push(entry);
       staticCardMap.set(ev.id, entry);
     } else {
-      if (!hasEnd && !isWar && !isWork && !isUp && !isRel && !isPre) {
+      if (!hasEnd && !isWar && !isWork && !isUp && !isRel && !isPre && !isFig) {
         ctx.save();
         ctx.beginPath(); ctx.arc(sp.x, sp.y, 4.5, 0, Math.PI * 2);
         ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = theme.card; ctx.stroke();
         ctx.restore();
       }
-      if (!isWar && !isWork && !isUp && !isRel && !isPre) {
+      if (!isWar && !isWork && !isUp && !isRel && !isPre && !isFig) {
         state.hitTargets.push({ id: ev.id, box: null, dotX: sp.x, dotY: sp.y, dotR: 13 });
       }
     }
@@ -2207,6 +2349,7 @@ function renderFrame() {
   drawUprisings(visibleIntervals);
   drawReligions(visibleIntervals);
   drawPrehistory(visibleIntervals);
+  drawFigures(visibleIntervals);
   drawMilestones(visibleIntervals);
   drawMeasurement();
   drawEvents(visibleIntervals);
