@@ -301,6 +301,7 @@ window.addEventListener("keydown", (e) => {
     }
   }
   else if (e.key === "Escape") {
+    if (typeof textReaderState !== "undefined" && textReaderState.open) { closeTextReaderModal(); return; }
     if (state.beliefModalOpen) { closeBeliefModal(); return; }
     if (state.civsMenuOpen) { closeCivsDropdown(); return; }
     if (state.worksMenuOpen) { closeWorksDropdown(); return; }

@@ -72,6 +72,8 @@ const I18N = {
     shareLinkCopied: "Kişisel notlarınızı içeren paylaşım bağlantısı panoya kopyalandı! Bu linki herhangi bir cihazda açtığınızda notlarınız otomatik yüklenir.",
     noCustomNotesYet: "Henüz özel eklenmiş veya düzenlenmiş kişisel notunuz yok.",
     geocodedBadge: "Gerçek Konum", evidenceDirect: "Doğrudan Arkeolojik / Arşiv Kanıtı", evidenceDebated: "Aktif Bilimsel Tartışma", evidenceRevised: "Modern Antropolojide Güncellendi", evidenceSourcesLabel: "Hakemli Kaynaklar", uprisingGroups: { kole_koylu: "Köle, Köylü & Sömürge Karşıtı", isci_emek: "İşçi, Kadın & Ekoloji", komunal: "Komünal & Eşitlikçi Özyönetim", siyasi_devrim: "Siyasi & Ulusal Devrimler" },
+    readTextBtn: "📖 Metni Oku", openFullReaderBtn: "Tam Metni Okuyucuda Aç", primaryTextsTitle: "Okunabilir Sümer Metinleri", otherPrimaryTexts: "Diğer Sümer Metinleri",
+    mapBasemapAtlas: "🗺 Atlas", mapBasemapSatellite: "🛰 Uydu", mapModernLabelsBtn: "📍 Bugünkü Yerler", modernLocationLabel: "Bugün",
     cats: {
       mezopotamya: ["Mezopotamya & Yakın Doğu", "Mezopotamya"],
       afrika: ["Mısır & Afrika", "Mısır & Afrika"],
@@ -119,6 +121,8 @@ const I18N = {
     shareLinkCopied: "Shareable URL containing your personal notes was copied to clipboard! Open it on any device to restore your notes.",
     noCustomNotesYet: "You have no custom added or edited notes yet.",
     geocodedBadge: "Exact Site", evidenceDirect: "Direct Archaeological / Archival Evidence", evidenceDebated: "Active Scientific Debate", evidenceRevised: "Updated in Modern Anthropology", evidenceSourcesLabel: "Peer-Reviewed Sources", uprisingGroups: { kole_koylu: "Slave, Peasant & Anti-Colonial", isci_emek: "Labor, Women's & Ecological", komunal: "Communal & Egalitarian Self-Rule", siyasi_devrim: "Political & National Revolutions" },
+    readTextBtn: "📖 Read Text", openFullReaderBtn: "Open Full Text Reader", primaryTextsTitle: "Readable Sumerian Texts", otherPrimaryTexts: "Other Sumerian Texts",
+    mapBasemapAtlas: "🗺 Atlas", mapBasemapSatellite: "🛰 Satellite", mapModernLabelsBtn: "📍 Modern Places", modernLocationLabel: "Today",
     cats: {
       mezopotamya: ["Mesopotamia & Near East", "Mesopotamia"],
       afrika: ["Egypt & Africa", "Egypt & Africa"],
@@ -166,6 +170,8 @@ const I18N = {
     shareLinkCopied: "Ссылка с вашими личными заметками скопирована! Откройте её на любом устройстве для восстановления.",
     noCustomNotesYet: "У вас пока нет добавленных или изменённых личных заметок.",
     geocodedBadge: "Точное место", evidenceDirect: "Прямое археологическое / архивное свидетельство", evidenceDebated: "Активная научная дискуссия", evidenceRevised: "Обновлено современной антропологией", evidenceSourcesLabel: "Научные источники", uprisingGroups: { kole_koylu: "Восстания рабов, крестьян и колоний", isci_emek: "Рабочие, женские и эко-движения", komunal: "Коммуны и эгалитарное самоуправление", siyasi_devrim: "Политические и нац. революции" },
+    readTextBtn: "📖 Читать текст", openFullReaderBtn: "Открыть полный текст", primaryTextsTitle: "Шумерские тексты для чтения", otherPrimaryTexts: "Другие шумерские тексты",
+    mapBasemapAtlas: "🗺 Атлас", mapBasemapSatellite: "🛰 Спутник", mapModernLabelsBtn: "📍 Совр. места", modernLocationLabel: "Сегодня",
     cats: {
       mezopotamya: ["Месопотамия и Ближний Восток", "Месопотамия"],
       afrika: ["Египет и Африка", "Египет и Африка"],

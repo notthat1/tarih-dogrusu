@@ -5,19 +5,52 @@ const mapState = {
   open: false,
   map: null,
   tileLayer: null,
+  modernLabelsLayer: null,
+  basemapMode: "atlas", // "atlas" | "satellite"
+  showModernLabels: true,
   otherLayerGroup: null,
   focusLayerGroup: null,
   citiesLayerGroup: null,
   eventsLayerGroup: null,
   focusCivId: null,
   currentYear: 0,
-  rangeMode: "civ", // "civ" | "all"
+  rangeMode: "civ", // "civ" | "all" | "prehistory"
   playing: false,
   playTimer: null,
   playSpeed: 1,
   playFloatYear: 0,
   playLastTs: 0
 };
+
+function getModernCityLocation(cityName) {
+  const entry = window.CITY_MODERN_LOCATIONS && window.CITY_MODERN_LOCATIONS[cityName];
+  if (!entry) return "";
+  const lang = getLang();
+  return entry[lang] || entry.tr || entry.en || "";
+}
+
+function getShortModernCityLabel(fullModern) {
+  if (!fullModern) return "";
+  // Parantez içi uzun detayları kısaltıp net "Bugünkü Yer, Ülke" özetini döndür
+  const cleaned = fullModern.replace(/\s*\([^)]*\)/g, "").replace(/\s+,/g, ",").trim();
+  return cleaned.length > 28 ? cleaned.slice(0, 27) + "…" : cleaned;
+}
+
+function updateMapBasemapControlsUI() {
+  const btnAtlas = document.getElementById("btnMapBasemapAtlas");
+  const btnSat = document.getElementById("btnMapBasemapSatellite");
+  const btnMod = document.getElementById("btnMapModernLabels");
+  const isSat = mapState.basemapMode === "satellite";
+  const clsAct = "px-2 py-1 rounded-md font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer transition";
+  const clsIdle = "px-2 py-1 rounded-md font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer transition";
+  if (btnAtlas) btnAtlas.className = isSat ? clsIdle : clsAct;
+  if (btnSat) btnSat.className = isSat ? clsAct : clsIdle;
+  if (btnMod) {
+    btnMod.className = mapState.showModernLabels
+      ? "px-2 py-1.5 rounded-lg border border-emerald-500/50 bg-emerald-600 text-white text-xs font-medium hover:bg-emerald-700 cursor-pointer transition"
+      : "px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--accent)] text-xs font-medium cursor-pointer transition";
+  }
+}
 
 function resampleRing(ring, n = 44) {
   if (!ring || ring.length < 3) return ring || [];
@@ -127,15 +160,55 @@ function getRingCentroid(ring) {
 function updateMapBasemapTheme() {
   if (!mapState.map || typeof L === "undefined") return;
   const isDark = document.documentElement.classList.contains("dark");
-  const tileUrl = isDark
-    ? "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"
-    : "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}";
+  const isSat = mapState.basemapMode === "satellite";
+  const tileUrl = isSat
+    ? "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+    : (isDark
+        ? "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+        : "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}");
+
   if (mapState.tileLayer) mapState.map.removeLayer(mapState.tileLayer);
+  if (mapState.modernLabelsLayer) {
+    mapState.map.removeLayer(mapState.modernLabelsLayer);
+    mapState.modernLabelsLayer = null;
+  }
+
   mapState.tileLayer = L.tileLayer(tileUrl, {
-    maxZoom: 10,
+    maxZoom: isSat ? 16 : 12,
     minZoom: 2,
-    attribution: "Tiles &copy; Esri"
+    attribution: isSat ? "Imagery &copy; Esri, Maxar, Earthstar Geographics" : "Tiles &copy; Esri"
   }).addTo(mapState.map);
+
+  if (mapState.showModernLabels) {
+    const refUrl = isSat
+      ? "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}"
+      : (isDark
+          ? "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}"
+          : "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}");
+    mapState.modernLabelsLayer = L.tileLayer(refUrl, {
+      maxZoom: isSat ? 16 : 12,
+      minZoom: 2,
+      opacity: isSat ? 0.88 : 0.72,
+      pane: "overlayPane"
+    }).addTo(mapState.map);
+  }
+
+  updateMapBasemapControlsUI();
+}
+
+function setMapBasemapMode(mode) {
+  if (mode !== "atlas" && mode !== "satellite") return;
+  mapState.basemapMode = mode;
+  try { localStorage.setItem("tarih_dogrusu_map_basemap", mode); } catch {}
+  updateMapBasemapTheme();
+  if (mapState.open) renderMapAtYear();
+}
+
+function toggleMapModernLabels() {
+  mapState.showModernLabels = !mapState.showModernLabels;
+  try { localStorage.setItem("tarih_dogrusu_map_modern_labels", mapState.showModernLabels ? "1" : "0"); } catch {}
+  updateMapBasemapTheme();
+  if (mapState.open) renderMapAtYear();
 }
 
 function ensureLeafletMap() {
@@ -144,7 +217,7 @@ function ensureLeafletMap() {
     center: [32, 35],
     zoom: 3,
     minZoom: 2,
-    maxZoom: 9,
+    maxZoom: 15,
     worldCopyJump: true,
     zoomControl: true
   });
@@ -594,7 +667,7 @@ function renderMapAtYear() {
       });
       L.marker(focusCentroid, { icon: lblIcon, interactive: false }).addTo(mapState.focusLayerGroup);
 
-      // 2b) Verili yılda aktif önde gelen şehirler & başkentler
+      // 2b) Verili yılda aktif önde gelen şehirler & başkentler + bugünkü karşılıkları
       const tlSpec = window.CIVILIZATION_TIMELINES && window.CIVILIZATION_TIMELINES[focusEv.id];
       if (tlSpec && Array.isArray(tlSpec.cities) && mapState.citiesLayerGroup) {
         activeCities = tlSpec.cities.filter(c => {
@@ -604,16 +677,27 @@ function renderMapAtYear() {
         });
         for (const city of activeCities) {
           const isCap = Boolean(city.capital);
+          const modernFull = getModernCityLocation(city.name);
+          const modernShort = getShortModernCityLabel(modernFull);
+          const showModernSub = mapState.showModernLabels && Boolean(modernShort);
           const cityIcon = L.divIcon({
             className: "map-focus-badge",
-            html: `<div style="transform:translate(-50%,-50%);display:flex;align-items:center;gap:3px;white-space:nowrap;padding:${isCap ? "2px 7px" : "1.5px 6px"};border-radius:999px;font-size:${isCap ? "11px" : "10px"};font-weight:${isCap ? "700" : "600"};background:${isCap ? "#111827" : "rgba(15,23,42,0.86)"};color:#ffffff;border:1.5px solid ${isCap ? "#fbbf24" : "rgba(255,255,255,0.75)"};box-shadow:0 2px 6px rgba(0,0,0,0.38);"><span>${isCap ? "★" : "•"}</span><span>${escapeHtml(city.name)}</span></div>`,
+            html: `<div style="transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;white-space:nowrap;">
+              <div style="display:flex;align-items:center;gap:3px;padding:${isCap ? "2px 7px" : "1.5px 6px"};border-radius:999px;font-size:${isCap ? "11px" : "10px"};font-weight:${isCap ? "700" : "600"};background:${isCap ? "#111827" : "rgba(15,23,42,0.88)"};color:#ffffff;border:1.5px solid ${isCap ? "#fbbf24" : "rgba(255,255,255,0.78)"};box-shadow:0 2px 6px rgba(0,0,0,0.42);"><span>${isCap ? "★" : "•"}</span><span>${escapeHtml(city.name)}</span></div>
+              ${showModernSub ? `<div style="padding:0.5px 5px;border-radius:6px;font-size:9px;font-weight:600;background:rgba(6,78,59,0.9);color:#d1fae5;border:1px solid rgba(52,211,153,0.55);box-shadow:0 1px 4px rgba(0,0,0,0.35);">📍 ${escapeHtml(modernShort)}</div>` : ""}
+            </div>`,
             iconSize: [0, 0]
           });
           const m = L.marker([city.lat, city.lng], { icon: cityIcon, zIndexOffset: isCap ? 500 : 350 });
           m.bindTooltip(
-            `<div class="font-bold">${isCap ? "★ " : ""}${escapeHtml(city.name)}</div><div class="text-[11px] opacity-80">${isCap ? escapeHtml(t("capitalCity")) : escapeHtml(t("majorCity"))} · ${escapeHtml(formatYearLabel(city.startYear ?? focusEv.year))}–${escapeHtml(formatYearLabel(city.endYear ?? (focusEv.endYear || 2026)))}</div>`,
-            { direction: "top", className: "map-civ-tooltip" }
+            `<div class="font-bold">${isCap ? "★ " : ""}${escapeHtml(city.name)}</div>${modernFull ? `<div class="text-[11px] font-semibold text-emerald-500 mt-0.5">📍 ${escapeHtml(t("modernLocationLabel"))}: ${escapeHtml(modernFull)}</div>` : ""}<div class="text-[11px] opacity-80">${isCap ? escapeHtml(t("capitalCity")) : escapeHtml(t("majorCity"))} · ${escapeHtml(formatYearLabel(city.startYear ?? focusEv.year))}–${escapeHtml(formatYearLabel(city.endYear ?? (focusEv.endYear || 2026)))}</div><div class="text-[10px] font-mono opacity-65 mt-0.5">${city.lat.toFixed(2)}°N, ${city.lng.toFixed(2)}°E</div>`,
+            { direction: "top", offset: [0, -6], className: "map-civ-tooltip" }
           );
+          m.on("click", () => {
+            if (mapState.map) {
+              mapState.map.flyTo([city.lat, city.lng], Math.max(mapState.map.getZoom(), 9), { duration: 0.6 });
+            }
+          });
           m.addTo(mapState.citiesLayerGroup);
         }
       }
@@ -687,18 +771,21 @@ function renderMapAtYear() {
             }
             const locEvTitle = getLocalizedTitle(ev);
             const locEvNote = getLocalizedNote(ev);
+            const isReadable = Boolean(window.READABLE_TEXTS && window.READABLE_TEXTS[ev.id]);
             const evIcon = L.divIcon({
               className: "map-focus-badge",
-              html: `<div style="transform:translate(-50%,-50%);display:flex;align-items:center;gap:3px;white-space:nowrap;padding:2px 7px;border-radius:8px;font-size:10.5px;font-weight:700;background:${badgeBg};color:#ffffff;border:1.5px solid rgba(255,255,255,0.92);box-shadow:0 3px 10px rgba(0,0,0,0.38);"><span>${iconChar}</span><span>${escapeHtml(locEvTitle.length > 22 ? locEvTitle.slice(0, 21) + "…" : locEvTitle)}</span></div>`,
+              html: `<div style="transform:translate(-50%,-50%);display:flex;align-items:center;gap:3px;white-space:nowrap;padding:2px 7px;border-radius:8px;font-size:10.5px;font-weight:700;background:${badgeBg};color:#ffffff;border:1.5px solid rgba(255,255,255,0.92);box-shadow:0 3px 10px rgba(0,0,0,0.38);"><span>${isReadable ? "📖" : iconChar}</span><span>${escapeHtml(locEvTitle.length > 22 ? locEvTitle.slice(0, 21) + "…" : locEvTitle)}</span></div>`,
               iconSize: [0, 0]
             });
             const mk = L.marker([lat, lng], { icon: evIcon, zIndexOffset: 650 });
             const evUrl = getWikiUrl(ev);
             mk.bindTooltip(
-              `<div class="font-bold">${iconChar} ${escapeHtml(locEvTitle)}</div>${placeLabel ? `<div class="text-[10.5px] font-semibold text-emerald-500">📍 ${escapeHtml(placeLabel)}</div>` : ""}<div class="text-[11px] opacity-80">${escapeHtml(formatEventDate(ev))}${ev.endYear ? "–" + escapeHtml(formatEventDate(ev, true)) : ""}</div>${locEvNote ? `<div class="text-[11px] mt-0.5 max-w-[240px] whitespace-normal">${escapeHtml(locEvNote.slice(0, 130))}${locEvNote.length > 130 ? "…" : ""}</div>` : ""}`,
+              `<div class="font-bold">${iconChar} ${escapeHtml(locEvTitle)}</div>${placeLabel ? `<div class="text-[10.5px] font-semibold text-emerald-500">📍 ${escapeHtml(placeLabel)}</div>` : ""}<div class="text-[11px] opacity-80">${escapeHtml(formatEventDate(ev))}${ev.endYear ? "–" + escapeHtml(formatEventDate(ev, true)) : ""}</div>${isReadable ? `<div class="text-[10.5px] font-semibold text-amber-400 mt-0.5">${escapeHtml(t("readTextBtn"))}</div>` : ""}${locEvNote ? `<div class="text-[11px] mt-0.5 max-w-[240px] whitespace-normal">${escapeHtml(locEvNote.slice(0, 130))}${locEvNote.length > 130 ? "…" : ""}</div>` : ""}`,
               { direction: "top", className: "map-civ-tooltip" }
             );
-            if (evUrl) {
+            if (isReadable && typeof openTextReaderModal === "function") {
+              mk.on("click", () => openTextReaderModal(ev.id));
+            } else if (evUrl) {
               mk.on("click", () => window.open(evUrl, "_blank", "noopener,noreferrer"));
             }
             mk.addTo(mapState.eventsLayerGroup);
@@ -719,6 +806,7 @@ function renderMapAtYear() {
               const locT = getLocalizedTitle(ev);
               const wUrl = getWikiUrl(ev);
               const geo = coordMapList[ev.id];
+              const isReadable = Boolean(window.READABLE_TEXTS && window.READABLE_TEXTS[ev.id]);
               return `<div class="flex items-start justify-between gap-1.5 text-[11px] leading-snug py-0.5">
                 <div class="min-w-0">
                   <span class="mr-1">${ic}</span>
@@ -726,10 +814,18 @@ function renderMapAtYear() {
                   <span class="ml-1 font-mono text-[10px] text-[var(--muted-foreground)]">(${escapeHtml(formatYearLabel(ev.year))}${ev.endYear ? "–" + escapeHtml(formatYearLabel(ev.endYear)) : ""})</span>
                   ${geo && geo.place ? `<span class="ml-1 text-[10px] text-emerald-600 dark:text-emerald-400">📍${escapeHtml(geo.place)}</span>` : ""}
                 </div>
-                ${wUrl ? `<a href="${escapeHtml(wUrl)}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-1 py-0.2 rounded text-[10px] font-mono bg-[var(--accent)] text-[var(--primary)] hover:bg-[var(--primary)] hover:text-white">W↗</a>` : ""}
+                <div class="flex items-center gap-1 shrink-0">
+                  ${isReadable ? `<button type="button" data-map-read="${ev.id}" class="px-1.5 py-0.2 rounded text-[10px] font-semibold bg-amber-600 text-white hover:bg-amber-700 cursor-pointer" title="${escapeHtml(t("readTextBtn"))}">📖</button>` : ""}
+                  ${wUrl ? `<a href="${escapeHtml(wUrl)}" target="_blank" rel="noopener noreferrer" class="px-1 py-0.2 rounded text-[10px] font-mono bg-[var(--accent)] text-[var(--primary)] hover:bg-[var(--primary)] hover:text-white">W↗</a>` : ""}
+                </div>
               </div>`;
             }).join("")}
           </div>`;
+        eventsOverlay.querySelectorAll("button[data-map-read]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            if (typeof openTextReaderModal === "function") openTextReaderModal(btn.dataset.mapRead);
+          });
+        });
         eventsOverlay.classList.remove("hidden");
       } else {
         eventsOverlay.classList.add("hidden");
@@ -863,11 +959,22 @@ try {
   if (Number.isFinite(savedSpeed) && savedSpeed >= 0.25 && savedSpeed <= 8) {
     mapState.playSpeed = savedSpeed;
   }
+  const savedBase = localStorage.getItem("tarih_dogrusu_map_basemap");
+  if (savedBase === "atlas" || savedBase === "satellite") mapState.basemapMode = savedBase;
+  const savedMod = localStorage.getItem("tarih_dogrusu_map_modern_labels");
+  if (savedMod === "0") mapState.showModernLabels = false;
 } catch {}
 document.querySelectorAll("#mapSpeedControls button[data-map-speed]").forEach(btn => {
   btn.addEventListener("click", () => setMapPlaySpeed(Number(btn.dataset.mapSpeed)));
 });
 updateMapSpeedUI();
+updateMapBasemapControlsUI();
+const btnMapBasemapAtlas = document.getElementById("btnMapBasemapAtlas");
+if (btnMapBasemapAtlas) btnMapBasemapAtlas.addEventListener("click", () => setMapBasemapMode("atlas"));
+const btnMapBasemapSatellite = document.getElementById("btnMapBasemapSatellite");
+if (btnMapBasemapSatellite) btnMapBasemapSatellite.addEventListener("click", () => setMapBasemapMode("satellite"));
+const btnMapModernLabels = document.getElementById("btnMapModernLabels");
+if (btnMapModernLabels) btnMapModernLabels.addEventListener("click", () => toggleMapModernLabels());
 document.getElementById("btnMapRangeCiv").addEventListener("click", () => {
   stopMapAnimation();
   mapState.rangeMode = "civ";

@@ -1641,6 +1641,9 @@ function applyLanguageToUI() {
   setText("btnMapRangeCiv", "mapRangeCiv");
   setText("btnMapRangeAll", "mapRangeAll");
   setText("btnMapRangePrehistory", "mapRangePrehistory");
+  setText("btnMapBasemapAtlas", "mapBasemapAtlas");
+  setText("btnMapBasemapSatellite", "mapBasemapSatellite");
+  setText("btnMapModernLabels", "mapModernLabelsBtn");
   setText("btnMapJumpTimeline", "mapJumpTimeline");
   setText("mapSpeedTitle", "mapSpeed");
   if (typeof updateMapSpeedUI === "function") updateMapSpeedUI();
@@ -1675,6 +1678,7 @@ function applyLanguageToUI() {
   if (state.drawerOpen) { renderEventList(); renderDetailView(); }
   if (mapState.open) { syncMapSliderBounds(); renderMapAtYear(); }
   if (state.beliefModalOpen && typeof renderBeliefModalContent === "function") renderBeliefModalContent();
+  if (typeof textReaderState !== "undefined" && textReaderState.open && typeof renderTextReaderModal === "function") renderTextReaderModal();
   requestRender();
 }
 
@@ -2365,6 +2369,31 @@ function renderDetailView() {
       </div>`;
   }
 
+  const readableEntry = (window.READABLE_TEXTS && window.READABLE_TEXTS[ev.id]) || null;
+  let readablePreviewHtml = "";
+  if (readableEntry) {
+    const lang = getLang();
+    const locTxt = readableEntry[lang] || readableEntry.tr;
+    const firstSec = (locTxt.sections && locTxt.sections[0]) || null;
+    readablePreviewHtml = `
+      <div class="p-3.5 rounded-xl border border-amber-500/40 bg-amber-500/8 space-y-2 text-xs">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-bold text-amber-700 dark:text-amber-300 flex items-center gap-1.5"><span>📜</span><span>${escapeHtml(locTxt.title)}</span></span>
+          <span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 font-mono text-[10px]">${escapeHtml(readableEntry.sourceCode || "ETCSL")}</span>
+        </div>
+        ${firstSec ? `
+          <div class="p-2.5 rounded-lg bg-[var(--card)]/90 border border-[var(--border)] italic leading-relaxed text-[11.5px] text-[var(--foreground)]/90 space-y-0.5">
+            <div class="not-italic font-semibold text-[10.5px] text-amber-700 dark:text-amber-400 mb-1">${escapeHtml(firstSec.heading)}</div>
+            ${firstSec.lines.slice(0, 4).map(ln => `<div>${escapeHtml(ln)}</div>`).join("")}
+            <div class="not-italic text-[10.5px] text-[var(--muted-foreground)] pt-0.5">…</div>
+          </div>` : ""}
+        <button id="btnOpenTextReaderInline" type="button" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-amber-600 text-white text-xs font-semibold hover:bg-amber-700 transition cursor-pointer shadow-xs">
+          <span>📖</span>
+          <span>${escapeHtml(t("openFullReaderBtn"))} (${getLang().toUpperCase()})</span>
+        </button>
+      </div>`;
+  }
+
   el.innerHTML = `
     <div class="space-y-3.5">
       <div>
@@ -2382,6 +2411,9 @@ function renderDetailView() {
             <span>🔭</span>
             <span>${state.civFocusId === ev.id ? `← ${t("backToWorld")}` : `${t("enterCivTimeline")}${civTimelineMetaText}`}</span>
           </button>` : ""}
+          ${readableEntry ? `<button id="btnOpenTextReaderTop" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-semibold hover:bg-amber-700 transition cursor-pointer shadow-xs">
+            <span>${escapeHtml(t("readTextBtn"))}</span>
+          </button>` : ""}
           ${hasBelief ? `<button id="btnOpenBeliefModal" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-violet-600 text-white text-xs font-medium hover:bg-violet-700 transition cursor-pointer">
             <span>⚡</span>
             <span>${escapeHtml(t("beliefSchemaBtn"))}</span>
@@ -2397,6 +2429,7 @@ function renderDetailView() {
           ${wUrl ? `<a href="${escapeHtml(wUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 transition">${escapeHtml(t("wikiLinkLabel"))} ↗</a>` : ""}
         </div>
       </div>
+      ${readablePreviewHtml}
       ${ev.transition ? `<div class="p-3 rounded-xl bg-[var(--accent)] border border-[var(--border)] text-xs leading-relaxed"><div class="text-xs font-semibold text-[var(--primary)] mb-0.5">${escapeHtml(t("transitionTitle"))}</div><div>${escapeHtml(ev.transition)}</div></div>` : ""}
       <div class="grid grid-cols-2 gap-2 text-xs">
         <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">${(isWork || isUp || isRel || isPre || isMs) ? escapeHtml(t("datePosLabel")) : escapeHtml(t("foundingPosLabel"))}</div><div class="font-mono font-semibold mt-0.5">${formatCmLength(cmStart)}</div></div>
@@ -2443,6 +2476,11 @@ function renderDetailView() {
     });
   }
 
+  const openReaderTop = document.getElementById("btnOpenTextReaderTop");
+  if (openReaderTop) openReaderTop.addEventListener("click", () => openTextReaderModal(ev.id));
+  const openReaderInline = document.getElementById("btnOpenTextReaderInline");
+  if (openReaderInline) openReaderInline.addEventListener("click", () => openTextReaderModal(ev.id));
+
   const beliefBtn = document.getElementById("btnOpenBeliefModal");
   if (beliefBtn) beliefBtn.addEventListener("click", () => openBeliefModal(ev.id));
 
@@ -2467,6 +2505,111 @@ function renderDetailView() {
   if (nextEv) document.getElementById("btnNextEv").addEventListener("click", () => { selectEvent(nextEv.id, true); flyToYear(dateToDecimalYear(nextEv.year, nextEv.month, nextEv.day), Math.max(state.cam.zoom, 0.16)); });
 }
 
+// =========================================================================
+// 10e. ANTİK YAZILI ESER OKUYUCU MODALI (TR / EN / RU)
+// =========================================================================
+const textReaderState = {
+  open: false,
+  workId: null,
+  overrideLang: null
+};
+
+function renderTextReaderModal() {
+  const modal = document.getElementById("textReaderModal");
+  const body = document.getElementById("textReaderBody");
+  const entry = textReaderState.workId && window.READABLE_TEXTS && window.READABLE_TEXTS[textReaderState.workId];
+  if (!modal || !body || !entry) return;
+
+  const activeLang = textReaderState.overrideLang || getLang();
+  const loc = entry[activeLang] || entry.tr;
+
+  const titleEl = document.getElementById("textReaderTitle");
+  if (titleEl) titleEl.textContent = loc.title;
+  const subEl = document.getElementById("textReaderSubtitle");
+  if (subEl) subEl.textContent = loc.subtitle || "";
+  const badgeEl = document.getElementById("textReaderBadge");
+  if (badgeEl) badgeEl.textContent = `📜 ${entry.sourceCode || "ETCSL"}`;
+
+  document.querySelectorAll("#textReaderLangBar button[data-reader-lang]").forEach(btn => {
+    const isAct = btn.dataset.readerLang === activeLang;
+    btn.className = `px-2 py-0.5 rounded font-semibold cursor-pointer transition ${
+      isAct ? "bg-amber-600 text-white" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+    }`;
+  });
+
+  const others = Object.entries(window.READABLE_TEXTS)
+    .filter(([id]) => id !== textReaderState.workId);
+
+  body.innerHTML = `
+    <div class="p-3.5 rounded-xl border border-amber-500/30 bg-amber-500/8 text-xs leading-relaxed text-[var(--foreground)]">
+      ${escapeHtml(loc.intro || "")}
+    </div>
+    <div class="space-y-4">
+      ${(loc.sections || []).map(sec => `
+        <section class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)]/80 space-y-2">
+          <h3 class="text-xs font-bold uppercase tracking-wide text-amber-700 dark:text-amber-400 border-b border-[var(--border)] pb-1.5">${escapeHtml(sec.heading)}</h3>
+          <div class="space-y-1.5 text-[13.5px] leading-relaxed font-serif text-[var(--foreground)]">
+            ${(sec.lines || []).map(ln => `<p class="${ln.startsWith("—") ? "pt-1 italic font-semibold text-amber-700 dark:text-amber-300" : (ln.startsWith("(") ? "pt-1 text-xs font-sans text-[var(--muted-foreground)]" : "")}">${escapeHtml(ln)}</p>`).join("")}
+          </div>
+        </section>
+      `).join("")}
+    </div>
+    <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+      <span class="text-[var(--muted-foreground)]">${escapeHtml(loc.sourceLabel || "")}</span>
+      ${entry.sourceUrl ? `<a href="${escapeHtml(entry.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 transition">Oxford ETCSL ↗</a>` : ""}
+    </div>
+    ${others.length ? `
+      <div class="pt-2 border-t border-[var(--border)] flex flex-wrap items-center gap-1.5 text-xs">
+        <span class="text-[var(--muted-foreground)] font-medium mr-1">${escapeHtml(t("otherPrimaryTexts"))}:</span>
+        ${others.map(([id, ent]) => {
+          const oLoc = ent[activeLang] || ent.tr;
+          return `<button type="button" data-switch-text="${id}" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-amber-500 hover:text-amber-600 dark:hover:text-amber-300 font-medium cursor-pointer transition">📖 ${escapeHtml(oLoc.shortTitle || oLoc.title)}</button>`;
+        }).join("")}
+      </div>` : ""}
+  `;
+
+  body.querySelectorAll("button[data-switch-text]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      textReaderState.workId = btn.dataset.switchText;
+      renderTextReaderModal();
+      body.scrollTop = 0;
+    });
+  });
+}
+
+function openTextReaderModal(workId) {
+  if (!window.READABLE_TEXTS || !window.READABLE_TEXTS[workId]) return;
+  const modal = document.getElementById("textReaderModal");
+  if (!modal) return;
+  textReaderState.open = true;
+  textReaderState.workId = workId;
+  textReaderState.overrideLang = null;
+  renderTextReaderModal();
+  modal.classList.remove("hidden");
+  const body = document.getElementById("textReaderBody");
+  if (body) body.scrollTop = 0;
+}
+
+function closeTextReaderModal() {
+  textReaderState.open = false;
+  const modal = document.getElementById("textReaderModal");
+  if (modal) modal.classList.add("hidden");
+}
+
+const btnCloseTextReader = document.getElementById("btnCloseTextReader");
+if (btnCloseTextReader) btnCloseTextReader.addEventListener("click", closeTextReaderModal);
+const textReaderModalEl = document.getElementById("textReaderModal");
+if (textReaderModalEl) {
+  textReaderModalEl.addEventListener("click", (e) => {
+    if (e.target.id === "textReaderModal") closeTextReaderModal();
+  });
+}
+document.querySelectorAll("#textReaderLangBar button[data-reader-lang]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    textReaderState.overrideLang = btn.dataset.readerLang;
+    renderTextReaderModal();
+  });
+});
 
 function getDayViewZoom() { return (28 * 365.25) / (Math.max(0.05, state.config.cmPerYear) * PX_PER_CM); }
 function escapeHtml(str) { return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
