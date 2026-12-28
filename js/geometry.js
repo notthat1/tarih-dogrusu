@@ -238,6 +238,14 @@ const state = {
   worksMenuOpen: false,
   worksMenuAnchorId: "btnToggleWorksHeader",
   showUprisings: false,
+  uprisingGroupFilters: {
+    kole_koylu: true,
+    isci_emek: true,
+    komunal: true,
+    siyasi_devrim: true
+  },
+  uprisingsMenuOpen: false,
+  uprisingsMenuAnchorId: "btnToggleUprisingsHeader",
   showReligions: false,
   showPrehistory: true,
   listSearch: "",
@@ -307,6 +315,24 @@ function getEnabledWorkGroups() {
   return WORK_GROUPS.filter(g => state.workGroupFilters && state.workGroupFilters[g.id]);
 }
 const UPRISING_COLOR = { main: "#c026d3", bright: "#d946ef", light: "#fae8ff", dark: "#86198f" };
+const UPRISING_GROUPS = [
+  { id: "kole_koylu",    label: "Köle, Köylü & Sömürge Karşıtı",  icon: "⛓", desc: "Köle, köylü ve sömürge karşıtı ayaklanmalar", main: "#be185d", bright: "#ec4899" },
+  { id: "isci_emek",     label: "İşçi, Kadın & Ekoloji",          icon: "✊", desc: "Grevler, kadın hakları ve ekolojik direnişler", main: "#c026d3", bright: "#e879f9" },
+  { id: "komunal",       label: "Komünal & Eşitlikçi Özyönetim",  icon: "🌿", desc: "Karmatîler, komünler, meclisler, Zapatistalar", main: "#059669", bright: "#34d399" },
+  { id: "siyasi_devrim", label: "Siyasi & Ulusal Devrimler",      icon: "🔥", desc: "Anayasal, cumhuriyetçi ve bağımsızlık devrimleri", main: "#7c3aed", bright: "#a78bfa" }
+];
+const UPRISING_GROUP_MAP = Object.fromEntries(UPRISING_GROUPS.map(g => [g.id, g]));
+function getUprisingGroupId(ev) {
+  const g = ev && ev.uprisingGroup;
+  return (g && UPRISING_GROUP_MAP[g]) ? g : "siyasi_devrim";
+}
+function isUprisingGroupEnabled(ev) {
+  const gid = getUprisingGroupId(ev);
+  return Boolean(!state.uprisingGroupFilters || state.uprisingGroupFilters[gid]);
+}
+function getEnabledUprisingGroups() {
+  return UPRISING_GROUPS.filter(g => !state.uprisingGroupFilters || state.uprisingGroupFilters[g.id]);
+}
 const RELIGION_DEFAULT_COLOR = "#0d9488";
 const PREHISTORY_DEFAULT_COLOR = "#c2410c";
 const PREHISTORY_SYMBOL_CHARS = {
@@ -859,6 +885,33 @@ function fitAll(animate = true) {
   const cy = (b.minY + b.maxY) / 2;
   const panX = canvasW / 2 - cx * PX_PER_CM * zoom;
   const panY = canvasH / 2 - cy * PX_PER_CM * zoom - 6;
+
+  if (animate) {
+    state.targetCamSpeed = 0.22;
+    state.targetCam = { zoom, panX, panY };
+    requestRender();
+  } else {
+    state.cam = { zoom, panX, panY };
+    state.targetCam = null;
+    requestRender();
+  }
+}
+
+// Medeniyetler Çağı (MÖ 5.500 – MS 2030) odaklı başlangıç / tek tık görünümü (1 cm = 1 yıl bozulmadan!)
+function fitCivilizationsEra(animate = true) {
+  if (!state.geom) return;
+  const sStart = yearToArcCm(-5500);
+  const sEnd = yearToArcCm(2030);
+  const pA = evalCurveAtCm(state.geom, sStart);
+  const pB = evalCurveAtCm(state.geom, sEnd);
+  const spanW = Math.max(400, Math.abs(pB.x - pA.x) + 1200);
+  const availW = Math.max(240, canvasW - 60);
+  const { minZoom, maxZoom } = getZoomBounds();
+  const zoom = Math.max(minZoom, Math.min(maxZoom, availW / (spanW * PX_PER_CM)));
+  const cx = (pA.x + pB.x) / 2;
+  const cy = (pA.y + pB.y) / 2;
+  const panX = canvasW / 2 - cx * PX_PER_CM * zoom;
+  const panY = canvasH / 2 - cy * PX_PER_CM * zoom - 8;
 
   if (animate) {
     state.targetCamSpeed = 0.22;

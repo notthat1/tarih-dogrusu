@@ -460,6 +460,7 @@ function positionCivsDropdown() {
 
 function openCivsDropdown(anchorId = "btnToggleCivsHeader") {
   closeWorksDropdown();
+  if (typeof closeUprisingsDropdown === "function") closeUprisingsDropdown();
   state.civsMenuOpen = true;
   state.civsMenuAnchorId = anchorId;
   renderCivsDropdownMenu();
@@ -1164,6 +1165,7 @@ function positionWorksDropdown() {
 
 function openWorksDropdown(anchorId = "btnToggleWorksHeader") {
   closeCivsDropdown();
+  if (typeof closeUprisingsDropdown === "function") closeUprisingsDropdown();
   state.worksMenuOpen = true;
   state.worksMenuAnchorId = anchorId;
   renderWorksDropdownMenu();
@@ -1327,20 +1329,27 @@ document.addEventListener("click", (e) => {
 
 function updateUprisingToggleButtons() {
   const on = state.showUprisings;
+  const enabledGroups = getEnabledUprisingGroups();
+  const isPartial = on && enabledGroups.length > 0 && enabledGroups.length < UPRISING_GROUPS.length;
+  const labelSuffix = !on ? t("offLabel") : (isPartial ? `${enabledGroups.length}/${UPRISING_GROUPS.length}` : t("onLabel"));
   const hdrBtn = document.getElementById("btnToggleUprisingsHeader");
   const hdrLbl = document.getElementById("btnToggleUprisingsLabel");
+  const arrowBtn = document.getElementById("btnUprisingsMenuArrow");
+  const activeCls = on
+    ? "bg-fuchsia-500/15 text-fuchsia-600 dark:text-fuchsia-400 border-fuchsia-500/40 hover:bg-fuchsia-500/25"
+    : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:bg-[var(--accent)] opacity-85";
   if (hdrBtn && hdrLbl) {
     hdrBtn.setAttribute("aria-pressed", String(on));
-    hdrLbl.textContent = `${t("uprisingsShort")}: ${on ? t("onLabel") : t("offLabel")}`;
-    hdrBtn.className = `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
-      on
-        ? "bg-fuchsia-500/15 text-fuchsia-600 dark:text-fuchsia-400 border-fuchsia-500/40 hover:bg-fuchsia-500/25"
-        : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:bg-[var(--accent)] opacity-85"
-    }`;
+    hdrLbl.textContent = `${t("uprisingsShort")}: ${labelSuffix}`;
+    hdrBtn.className = `inline-flex items-center gap-1.5 pl-2.5 pr-2 py-1 rounded-l-lg text-xs font-medium border transition cursor-pointer ${activeCls}`;
+  }
+  if (arrowBtn) {
+    arrowBtn.setAttribute("aria-expanded", String(state.uprisingsMenuOpen));
+    arrowBtn.className = `inline-flex items-center justify-center px-1.5 py-1 rounded-r-lg text-xs font-medium border border-l-0 transition cursor-pointer ${activeCls}`;
   }
   const zenBtn = document.getElementById("btnZenUprisings");
   if (zenBtn) {
-    zenBtn.textContent = `✊ ${t("uprisingsShort")}: ${on ? t("onLabel") : t("offLabel")}`;
+    zenBtn.textContent = `✊ ${t("uprisingsShort")}: ${labelSuffix}`;
     zenBtn.className = `px-2.5 py-1 rounded-lg border transition cursor-pointer ${
       on
         ? "border-fuchsia-500/40 bg-fuchsia-500/15 text-fuchsia-600 dark:text-fuchsia-400 font-medium hover:bg-fuchsia-500/25"
@@ -1349,20 +1358,170 @@ function updateUprisingToggleButtons() {
   }
 }
 
+function renderUprisingsDropdownMenu() {
+  const menu = document.getElementById("uprisingsDropdownMenu");
+  if (!menu) return;
+  const allUps = state.events.filter(isUprisingRecord);
+  const allOn = state.showUprisings && getEnabledUprisingGroups().length === UPRISING_GROUPS.length;
+
+  menu.innerHTML = `
+    <div class="flex items-center justify-between gap-2 pb-2 mb-1.5 border-b border-[var(--border)]">
+      <div class="font-semibold text-[var(--foreground)]">✊ ${escapeHtml(t("uprisingsMenuTitle"))}</div>
+      <div class="flex items-center gap-1">
+        <button type="button" data-up-action="all" class="px-2 py-0.5 rounded-md border text-[11px] font-medium cursor-pointer transition ${
+          allOn ? "bg-fuchsia-600 text-white border-transparent" : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
+        }">${escapeHtml(t("allLabel"))} (${allUps.length})</button>
+        <button type="button" data-up-action="none" class="px-2 py-0.5 rounded-md border text-[11px] font-medium cursor-pointer transition ${
+          !state.showUprisings ? "bg-slate-600 text-white border-transparent" : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
+        }">${escapeHtml(t("hideLabel"))}</button>
+      </div>
+    </div>
+    <div class="space-y-1">
+      ${UPRISING_GROUPS.map(ug => {
+        const cnt = allUps.filter(e => getUprisingGroupId(e) === ug.id).length;
+        const checked = state.showUprisings && Boolean(state.uprisingGroupFilters[ug.id]);
+        return `
+          <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg border transition ${
+            checked ? "bg-[var(--background)] border-[var(--border)]" : "border-transparent opacity-65 hover:opacity-100 hover:bg-[var(--accent)]/60"
+          }">
+            <button type="button" data-up-toggle="${ug.id}" class="flex-1 min-w-0 flex items-center gap-2 text-left cursor-pointer">
+              <span class="w-4 h-4 rounded flex items-center justify-center text-[10px] font-bold shrink-0 border ${
+                checked ? "text-white border-transparent" : "border-[var(--border)] bg-[var(--background)] text-transparent"
+              }" style="${checked ? `background:${ug.main}` : ""}">✓</span>
+              <span class="text-sm leading-none shrink-0">${ug.icon}</span>
+              <div class="min-w-0 flex-1">
+                <div class="font-medium text-[var(--foreground)] truncate">${escapeHtml(getUprisingGroupLabel(ug))}</div>
+              </div>
+              <span class="font-mono text-[11px] text-[var(--muted-foreground)] shrink-0">${cnt}</span>
+            </button>
+            <button type="button" data-up-only="${ug.id}" class="px-1.5 py-0.5 rounded border border-[var(--border)] text-[10px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--accent)] cursor-pointer shrink-0">${escapeHtml(t("onlyLabel"))}</button>
+          </div>`;
+      }).join("")}
+    </div>
+  `;
+
+  menu.querySelectorAll("button[data-up-action]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (btn.dataset.upAction === "all") {
+        state.showUprisings = true;
+        UPRISING_GROUPS.forEach(g => { state.uprisingGroupFilters[g.id] = true; });
+      } else {
+        state.showUprisings = false;
+        if (state.filterCategory === "isyan") state.filterCategory = "all";
+      }
+      updateUprisingToggleButtons();
+      renderUprisingsDropdownMenu();
+      renderRegionBar();
+      renderCategoryFilters();
+      if (state.drawerOpen) renderEventList();
+      requestRender();
+    });
+  });
+
+  menu.querySelectorAll("button[data-up-toggle]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const gid = btn.dataset.upToggle;
+      if (!state.showUprisings) {
+        state.showUprisings = true;
+        UPRISING_GROUPS.forEach(g => { state.uprisingGroupFilters[g.id] = (g.id === gid); });
+      } else {
+        state.uprisingGroupFilters[gid] = !state.uprisingGroupFilters[gid];
+        if (getEnabledUprisingGroups().length === 0) state.showUprisings = false;
+      }
+      updateUprisingToggleButtons();
+      renderUprisingsDropdownMenu();
+      renderRegionBar();
+      renderCategoryFilters();
+      if (state.drawerOpen) renderEventList();
+      requestRender();
+    });
+  });
+
+  menu.querySelectorAll("button[data-up-only]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const gid = btn.dataset.upOnly;
+      state.showUprisings = true;
+      UPRISING_GROUPS.forEach(g => { state.uprisingGroupFilters[g.id] = (g.id === gid); });
+      updateUprisingToggleButtons();
+      renderUprisingsDropdownMenu();
+      renderRegionBar();
+      renderCategoryFilters();
+      if (state.drawerOpen) renderEventList();
+      requestRender();
+    });
+  });
+}
+
+function positionUprisingsDropdown() {
+  const menu = document.getElementById("uprisingsDropdownMenu");
+  const anchor = document.getElementById(state.uprisingsMenuAnchorId) || document.getElementById("btnToggleUprisingsHeader");
+  if (!menu || !anchor) return;
+  const r = anchor.getBoundingClientRect();
+  const menuW = Math.min(320, window.innerWidth - 16);
+  const left = Math.max(8, Math.min(window.innerWidth - menuW - 8, r.left));
+  menu.style.left = `${left}px`;
+  menu.style.top = `${Math.min(window.innerHeight - 60, r.bottom + 6)}px`;
+}
+
+function openUprisingsDropdown(anchorId = "btnToggleUprisingsHeader") {
+  closeCivsDropdown();
+  closeWorksDropdown();
+  state.uprisingsMenuAnchorId = anchorId;
+  state.uprisingsMenuOpen = true;
+  renderUprisingsDropdownMenu();
+  const menu = document.getElementById("uprisingsDropdownMenu");
+  if (menu) menu.classList.remove("hidden");
+  positionUprisingsDropdown();
+  updateUprisingToggleButtons();
+}
+
+function closeUprisingsDropdown() {
+  if (!state.uprisingsMenuOpen) return;
+  state.uprisingsMenuOpen = false;
+  const menu = document.getElementById("uprisingsDropdownMenu");
+  if (menu) menu.classList.add("hidden");
+  updateUprisingToggleButtons();
+}
+
 function toggleUprisingsVisibility(force = null) {
   state.showUprisings = force !== null ? Boolean(force) : !state.showUprisings;
+  if (state.showUprisings && getEnabledUprisingGroups().length === 0) {
+    UPRISING_GROUPS.forEach(g => { state.uprisingGroupFilters[g.id] = true; });
+  }
   if (!state.showUprisings && state.filterCategory === "isyan") {
     state.filterCategory = "all";
   }
   updateUprisingToggleButtons();
+  renderUprisingsDropdownMenu();
   renderRegionBar();
   renderCategoryFilters();
   if (state.drawerOpen) renderEventList();
   requestRender();
 }
 
-document.getElementById("btnToggleUprisingsHeader").addEventListener("click", () => toggleUprisingsVisibility());
+document.getElementById("btnToggleUprisingsHeader").addEventListener("click", (e) => {
+  e.stopPropagation();
+  toggleUprisingsVisibility();
+});
+const btnUprisingsMenuArrow = document.getElementById("btnUprisingsMenuArrow");
+if (btnUprisingsMenuArrow) {
+  btnUprisingsMenuArrow.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (state.uprisingsMenuOpen) closeUprisingsDropdown();
+    else openUprisingsDropdown("btnToggleUprisingsHeader");
+  });
+}
 document.getElementById("btnZenUprisings").addEventListener("click", () => toggleUprisingsVisibility());
+document.addEventListener("pointerdown", (e) => {
+  if (!state.uprisingsMenuOpen) return;
+  const menu = document.getElementById("uprisingsDropdownMenu");
+  const hdrBtn = document.getElementById("btnToggleUprisingsHeader");
+  const arrowBtn = document.getElementById("btnUprisingsMenuArrow");
+  if (menu && menu.contains(e.target)) return;
+  if (hdrBtn && hdrBtn.contains(e.target)) return;
+  if (arrowBtn && arrowBtn.contains(e.target)) return;
+  closeUprisingsDropdown();
+});
 
 function updateReligionToggleButtons() {
   const on = state.showReligions;
@@ -1481,10 +1640,11 @@ function applyLanguageToUI() {
   setText("tabDetail", "detailTab");
   setText("btnMapRangeCiv", "mapRangeCiv");
   setText("btnMapRangeAll", "mapRangeAll");
+  setText("btnMapRangePrehistory", "mapRangePrehistory");
   setText("btnMapJumpTimeline", "mapJumpTimeline");
   setText("mapSpeedTitle", "mapSpeed");
   if (typeof updateMapSpeedUI === "function") updateMapSpeedUI();
-  setText("btnFitAll", "allLabel");
+  setText("btnFitAll", "fit7mBtn");
   setText("btnFocusSumer", "sumerShortBtn");
   setText("btnZoomDay", "dayBtn");
   setText("notesSyncHeading", "notesSyncTitle");
@@ -1505,6 +1665,7 @@ function applyLanguageToUI() {
   updateWorkToggleButtons();
   renderWorksDropdownMenu();
   updateUprisingToggleButtons();
+  renderUprisingsDropdownMenu();
   updateReligionToggleButtons();
   updatePrehistoryToggleButtons();
   renderRegionBar();
@@ -2152,16 +2313,17 @@ function renderDetailView() {
     ? { label: isSingleBattle(ev) ? t("singleBattle") : t("ongoingWar") }
     : (isWork ? { label: ev.genre || getWorkGroupLabel(wg) } : (isUp ? { label: ev.genre || t("uprisingsShort") } : (isRel ? { label: ev.genre || t("religionsShort") } : (isPre ? { label: ev.genre || t("prehistoryShort") } : (isMs ? { label: ev.genre || t("eventShort") } : { label: getCatLabel(CATEGORY_MAP[ev.category] || CATEGORIES[0]) })))));
   const col = isWar ? getWarColorInfo(ev).main : (isWork ? wg.bright : (isUp ? UPRISING_COLOR.main : (isRel ? getReligionColor(ev) : (isPre ? getPrehistoryColor(ev) : (isMs ? MILESTONE_COLOR.bright : (theme.catColors[ev.category] || theme.primary))))));
+  const ug = isUp ? UPRISING_GROUP_MAP[getUprisingGroupId(ev)] : null;
   const badge = isWar
     ? (isSingleBattle(ev) ? { symbol: "⚔", text: t("battleShort") } : { symbol: "⚔━━", text: t("warPeriodShort") })
-    : (isWork ? { symbol: wg.icon, text: getWorkGroupLabel(wg) } : (isUp ? { symbol: "✊", text: t("uprisingsShort") } : (isRel ? { symbol: relSym, text: t("religionsShort") } : (isPre ? { symbol: preSym, text: t("prehistoryShort") } : (isMs ? { symbol: "⭐", text: t("eventShort") } : statusBadgeInfo(ev.status))))));
+    : (isWork ? { symbol: wg.icon, text: getWorkGroupLabel(wg) } : (isUp ? { symbol: ug ? ug.icon : "✊", text: ug ? getUprisingGroupLabel(ug) : t("uprisingsShort") } : (isRel ? { symbol: relSym, text: t("religionsShort") } : (isPre ? { symbol: preSym, text: t("prehistoryShort") } : (isMs ? { symbol: "⭐", text: t("eventShort") } : statusBadgeInfo(ev.status))))));
   const decStart = dateToDecimalYear(ev.year, ev.month, ev.day);
   const cmStart = yearToArcCm(decStart);
   const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
   const decEnd = hasEnd ? dateToDecimalYear(ev.endYear, ev.endMonth, ev.endDay) : null;
   const spanYears = hasEnd ? Math.abs(decEnd - decStart) : null;
   const spanCm = hasEnd ? spanYears * state.config.cmPerYear : null;
-  const hasTerritory = isCiv && window.CIVILIZATION_TERRITORIES && Boolean(window.CIVILIZATION_TERRITORIES[ev.id]);
+  const hasTerritory = (isCiv && window.CIVILIZATION_TERRITORIES && Boolean(window.CIVILIZATION_TERRITORIES[ev.id])) || (isPre && window.EVENT_COORDS && Boolean(window.EVENT_COORDS[ev.id]));
   const isIsolated = !state.civFocusId && state.isolatedEventId === ev.id;
   const isEditable = state.events.some(x => x.id === ev.id);
 
@@ -2180,6 +2342,27 @@ function renderDetailView() {
     if (tlSpec) {
       civTimelineMetaText = ` (${(tlSpec.periods || []).length} ${t("periodsCountUnit")})`;
     }
+  }
+
+  let evidenceCardHtml = "";
+  const evMeta = window.EVIDENCE_META && window.EVIDENCE_META[ev.id];
+  if (evMeta) {
+    const lang = getLang();
+    const stCfg = evMeta.status === "debated"
+      ? { icon: "🟡", label: t("evidenceDebated"), cls: "bg-amber-500/10 border-amber-500/35 text-amber-700 dark:text-amber-300" }
+      : (evMeta.status === "revised"
+          ? { icon: "🔵", label: t("evidenceRevised"), cls: "bg-sky-500/10 border-sky-500/35 text-sky-700 dark:text-sky-300" }
+          : { icon: "🟢", label: t("evidenceDirect"), cls: "bg-emerald-500/10 border-emerald-500/35 text-emerald-700 dark:text-emerald-300" });
+    const metaNote = (evMeta.note && (evMeta.note[lang] || evMeta.note.tr)) || "";
+    const refsHtml = (evMeta.refs || []).map(r =>
+      `<a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--card)] border border-[var(--border)] text-[10.5px] font-medium text-[var(--primary)] hover:underline">${escapeHtml(r.label)} ↗</a>`
+    ).join("");
+    evidenceCardHtml = `
+      <div class="p-3 rounded-xl border ${stCfg.cls} text-xs space-y-1.5">
+        <div class="font-semibold flex items-center gap-1.5"><span>${stCfg.icon}</span><span>${escapeHtml(stCfg.label)}</span></div>
+        ${metaNote ? `<p class="text-[11px] leading-relaxed text-[var(--foreground)]/90">${escapeHtml(metaNote)}</p>` : ""}
+        ${refsHtml ? `<div class="pt-1 flex flex-wrap items-center gap-1"><span class="text-[10px] font-semibold uppercase tracking-wide opacity-75 mr-1">${escapeHtml(t("evidenceSourcesLabel"))}:</span>${refsHtml}</div>` : ""}
+      </div>`;
   }
 
   el.innerHTML = `
@@ -2220,6 +2403,7 @@ function renderDetailView() {
         <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">${hasEnd ? escapeHtml(t("spanLenLabel")) : escapeHtml(t("fromStartLabel"))}</div><div class="font-mono font-semibold mt-0.5">${hasEnd ? `${formatCmLength(spanCm)}<div class="text-[var(--muted-foreground)] font-normal">${formatDurationYears(spanYears)}</div>` : formatDurationYears(decStart - state.config.startYear)}</div></div>
       </div>
       <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs leading-relaxed whitespace-pre-wrap min-h-20">${(() => { const g = window.EVENT_COORDS && window.EVENT_COORDS[ev.id]; const n = getLocalizedNote(ev); return (g && g.place ? `<div class="mb-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25 font-medium text-[11px]">📍 ${escapeHtml(g.place)}</div><br/>` : "") + (n ? escapeHtml(n) : `<span class="text-[var(--muted-foreground)] italic">${escapeHtml(t("noNote"))}</span>`); })()}</div>
+      ${evidenceCardHtml}
       <div class="flex flex-wrap items-center gap-1.5">
         <button id="btnFocusStart" type="button" class="flex-1 px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">${escapeHtml(t("goStart"))}</button>
         ${hasEnd ? `<button id="btnFocusEnd" type="button" class="flex-1 px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">${escapeHtml(t("goEnd"))}</button>` : ""}

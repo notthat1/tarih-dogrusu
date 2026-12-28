@@ -1,7 +1,7 @@
 // =========================================================================
 // 1. KANONİK VERİ: TARIM DEVRİMİ + SÜMERLERDEN GÜNÜMÜZE TÜM MEDENİYETLER
 // =========================================================================
-const DATA_REVISION = "rev-2026-12-28-v18-hominins-7ma-qarmatians-subaltern";
+const DATA_REVISION = "rev-2026-12-28-v19-hominin-map-uprising-groups-evidence-mobile";
 
 const CATEGORIES = [
   { id: "mezopotamya", label: "Mezopotamya & Yakın Doğu",     short: "Mezopotamya",      cssVar: "--chart-1", fallback: "#3b82f6", lane: -2.5 },
@@ -38,7 +38,7 @@ const I18N = {
   tr: {
     appTitle: "Tarih Doğrusu", addNote: "Not Ekle", mapBtn: "Harita", measureBtn: "Ölçüm", recordsBtn: "Kayıtlar", fullscreenBtn: "Tam Ekran",
     allRecordsTab: "Tüm Kayıtlar", detailTab: "Seçili Detay",
-    mapRangeCiv: "Medeniyet Dönemi", mapRangeAll: "Tüm Tarih", mapJumpTimeline: "Doğruda Bu Yıla Git", mapTitle: "Tarihsel Dünya Haritası", mapSpeed: "Hız", yearsPerSecUnit: "yıl/sn",
+    mapRangeCiv: "Medeniyet Dönemi", mapRangeAll: "Tüm Tarih", mapRangePrehistory: "🦴 Hominin & Göç", mapPrehistoryCaption: "İlk hominin fosilleri, Afrika'dan çıkış göçleri, mağara sanatı ve erken eşitlikçi yerleşimler", mapJumpTimeline: "Doğruda Bu Yıla Git", mapTitle: "Tarihsel Dünya Haritası", mapSpeed: "Hız", yearsPerSecUnit: "yıl/sn",
     mapYearEventsTitle: "Dönemin Eser & Olayları",
     searchPlaceholder: "Tarih, medeniyet, eser veya savaş ara (ör. Sümer, Enlil, 1453)...",
     listSearchPlaceholder: "Medeniyet, dönüşüm, tarih veya not ara...",
@@ -48,7 +48,7 @@ const I18N = {
     civsMenuTitle: "Medeniyetler & Kategoriler", singleCivPickerTitle: "Tekil Medeniyet Seç veya Doğrusuna Gir", clearSingle: "Tekili Kapat",
     civSearchPlaceholder: "Medeniyet ara (ör. Osmanlı, Roma, Sümer, Fransa)...", timelineBtnShort: "Doğrusu",
     warsShort: "Savaşlar", worksShort: "Eserler", worksMenuTitle: "Yazılı Eser Grupları",
-    uprisingsShort: "İsyan & Devrim", religionsShort: "Din & İnanç", prehistoryShort: "Tarih Öncesi", eventsShort: "Olaylar", eventShort: "Olay",
+    uprisingsShort: "İsyan & Devrim", uprisingsMenuTitle: "Halk Mücadeleleri & Alt Gruplar", religionsShort: "Din & İnanç", prehistoryShort: "Tarih Öncesi", eventsShort: "Olaylar", eventShort: "Olay",
     periodsLabel: "Dönemler", periodsCountUnit: "dönem", backToWorld: "Ana Doğruya Dön", viewOnMap: "Haritada Gör",
     beliefSchemaBtn: "İnanç / İdeoloji Şeması",
     beliefTypePantheon: "Panteon & Mitoloji", beliefTypeReligion: "Din Sistemi", beliefTypePhilosophy: "Felsefe & Gelenek", beliefTypeIdeology: "Devlet İdeolojisi",
@@ -60,7 +60,7 @@ const I18N = {
     isolatedOn: "Tekil Görünüm: Açık", isolateOnly: "Sadece Bunu Göster", transitionTitle: "Tarihsel Geçiş / Dönüşüm",
     datePosLabel: "Tarih Konumu", foundingPosLabel: "Kuruluş Konumu", spanLenLabel: "Ömür / Şerit Uzunluğu", fromStartLabel: "Başlangıçtan Fark",
     noNote: "Henüz not eklenmedi.", goStart: "Başlangıca Git", goEnd: "Bitişe Git", dayBtn: "Gün", editBtn: "Düzenle", prevBtn: "Önceki", nextBtn: "Sonraki",
-    sumerShortBtn: "Sümer→",
+    sumerShortBtn: "🏛 Medeniyetler", fit7mBtn: "👣 7M Tümü",
     measurePromptStart: "Ölçüm modu: Doğru üzerinde başlangıç noktasını tıklayın.", measureStartLabel: "Başlangıç", measurePromptEnd: "Bitiş noktasını tıklayın.",
     yearUnitShort: "yıl", monthUnitShort: "ay", dayUnitShort: "gün",
     capitalCity: "Başkent", majorCity: "Önemli Kent", activeCivsShort: "aktif medeniyet", clickToFocus: "Odaklanmak için tıklayın",
@@ -71,7 +71,7 @@ const I18N = {
     notesSyncTitle: "Kişisel Notlar (Cihazlar Arası Taşınabilir)", shareNotesLinkBtn: "🔗 Notlarla Paylaşım Linki", exportMyNotesBtn: "💾 Yalnızca Notlarım (JSON)", importMyNotesBtn: "📂 Not Yükle", syncLocalFileBtn: "📁 Yerel Dosya Senkronu",
     shareLinkCopied: "Kişisel notlarınızı içeren paylaşım bağlantısı panoya kopyalandı! Bu linki herhangi bir cihazda açtığınızda notlarınız otomatik yüklenir.",
     noCustomNotesYet: "Henüz özel eklenmiş veya düzenlenmiş kişisel notunuz yok.",
-    geocodedBadge: "Gerçek Konum",
+    geocodedBadge: "Gerçek Konum", evidenceDirect: "Doğrudan Arkeolojik / Arşiv Kanıtı", evidenceDebated: "Aktif Bilimsel Tartışma", evidenceRevised: "Modern Antropolojide Güncellendi", evidenceSourcesLabel: "Hakemli Kaynaklar", uprisingGroups: { kole_koylu: "Köle, Köylü & Sömürge Karşıtı", isci_emek: "İşçi, Kadın & Ekoloji", komunal: "Komünal & Eşitlikçi Özyönetim", siyasi_devrim: "Siyasi & Ulusal Devrimler" },
     cats: {
       mezopotamya: ["Mezopotamya & Yakın Doğu", "Mezopotamya"],
       afrika: ["Mısır & Afrika", "Mısır & Afrika"],
@@ -85,7 +85,7 @@ const I18N = {
   en: {
     appTitle: "Timeline of History", addNote: "Add Note", mapBtn: "Map", measureBtn: "Measure", recordsBtn: "Records", fullscreenBtn: "Fullscreen",
     allRecordsTab: "All Records", detailTab: "Details",
-    mapRangeCiv: "Civ Era", mapRangeAll: "All History", mapJumpTimeline: "Go to Year on Line", mapTitle: "Historical World Map", mapSpeed: "Speed", yearsPerSecUnit: "yr/s",
+    mapRangeCiv: "Civ Era", mapRangeAll: "All History", mapRangePrehistory: "🦴 Hominins & Routes", mapPrehistoryCaption: "Early hominin fossils, Out-of-Africa dispersals, cave art & early egalitarian settlements", mapJumpTimeline: "Go to Year on Line", mapTitle: "Historical World Map", mapSpeed: "Speed", yearsPerSecUnit: "yr/s",
     mapYearEventsTitle: "Works & Events of Era",
     searchPlaceholder: "Search date, civilization, work, or war (e.g. Sumer, Enlil, 1453)...",
     listSearchPlaceholder: "Search civilization, transition, date, or note...",
@@ -95,7 +95,7 @@ const I18N = {
     civsMenuTitle: "Civilizations & Regions", singleCivPickerTitle: "Pick Single Civilization or Deep-Dive", clearSingle: "Clear Single",
     civSearchPlaceholder: "Search civilization (e.g. Ottoman, Rome, Sumer, France)...", timelineBtnShort: "Timeline",
     warsShort: "Wars", worksShort: "Works", worksMenuTitle: "Written Work Groups",
-    uprisingsShort: "Uprisings & Revolutions", religionsShort: "Religions", prehistoryShort: "Prehistory", eventsShort: "Events", eventShort: "Event",
+    uprisingsShort: "Uprisings & Revolutions", uprisingsMenuTitle: "Peoples' Struggles & Sub-Groups", religionsShort: "Religions", prehistoryShort: "Prehistory", eventsShort: "Events", eventShort: "Event",
     periodsLabel: "Periods", periodsCountUnit: "periods", backToWorld: "Back to World Line", viewOnMap: "View on Map",
     beliefSchemaBtn: "Belief / Ideology Diagram",
     beliefTypePantheon: "Pantheon & Mythology", beliefTypeReligion: "Religious System", beliefTypePhilosophy: "Philosophy & Tradition", beliefTypeIdeology: "State Ideology",
@@ -107,7 +107,7 @@ const I18N = {
     isolatedOn: "Single View: On", isolateOnly: "Show Only This", transitionTitle: "Historical Transition",
     datePosLabel: "Timeline Position", foundingPosLabel: "Founding Position", spanLenLabel: "Lifespan / Ribbon Length", fromStartLabel: "From Start",
     noNote: "No notes yet.", goStart: "Go to Start", goEnd: "Go to End", dayBtn: "Day", editBtn: "Edit", prevBtn: "Prev", nextBtn: "Next",
-    sumerShortBtn: "Sumer→",
+    sumerShortBtn: "🏛 Civilizations", fit7mBtn: "👣 All 7M",
     measurePromptStart: "Measure mode: Click a starting point on the timeline.", measureStartLabel: "Start", measurePromptEnd: "Click an end point.",
     yearUnitShort: "yr", monthUnitShort: "mo", dayUnitShort: "d",
     capitalCity: "Capital", majorCity: "Major City", activeCivsShort: "active civilizations", clickToFocus: "Click to focus",
@@ -118,7 +118,7 @@ const I18N = {
     notesSyncTitle: "Personal Notes (Portable Cross-Device Sync)", shareNotesLinkBtn: "🔗 Share Link with Notes", exportMyNotesBtn: "💾 Export My Notes", importMyNotesBtn: "📂 Import Notes", syncLocalFileBtn: "📁 Sync Local File",
     shareLinkCopied: "Shareable URL containing your personal notes was copied to clipboard! Open it on any device to restore your notes.",
     noCustomNotesYet: "You have no custom added or edited notes yet.",
-    geocodedBadge: "Exact Site",
+    geocodedBadge: "Exact Site", evidenceDirect: "Direct Archaeological / Archival Evidence", evidenceDebated: "Active Scientific Debate", evidenceRevised: "Updated in Modern Anthropology", evidenceSourcesLabel: "Peer-Reviewed Sources", uprisingGroups: { kole_koylu: "Slave, Peasant & Anti-Colonial", isci_emek: "Labor, Women's & Ecological", komunal: "Communal & Egalitarian Self-Rule", siyasi_devrim: "Political & National Revolutions" },
     cats: {
       mezopotamya: ["Mesopotamia & Near East", "Mesopotamia"],
       afrika: ["Egypt & Africa", "Egypt & Africa"],
@@ -132,7 +132,7 @@ const I18N = {
   ru: {
     appTitle: "Линия Истории", addNote: "Добавить", mapBtn: "Карта", measureBtn: "Замер", recordsBtn: "Записи", fullscreenBtn: "Полный экран",
     allRecordsTab: "Все записи", detailTab: "Детали",
-    mapRangeCiv: "Эпоха цив.", mapRangeAll: "Вся история", mapJumpTimeline: "К году на линии", mapTitle: "Историческая карта мира", mapSpeed: "Скорость", yearsPerSecUnit: "л./с",
+    mapRangeCiv: "Эпоха цив.", mapRangeAll: "Вся история", mapRangePrehistory: "🦴 Гоминины и пути", mapPrehistoryCaption: "Ископаемые гоминины, пути расселения из Африки, пещерная живопись и ранние эгалитарные поселения", mapJumpTimeline: "К году на линии", mapTitle: "Историческая карта мира", mapSpeed: "Скорость", yearsPerSecUnit: "л./с",
     mapYearEventsTitle: "Труды и события эпохи",
     searchPlaceholder: "Поиск даты, цивилизации, труда или войны (напр. Шумер, 1453)...",
     listSearchPlaceholder: "Поиск цивилизации, даты или заметки...",
@@ -142,7 +142,7 @@ const I18N = {
     civsMenuTitle: "Цивилизации и регионы", singleCivPickerTitle: "Выбрать цивилизацию или её линию", clearSingle: "Сбросить",
     civSearchPlaceholder: "Поиск цивилизации (напр. Рим, Шумер, СССР, Франция)...", timelineBtnShort: "Линия",
     warsShort: "Войны", worksShort: "Труды", worksMenuTitle: "Группы письменных трудов",
-    uprisingsShort: "Восстания и революции", religionsShort: "Религии", prehistoryShort: "Предыстория", eventsShort: "События", eventShort: "Событие",
+    uprisingsShort: "Восстания и революции", uprisingsMenuTitle: "Народные движения и подгруппы", religionsShort: "Религии", prehistoryShort: "Предыстория", eventsShort: "События", eventShort: "Событие",
     periodsLabel: "Периоды", periodsCountUnit: "пер.", backToWorld: "К мировой линии", viewOnMap: "На карте",
     beliefSchemaBtn: "Схема веры / идеологии",
     beliefTypePantheon: "Пантеон и мифология", beliefTypeReligion: "Религиозная система", beliefTypePhilosophy: "Философия и традиция", beliefTypeIdeology: "Идеология",
@@ -154,7 +154,7 @@ const I18N = {
     isolatedOn: "Одиночный вид: Вкл", isolateOnly: "Показать только это", transitionTitle: "Исторический переход",
     datePosLabel: "Позиция на линии", foundingPosLabel: "Позиция основания", spanLenLabel: "Длительность / Длина", fromStartLabel: "От начала",
     noNote: "Заметок пока нет.", goStart: "К началу", goEnd: "К концу", dayBtn: "День", editBtn: "Править", prevBtn: "Пред.", nextBtn: "След.",
-    sumerShortBtn: "Шумер→",
+    sumerShortBtn: "🏛 Цивилизации", fit7mBtn: "👣 Все 7М",
     measurePromptStart: "Режим замера: выберите начальную точку на линии.", measureStartLabel: "Начало", measurePromptEnd: "Выберите конечную точку.",
     yearUnitShort: "г.", monthUnitShort: "мес.", dayUnitShort: "дн.",
     capitalCity: "Столица", majorCity: "Крупный город", activeCivsShort: "активных цивилизаций", clickToFocus: "Нажмите для фокуса",
@@ -165,7 +165,7 @@ const I18N = {
     notesSyncTitle: "Личные заметки (синхронизация между устройствами)", shareNotesLinkBtn: "🔗 Ссылка с заметками", exportMyNotesBtn: "💾 Экспорт заметок", importMyNotesBtn: "📂 Импорт заметок", syncLocalFileBtn: "📁 Синхр. с файлом",
     shareLinkCopied: "Ссылка с вашими личными заметками скопирована! Откройте её на любом устройстве для восстановления.",
     noCustomNotesYet: "У вас пока нет добавленных или изменённых личных заметок.",
-    geocodedBadge: "Точное место",
+    geocodedBadge: "Точное место", evidenceDirect: "Прямое археологическое / архивное свидетельство", evidenceDebated: "Активная научная дискуссия", evidenceRevised: "Обновлено современной антропологией", evidenceSourcesLabel: "Научные источники", uprisingGroups: { kole_koylu: "Восстания рабов, крестьян и колоний", isci_emek: "Рабочие, женские и эко-движения", komunal: "Коммуны и эгалитарное самоуправление", siyasi_devrim: "Политические и нац. революции" },
     cats: {
       mezopotamya: ["Месопотамия и Ближний Восток", "Месопотамия"],
       afrika: ["Египет и Африка", "Египет и Африка"],
@@ -215,6 +215,11 @@ function getWorkGroupLabel(wg) {
   if (!wg) return "";
   const m = I18N[getLang()] && I18N[getLang()].workGroups;
   return (m && m[wg.id]) || wg.label;
+}
+function getUprisingGroupLabel(ug) {
+  if (!ug) return "";
+  const m = I18N[getLang()] && I18N[getLang()].uprisingGroups;
+  return (m && m[ug.id]) || ug.label;
 }
 function getLocalizedTitle(ev) {
   if (!ev) return "";

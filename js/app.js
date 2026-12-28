@@ -255,7 +255,7 @@ document.getElementById("btnFocusPrehistory").addEventListener("click", () => {
 });
 document.getElementById("btnFocusSumer").addEventListener("click", () => {
   if (state.civFocusId) exitCivilizationTimeline(false);
-  flyToYear(-2000, 0.012 / Math.max(0.25, state.config.cmPerYear));
+  fitCivilizationsEra(true);
 });
 document.getElementById("btnZoomDay").addEventListener("click", () => {
   const selEv = findEventById(state.selectedEventId);
@@ -402,7 +402,7 @@ async function bootTimelineApp() {
   rebuildGeometry();
   applyLanguageToUI();
   resizeCanvas();
-  fitAll(false);
+  fitCivilizationsEra(false);
 }
 
 bootTimelineApp();

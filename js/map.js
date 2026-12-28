@@ -153,14 +153,97 @@ function ensureLeafletMap() {
   mapState.focusLayerGroup = L.layerGroup().addTo(mapState.map);
   mapState.citiesLayerGroup = L.layerGroup().addTo(mapState.map);
   mapState.eventsLayerGroup = L.layerGroup().addTo(mapState.map);
+  mapState.routesLayerGroup = L.layerGroup().addTo(mapState.map);
 }
 
+const PREHISTORY_SLIDER_STOPS = [
+  [0, -7000000],
+  [280, -1850000],
+  [480, -315000],
+  [760, -40000],
+  [1000, -3400]
+];
+
+function prehistorySliderToYear(pos) {
+  const p = Math.max(0, Math.min(1000, Number(pos)));
+  for (let i = 0; i < PREHISTORY_SLIDER_STOPS.length - 1; i++) {
+    const [p0, y0] = PREHISTORY_SLIDER_STOPS[i];
+    const [p1, y1] = PREHISTORY_SLIDER_STOPS[i + 1];
+    if (p >= p0 && p <= p1) {
+      const f = (p - p0) / Math.max(1, p1 - p0);
+      return Math.round(y0 + (y1 - y0) * f);
+    }
+  }
+  return -3400;
+}
+
+function yearToPrehistorySlider(year) {
+  const y = Math.max(-7000000, Math.min(-3400, Number(year)));
+  for (let i = 0; i < PREHISTORY_SLIDER_STOPS.length - 1; i++) {
+    const [p0, y0] = PREHISTORY_SLIDER_STOPS[i];
+    const [p1, y1] = PREHISTORY_SLIDER_STOPS[i + 1];
+    if (y >= y0 && y <= y1) {
+      const f = (y - y0) / Math.max(1, y1 - y0);
+      return Math.round(p0 + (p1 - p0) * f);
+    }
+  }
+  return 1000;
+}
+
+const PREHISTORY_MIGRATION_ROUTES = [
+  {
+    id: "route-erectus",
+    startYear: -1850000,
+    color: "#ea580c",
+    label: { tr: "Afrika'dan İlk Çıkış (Homo erectus, ~1,85M)", en: "Out of Africa I (Homo erectus, ~1.85 Ma)", ru: "Первый выход из Африки (Homo erectus, ~1,85 млн)" },
+    pts: [[4.0, 36.0], [12.5, 43.3], [31.5, 35.5], [41.3, 44.2], [32.0, 68.0], [23.0, 95.0], [-7.2, 110.5]]
+  },
+  {
+    id: "route-ooa-sapiens",
+    startYear: -70000,
+    color: "#2563eb",
+    label: { tr: "Büyük Afrika'dan Çıkış (Homo sapiens, ~70B)", en: "Out of Africa II (Homo sapiens, ~70 ka)", ru: "Великий исход из Африки (Homo sapiens, ~70 тыс.)" },
+    pts: [[9.0, 39.0], [12.6, 43.3], [22.0, 56.0], [21.0, 78.0], [14.0, 102.0], [34.0, 110.0]]
+  },
+  {
+    id: "route-sahul",
+    startYear: -65000,
+    color: "#0891b2",
+    label: { tr: "Sahul / Avustralya Deniz Geçişi (~65B)", en: "Sahul / Australia Maritime Crossing (~65 ka)", ru: "Морской переход в Сахул / Австралию (~65 тыс.)" },
+    pts: [[10.0, 104.0], [-4.9, 119.6], [-8.5, 121.0], [-12.5, 133.0], [-25.0, 138.0]]
+  },
+  {
+    id: "route-europe",
+    startYear: -45000,
+    color: "#7c3aed",
+    label: { tr: "Avrupa'ya Yayılım (~45B)", en: "Dispersal into Europe (~45 ka)", ru: "Расселение в Европу (~45 тыс.)" },
+    pts: [[32.0, 35.5], [40.5, 29.0], [43.0, 25.4], [45.0, 21.9], [46.0, 10.0], [44.5, 1.5], [43.4, -4.1]]
+  },
+  {
+    id: "route-siberia",
+    startYear: -45000,
+    color: "#0284c7",
+    label: { tr: "Orta Asya & Arktik Sibirya (~45B–32B)", en: "Central Asia & Arctic Siberia (~45–32 ka)", ru: "Средняя Азия и Арктическая Сибирь (~45–32 тыс.)" },
+    pts: [[34.0, 62.0], [51.4, 84.7], [57.7, 71.2], [70.7, 135.4], [66.0, 175.0]]
+  },
+  {
+    id: "route-americas",
+    startYear: -18000,
+    color: "#059669",
+    label: { tr: "Beringia & Amerika'nın İskânı (~18B–12B)", en: "Beringia & Peopling of the Americas (~18–12 ka)", ru: "Берингия и заселение Америки (~18–12 тыс.)" },
+    pts: [[66.0, -168.0], [60.0, -145.0], [46.0, -124.0], [32.8, -106.3], [19.4, -99.1], [-13.5, -72.0], [-47.2, -70.8]]
+  }
+];
+
 function getMapYearsPerSec() {
+  if (mapState.rangeMode === "prehistory") {
+    // Slider units per second (0..1000 in ~20s at 1x)
+    return Math.max(8, 50 * (mapState.playSpeed || 1));
+  }
   const slider = document.getElementById("mapYearSlider");
   const minY = slider ? Number(slider.min) : -4500;
   const maxY = slider ? Number(slider.max) : 2026;
   const span = Math.max(10, maxY - minY);
-  // Base 1x sweeps the current range in ~18 seconds (min 2 yr/s), scaled by playSpeed
   const baseRate = Math.max(2, span / 18);
   return Math.max(0.5, baseRate * (mapState.playSpeed || 1));
 }
@@ -178,9 +261,13 @@ function updateMapSpeedUI() {
   });
   const rateLbl = document.getElementById("mapSpeedRateLbl");
   if (rateLbl) {
-    const yps = getMapYearsPerSec();
-    const formatted = yps >= 10 ? Math.round(yps) : (Math.round(yps * 10) / 10);
-    rateLbl.textContent = `~${formatted} ${t("yearsPerSecUnit")}`;
+    if (mapState.rangeMode === "prehistory") {
+      rateLbl.textContent = `${spd}× log`;
+    } else {
+      const yps = getMapYearsPerSec();
+      const formatted = yps >= 10 ? Math.round(yps) : (Math.round(yps * 10) / 10);
+      rateLbl.textContent = `~${formatted} ${t("yearsPerSecUnit")}`;
+    }
   }
 }
 
@@ -205,10 +292,16 @@ function stopMapAnimation() {
 function toggleMapAnimation() {
   if (mapState.playing) { stopMapAnimation(); return; }
   const slider = document.getElementById("mapYearSlider");
-  const minY = Number(slider.min), maxY = Number(slider.max);
-  if (mapState.currentYear >= maxY) mapState.currentYear = minY;
+  const minVal = Number(slider.min), maxVal = Number(slider.max);
   mapState.playing = true;
-  mapState.playFloatYear = mapState.currentYear;
+  if (mapState.rangeMode === "prehistory") {
+    let pos = yearToPrehistorySlider(mapState.currentYear);
+    if (pos >= maxVal) pos = minVal;
+    mapState.playFloatYear = pos;
+  } else {
+    if (mapState.currentYear >= maxVal) mapState.currentYear = minVal;
+    mapState.playFloatYear = mapState.currentYear;
+  }
   mapState.playLastTs = performance.now();
   const icon = document.getElementById("mapPlayIcon");
   if (icon) icon.innerHTML = `<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>`;
@@ -218,13 +311,14 @@ function toggleMapAnimation() {
     mapState.playLastTs = now;
     const curMax = Number(slider.max);
     mapState.playFloatYear = Math.min(curMax, mapState.playFloatYear + getMapYearsPerSec() * dt);
-    const nextY = Math.round(mapState.playFloatYear);
-    if (nextY !== mapState.currentYear) {
-      setMapYear(nextY);
-    }
-    if (mapState.playFloatYear >= curMax) {
-      setMapYear(curMax);
-      stopMapAnimation();
+    if (mapState.rangeMode === "prehistory") {
+      const nextY = prehistorySliderToYear(mapState.playFloatYear);
+      if (nextY !== mapState.currentYear) setMapYear(nextY);
+      if (mapState.playFloatYear >= curMax) { setMapYear(-3400); stopMapAnimation(); }
+    } else {
+      const nextY = Math.round(mapState.playFloatYear);
+      if (nextY !== mapState.currentYear) setMapYear(nextY);
+      if (mapState.playFloatYear >= curMax) { setMapYear(curMax); stopMapAnimation(); }
     }
   }, 50);
 }
@@ -235,34 +329,149 @@ function syncMapSliderBounds() {
   const maxLbl = document.getElementById("mapSliderMaxLbl");
   const btnCiv = document.getElementById("btnMapRangeCiv");
   const btnAll = document.getElementById("btnMapRangeAll");
+  const btnPre = document.getElementById("btnMapRangePrehistory");
   const focusEv = state.events.find(e => e.id === mapState.focusCivId);
 
-  const useCiv = mapState.rangeMode === "civ" && focusEv && focusEv.endYear !== undefined && focusEv.endYear !== null;
-  const minY = useCiv ? Math.floor(focusEv.year) : -4500;
-  const maxY = useCiv ? Math.ceil(focusEv.endYear) : 2026;
-  slider.min = String(minY);
-  slider.max = String(maxY);
-  slider.step = "1";
-  if (mapState.currentYear < minY) mapState.currentYear = minY;
-  if (mapState.currentYear > maxY) mapState.currentYear = maxY;
-  slider.value = String(Math.round(mapState.currentYear));
-  minLbl.textContent = formatYearLabel(minY);
-  maxLbl.textContent = formatYearLabel(maxY);
+  const usePre = mapState.rangeMode === "prehistory";
+  const useCiv = !usePre && mapState.rangeMode === "civ" && focusEv && focusEv.endYear !== undefined && focusEv.endYear !== null;
 
-  btnCiv.className = `px-2.5 py-1 rounded-md font-medium cursor-pointer transition ${
-    useCiv ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-  }`;
-  btnAll.className = `px-2.5 py-1 rounded-md font-medium cursor-pointer transition ${
-    !useCiv ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-  }`;
+  if (usePre) {
+    slider.min = "0";
+    slider.max = "1000";
+    slider.step = "1";
+    if (mapState.currentYear > -3400 || mapState.currentYear < -7000000) mapState.currentYear = -7000000;
+    slider.value = String(yearToPrehistorySlider(mapState.currentYear));
+    minLbl.textContent = formatYearLabel(-7000000);
+    maxLbl.textContent = formatYearLabel(-3400);
+  } else {
+    const minY = useCiv ? Math.floor(focusEv.year) : -4500;
+    const maxY = useCiv ? Math.ceil(focusEv.endYear) : 2026;
+    slider.min = String(minY);
+    slider.max = String(maxY);
+    slider.step = "1";
+    if (mapState.currentYear < minY) mapState.currentYear = minY;
+    if (mapState.currentYear > maxY) mapState.currentYear = maxY;
+    slider.value = String(Math.round(mapState.currentYear));
+    minLbl.textContent = formatYearLabel(minY);
+    maxLbl.textContent = formatYearLabel(maxY);
+  }
+
+  const clsActive = "px-2.5 py-1 rounded-md font-medium cursor-pointer transition bg-[var(--primary)] text-[var(--primary-foreground)]";
+  const clsIdle = "px-2.5 py-1 rounded-md font-medium cursor-pointer transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+  if (btnCiv) btnCiv.className = useCiv ? clsActive : clsIdle;
+  if (btnAll) btnAll.className = (!useCiv && !usePre) ? clsActive : clsIdle;
+  if (btnPre) btnPre.className = usePre ? clsActive : clsIdle;
   updateMapSpeedUI();
 }
 
 function setMapYear(year) {
   mapState.currentYear = Math.round(year);
   const slider = document.getElementById("mapYearSlider");
-  if (slider) slider.value = String(mapState.currentYear);
+  if (slider) {
+    slider.value = mapState.rangeMode === "prehistory"
+      ? String(yearToPrehistorySlider(mapState.currentYear))
+      : String(mapState.currentYear);
+  }
   renderMapAtYear();
+}
+
+function renderPrehistoryMapAtYear() {
+  const Y = mapState.currentYear;
+  const lang = getLang();
+  const flagEl = document.getElementById("mapFocusFlag");
+  const stageCap = document.getElementById("mapStageCaption");
+  const outsideNotice = document.getElementById("mapOutsideNotice");
+  const eventsOverlay = document.getElementById("mapYearEventsOverlay");
+  if (flagEl) flagEl.classList.add("hidden");
+  if (outsideNotice) outsideNotice.classList.add("hidden");
+  document.getElementById("mapModalTitle").textContent = t("mapRangePrehistory");
+  document.getElementById("mapYearBadge").textContent = formatYearLabel(Y);
+
+  // 1) Draw active migration routes up to year Y
+  if (mapState.routesLayerGroup && typeof L.polyline === "function") {
+    for (const rt of PREHISTORY_MIGRATION_ROUTES) {
+      if (Y >= rt.startYear) {
+        const recent = Math.abs(Y - rt.startYear) <= Math.max(20000, Math.abs(rt.startYear) * 0.25);
+        const line = L.polyline(rt.pts, {
+          color: rt.color,
+          weight: recent ? 3.5 : 2.2,
+          opacity: recent ? 0.9 : 0.48,
+          dashArray: "8 6"
+        }).addTo(mapState.routesLayerGroup);
+        line.bindTooltip(`<strong>🧭 ${escapeHtml(rt.label[lang] || rt.label.tr)}</strong>`, { sticky: true });
+      }
+    }
+  }
+
+  // 2) Draw all geocoded prehistory records discovered up to year Y
+  const preEvents = state.events
+    .filter(ev => isPrehistoryRecord(ev) && ev.year <= Y && window.EVENT_COORDS && window.EVENT_COORDS[ev.id])
+    .sort((a, b) => b.year - a.year);
+
+  const highlightSpan = Y < -1000000 ? 600000 : (Y < -100000 ? 90000 : (Y < -20000 ? 15000 : 3000));
+  const recentHits = [];
+
+  for (const ev of preEvents) {
+    const gc = window.EVENT_COORDS[ev.id];
+    const endY = (ev.endYear !== undefined && ev.endYear !== null) ? ev.endYear : ev.year;
+    const isFresh = (Y >= ev.year && Y <= endY + highlightSpan);
+    if (isFresh) recentHits.push(ev);
+    const pIcon = ev.prehistoryType === "art" ? "🎨" : (ev.prehistoryType === "migration" ? "🧭" : (ev.prehistoryType === "encounter" ? "🧬" : "🦴"));
+    const col = ev.color || "#c2410c";
+    const locTitle = getLocalizedTitle(ev);
+    const locNote = getLocalizedNote(ev);
+    const shortNote = locNote.length > 150 ? locNote.slice(0, 149) + "…" : locNote;
+
+    const icon = L.divIcon({
+      className: "map-prehistory-pin",
+      html: `<div style="display:inline-flex;align-items:center;gap:4px;padding:${isFresh ? "3px 7px" : "2px 5px"};border-radius:999px;background:${isFresh ? col : "rgba(15,23,42,0.72)"};color:#fff;font-size:${isFresh ? "10.5px" : "9.5px"};font-weight:${isFresh ? "700" : "500"};opacity:${isFresh ? "1" : "0.62"};border:${isFresh ? "2px solid #fff" : "1px solid rgba(255,255,255,0.45)"};box-shadow:0 2px 8px rgba(0,0,0,0.35);white-space:nowrap;"><span>${pIcon}</span>${isFresh ? `<span>${escapeHtml(locTitle.split("(")[0].trim().slice(0, 22))}</span>` : ""}</div>`,
+      iconSize: [0, 0],
+      iconAnchor: [10, 10]
+    });
+    const mk = L.marker([gc.lat, gc.lng], { icon }).addTo(mapState.eventsLayerGroup);
+    mk.bindTooltip(
+      `<div class="font-bold">${pIcon} ${escapeHtml(locTitle)}</div><div class="text-[10.5px] font-semibold text-emerald-500">📍 ${escapeHtml(gc.place)}</div><div class="text-[11px] opacity-80">${escapeHtml(formatEventDate(ev))}${ev.endYear ? " – " + escapeHtml(formatEventDate(ev, true)) : ""}</div>${shortNote ? `<div class="text-[11px] mt-0.5 max-w-[240px] whitespace-normal">${escapeHtml(shortNote)}</div>` : ""}`,
+      { direction: "top", offset: [0, -8] }
+    );
+    mk.on("click", () => {
+      closeHistoryMap();
+      selectEvent(ev.id, true);
+      flyToYear(ev.year, Math.max(state.cam.zoom, 0.002));
+    });
+  }
+
+  stageCap.textContent = `${t("mapPrehistoryCaption")} · ${preEvents.length} ${t("eventsShort")}`;
+
+  if (eventsOverlay) {
+    const showList = recentHits.length ? recentHits.slice(0, 5) : preEvents.slice(0, 4);
+    if (showList.length) {
+      eventsOverlay.classList.remove("hidden");
+      eventsOverlay.innerHTML = `<div class="font-bold text-[11px] uppercase tracking-wide text-[var(--muted-foreground)] mb-1.5 flex items-center justify-between"><span>🦴 ${escapeHtml(formatYearLabel(Y))}</span><span>${preEvents.length}</span></div>` +
+        `<div class="space-y-1 max-h-40 overflow-y-auto thin-scroll">${showList.map(ev => {
+          const gc = window.EVENT_COORDS[ev.id];
+          return `<div class="p-1.5 rounded-lg bg-[var(--background)]/90 border border-[var(--border)] leading-snug"><div class="font-semibold text-[var(--foreground)]">${escapeHtml(getLocalizedTitle(ev))}</div><div class="text-[10px] text-[var(--muted-foreground)]">${escapeHtml(formatEventDate(ev))} · 📍 ${escapeHtml(gc.place)}</div></div>`;
+        }).join("")}</div>`;
+    } else {
+      eventsOverlay.classList.add("hidden");
+    }
+  }
+
+  // Epoch quick-jump chips for Prehistory
+  const epochBox = document.getElementById("mapEpochChips");
+  const preStops = [-7000000, -4400000, -3200000, -1850000, -1000000, -315000, -70000, -40000, -15000, -9600, -4100];
+  epochBox.innerHTML = `<span class="text-[var(--muted-foreground)] shrink-0 font-medium">${escapeHtml(t("periodsLabel"))}:</span>` +
+    preStops.map(sy => {
+      const near = Math.abs(yearToPrehistorySlider(sy) - yearToPrehistorySlider(Y)) <= 22;
+      return `<button type="button" data-pre-year="${sy}" class="px-2 py-0.5 rounded-md border whitespace-nowrap cursor-pointer transition ${
+        near ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent font-semibold"
+             : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
+      }">${escapeHtml(formatYearLabel(sy))}</button>`;
+    }).join("");
+  epochBox.querySelectorAll("button[data-pre-year]").forEach(btn => {
+    btn.addEventListener("click", () => { stopMapAnimation(); setMapYear(Number(btn.dataset.preYear)); });
+  });
+  const otherBar = document.getElementById("mapOtherCivsBar");
+  if (otherBar) otherBar.innerHTML = "";
 }
 
 function renderMapAtYear() {
@@ -273,6 +482,12 @@ function renderMapAtYear() {
   mapState.focusLayerGroup.clearLayers();
   if (mapState.citiesLayerGroup) mapState.citiesLayerGroup.clearLayers();
   if (mapState.eventsLayerGroup) mapState.eventsLayerGroup.clearLayers();
+  if (mapState.routesLayerGroup) mapState.routesLayerGroup.clearLayers();
+
+  if (mapState.rangeMode === "prehistory") {
+    renderPrehistoryMapAtYear();
+    return;
+  }
 
   document.getElementById("mapYearBadge").textContent = formatYearLabel(Y);
 
@@ -593,18 +808,35 @@ function openHistoryMap(civId = null) {
   mapState.open = true;
   ensureLeafletMap();
 
-  if (civId && window.CIVILIZATION_TERRITORIES && window.CIVILIZATION_TERRITORIES[civId]) {
+  const evById = civId ? state.events.find(e => e.id === civId) : null;
+  if (evById && isPrehistoryRecord(evById)) {
+    mapState.focusCivId = null;
+    mapState.rangeMode = "prehistory";
+    mapState.currentYear = Math.max(-7000000, Math.min(-3400, Math.round(evById.year)));
+    syncMapSliderBounds();
+    renderMapAtYear();
+    const gc = window.EVENT_COORDS && window.EVENT_COORDS[evById.id];
+    if (mapState.map) mapState.map.setView(gc ? [gc.lat, gc.lng] : [18, 30], gc ? 4 : 2);
+  } else if (civId && window.CIVILIZATION_TERRITORIES && window.CIVILIZATION_TERRITORIES[civId]) {
     mapState.rangeMode = "civ";
     focusCivOnMap(civId, null, true);
   } else {
     mapState.focusCivId = null;
-    mapState.rangeMode = "all";
     const centerWorld = screenToWorld(canvasW / 2, canvasH / 2);
-    const curY = Math.max(-4500, Math.min(2026, Math.round(arcCmToYear(closestPointOnCurve(state.geom, centerWorld.x, centerWorld.y).s))));
-    mapState.currentYear = curY;
-    syncMapSliderBounds();
-    renderMapAtYear();
-    if (mapState.map) mapState.map.setView([28, 30], 2);
+    const rawCurY = Math.round(arcCmToYear(closestPointOnCurve(state.geom, centerWorld.x, centerWorld.y).s));
+    if (rawCurY < -4500) {
+      mapState.rangeMode = "prehistory";
+      mapState.currentYear = Math.max(-7000000, Math.min(-3400, rawCurY));
+      syncMapSliderBounds();
+      renderMapAtYear();
+      if (mapState.map) mapState.map.setView([18, 30], 2);
+    } else {
+      mapState.rangeMode = "all";
+      mapState.currentYear = Math.max(-4500, Math.min(2026, rawCurY));
+      syncMapSliderBounds();
+      renderMapAtYear();
+      if (mapState.map) mapState.map.setView([28, 30], 2);
+    }
   }
   setTimeout(() => { if (mapState.map) mapState.map.invalidateSize(); }, 60);
 }
@@ -622,7 +854,8 @@ document.getElementById("mapModal").addEventListener("click", (e) => {
 });
 document.getElementById("mapYearSlider").addEventListener("input", (e) => {
   stopMapAnimation();
-  setMapYear(Number(e.target.value));
+  const rawVal = Number(e.target.value);
+  setMapYear(mapState.rangeMode === "prehistory" ? prehistorySliderToYear(rawVal) : rawVal);
 });
 document.getElementById("btnMapPlay").addEventListener("click", toggleMapAnimation);
 try {
@@ -647,6 +880,17 @@ document.getElementById("btnMapRangeAll").addEventListener("click", () => {
   syncMapSliderBounds();
   renderMapAtYear();
 });
+const btnMapRangePrehistory = document.getElementById("btnMapRangePrehistory");
+if (btnMapRangePrehistory) {
+  btnMapRangePrehistory.addEventListener("click", () => {
+    stopMapAnimation();
+    mapState.rangeMode = "prehistory";
+    if (mapState.currentYear > -3400 || mapState.currentYear < -7000000) mapState.currentYear = -70000;
+    syncMapSliderBounds();
+    renderMapAtYear();
+    if (mapState.map) mapState.map.setView([18, 30], 2);
+  });
+}
 document.getElementById("btnMapReturnFocus").addEventListener("click", () => {
   if (mapState.focusCivId) {
     mapState.rangeMode = "civ";
@@ -656,6 +900,6 @@ document.getElementById("btnMapReturnFocus").addEventListener("click", () => {
 document.getElementById("btnMapJumpTimeline").addEventListener("click", () => {
   const y = mapState.currentYear;
   closeHistoryMap();
-  flyToYear(y, Math.max(state.cam.zoom, 0.14));
+  flyToYear(y, y < -10000 ? 0.002 : Math.max(state.cam.zoom, 0.14));
 });
 

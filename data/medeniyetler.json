@@ -1840,7 +1840,8 @@
       "note": "Firavun III. Ramses döneminde Krallar Vadisi mezar işçilerinin tahıl ücretleri gecikince 'Açız!' diyerek işi bırakıp oturma eylemi yaptığı, tarihin belgelenmiş ilk grevi.",
       "wiki": "https://en.wikipedia.org/wiki/Deir_el-Medina",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Deir_el-Medina%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_18.jpg/500px-Deir_el-Medina%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_18.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "isci_emek"
     },
     {
       "id": "work-enuma-elish",
@@ -2451,7 +2452,8 @@
       "note": "Roma halkının (plebler) borç köleliği ve patrici baskısına karşı kenti terk ederek genel greve gitmesi; Halk Tribünlüğü kurumunun ve veto hakkının doğuşunu sağladı.",
       "wiki": "https://en.wikipedia.org/wiki/Secessio_plebis",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Secessio_plebis.JPG/500px-Secessio_plebis.JPG",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "bat-marathon",
@@ -3285,7 +3287,8 @@
       "note": "Çin'de Qin Hanedanı'nın sert yasalarına karşı 'Krallar ve soylular doğuştan mı olur?' sloganıyla başlayan ve Qin'in çöküşünü tetikleyen ilk büyük köylü ayaklanması.",
       "wiki": "https://en.wikipedia.org/wiki/Dazexiang_uprising",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Qin_Uprisings.png/500px-Qin_Uprisings.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "kole_koylu"
     },
     {
       "id": "civ-buyuk-hun",
@@ -3397,7 +3400,8 @@
       "note": "Yahuda'da Seleukos İmparatorluğu'nun zorla Helenleştirme politikalarına karşı patlak veren ve Haşmonayim Krallığı'nı kuran ayaklanma.",
       "wiki": "https://en.wikipedia.org/wiki/Maccabean_Revolt",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Maccabean_revolt.jpg/500px-Maccabean_revolt.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "work-carneades-skepticism",
@@ -3504,7 +3508,8 @@
       "note": "Trakyalı gladyatör Spartaküs önderliğinde 100.000'i aşkın kölenin Roma lejyonlarını defalarca yenerek özgürlük için ayaklandığı antik çağın en ünlü isyanı.",
       "wiki": "https://en.wikipedia.org/wiki/Third_Servile_War",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Italy_and_environs%2C_218_BC.gif/500px-Italy_and_environs%2C_218_BC.gif",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "kole_koylu"
     },
     {
       "id": "war-gallic",
@@ -3831,7 +3836,8 @@
       "note": "İceni Kraliçesi Boudica önderliğinde Kelt kabilelerinin Roma sömürüsüne karşı Londinium ve Camulodunum'u yakarak başlattığı büyük direniş.",
       "wiki": "https://en.wikipedia.org/wiki/Boudican_revolt",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Roman_Empire_-_Britannia_%28125_AD%29.svg/500px-Roman_Empire_-_Britannia_%28125_AD%29.svg.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "kole_koylu"
     },
     {
       "id": "work-dioscorides-materia",
@@ -4137,7 +4143,8 @@
       "note": "Şimon Bar Kohba önderliğinde Roma İmparatoru Hadrianus'a karşı Yahuda'da girişilen son büyük bağımsızlık ayaklanması.",
       "wiki": "https://en.wikipedia.org/wiki/Bar_Kokhba_revolt",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Bar_kochba22.jpg/500px-Bar_kochba22.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "work-nagarjuna-madhyamaka",
@@ -4219,7 +4226,8 @@
       "note": "Doğu Han Hanedanı'nda kıtlık, ağır vergiler ve yolsuzluğa karşı Taocu lider Zhang Jue önderliğinde yüz binlerce köylünün başlattığı dev ayaklanma.",
       "wiki": "https://en.wikipedia.org/wiki/Yellow_Turban_Rebellion",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Yellow_Turban_Rebellion.jpg/500px-Yellow_Turban_Rebellion.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "kole_koylu"
     },
     {
       "id": "work-mishnah",
@@ -4936,7 +4944,8 @@
       "note": "Konstantinopolis Hipodromu'nda ağır vergilere karşı birleşen halkın 'Nika!' (Zafer!) sloganıyla I. Justinianus'un tahtını sarstığı büyük ayaklanma.",
       "wiki": "https://en.wikipedia.org/wiki/Nika_riots",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Turkey-03228_-_Hippodrome_of_Constantinople_%2811312626353%29.jpg/500px-Turkey-03228_-_Hippodrome_of_Constantinople_%2811312626353%29.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "work-corpus-juris-civilis",
@@ -5668,7 +5677,8 @@
       "note": "Babek Hürremi önderliğinde Azerbaycan ve İran dağlarında Abbâsî Halifeliği'ne karşı 21 yıl süren büyük toplumsal eşitlik ve bağımsızlık hareketi.",
       "wiki": "https://en.wikipedia.org/wiki/Babak_Khorramdin",
       "image": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Illustrated_leaf_from_the_Tarikhnama_of_Abu_%27Ali_Muhammad_ibn_Muhammad_al-Bal%27ami%3B_Afshin_and_Babak_arriving_at_Samarra._Persia%2C_Safavid_dynasty%2C_16th_century_%28Babak_detail%29.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "kole_koylu"
     },
     {
       "id": "work-al-khwarizmi-algebra",
@@ -5825,7 +5835,8 @@
       "note": "Güney Irak'taki tuz bataklıklarında çalıştırılan Doğu Afrikalı kölelerin Abbâsîlere karşı 14 yıl boyunca kendi şehirlerini kurarak sürdürdüğü dev ayaklanma.",
       "wiki": "https://en.wikipedia.org/wiki/Zanj_Rebellion",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Zanj_Rebellion.svg/500px-Zanj_Rebellion.svg.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "kole_koylu"
     },
     {
       "id": "work-al-kindi-first-philosophy",
@@ -5893,7 +5904,8 @@
       "recordType": "uprising",
       "color": "#c026d3",
       "wiki": "https://en.wikipedia.org/wiki/Qarmatians",
-      "note": "Hamdan Karmat ve Ebû Saîd el-Cennâbî önderliğinde Abbâsî feodal düzenine karşı doğan eşitlikçi İsmâilî köylü ve zanaatkâr hareketi. Doğu Arabistan/Bahreyn'de (el-Ahsa) 6 kişilik meclisle (el-İkdâniyye) yönetilen, özgür yurttaşlar arasında vergisiz üretim, ortak tahıl/kredi paylaşımı ve dini hoşgörü uygulayan bir topluluk cumhuriyeti kurdu (tarihsel kaynaklar tarımsal emek için köle çalıştırıldığına da işaret eder). 930'da Hacerülesved'i almasıyla İslam tarihinde büyük yankı uyandırdı."
+      "note": "Hamdan Karmat ve Ebû Saîd el-Cennâbî önderliğinde Abbâsî feodal düzenine karşı doğan eşitlikçi İsmâilî köylü ve zanaatkâr hareketi. Doğu Arabistan/Bahreyn'de (el-Ahsa) 6 kişilik meclisle (el-İkdâniyye) yönetilen, özgür yurttaşlar arasında vergisiz üretim, ortak tahıl/kredi paylaşımı ve dini hoşgörü uygulayan bir topluluk cumhuriyeti kurdu (tarihsel kaynaklar tarımsal emek için köle çalıştırıldığına da işaret eder). 930'da Hacerülesved'i almasıyla İslam tarihinde büyük yankı uyandırdı.",
+      "uprisingGroup": "komunal"
     },
     {
       "id": "work-al-razi-hawi",
@@ -6288,7 +6300,8 @@
       "recordType": "uprising",
       "color": "#a21caf",
       "wiki": "https://en.wikipedia.org/wiki/Medieval_commune",
-      "note": "Kropotkin'in 'Karşılıklı Yardımlaşma'da tarihsel belgelerle incelediği ve modern kent tarihçiliğinin doğruladığı hareket: Avrupa'da köylü ve zanaatkârlar feodal senyörlere karşı yeminli özgür kent komünleri, karşılıklı yardımlaşma loncaları ve köy ortak meraları (commons) kurarak özyönetim ve dayanışma ağları oluşturdu."
+      "note": "Kropotkin'in 'Karşılıklı Yardımlaşma'da tarihsel belgelerle incelediği ve modern kent tarihçiliğinin doğruladığı hareket: Avrupa'da köylü ve zanaatkârlar feodal senyörlere karşı yeminli özgür kent komünleri, karşılıklı yardımlaşma loncaları ve köy ortak meraları (commons) kurarak özyönetim ve dayanışma ağları oluşturdu.",
+      "uprisingGroup": "komunal"
     },
     {
       "id": "work-omar-khayyam-rubaiyat",
@@ -6318,6 +6331,16 @@
       "wiki": "https://en.wikipedia.org/wiki/Ahmad_Yasawi",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Ahmad_Yasawi_miniature.png/330px-Ahmad_Yasawi_miniature.png",
       "imageKind": "image"
+    },
+    {
+      "id": "work-hildegard-scivias",
+      "title": "Scivias & Physica (Bingenli Hildegard — Tıp, Doğa Tarihi & Müzik)",
+      "year": 1151,
+      "category": "eser",
+      "recordType": "work",
+      "workGroup": "bilimsel",
+      "wiki": "https://en.wikipedia.org/wiki/Hildegard_of_Bingen",
+      "note": "Orta Çağ'ın çok yönlü kadın bilgini Bingenli Hildegard'ın botanik, tıp (Physica, Causae et Curae), teoloji (Scivias) ve polifonik müzik alanlarındaki eserleri; dönemin erkek egemen akademik sınırlarını aşan kapsamlı bir doğa ve şifa külliyatı oluşturur."
     },
     {
       "id": "work-tabula-rogeriana",
@@ -6468,7 +6491,8 @@
       "note": "İngiliz baronların Kral John'a imzalattığı, hükümdarın da hukuka tabi olduğunu ilan eden modern anayasacılığın ve kişi özgürlüğünün dönüm noktası.",
       "wiki": "https://en.wikipedia.org/wiki/Magna_Carta",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Magna_Carta_%28British_Library_Cotton_MS_Augustus_II.106%29.jpg/500px-Magna_Carta_%28British_Library_Cotton_MS_Augustus_II.106%29.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "work-magna-carta",
@@ -6522,7 +6546,8 @@
       "genre": "Halk & Köylü İsyanı",
       "priority": 9,
       "note": "Baba İlyas ve Baba İshak önderliğinde Anadolu Türkmenlerinin yoksulluk ve merkezi vergi baskısına karşı başlattığı, Selçuklu devletini derinden sarsan ayaklanma.",
-      "wiki": "https://en.wikipedia.org/wiki/Babai_revolt"
+      "wiki": "https://en.wikipedia.org/wiki/Babai_revolt",
+      "uprisingGroup": "kole_koylu"
     },
     {
       "id": "work-secret-history-mongols",
@@ -6726,7 +6751,8 @@
       "recordType": "uprising",
       "color": "#a21caf",
       "wiki": "https://en.wikipedia.org/wiki/Tlaxcala_(Nahua_state)",
-      "note": "Modern arkeoloji ve etnotarih (Fargher, Blanton; Graeber & Wengrow) tarafından doğrulanan, Aztek İmparatorluğu'na komşu kralsız Mezoamerika cumhuriyeti. Kalıtsal monarşi yerine halka hesap veren geniş bir senato/meclis (100–200 temsilci) tarafından yönetildi; yönetici adayları kamu önünde sıkı ahlaki sınamalardan geçirilirdi."
+      "note": "Modern arkeoloji ve etnotarih (Fargher, Blanton; Graeber & Wengrow) tarafından doğrulanan, Aztek İmparatorluğu'na komşu kralsız Mezoamerika cumhuriyeti. Kalıtsal monarşi yerine halka hesap veren geniş bir senato/meclis (100–200 temsilci) tarafından yönetildi; yönetici adayları kamu önünde sıkı ahlaki sınamalardan geçirilirdi.",
+      "uprisingGroup": "komunal"
     },
     {
       "id": "up-red-turban",
@@ -6740,7 +6766,8 @@
       "note": "Moğol Yuan Hanedanı'na karşı Sarı Nehir işçileri ve köylülerinin başlattığı, Çin'de Ming Hanedanı'nın kuruluşunu sağlayan dev halk ayaklanması.",
       "wiki": "https://en.wikipedia.org/wiki/Red_Turban_Rebellions",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Red_Turban.png/500px-Red_Turban.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "kole_koylu"
     },
     {
       "id": "work-decameron",
@@ -6782,7 +6809,8 @@
       "note": "Yüzyıl Savaşları'nın yıktığı Kuzey Fransa'da köylülerin feodal soylulara ve ağır vergilere karşı şatoları basarak başlattığı büyük isyan.",
       "wiki": "https://en.wikipedia.org/wiki/Jacquerie",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Jacquerie_repression.jpg/500px-Jacquerie_repression.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "kole_koylu"
     },
     {
       "id": "civ-ming",
@@ -6840,7 +6868,8 @@
       "note": "Kelle vergisi ve serfliğe karşı Wat Tyler ile rahip John Ball önderliğinde Londra'ya yürüyen, İngiltere'de serfliğin çözülüşünü hızlandıran halk ayaklanması.",
       "wiki": "https://en.wikipedia.org/wiki/Peasants%27_Revolt",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Jean_Froissart%2C_Chroniques%2C_154v%2C_12148_btv1b8438605hf336%2C_crop.jpg/500px-Jean_Froissart%2C_Chroniques%2C_154v%2C_12148_btv1b8438605hf336%2C_crop.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "kole_koylu"
     },
     {
       "id": "bat-kosovo-1389",
@@ -6907,6 +6936,16 @@
       "note": "Timur ile Yıldırım Bayezid arasındaki dev çarpışma; Osmanlı'da 11 yıllık Fetret Devri'ne yol açtı."
     },
     {
+      "id": "work-christine-pizan-city",
+      "title": "Kadınlar Kenti Kitabı (Christine de Pizan — İlk Feminist Savunu)",
+      "year": 1405,
+      "category": "eser",
+      "recordType": "work",
+      "workGroup": "edebi",
+      "wiki": "https://en.wikipedia.org/wiki/The_Book_of_the_City_of_Ladies",
+      "note": "Avrupa'nın kalemiyle geçinen ilk profesyonel kadın yazarlarından Christine de Pizan'ın, döneminin kadın düşmanı edebiyatına karşı tarih boyunca bilime, sanata ve yönetime katkı sunmuş kadınları savunduğu öncü alegorik eser."
+    },
+    {
       "id": "bat-agincourt",
       "recordType": "battle",
       "category": "savas",
@@ -6927,7 +6966,8 @@
       "genre": "Halk & Eşitlik Ayaklanması",
       "priority": 10,
       "note": "Fetret Devri sonrası Karaburun, Manisa ve Deliorman'da Börklüce Mustafa, Torlak Kemal ve Şeyh Bedreddin etrafında gelişen eşitlikçi ve paylaşımcı halk ayaklanması.",
-      "wiki": "https://en.wikipedia.org/wiki/Sheikh_Bedreddin"
+      "wiki": "https://en.wikipedia.org/wiki/Sheikh_Bedreddin",
+      "uprisingGroup": "komunal"
     },
     {
       "id": "up-hussite",
@@ -6941,7 +6981,8 @@
       "note": "Reformcu Jan Hus'un yakılması sonrası Bohemya halkının Kilise ve Kutsal Roma ordularına karşı Jan Žižka komutasında yürüttüğü devrimci direniş.",
       "wiki": "https://en.wikipedia.org/wiki/Hussite_Wars",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Hussitenkriege.tif/lossy-page1-500px-Hussitenkriege.tif.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "civ-aztek",
@@ -6994,7 +7035,8 @@
       "recordType": "uprising",
       "color": "#a21caf",
       "wiki": "https://en.wikipedia.org/wiki/Iroquois",
-      "note": "Beş (sonra altı) yerli ulusun anasoylu klan anneleri, görevden alınabilir temsilciler ve oybirliği (konsensüs) ilkesiyle kurduğu Büyük Barış Yasası (Gayanashagowa) konfederasyonu. Hem Engels'in hem de Graeber & Wengrow'un incelediği bu sistem ve Wendat düşünürü Kondiaronk'un 17. yüzyıldaki Avrupa eşitsizliği eleştirisi, Aydınlanma düşüncesinde derin izler bıraktı."
+      "note": "Beş (sonra altı) yerli ulusun anasoylu klan anneleri, görevden alınabilir temsilciler ve oybirliği (konsensüs) ilkesiyle kurduğu Büyük Barış Yasası (Gayanashagowa) konfederasyonu. Hem Engels'in hem de Graeber & Wengrow'un incelediği bu sistem ve Wendat düşünürü Kondiaronk'un 17. yüzyıldaki Avrupa eşitsizliği eleştirisi, Aydınlanma düşüncesinde derin izler bıraktı.",
+      "uprisingGroup": "komunal"
     },
     {
       "id": "bat-constantinople",
@@ -7195,7 +7237,8 @@
       "note": "Bozoklu Celâl, Karayazıcı ve Kalenderoğlu önderliğinde tımar sisteminin bozulması, enflasyon ve ağır vergilere karşı Anadolu'yu sarsan geniş halk ayaklanmaları.",
       "wiki": "https://en.wikipedia.org/wiki/Celali_rebellions",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/The_Celali_revolt._%C5%9E%C3%BCkri-i_Bidlisi%2C_Sel%C4%ABmn%C4%81me-i_%C5%9E%C3%BCkr%C4%AB%2C_probably_Mara%C5%9F-Istanbul%2C_ca._1525%E2%80%9330%2C_Topkap%C4%B1_Palace_Museum_Library%2C_Ms._H._1597-98%2C_fol._264a.jpg/500px-thumbnail.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "kole_koylu"
     },
     {
       "id": "up-german-peasants",
@@ -7209,7 +7252,8 @@
       "note": "300.000 köylünün 'On İki Madde' hak bildirgesiyle serfliğe ve feodal sömürüye karşı ayaklandığı, Avrupa'nın en büyük köylü devrimi girişimi.",
       "wiki": "https://en.wikipedia.org/wiki/German_Peasants%27_War",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Karte_bauernkrieg3.jpg/500px-Karte_bauernkrieg3.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "kole_koylu"
     },
     {
       "id": "bat-mohacs",
@@ -7472,7 +7516,8 @@
       "recordType": "uprising",
       "color": "#c026d3",
       "wiki": "https://en.wikipedia.org/wiki/Palmares_(quilombo)",
-      "note": "Portekiz sömürge köleliğinden kaçan Afrikalıların, yerli halkların ve yoksul köylülerin Kuzeydoğu Brezilya'da kurduğu, yaklaşık 90 yıl boyunca 10.000–20.000 nüfusla kendi kendini yöneten özgür quilombo konfederasyonu. Ganga Zumba ve Zumbi önderliğinde onlarca sömürge seferine direndi."
+      "note": "Portekiz sömürge köleliğinden kaçan Afrikalıların, yerli halkların ve yoksul köylülerin Kuzeydoğu Brezilya'da kurduğu, yaklaşık 90 yıl boyunca 10.000–20.000 nüfusla kendi kendini yöneten özgür quilombo konfederasyonu. Ganga Zumba ve Zumbi önderliğinde onlarca sömürge seferine direndi.",
+      "uprisingGroup": "kole_koylu"
     },
     {
       "id": "civ-britanya-imp",
@@ -7554,7 +7599,8 @@
       "note": "Kral I. Charles'ın mutlakiyetine karşı parlamento devrimi ve Levellers'ın (Eşitlikçiler) yazılı anayasa, halk egemenliği ve geniş oy hakkı mücadelesi.",
       "wiki": "https://en.wikipedia.org/wiki/Levellers",
       "image": "https://upload.wikimedia.org/wikipedia/commons/1/11/Agreement_of_the_People_%281647-1649%29.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "komunal"
     },
     {
       "id": "war-english-civil",
@@ -7605,7 +7651,8 @@
       "recordType": "uprising",
       "color": "#c026d3",
       "wiki": "https://en.wikipedia.org/wiki/Diggers",
-      "note": "İngiltere'de ortak meraların çitlenerek (Enclosures) mülksüzleştirilen köylülerin elinden alınmasına karşı Gerrard Winstanley öncülüğünde St George's Hill'de başlayan barışçıl hareket. Toprağı 'tüm insanlığın ortak hazinesi' ilan ederek kolektif ekim ve eşit paylaşım toplulukları kurdu."
+      "note": "İngiltere'de ortak meraların çitlenerek (Enclosures) mülksüzleştirilen köylülerin elinden alınmasına karşı Gerrard Winstanley öncülüğünde St George's Hill'de başlayan barışçıl hareket. Toprağı 'tüm insanlığın ortak hazinesi' ilan ederek kolektif ekim ve eşit paylaşım toplulukları kurdu.",
+      "uprisingGroup": "komunal"
     },
     {
       "id": "work-hobbes-leviathan",
@@ -7711,7 +7758,8 @@
       "note": "1689 Haklar Bildirgesi (Bill of Rights) ile kralın yetkilerini kalıcı olarak parlamentoya bağlayan ve modern parlamenter demokrasinin önünü açan devrim.",
       "wiki": "https://en.wikipedia.org/wiki/Glorious_Revolution",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/William_of_Orange_III_and_his_Dutch_army_land_in_Brixham%2C_1688.jpg/500px-William_of_Orange_III_and_his_Dutch_army_land_in_Brixham%2C_1688.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "work-locke-two-treatises",
@@ -7765,6 +7813,18 @@
       "note": "Avrupa güç dengesini ve sömürge haritasını yeniden çizen büyük koalisyon savaşı."
     },
     {
+      "id": "up-nanny-maroons",
+      "title": "Nanny of the Maroons & Jamaika Özgürlük Direnişi",
+      "year": 1728,
+      "endYear": 1740,
+      "category": "isyan",
+      "recordType": "uprising",
+      "uprisingGroup": "kole_koylu",
+      "color": "#c026d3",
+      "wiki": "https://en.wikipedia.org/wiki/Nanny_of_the_Maroons",
+      "note": "Jamaika'daki Mavi Dağlar'da Britanya sömürge köleliğinden kaçan Afrikalıların kurduğu Windward Maroon topluluğunun kadın askeri ve ruhani önderi. Gerilla stratejisiyle Britanya ordusunu yenilgiye uğratıp 1739–1740 antlaşmalarıyla özgürlük ve toprak özerkliği kazandı."
+    },
+    {
       "id": "up-patrona-halil",
       "title": "Patrona Halil İsyanı (İstanbul)",
       "year": 1730,
@@ -7777,7 +7837,8 @@
       "note": "İstanbul esnafı ve yeniçerilerin artan vergiler ve ekonomik bunalıma karşı ayaklanarak Lale Devri'ne ve III. Ahmed'in saltanatına son verdiği isyan.",
       "wiki": "https://en.wikipedia.org/wiki/Patrona_Halil",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Patrona_khalil_calkoen.jpeg/500px-Patrona_khalil_calkoen.jpeg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "rel-hasidism",
@@ -7873,7 +7934,8 @@
       "note": "Boston Çay Partisi'nden 1776 Bağımsızlık Bildirgesi'ne, sömürge vergilerine karşı halk egemenliğine dayalı ilk modern anayasal cumhuriyeti kuran devrim.",
       "wiki": "https://en.wikipedia.org/wiki/American_Revolution",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Declaration_of_Independence_%281819%29%2C_by_John_Trumbull.jpg/500px-Declaration_of_Independence_%281819%29%2C_by_John_Trumbull.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "up-pugachev",
@@ -7887,7 +7949,8 @@
       "note": "Yemelyan Pugaçev önderliğinde Kazaklar, Başkurtlar ve Rus serflerinin Çariçe II. Katerina'ya karşı başlattığı, Rusya tarihinin en büyük köylü ayaklanması.",
       "wiki": "https://en.wikipedia.org/wiki/Pugachev%27s_Rebellion",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Pugachev-1773%E2%80%941775.png/500px-Pugachev-1773%E2%80%941775.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "kole_koylu"
     },
     {
       "id": "war-american-rev",
@@ -7943,7 +8006,8 @@
       "note": "İnka soyundan Túpac Amaru II'nin İspanyol sömürge yönetimine, ağır vergilere ve madenlerdeki zorunlu çalışma (mita) zulmüne karşı başlattığı büyük yerli halk isyanı.",
       "wiki": "https://en.wikipedia.org/wiki/Rebellion_of_T%C3%BApac_Amaru_II",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Rebeli%C3%B3n_de_Tupac_Amaru%2C_de_Tadeo_Escalante_%281802-1840%29.jpg/500px-Rebeli%C3%B3n_de_Tupac_Amaru%2C_de_Tadeo_Escalante_%281802-1840%29.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "kole_koylu"
     },
     {
       "id": "work-kant-critique-pure-reason",
@@ -7971,7 +8035,8 @@
       "note": "14 Temmuz 1789 Bastille Baskını ile patlak veren; feodalizmi ve mutlak monarşiyi yıkıp İnsan ve Yurttaş Hakları Bildirgesi ile tüm dünyayı dönüştüren büyük halk devrimi.",
       "wiki": "https://en.wikipedia.org/wiki/French_Revolution",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Anonymous_-_Prise_de_la_Bastille.jpg/500px-Anonymous_-_Prise_de_la_Bastille.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "work-radishchev-journey",
@@ -8002,6 +8067,16 @@
       "workGroup": "edebi"
     },
     {
+      "id": "work-olympe-de-gouges",
+      "title": "Kadın ve Kadın Yurttaş Hakları Bildirgesi (Olympe de Gouges)",
+      "year": 1791,
+      "category": "eser",
+      "recordType": "work",
+      "workGroup": "felsefi",
+      "wiki": "https://en.wikipedia.org/wiki/Declaration_of_the_Rights_of_Woman_and_of_the_Female_Citizen",
+      "note": "Fransız Devrimi'nin 1789 bildirgesinin kadınları dışlamasına yanıt olarak Olympe de Gouges tarafından yazılan 17 maddelik eşit yurttaşlık ve kölelik karşıtı manifesto ('Kadın özgür doğar ve haklar bakımından erkekle eşit kalır')."
+    },
+    {
       "id": "up-haitian-rev",
       "title": "Haiti Devrimi (Toussaint Louverture)",
       "year": 1791,
@@ -8013,7 +8088,8 @@
       "note": "Tarihte zaferle sonuçlanan tek büyük köle devrimi. Fransız sömürge ordularını yenerek köleliği kesin olarak kaldıran ilk bağımsız siyah cumhuriyeti kurdu.",
       "wiki": "https://en.wikipedia.org/wiki/Haitian_Revolution",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Incendie_de_la_Plaine_du_Cap._Massacre_des_Blancs_par_les_esclaves_noirs_r%C3%A9volt%C3%A9s._France_militaire._Martinet_et_Masson.jpg/500px-Incendie_de_la_Plaine_du_Cap._Massacre_des_Blancs_par_les_esclaves_noirs_r%C3%A9volt%C3%A9s._France_militaire._Martinet_et_Masson.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "kole_koylu"
     },
     {
       "id": "work-wollstonecraft-rights-women",
@@ -8152,7 +8228,8 @@
       "note": "Mora Yarımadası'nda başlayıp Balkanlar'da ulus-devlet çağını açan, Osmanlı yönetimine karşı bağımsızlık ayaklanması.",
       "wiki": "https://en.wikipedia.org/wiki/Greek_War_of_Independence",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Greek_revolution_collage.jpg/500px-Greek_revolution_collage.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "up-decembrist",
@@ -8167,7 +8244,8 @@
       "note": "St. Petersburg'da reformcu subayların Çarlık otokrasisini ve serfliği sona erdirmek için başlattığı ilk modern Rus anayasal devrim girişimi.",
       "wiki": "https://en.wikipedia.org/wiki/Decembrist_revolt",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Georg_Wilhelm_Timm_-_Dekabristen-Aufstand.jpg/500px-Georg_Wilhelm_Timm_-_Dekabristen-Aufstand.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "work-lobachevsky-geometry",
@@ -8196,7 +8274,8 @@
       "note": "Basın özgürlüğünü kaldıran X. Charles'ı üç günlük Paris barikat çatışmalarıyla deviren ve Delacroix'nın 'Halka Yol Gösteren Özgürlük' tablosuna ilham veren devrim.",
       "wiki": "https://en.wikipedia.org/wiki/July_Revolution",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/La_Libert%C3%A9_guidant_le_peuple_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_129_-_apr%C3%A8s_restauration_2024.jpg/500px-La_Libert%C3%A9_guidant_le_peuple_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_129_-_apr%C3%A8s_restauration_2024.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "work-pushkin-onegin",
@@ -8224,7 +8303,8 @@
       "note": "Genel oy hakkı, gizli oylama ve mülkiyet şartının kaldırılması için milyonlarca işçinin imza ve yürüyüşlerle yürüttüğü ilk kitlesel işçi sınıfı demokrasi mücadelesi.",
       "wiki": "https://en.wikipedia.org/wiki/Chartism",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Chartist_meeting_on_Kennington_Common_by_William_Edward_Kilburn_1848_-_restoration1.jpg/500px-Chartist_meeting_on_Kennington_Common_by_William_Edward_Kilburn_1848_-_restoration1.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "isci_emek"
     },
     {
       "id": "war-opium-1",
@@ -8306,7 +8386,8 @@
       "note": "Fransa, Almanya, İtalya, Avusturya, Macaristan ve 50'den fazla bölgede eşzamanlı patlak veren anayasa, basın özgürlüğü, serfliğin kaldırılması ve ulusal kurtuluş devrimleri.",
       "wiki": "https://en.wikipedia.org/wiki/Revolutions_of_1848",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Horace_Vernet-Barricade_rue_Soufflot.jpg/500px-Horace_Vernet-Barricade_rue_Soufflot.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "up-womens-suffrage",
@@ -8320,7 +8401,8 @@
       "note": "1848 Seneca Falls Bildirgesi'nden Emmeline Pankhurst ve süfrajet direnişine, kadınların eşit yurttaşlık ve oy hakkını kazandığı küresel toplumsal mücadele.",
       "wiki": "https://en.wikipedia.org/wiki/Women%27s_suffrage",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Universal_suffrage_women_lexical%2C_World%2C_2025_%28cropped%29.svg/500px-Universal_suffrage_women_lexical%2C_World%2C_2025_%28cropped%29.svg.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "isci_emek"
     },
     {
       "id": "war-taiping",
@@ -8356,7 +8438,8 @@
       "note": "Britanya Doğu Hindistan Şirketi'nin sömürüsüne karşı Meerut'tan Delhi'ye yayılan, Hindistan'ın ilk büyük bağımsızlık ayaklanması.",
       "wiki": "https://en.wikipedia.org/wiki/Indian_Rebellion_of_1857",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Indian_Rebellion_of_1857.jpg/500px-Indian_Rebellion_of_1857.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "kole_koylu"
     },
     {
       "id": "war-indian-1857",
@@ -8487,7 +8570,8 @@
       "note": "Tokugawa şogunluğunu ve feodal samuray kastını sona erdirerek Japonya'yı hızla sanayileşen modern bir anayasal devlete dönüştüren köklü devrim.",
       "wiki": "https://en.wikipedia.org/wiki/Meiji_Restoration",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Emperor_Meiji_by_Takahashi_Yuichi.jpg/500px-Emperor_Meiji_by_Takahashi_Yuichi.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "work-mendeleev-periodic-table",
@@ -8541,7 +8625,8 @@
       "note": "72 gün boyunca Paris işçileri ve yurttaşlarının seçtiği konseyle yönetilen, seküler eğitim ve işçi hakları kararları alan tarihin ilk halk komünü.",
       "wiki": "https://en.wikipedia.org/wiki/Paris_Commune",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Barricade18March1871_%28cropped%29.jpg/500px-Barricade18March1871_%28cropped%29.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "komunal"
     },
     {
       "id": "civ-alman-imp",
@@ -8662,7 +8747,18 @@
       "note": "Chicago'da 8 saatlik iş günü için başlatılan genel grev ve Haymarket olayı; tüm dünyada 1 Mayıs İşçi Bayramı'nın tarihsel doğuş noktasıdır.",
       "wiki": "https://en.wikipedia.org/wiki/Haymarket_affair",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/HaymarketRiot-Harpers.jpg/500px-HaymarketRiot-Harpers.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "isci_emek"
+    },
+    {
+      "id": "work-fatma-aliye-nisvan",
+      "title": "Nisvân-ı İslâm & Muhâdarât (Fatma Aliye — Osmanlı'da Kadın Düşüncesi)",
+      "year": 1892,
+      "category": "eser",
+      "recordType": "work",
+      "workGroup": "felsefi",
+      "wiki": "https://en.wikipedia.org/wiki/Fatma_Aliye_Topuz",
+      "note": "Osmanlı'nın ilk kadın romancısı ve felsefe yazarlarından Fatma Aliye'nin, kadınların eğitim, çalışma ve ekonomik bağımsızlık hakkını savunduğu öncü eserleri; 1893 Şikago Dünya Fuarı'nda uluslararası okurla buluştu."
     },
     {
       "id": "war-sino-japanese-1",
@@ -8715,7 +8811,18 @@
       "note": "Kuzey Çin'de yabancı sömürge imtiyazlarına ve dış müdahaleye karşı kitlesel halk direnişi.",
       "wiki": "https://en.wikipedia.org/wiki/Boxer_Rebellion",
       "image": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Taku_Forts_Landing.JPG",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "kole_koylu"
+    },
+    {
+      "id": "work-rosa-luxemburg-reform",
+      "title": "Sosyal Reform mu Devrim mi? & Kitle Grevi (Rosa Luxemburg)",
+      "year": 1900,
+      "category": "eser",
+      "recordType": "work",
+      "workGroup": "felsefi",
+      "wiki": "https://en.wikipedia.org/wiki/Reform_or_Revolution",
+      "note": "Polonyalı-Alman iktisatçı ve kuramcı Rosa Luxemburg'un işçi sınıfının tabandan öz-örgütlenmesini, demokratik özgürlükleri ve savaş karşıtlığını savunduğu kuramsal eserleri ('Özgürlük her zaman farklı düşünenin özgürlüğüdür')."
     },
     {
       "id": "work-kropotkin-mutual-aid",
@@ -8797,6 +8904,18 @@
       "workGroup": "bilimsel"
     },
     {
+      "id": "up-maji-maji",
+      "title": "Maji Maji Sömürge Karşıtı Ayaklanması (Doğu Afrika / Tanzanya)",
+      "year": 1905,
+      "endYear": 1907,
+      "category": "isyan",
+      "recordType": "uprising",
+      "uprisingGroup": "kole_koylu",
+      "color": "#c026d3",
+      "wiki": "https://en.wikipedia.org/wiki/Maji_Maji_Rebellion",
+      "note": "Alman Doğu Afrikası'nda (bugünkü Tanzanya) zorunlu pamuk ekimi, baş vergisi ve angaryaya karşı 20'den fazla farklı etnik topluluğun birleşerek başlattığı büyük sömürge karşıtı ayaklanma. Alman sömürge ordusunun yakıp yıkma taktiğiyle bastırıldı, ancak Doğu Afrika'da ortak bağımsızlık bilincinin temelini attı."
+    },
+    {
       "id": "up-russian-1905",
       "title": "1905 Rus Devrimi Girişimi (Kanlı Pazar)",
       "year": 1905,
@@ -8808,7 +8927,8 @@
       "note": "St. Petersburg'da barışçıl işçi yürüyüşüne ateş açılmasıyla başlayan genel grev, Potemkin zırhlısı isyanı ve ilk Rus parlamentosu (Duma) ile sonuçlanan devrim dalgası.",
       "wiki": "https://en.wikipedia.org/wiki/1905_Russian_Revolution",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Bloody_Sunday_in_1905_by_Wojciech_Kossak.png/500px-Bloody_Sunday_in_1905_by_Wojciech_Kossak.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "up-persian-const-rev",
@@ -8822,7 +8942,8 @@
       "note": "Kaçar mutlakiyetine karşı İran'da ilk yazılı anayasayı ve meclisi (Meclis-i Şura) kuran Orta Doğu'nun ilk büyük anayasal halk devrimi.",
       "wiki": "https://en.wikipedia.org/wiki/Persian_Constitutional_Revolution",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Collage_illustrating_key_moments_of_the_Persian_Constitutional_Revolution_%281905%E2%80%931911%29.jpg/500px-Collage_illustrating_key_moments_of_the_Persian_Constitutional_Revolution_%281905%E2%80%931911%29.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "work-gorky-mother",
@@ -8851,7 +8972,18 @@
       "note": "Rumeli'de Hürriyet'in ilanıyla 1876 Anayasası'nı yeniden yürürlüğe koyan, Meclis-i Mebusan'ı açan ve çok partili siyaseti başlatan Osmanlı anayasal devrimi.",
       "wiki": "https://en.wikipedia.org/wiki/Young_Turk_Revolution",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Declaration_of_the_1908_Revolution_in_Ottoman_Empire.png/500px-Declaration_of_the_1908_Revolution_in_Ottoman_Empire.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
+    },
+    {
+      "id": "work-kollontai-social-basis",
+      "title": "Kadın Sorununun Toplumsal Temelleri (Aleksandra Kollontay)",
+      "year": 1909,
+      "category": "eser",
+      "recordType": "work",
+      "workGroup": "felsefi",
+      "wiki": "https://en.wikipedia.org/wiki/Alexandra_Kollontai",
+      "note": "Aleksandra Kollontay'ın kadın özgürleşmesini sınıf, ev içi ücretsiz emek, çocuk bakımı ve ekonomik bağımsızlık bağlamında çözümlediği öncü incelemesi; dünyanın ilk kadın kabine bakanı ve büyükelçilerinden biri olarak toplumsal hak yasalarına öncülük etti."
     },
     {
       "id": "up-mexican-rev",
@@ -8865,7 +8997,8 @@
       "note": "'Toprak ve Özgürlük' sloganıyla 35 yıllık Díaz diktatörlüğünü yıkan ve 1917'de dünyanın en ileri sosyal haklar anayasalarından birini çıkaran devrim.",
       "wiki": "https://en.wikipedia.org/wiki/Mexican_Revolution",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Decena_tr%C3%A1gica.JPG/500px-Decena_tr%C3%A1gica.JPG",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "kole_koylu"
     },
     {
       "id": "up-xinhai-1911",
@@ -8879,7 +9012,19 @@
       "note": "Wuchang Ayaklanması ile başlayıp 2.000 yılı aşkın imparatorluk rejimine son veren ve Çin Cumhuriyeti'ni kuran devrim.",
       "wiki": "https://en.wikipedia.org/wiki/1911_Revolution",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Opstanden%2C_revolutie%2C_SFA022823302.jpg/500px-Opstanden%2C_revolutie%2C_SFA022823302.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
+    },
+    {
+      "id": "up-bread-and-roses",
+      "title": "'Ekmek ve Güller' Tekstil Kadın İşçileri Grevi (Lawrence, ABD)",
+      "year": 1912,
+      "category": "isyan",
+      "recordType": "uprising",
+      "uprisingGroup": "isci_emek",
+      "color": "#d946ef",
+      "wiki": "https://en.wikipedia.org/wiki/1912_Lawrence_textile_strike",
+      "note": "Massachusetts Lawrence'ta çoğunluğu göçmen kadınlardan oluşan 20.000'den fazla tekstil işçisinin 20'yi aşkın dilde ortak grev komiteleri kurarak yürüttüğü tarihi grev. 'Ekmek istiyoruz ama güller de istiyoruz!' sloganıyla ücret artışı ve çalışma saatlerinde kazanım elde ederek uluslararası işçi ve kadın hareketinin simgesi oldu."
     },
     {
       "id": "war-balkan",
@@ -8958,7 +9103,8 @@
       "note": "Dublin'de Britanya sömürge yönetimine karşı İrlanda Cumhuriyeti'ni ilan eden ve İrlanda bağımsızlığının yolunu açan ayaklanma.",
       "wiki": "https://en.wikipedia.org/wiki/Easter_Rising",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/The_shell_of_the_G.P.O._on_Sackville_Street_after_the_Easter_Rising_%286937669789%29.jpg/500px-The_shell_of_the_G.P.O._on_Sackville_Street_after_the_Easter_Rising_%286937669789%29.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "up-russian-rev-1917",
@@ -8973,7 +9119,8 @@
       "note": "Şubat'ta Çarlık monarşisini deviren halk ayaklanması ve ardından Ekim'de Bolşeviklerin iktidara gelerek Sovyetler Birliği'ni kurduğu 20. yüzyılın en etkili devrimi.",
       "wiki": "https://en.wikipedia.org/wiki/Russian_Revolution",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/%D0%9C%D0%B8%D1%82%D0%B8%D0%BD%D0%B3_%D0%BD%D0%B0_%D0%9D%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%BC_%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%B5_%281917%29.jpg/500px-%D0%9C%D0%B8%D1%82%D0%B8%D0%BD%D0%B3_%D0%BD%D0%B0_%D0%9D%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%BC_%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%B5_%281917%29.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "war-russian-civil",
@@ -8987,6 +9134,16 @@
       "note": "Ekim Devrimi sonrası Kızıl Ordu ile Beyaz Ordu arasındaki savaş; 1922'de SSCB'nin kuruluşuyla sonuçlandı."
     },
     {
+      "id": "work-emmy-noether-theorem",
+      "title": "Noether Teoremi (Emmy Noether — Fizikte Simetri ve Korunum Yasaları)",
+      "year": 1918,
+      "category": "eser",
+      "recordType": "work",
+      "workGroup": "bilimsel",
+      "wiki": "https://en.wikipedia.org/wiki/Noether%27s_theorem",
+      "note": "Matematikçi Emmy Noether'in Göttingen'de yayımladığı, doğadaki her sürekli simetrinin bir fiziksel korunum yasasına (enerji, momentum, açısal momentum) karşılık geldiğini kanıtlayan teoremi; modern teorik fizik ve soyut cebirin temel taşlarından biridir."
+    },
+    {
       "id": "up-german-rev-1918",
       "title": "1918–1919 Alman Devrimi & Spartakist Ayaklanma",
       "year": 1918,
@@ -8998,7 +9155,8 @@
       "note": "Kiel denizci isyanıyla imparatorluğu yıkıp Weimar Cumhuriyeti'ni kuran Kasım Devrimi ve ardından Rosa Luxemburg ile Karl Liebknecht'in Spartakist ayaklanması.",
       "wiki": "https://en.wikipedia.org/wiki/German_Revolution_of_1918%E2%80%931919",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Proclamation_of_Weimar_Republic_by_Philipp_Scheidemann%2C_9_November_1918_%28cropped%29.jpg/500px-Proclamation_of_Weimar_Republic_by_Philipp_Scheidemann%2C_9_November_1918_%28cropped%29.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "up-makhnovshchina",
@@ -9009,7 +9167,8 @@
       "recordType": "uprising",
       "color": "#c026d3",
       "wiki": "https://en.wikipedia.org/wiki/Makhnovshchina",
-      "note": "Rus İç Savaşı sırasında Güneydoğu Ukrayna'da (Gulyaypole) Nestor Mahno ve özgür köylü kongrelerinin kurduğu özyönetimli tarım komünleri ve bağımsız işçi-köylü sovyetleri hareketi; hem Beyaz Ordu'ya hem merkeziyetçi baskıya karşı yerel özerkliği savundu."
+      "note": "Rus İç Savaşı sırasında Güneydoğu Ukrayna'da (Gulyaypole) Nestor Mahno ve özgür köylü kongrelerinin kurduğu özyönetimli tarım komünleri ve bağımsız işçi-köylü sovyetleri hareketi; hem Beyaz Ordu'ya hem merkeziyetçi baskıya karşı yerel özerkliği savundu.",
+      "uprisingGroup": "komunal"
     },
     {
       "id": "war-turkish-indep",
@@ -9038,7 +9197,8 @@
       "note": "Emperyalist işgale karşı tam bağımsızlık mücadelesinin ardından saltanatın kaldırılması, Cumhuriyet'in ilanı, laik hukuk, eğitim, harf ve kadınlara seçme-seçilme hakkı devrimi.",
       "wiki": "https://en.wikipedia.org/wiki/Atat%C3%BCrk%27s_Reforms",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/%C4%B0nk%C4%B1lap_Yolunda_%281933%29_by_Zeki_Faik_%C4%B0zer.jpg/500px-%C4%B0nk%C4%B1lap_Yolunda_%281933%29_by_Zeki_Faik_%C4%B0zer.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "up-indian-independence",
@@ -9052,7 +9212,8 @@
       "note": "Mahatma Gandhi önderliğinde Satyagraha (şiddetsiz direniş), 1930 Tuz Yürüyüşü ve boykotlarla Britanya sömürgeciliğini sona erdiren büyük halk mücadelesi.",
       "wiki": "https://en.wikipedia.org/wiki/Indian_independence_movement",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/India%2C_by_British_Information_Services%2C_1944_restored_version.jpg/500px-India%2C_by_British_Information_Services%2C_1944_restored_version.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "bat-sakarya",
@@ -9222,6 +9383,17 @@
       "wiki": "https://en.wikipedia.org/wiki/And_Quiet_Flows_the_Don",
       "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/%D0%9E%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D0%B0_%D0%A0%D0%BE%D0%BC%D0%B0%D0%BD-%D0%B3%D0%B0%D0%B7%D0%B5%D1%82%D1%8B_1928_%D0%B3.jpg/330px-%D0%9E%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D0%B0_%D0%A0%D0%BE%D0%BC%D0%B0%D0%BD-%D0%B3%D0%B0%D0%B7%D0%B5%D1%82%D1%8B_1928_%D0%B3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "imageKind": "image"
+    },
+    {
+      "id": "up-aba-womens-war",
+      "title": "Aba Kadınlar Savaşı (Ogu Umunwanyi — Nijerya Sömürge Karşıtı Direniş)",
+      "year": 1929,
+      "category": "isyan",
+      "recordType": "uprising",
+      "uprisingGroup": "isci_emek",
+      "color": "#d946ef",
+      "wiki": "https://en.wikipedia.org/wiki/Women%27s_War",
+      "note": "Güneydoğu Nijerya'da on binlerce İgbo, İbibio ve Opobo kadınının Britanya sömürge idaresinin dayattığı keyfî vergilere ve atadığı 'warrant chief' sistemine karşı örgütlediği kitlesel direniş. Sömürge yönetiminin yerel vergi planlarını geri çekmesine ve idari reform yapmasına yol açtı."
     },
     {
       "id": "work-platonov-foundation-pit",
@@ -9446,7 +9618,8 @@
       "note": "Uzun Yürüyüş ve iç savaş sonrası Mao Zedong önderliğinde 1 Ekim 1949'da Çin Halk Cumhuriyeti'nin kurulmasıyla sonuçlanan devrim.",
       "wiki": "https://en.wikipedia.org/wiki/Chinese_Communist_Revolution",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Communists_Being_Arrested_in_the_Shanghai_Massacre.jpg/500px-Communists_Being_Arrested_in_the_Shanghai_Massacre.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "work-shannon-information",
@@ -9488,7 +9661,8 @@
       "note": "Güney Afrika'da ırkçı Apartheid rejimine karşı Sharpeville, Soweto ayaklanmaları ve Nelson Mandela önderliğindeki 46 yıllık direnişin demokratik zaferi.",
       "wiki": "https://en.wikipedia.org/wiki/Internal_resistance_to_apartheid",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Mandela_burn_pass_1960.jpg/500px-Mandela_burn_pass_1960.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "isci_emek"
     },
     {
       "id": "work-beauvoir-second-sex",
@@ -9517,6 +9691,16 @@
       "image": "https://upload.wikimedia.org/wikipedia/commons/5/51/1984_first_edition_cover.jpg",
       "imageKind": "image",
       "workGroup": "edebi"
+    },
+    {
+      "id": "work-simone-weil-rootedness",
+      "title": "Kök Salma / L'Enracinement (Simone Weil — Emek, Dikkat ve Adalet)",
+      "year": 1949,
+      "category": "eser",
+      "recordType": "work",
+      "workGroup": "felsefi",
+      "wiki": "https://en.wikipedia.org/wiki/The_Need_for_Roots",
+      "note": "Fabrika işçilerinin yaşamını bizzat deneyimleyen filozof Simone Weil'in, haklardan önce insanın birbirine karşı ödevlerini, onurlu emeği, toplumsal kök salmayı ve güç karşısında ezilenlerin sesini ele aldığı derin etik inceleme."
     },
     {
       "id": "civ-chc",
@@ -9565,6 +9749,16 @@
       "workGroup": "bilimsel"
     },
     {
+      "id": "work-rosalind-franklin-photo51",
+      "title": "Fotoğraf 51 & DNA X-Işını Kırınımı (Rosalind Franklin)",
+      "year": 1953,
+      "category": "eser",
+      "recordType": "work",
+      "workGroup": "bilimsel",
+      "wiki": "https://en.wikipedia.org/wiki/Photo_51",
+      "note": "Kimyager ve X-ışını kristalografı Rosalind Franklin'in (doktora öğrencisi Raymond Gosling ile) King's College London'da elde ettiği ve Nature'da yayımladığı X-ışını kırınım verileri, DNA'nın çift sarmal yapısının çözümlenmesinde belirleyici deneysel kanıtı sağladı; ardından virüs (TMV) yapılarını da çözdü."
+    },
+    {
       "id": "up-cuban-rev",
       "title": "Küba Devrimi",
       "year": 1953,
@@ -9576,7 +9770,8 @@
       "note": "Moncada Kışlası baskınıyla başlayıp Fidel Castro ve Che Guevara önderliğinde 1 Ocak 1959'da Batista diktatörlüğünü deviren devrim.",
       "wiki": "https://en.wikipedia.org/wiki/Cuban_Revolution",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Fidel_Castro_and_his_men_in_the_Sierra_Maestra.jpg/500px-Fidel_Castro_and_his_men_in_the_Sierra_Maestra.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "up-us-civil-rights",
@@ -9590,7 +9785,8 @@
       "note": "Montgomery otobüs boykotu, Selma yürüyüşü ve 'Bir Hayalim Var' konuşmasıyla ırk ayrımcılığı (Jim Crow) yasalarını tarihe gömen sivil direniş hareketi.",
       "wiki": "https://en.wikipedia.org/wiki/Civil_rights_movement",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Civil_Rights_March_on_Washington%2C_D.C._%28Leaders_marching_from_the_Washington_Monument_to_the_Lincoln_Memorial%29_-_NARA_-_542010.jpg/500px-Civil_Rights_March_on_Washington%2C_D.C._%28Leaders_marching_from_the_Washington_Monument_to_the_Lincoln_Memorial%29_-_NARA_-_542010.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "isci_emek"
     },
     {
       "id": "work-ince-memed",
@@ -9634,7 +9830,8 @@
       "note": "Budapeşte'de öğrenci ve işçilerin Sovyet denetimine karşı özgürlük ve çok partili demokrasi için başlattığı, Sovyet askeri müdahalesiyle bastırılan halk ayaklanması.",
       "wiki": "https://en.wikipedia.org/wiki/Hungarian_Revolution_of_1956",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Hungarian_Revolution_of_1956_collage.jpg/500px-Hungarian_Revolution_of_1956_collage.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "work-pasternak-doctor-zhivago",
@@ -9724,6 +9921,17 @@
       "imageKind": "image"
     },
     {
+      "id": "up-kavel-strike-1963",
+      "title": "Kavel Kablo Grevi (İstanbul — Türkiye'de Grev Hakkı Mücadelesi)",
+      "year": 1963,
+      "category": "isyan",
+      "recordType": "uprising",
+      "uprisingGroup": "isci_emek",
+      "color": "#d946ef",
+      "wiki": "https://en.wikipedia.org/wiki/Trade_unions_in_Turkey",
+      "note": "İstanbul İstinye'de Kavel Kablo fabrikasında 173 işçinin sendikal hak ve ikramiye için 36 gün sürdürdüğü, işçi eşleri ve mahalle halkının da katıldığı direniş. Grev yasasının henüz çıkmadığı dönemde yürütülen bu mücadele, 1963'te 274 ve 275 sayılı Toplu İş Sözleşmesi, Grev ve Lokavt yasalarının kabulünü hızlandırdı."
+    },
+    {
       "id": "work-thompson-working-class",
       "title": "İngiliz İşçi Sınıfının Oluşumu (E. P. Thompson — Aşağıdan Tarih)",
       "year": 1963,
@@ -9788,7 +9996,8 @@
       "note": "Paris'te 10 milyon işçinin katıldığı Mayıs 68 genel grevi, Prag Baharı, Vietnam Savaşı karşıtı gösteriler ve dünya çapında özgürlükçü toplumsal dalga.",
       "wiki": "https://en.wikipedia.org/wiki/Protests_of_1968",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Demonstratie_tegen_oorlog_in_Vietnam%2C_NATO_enz._in_Amsterdam%2C_Bestanddeelnr_921-2506.jpg/500px-Demonstratie_tegen_oorlog_in_Vietnam%2C_NATO_enz._in_Amsterdam%2C_Bestanddeelnr_921-2506.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "isci_emek"
     },
     {
       "id": "work-freire-pedagogy-oppressed",
@@ -9872,6 +10081,18 @@
       "imageKind": "image"
     },
     {
+      "id": "up-chipko-movement",
+      "title": "Chipko Orman Koruma & Ekofeminist Hareket (Hindistan — Gaura Devi)",
+      "year": 1973,
+      "endYear": 1981,
+      "category": "isyan",
+      "recordType": "uprising",
+      "uprisingGroup": "isci_emek",
+      "color": "#059669",
+      "wiki": "https://en.wikipedia.org/wiki/Chipko_movement",
+      "note": "Himalaya eteklerindeki Uttarakhand köylerinde Gaura Devi ve köylü kadınların ticari orman kesimine karşı ağaçlara sarılarak ('Chipko') yürüttüğü şiddetsiz ekolojik direniş. 1980'de Himalaya ormanlarında 15 yıllık ticari kesim yasağı kazanarak küresel çevre ve ekofeminizm hareketine ilham verdi."
+    },
+    {
       "id": "up-carnation-rev",
       "title": "Karanfil Devrimi (Portekiz, 1974)",
       "year": 1974,
@@ -9884,7 +10105,8 @@
       "note": "Halkın askerlerin tüfek namlularına kırmızı karanfiller takarak 48 yıllık otoriter Estado Novo rejimini kansız biçimde sona erdirdiği devrim.",
       "wiki": "https://en.wikipedia.org/wiki/Carnation_Revolution",
       "image": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Revolu%C3%A7%C3%A3o_dos_Cravos.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "work-selfish-gene",
@@ -9926,7 +10148,8 @@
       "note": "Milyonların katıldığı grev ve gösterilerle Pehlevi monarşisini devirip İran İslam Cumhuriyeti'ni kuran ve Orta Doğu tarihini derinden değiştiren devrim.",
       "wiki": "https://en.wikipedia.org/wiki/Iranian_Revolution",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Mass_demonstration_in_Iran%2C_date_unknown.jpg/500px-Mass_demonstration_in_Iran%2C_date_unknown.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "war-soviet-afghan",
@@ -9984,7 +10207,18 @@
       "note": "Gdańsk tersanesi işçilerinin Lech Wałęsa önderliğinde kurduğu 10 milyon üyeli bağımsız sendika; Doğu Bloku'nda demokratik dönüşümün fitilini ateşledi.",
       "wiki": "https://en.wikipedia.org/wiki/Solidarity_(Polish_trade_union)",
       "image": "https://upload.wikimedia.org/wikipedia/en/thumb/c/cd/Solidarity_%28Polish_trade_union%29_logo.svg/500px-Solidarity_%28Polish_trade_union%29_logo.svg.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "isci_emek"
+    },
+    {
+      "id": "work-bell-hooks-feminism",
+      "title": "Feminist Kuram: Kıyıdan Merkeze (bell hooks)",
+      "year": 1984,
+      "category": "eser",
+      "recordType": "work",
+      "workGroup": "felsefi",
+      "wiki": "https://en.wikipedia.org/wiki/Feminist_Theory:_From_Margin_to_Center",
+      "note": "Yazar ve kuramcı bell hooks'un toplumsal cinsiyet, ırk ve sınıf eşitsizliklerinin birbirinden kopuk değil iç içe işlediğini ortaya koyduğu ve feminizmi herkes için özgürleştirici bir dayanışma hareketi olarak yeniden tanımladığı temel eser."
     },
     {
       "id": "work-alexievich-unwomanly-face",
@@ -10013,7 +10247,8 @@
       "note": "Manila'da milyonlarca yurttaşın barışçıl direnişiyle Ferdinand Marcos'un 20 yıllık diktatörlüğüne kansız son veren halk devrimi.",
       "wiki": "https://en.wikipedia.org/wiki/People_Power_Revolution",
       "image": "https://upload.wikimedia.org/wikipedia/en/thumb/3/3b/EDSA_Revolution_pic1.jpg/330px-EDSA_Revolution_pic1.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "work-gorbachev-perestroika",
@@ -10056,7 +10291,8 @@
       "note": "Berlin Duvarı'nın yıkılışı, Çekoslovakya Kadife Devrimi ve Romanya ayaklanmasıyla Doğu Avrupa'daki otoriter rejimleri sona erdirip Soğuk Savaş'ı bitiren devrimler.",
       "wiki": "https://en.wikipedia.org/wiki/Revolutions_of_1989",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/West_and_East_Germans_at_the_Brandenburg_Gate_in_1989.jpg/500px-West_and_East_Germans_at_the_Brandenburg_Gate_in_1989.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "up-tiananmen-1989",
@@ -10071,7 +10307,8 @@
       "note": "Pekin'de yüz binlerce öğrenci ve işçinin basın özgürlüğü, yolsuzlukla mücadele ve demokratik reform talebiyle başlattığı, sert askeri müdahaleyle bastırılan hareket.",
       "wiki": "https://en.wikipedia.org/wiki/1989_Tiananmen_Square_protests_and_massacre",
       "image": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Ud%C3%A1losti_na_n%C3%A1m%C4%9Bst%C3%AD_Tian_an_men%2C_%C4%8C%C3%ADna_1989%2C_foto_Ji%C5%99%C3%AD_Tondl.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "work-berners-lee-www",
@@ -10122,7 +10359,8 @@
       "recordType": "uprising",
       "color": "#c026d3",
       "wiki": "https://en.wikipedia.org/wiki/Zapatista_Army_of_National_Liberation",
-      "note": "1 Ocak 1994'te Meksika Chiapas'ta NAFTA'nın yürürlüğe girdiği gün Maya yerlilerinin başlattığı hak ve özerklik hareketi. Kendi özerk okullarını, sağlık kliniklerinı, Kadınların Devrimci Yasası'nı ve 'itaat ederek yönetmek' (mandar obedeciendo) ilkesine dayalı dönüşümlü halk meclislerini kurdu."
+      "note": "1 Ocak 1994'te Meksika Chiapas'ta NAFTA'nın yürürlüğe girdiği gün Maya yerlilerinin başlattığı hak ve özerklik hareketi. Kendi özerk okullarını, sağlık kliniklerinı, Kadınların Devrimci Yasası'nı ve 'itaat ederek yönetmek' (mandar obedeciendo) ilkesine dayalı dönüşümlü halk meclislerini kurdu.",
+      "uprisingGroup": "komunal"
     },
     {
       "id": "war-afghan-2001",
@@ -10166,7 +10404,8 @@
       "note": "Tunus'ta Yasemin Devrimi ile başlayıp Mısır Tahrir Meydanı, Libya, Yemen ve Suriye'ye yayılan 21. yüzyılın en geniş demokrasi ve onur ayaklanmaları dalgası.",
       "wiki": "https://en.wikipedia.org/wiki/Arab_Spring",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Tunisian_Revolution_Protest.jpg/500px-Tunisian_Revolution_Protest.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "work-harari-sapiens",
@@ -10210,7 +10449,8 @@
       "note": "İstanbul Taksim Gezi Parkı'ndaki ağaçların kesilmesine karşı barışçıl nöbetle başlayıp Türkiye'nin neredeyse tüm illerine yayılan kent, çevre ve ifade özgürlüğü hareketi.",
       "wiki": "https://en.wikipedia.org/wiki/Gezi_Park_protests",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Each_day_protestants_return_to_the_square._Events_of_June_7%2C_2013.jpg/500px-Each_day_protestants_return_to_the_square._Events_of_June_7%2C_2013.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "isci_emek"
     },
     {
       "id": "up-euromaidan",
@@ -10224,7 +10464,8 @@
       "note": "Kiev Bağımsızlık Meydanı'nda yolsuzluk karşıtlığı ve Avrupa entegrasyonu talebiyle aylarca süren direniş sonucu Yanukoviç hükümetini deviren halk ayaklanması.",
       "wiki": "https://en.wikipedia.org/wiki/Revolution_of_Dignity",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/SState_flag_of_Ukraine_carried_by_a_protester_to_the_heart_of_developing_clashes_in_Kyiv%2C_Ukraine._Events_of_February_18%2C_2014.jpg/500px-SState_flag_of_Ukraine_carried_by_a_protester_to_the_heart_of_developing_clashes_in_Kyiv%2C_Ukraine._Events_of_February_18%2C_2014.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "war-russo-ukrainian",
@@ -10266,7 +10507,8 @@
       "note": "İade yasasına ve sivil özgürlüklerin kısıtlanmasına karşı milyonlarca Hong Konglunun katıldığı, barışçıl yürüyüşler ve sivil direnişle simgeleşen demokrasi hareketi.",
       "wiki": "https://en.wikipedia.org/wiki/2019%E2%80%932020_Hong_Kong_protests",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Hong_Kong_anti-extradition_bill_protest_%2848108527758%29.jpg/500px-Hong_Kong_anti-extradition_bill_protest_%2848108527758%29.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "siyasi_devrim"
     },
     {
       "id": "work-graeber-wengrow-dawn",
@@ -10290,7 +10532,8 @@
       "note": "Mahsa Amini'nin gözaltında yaşamını yitirmesi üzerine İran genelinde kadınların öncülüğünde 'Jin, Jiyan, Azadî' sloganıyla patlak veren özgürlük ve eşitlik direnişi.",
       "wiki": "https://en.wikipedia.org/wiki/Mahsa_Amini_protests",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Amir_Kabir_University_uprising_September_2022_%283%29.jpg/500px-Amir_Kabir_University_uprising_September_2022_%283%29.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "uprisingGroup": "isci_emek"
     }
   ]
 }

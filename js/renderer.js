@@ -319,7 +319,7 @@ function getActiveEvents() {
     return state.events.filter(ev => isWorkRecord(ev) && isWorkGroupEnabled(ev));
   }
   if (state.filterCategory === "isyan") {
-    return state.events.filter(ev => isUprisingRecord(ev));
+    return state.events.filter(ev => isUprisingRecord(ev) && isUprisingGroupEnabled(ev));
   }
   if (state.filterCategory === "din") {
     return state.events.filter(ev => isReligionRecord(ev));
@@ -334,7 +334,7 @@ function getActiveEvents() {
   return state.events.filter(ev => {
     if (isWarRecord(ev)) return state.showWars;
     if (isWorkRecord(ev)) return state.showWorks && isWorkGroupEnabled(ev);
-    if (isUprisingRecord(ev)) return state.showUprisings;
+    if (isUprisingRecord(ev)) return state.showUprisings && isUprisingGroupEnabled(ev);
     if (isReligionRecord(ev)) return state.showReligions;
     if (isPrehistoryRecord(ev)) return state.showPrehistory;
     return state.showCivs && isCivCategoryEnabled(ev);
@@ -576,7 +576,7 @@ function drawUprisings(visibleIntervals) {
   let ups;
   if (state.civFocusId) {
     if (!state.civFocusData || !state.civFocusLayers.uprisings) return;
-    ups = state.civFocusData.events.filter(ev => isUprisingRecord(ev));
+    ups = state.civFocusData.events.filter(ev => isUprisingRecord(ev) && isUprisingGroupEnabled(ev));
   } else if (state.isolatedEventId) {
     const iso = state.events.find(e => e.id === state.isolatedEventId);
     if (!iso || !isUprisingRecord(iso)) return;
@@ -585,7 +585,7 @@ function drawUprisings(visibleIntervals) {
     if (isRegionFilterActive() || state.filterCategory === "medeniyetler") return;
     if (state.filterCategory === "savas" || state.filterCategory === "eser" || state.filterCategory === "din" || state.filterCategory === "tarih_oncesi") return;
     if (!state.showUprisings && state.filterCategory !== "isyan") return;
-    ups = state.events.filter(ev => isUprisingRecord(ev));
+    ups = state.events.filter(ev => isUprisingRecord(ev) && isUprisingGroupEnabled(ev));
   }
 
   const k = PX_PER_CM * state.cam.zoom;

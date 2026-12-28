@@ -8,8 +8,13 @@
   <meta property="og:title" content="Tarih Doğrusu" />
   <meta property="og:description" content="Tarih Doğrusu" />
   <meta property="og:site_name" content="Tarih Doğrusu" />
+  <meta property="og:image" content="https://notthat1.github.io/tarih-dogrusu/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Tarih Doğrusu" />
   <meta name="twitter:description" content="Tarih Doğrusu" />
+  <meta name="twitter:image" content="https://notthat1.github.io/tarih-dogrusu/og-preview.png" />
   <meta property="og:type" content="website" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
@@ -19,6 +24,7 @@
   <script src="./data/civ_beliefs.js"></script>
   <script src="./data/i18n_titles.js"></script>
   <script src="./data/event_coords.js"></script>
+  <script src="./data/evidence_meta.js"></script>
   <style>
     :root {
       --background: #f8fafc;
@@ -233,10 +239,16 @@
         </button>
       </div>
 
-      <button id="btnToggleUprisingsHeader" type="button" aria-pressed="false" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border transition cursor-pointer bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:bg-[var(--accent)] opacity-85" title="İsyan &amp; Devrim (D)">
-        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" /></svg>
-        <span id="btnToggleUprisingsLabel" class="whitespace-nowrap">İsyan &amp; Devrim: Kapalı</span>
-      </button>
+      <!-- İsyan & Devrim: 1. Tık Aç/Kapa · ▾ 4 Alt Grup Menüsü -->
+      <div class="inline-flex items-stretch">
+        <button id="btnToggleUprisingsHeader" type="button" aria-pressed="false" class="inline-flex items-center gap-1.5 pl-2.5 pr-2 py-1 rounded-l-lg text-xs font-medium border transition cursor-pointer bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:bg-[var(--accent)] opacity-85" title="İsyan &amp; Devrim (D)">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" /></svg>
+          <span id="btnToggleUprisingsLabel" class="whitespace-nowrap">İsyan &amp; Devrim: Kapalı</span>
+        </button>
+        <button id="btnUprisingsMenuArrow" type="button" aria-haspopup="true" aria-expanded="false" class="inline-flex items-center justify-center px-1.5 py-1 rounded-r-lg text-xs font-medium border border-l-0 transition cursor-pointer bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:bg-[var(--accent)] opacity-85" title="Halk mücadeleleri alt grupları" aria-label="İsyanlar Menüsü">
+          <svg class="w-3 h-3 shrink-0 opacity-85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+        </button>
+      </div>
 
       <button id="btnToggleReligionsHeader" type="button" aria-pressed="false" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border transition cursor-pointer bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:bg-[var(--accent)] opacity-85" title="Din &amp; İnanç (R)">
         <span class="text-sm leading-none" aria-hidden="true">☯</span>
@@ -261,6 +273,7 @@
   <div id="searchResultsDropdown" class="hidden fixed z-50 max-h-80 overflow-y-auto thin-scroll rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-2xl p-1.5 text-xs"></div>
   <div id="civsDropdownMenu" role="menu" aria-label="Medeniyetler ve Kategoriler" class="hidden fixed z-50 w-96 max-w-[calc(100vw-16px)] max-h-[calc(100vh-88px)] overflow-y-auto thin-scroll rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-2xl p-2.5 text-xs"></div>
   <div id="worksDropdownMenu" role="menu" aria-label="Yazılı Eser Grupları" class="hidden fixed z-50 w-80 max-w-[calc(100vw-16px)] max-h-[calc(100vh-88px)] overflow-y-auto thin-scroll rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-2xl p-2.5 text-xs"></div>
+  <div id="uprisingsDropdownMenu" role="menu" aria-label="Halk Mücadeleleri Alt Grupları" class="hidden fixed z-50 w-80 max-w-[calc(100vw-16px)] max-h-[calc(100vh-88px)] overflow-y-auto thin-scroll rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-2xl p-2.5 text-xs"></div>
 
   <!-- Bölge Filtresi Şeridi -->
   <div id="regionBar" class="shrink-0 z-10 bg-[var(--card)]/90 border-b border-[var(--border)] px-3 py-1 flex items-center gap-1.5 overflow-x-auto thin-scroll"></div>
@@ -334,8 +347,8 @@
         </div>
       </div>
 
-      <!-- Orta Alt: Etkileşimli Çağ Çubuğu & Canlı Konum Minimapi (1 cm = 1 yıl tutarlılığını bozmadan hızlı gezinme!) -->
-      <div id="eraMinimapBar" class="hidden xl:flex flex-col absolute bottom-3 left-1/2 -translate-x-1/2 z-10 bg-[var(--card)]/92 backdrop-blur border border-[var(--border)] rounded-xl shadow-md px-2.5 py-1.5 max-w-[calc(100%-34rem)]"></div>
+      <!-- Orta Alt: Etkileşimli Çağ Çubuğu & Canlı Konum Minimapi (Mobil + Masaüstü uyumlu, 1 cm = 1 yıl korunur!) -->
+      <div id="eraMinimapBar" class="flex flex-col absolute bottom-24 sm:bottom-3 left-2 right-2 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 z-10 bg-[var(--card)]/92 backdrop-blur border border-[var(--border)] rounded-xl shadow-md px-2 py-1 sm:px-2.5 sm:py-1.5 sm:max-w-[calc(100%-34rem)]"></div>
 
       <!-- Sağ Alt: Akıcı Yakınlaştırma Sürgüsü & Hızlı Ölçek Butonları -->
       <div class="absolute bottom-3 right-3 z-10 flex flex-col items-end gap-1.5">
@@ -350,9 +363,9 @@
             </button>
           </div>
           <div class="flex items-center justify-between gap-1 text-xs">
-            <button id="btnFitAll" type="button" class="px-2 py-1 rounded-md hover:bg-[var(--accent)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer" title="Tüm doğruyu sığdır (0)">Tümü</button>
-            <button id="btnFocusPrehistory" type="button" class="px-2 py-1 rounded-md hover:bg-[var(--accent)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer" title="İlk Homininler (MÖ 7.000.000)">👣 7M</button>
-            <button id="btnFocusSumer" type="button" class="px-2 py-1 rounded-md hover:bg-[var(--accent)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer" title="Sümerler ve Medeniyetler Çağı">Sümer→</button>
+            <button id="btnFitAll" type="button" class="px-2 py-1 rounded-md hover:bg-[var(--accent)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer" title="Tüm 7 Milyon Yıllık Evrimsel Doğruyu Sığdır (0)">👣 7M Tümü</button>
+            <button id="btnFocusSumer" type="button" class="px-2 py-1 rounded-md hover:bg-[var(--accent)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer font-medium" title="Medeniyetler Çağı Görünümü (MÖ 5.500 – Günümüz)">🏛 Medeniyetler</button>
+            <button id="btnFocusPrehistory" type="button" class="hidden sm:inline-flex px-2 py-1 rounded-md hover:bg-[var(--accent)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer" title="Erken Homininler (MÖ 7M – MÖ 300B)">🦴 Hominin</button>
             <button id="btnZoomReal" type="button" class="px-2 py-1 rounded-md hover:bg-[var(--accent)] font-mono text-[var(--foreground)] border border-[var(--border)] cursor-pointer" title="Gerçek 1:1 ölçek (1)">1:1</button>
             <button id="btnZoomDay" type="button" class="px-2 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 cursor-pointer" title="Gün numaraları ölçeği (G)">Gün</button>
           </div>
@@ -360,8 +373,8 @@
       </div>
     </div>
 
-    <!-- Sağ Çekmece (Medeniyetler Listesi ve Seçili Detay) -->
-    <aside id="sideDrawer" class="hidden fixed inset-x-0 bottom-0 top-24 sm:static sm:inset-auto sm:w-80 md:w-96 shrink-0 z-30 bg-[var(--card)] border-t sm:border-t-0 sm:border-l border-[var(--border)] flex flex-col overflow-hidden shadow-xl sm:shadow-none">
+    <!-- Sağ Çekmece (Masaüstünde yan panel, mobilde rahat alt çekmece) -->
+    <aside id="sideDrawer" class="hidden fixed inset-x-0 bottom-0 top-[42vh] sm:static sm:inset-auto sm:w-80 md:w-96 shrink-0 z-30 bg-[var(--card)] border-t sm:border-t-0 sm:border-l border-[var(--border)] rounded-t-2xl sm:rounded-none flex flex-col overflow-hidden shadow-2xl sm:shadow-none">
       <div class="px-3.5 py-2.5 border-b border-[var(--border)] flex items-center justify-between gap-2 shrink-0">
         <div class="flex items-center gap-1 bg-[var(--background)] p-0.5 rounded-lg border border-[var(--border)]">
           <button id="tabList" type="button" class="px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Tüm Kayıtlar</button>
@@ -594,6 +607,7 @@
           <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5 text-xs">
             <button id="btnMapRangeCiv" type="button" class="px-2.5 py-1 rounded-md font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer transition">Medeniyet Dönemi</button>
             <button id="btnMapRangeAll" type="button" class="px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer transition">Tüm Tarih</button>
+            <button id="btnMapRangePrehistory" type="button" class="px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer transition" title="MÖ 7.000.000 – MÖ 4.500 Hominin Fosilleri & Göç Rotaları">🦴 Hominin &amp; Göç</button>
           </div>
           <button id="btnMapJumpTimeline" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] text-xs font-medium cursor-pointer">Doğruda Bu Yıla Git</button>
           <button id="btnCloseMapModal" type="button" class="p-1.5 rounded-lg hover:bg-[var(--accent)] text-[var(--muted-foreground)] cursor-pointer" aria-label="Haritayı Kapat" title="Kapat (Esc)">
