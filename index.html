@@ -206,6 +206,19 @@
       </button>
 
       <button
+        id="btnToggleUprisingsHeader"
+        type="button"
+        aria-pressed="true"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer bg-fuchsia-500/15 text-fuchsia-600 dark:text-fuchsia-400 border-fuchsia-500/40 hover:bg-fuchsia-500/25"
+        title="İsyan, Devrim ve Halk Mücadelelerini göster veya gizle (D)"
+      >
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+        </svg>
+        <span id="btnToggleUprisingsLabel" class="whitespace-nowrap">İsyan &amp; Devrim: Açık</span>
+      </button>
+
+      <button
         id="btnOpenMapHeader"
         type="button"
         class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] hover:bg-[var(--accent)] transition cursor-pointer"
@@ -301,6 +314,9 @@
         </button>
         <button id="btnZenWorks" type="button" class="px-2.5 py-1 rounded-lg border border-amber-500/40 bg-amber-500/15 text-amber-600 dark:text-amber-400 font-medium hover:bg-amber-500/25 cursor-pointer" title="Yazılı eserleri göster/gizle (Y)">
           📜 Eserler: Açık
+        </button>
+        <button id="btnZenUprisings" type="button" class="px-2.5 py-1 rounded-lg border border-fuchsia-500/40 bg-fuchsia-500/15 text-fuchsia-600 dark:text-fuchsia-400 font-medium hover:bg-fuchsia-500/25 cursor-pointer" title="İsyan, Devrim ve Halk Mücadelelerini göster/gizle (D)">
+          ✊ İsyan &amp; Devrim: Açık
         </button>
         <button id="btnZenRegions" type="button" class="px-2.5 py-1 rounded-lg hover:bg-[var(--accent)] text-[var(--foreground)] cursor-pointer">
           Medeniyetler
@@ -535,6 +551,7 @@
               <option value="battle">⚔ Tekil Muharebe (Battle)</option>
               <option value="war">⚔ Süregelen Savaş (War)</option>
               <option value="work">📜 Yazılı Eser (Work)</option>
+              <option value="uprising">✊ İsyan / Devrim / Halk Mücadelesi</option>
             </select>
           </div>
           <div>
@@ -717,7 +734,7 @@
     // =========================================================================
     // 1. KANONİK VERİ: TARIM DEVRİMİ + SÜMERLERDEN GÜNÜMÜZE TÜM MEDENİYETLER
     // =========================================================================
-    const DATA_REVISION = "rev-2026-12-27-v8-harita-eserler-bayrak";
+    const DATA_REVISION = "rev-2026-12-27-v9-eser300-isyan-devrim";
 
     const CATEGORIES = [
       { id: "mezopotamya", label: "Mezopotamya & Yakın Doğu",     short: "Mezopotamya",      cssVar: "--chart-1", fallback: "#3b82f6", lane: -2.5 },
@@ -4360,6 +4377,1325 @@
         "wiki": "https://en.wikipedia.org/wiki/Aeneid",
         "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Aeneas%27_Flight_from_Troy_by_Federico_Barocci.jpg/500px-Aeneas%27_Flight_from_Troy_by_Federico_Barocci.jpg",
         "imageKind": "image"
+      },
+      {
+        "id": "work-ovid-metamorphoses",
+        "title": "Dönüşümler (Ovidius — Metamorphoses)",
+        "year": 8,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Rulo · Epik Şiir / Mitoloji",
+        "priority": 9,
+        "note": "Romalı şair Ovidius'un dünyanın yaratılışından Jül Sezar'ın tanrılaştırılmasına kadar 250'den fazla miti anlattığı 15 kitaplık Latin şaheseri.",
+        "wiki": "https://en.wikipedia.org/wiki/Metamorphoses",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Ovidius_Naso_-_Metamorphoses%2C_del_MCCCCLXXXXVII_Adi_X_del_mese_di_aprile_-_1583162_Carta_a1r.jpeg/500px-Ovidius_Naso_-_Metamorphoses%2C_del_MCCCCLXXXXVII_Adi_X_del_mese_di_aprile_-_1583162_Carta_a1r.jpeg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-res-gestae",
+        "title": "Res Gestae Divi Augusti (Ankara Anıtı Yazıtı)",
+        "year": 14,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Taş Yazıt · Otobiyografi",
+        "priority": 9,
+        "note": "İlk Roma İmparatoru Augustus'un kendi icraatlarını anlattığı resmi yazıt; günümüze ulaşan en eksiksiz kopyası Ankara'daki Augustus Tapınağı duvarlarındadır.",
+        "wiki": "https://en.wikipedia.org/wiki/Res_Gestae_Divi_Augusti",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/The_Temple_of_Augustus_and_Rome_with_the_Res_Gestae_Divi_Augusti_%28%22Deeds_of_the_Divine_Augustus%22%29_inscribed_on_the_walls_of_the_cella%2C_Ancyra%2C_Ankara_%28Turkey%29_%2826028202241%29.jpg/500px-thumbnail.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-strabo-geographica",
+        "title": "Coğrafya (Strabon — Geographica)",
+        "year": 20,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Papirüs · Coğrafya / Ansiklopedi",
+        "priority": 9,
+        "note": "Amasyalı coğrafyacı Strabon'un Britanya'dan Hindistan'a Antik Dünya'nın halklarını, şehirlerini ve tarihini anlattığı 17 kitaplık dev eser.",
+        "wiki": "https://en.wikipedia.org/wiki/Geographica",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Strabon_Rerum_geographicarum_1620.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-pauline-epistles",
+        "title": "Pavlus'un Mektupları (1. Selanikliler vb.)",
+        "year": 51,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Papirüs · Mektup / Kutsal Metin",
+        "priority": 10,
+        "note": "Tarsuslu Pavlus'un Akdeniz'deki ilk Hristiyan topluluklara yazdığı mektuplar; Yeni Ahit'in bilinen en eski yazılı metinleridir.",
+        "wiki": "https://en.wikipedia.org/wiki/Pauline_epistles",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Rembrandt_Harmensz._van_Rijn_163.jpg/500px-Rembrandt_Harmensz._van_Rijn_163.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-seneca-letters",
+        "title": "Ahlak Mektupları (Seneca — Epistulae Morales)",
+        "year": 65,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Rulo · Stoacı Felsefe",
+        "priority": 9,
+        "note": "Romalı filozof Seneca'nın dostu Lucilius'a zaman, ölüm, erdem ve iç huzur üzerine yazdığı 124 Stoacı felsefe mektubu.",
+        "wiki": "https://en.wikipedia.org/wiki/Epistulae_Morales_ad_Lucilium",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Seneca_the_Younger%2C_Letters%2C_Florence%2C_Plut._45.33.jpg/500px-Seneca_the_Younger%2C_Letters%2C_Florence%2C_Plut._45.33.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-gospel-of-mark",
+        "title": "Markos İncili (En Eski Kanonik İncil)",
+        "year": 70,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Papirüs · Kutsal Metin",
+        "priority": 10,
+        "note": "Dört kanonik İncil arasında yazıya geçirilen en eski anlatı; Matta ve Luka İncillerine de temel kaynak oluşturmuştur.",
+        "wiki": "https://en.wikipedia.org/wiki/Gospel_of_Mark",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Mark_16_first_lines%2C_Codex_Sinaiticus.png",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-josephus-jewish-war",
+        "title": "Yahudi Savaşı (Flavius Josephus)",
+        "year": 75,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Papirüs · Tarih",
+        "priority": 8,
+        "note": "Kudüs'ün MS 70'teki yıkılışına bizzat tanık olan tarihçi Josephus'un I. Yahudi–Roma Savaşı'nı anlattığı 7 kitaplık tarih eseri.",
+        "wiki": "https://en.wikipedia.org/wiki/The_Jewish_War",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Jewish_war%2C_josephus_flavius_1559.jpg/500px-Jewish_war%2C_josephus_flavius_1559.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-pliny-natural-history",
+        "title": "Doğal Tarih (Yaşlı Plinius — Naturalis Historia)",
+        "year": 77,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Rulo · Ansiklopedi",
+        "priority": 10,
+        "note": "Yaşlı Plinius'un astronomi, botanik, tıp, madencilik ve sanat tarihini kapsayan 37 kitaplık ilk büyük Roma ansiklopedisi.",
+        "wiki": "https://en.wikipedia.org/wiki/Natural_History_(Pliny)",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/First_page_from_the_Editio_Princeps_of_the_Pliny%27s_%22Historia_Naturalis%22.jpg/500px-First_page_from_the_Editio_Princeps_of_the_Pliny%27s_%22Historia_Naturalis%22.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-pompeii-tablets",
+        "title": "Pompeii Duvar Yazıları & Banker Jucundus Tabletleri",
+        "year": 79,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Balmumu Tablet & Duvar Yazısı · Günlük Yaşam",
+        "priority": 9,
+        "note": "Vezüv patlamasıyla korunan günlük Roma duvar yazıları (seçim afişleri, aşk notları, han yorumları) ve banker Caecilius Jucundus'un 153 alışveriş/kira makbuzu.",
+        "wiki": "https://en.wikipedia.org/wiki/Lucius_Caecilius_Iucundus",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Lucius_Caecilius_Iucundus%2C_plaster_cast_of_Roman_bronze_and_marble_original%2C_House_of_Caecilius_Iucundus_%28V-i-26%29%2C_Pompeii%2C_c._79_AD%2C_National_Archaeological_Museum%2C_Naples_-_Spurlock_Museum%2C_UIUC_-_DSC05672_%28cropped%29.jpg/500px-thumbnail.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-new-testament",
+        "title": "Matta, Luka, Yuhanna İncilleri & Vahiy (Yeni Ahit)",
+        "year": 90,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Papirüs · Kutsal Metin",
+        "priority": 10,
+        "note": "MS 1. yüzyıl sonunda tamamlanan ve Hristiyanlığın temel kutsal metin derlemesini oluşturan İnciller ve Vahiy kitabı.",
+        "wiki": "https://en.wikipedia.org/wiki/New_Testament",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Ann_Arbor%2C_University_of_Michigan_P.Mich.inv._6238_%28Papyrus_46%29_fol._142r_-_2_Corinthians_11%2C33-12%2C9.jpg/1280px-Ann_Arbor%2C_University_of_Michigan_P.Mich.inv._6238_%28Papyrus_46%29_fol._142r_-_2_Corinthians_11%2C33-12%2C9.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-vindolanda-tablets",
+        "title": "Vindolanda Ahşap Tabletleri (Alışveriş & Mektuplar)",
+        "year": 100,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Ahşap Tablet · Günlük Mektup / Alışveriş",
+        "priority": 10,
+        "note": "Britanya'daki Roma kalesi Vindolanda'da bulunan ~1.000 ince ahşap mektup: doğum günü davetiyesi, çorap/bira/erzak alışveriş listeleri ve asker yazışmaları.",
+        "wiki": "https://en.wikipedia.org/wiki/Vindolanda_tablets",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Roman_writing_tablet_02.jpg/500px-Roman_writing_tablet_02.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-plutarch-lives",
+        "title": "Paralel Yaşamlar (Plutarkhos)",
+        "year": 100,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Papirüs · Biyografi",
+        "priority": 9,
+        "note": "Büyük İskender–Jül Sezar gibi Yunan ve Romalı liderlerin hayatlarını ahlaki karakter üzerinden karşılaştıran klasik biyografi dizisi.",
+        "wiki": "https://en.wikipedia.org/wiki/Parallel_Lives",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Plutarch%2C_Parallel_Lives%2C_Oxford%2C_MS._Canonici_Greek_93_%28cropped%29.jpg/500px-Plutarch%2C_Parallel_Lives%2C_Oxford%2C_MS._Canonici_Greek_93_%28cropped%29.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-charaka-samhita",
+        "title": "Çaraka Samhita (Ayurveda Tıp Klasiği)",
+        "year": 100,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Sanskrit · Tıp",
+        "priority": 9,
+        "note": "Antik Hindistan tıbbının (Ayurveda) temel taşı olan, tanı, beslenme, bitkisel tedavi ve hekim etiği üzerine kapsamlı Sanskrit eser.",
+        "wiki": "https://en.wikipedia.org/wiki/Charaka_Samhita",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/A_section_of_the_Carakasamhita_-_sutrasthana_Wellcome_L0040423.jpg/500px-A_section_of_the_Carakasamhita_-_sutrasthana_Wellcome_L0040423.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-sangam-literature",
+        "title": "Sangam Edebiyatı (Eski Tamil Şiir Antolojisi)",
+        "year": 100,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Palmiye Yaprağı · Şiir",
+        "priority": 8,
+        "note": "Güney Hindistan'ın aşk (akam) ve savaş/toplum (puram) temalarını işleyen 2.381 şiirlik en eski klasik Tamil edebiyat derlemesi.",
+        "wiki": "https://en.wikipedia.org/wiki/Sangam_literature",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/WLA_lacma_12th_century_Maharishi_Agastya.jpg/500px-WLA_lacma_12th_century_Maharishi_Agastya.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-book-of-han",
+        "title": "Han Kitabı (Hanshu — Ban Gu & Ban Zhao)",
+        "year": 111,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Bambu & İpek · Resmi Tarih",
+        "priority": 9,
+        "note": "Batı Han Hanedanı'nın 100 bölümlük resmi tarihi; eseri tamamlayan Ban Zhao, Çin tarihinin bilinen ilk kadın tarihçisidir.",
+        "wiki": "https://en.wikipedia.org/wiki/Book_of_Han",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Ming_Dynasty_wood_carving_books_in_Tian_Yi_Chamber_colllection.JPG/500px-Ming_Dynasty_wood_carving_books_in_Tian_Yi_Chamber_colllection.JPG",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-tacitus-annals",
+        "title": "Yıllıklar (Tacitus — Annales)",
+        "year": 116,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Rulo · Tarih",
+        "priority": 9,
+        "note": "Romalı tarihçi Tacitus'un Tiberius'tan Nero'ya Roma İmparatorluğu'nun iktidar entrikalarını ve tiranlığı keskin bir dille anlattığı başyapıtı.",
+        "wiki": "https://en.wikipedia.org/wiki/Annals_(Tacitus)",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Tacitus%2C_Annales_XI-XVI%2C_editio_princeps%2C_ca._1471-72%2C_incipit.jpg/500px-Tacitus%2C_Annales_XI-XVI%2C_editio_princeps%2C_ca._1471-72%2C_incipit.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-suetonius-caesars",
+        "title": "On İki Sezar'ın Yaşamı (Suetonius)",
+        "year": 121,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Rulo · Biyografi",
+        "priority": 8,
+        "note": "Jül Sezar'dan Domitianus'a ilk on iki Roma yöneticisinin saray içi ayrıntılarını ve kişiliklerini aktaran ünlü biyografi eseri.",
+        "wiki": "https://en.wikipedia.org/wiki/The_Twelve_Caesars",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Suetonius%2C_De_vita_Caesarum%2C_Berlin%2C_Ms._lat._fol._28.jpg/500px-Suetonius%2C_De_vita_Caesarum%2C_Berlin%2C_Ms._lat._fol._28.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-epictetus-enchiridion",
+        "title": "El Kitabı & Söylevler (Epiktetos — Enchiridion)",
+        "year": 125,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Papirüs · Stoacı Felsefe",
+        "priority": 9,
+        "note": "Hierapolisli (Pamukkale) eski köle filozof Epiktetos'un elimizde olanla olmayanı ayırt etme üzerine zamansız Stoacı felsefe el kitabı.",
+        "wiki": "https://en.wikipedia.org/wiki/Enchiridion_of_Epictetus",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Epictetus_Enchiridion_1683_page1.jpg/500px-Epictetus_Enchiridion_1683_page1.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-rylands-p52",
+        "title": "Rylands Papirüsü P52 (En Eski Yeni Ahit Parçası)",
+        "year": 125,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Papirüs · Elyazması",
+        "priority": 8,
+        "note": "Mısır'da bulunan ve Yuhanna İncili'nden dizeler içeren, günümüze ulaşmış bilinen en eski Yeni Ahit papirüs parçası.",
+        "wiki": "https://en.wikipedia.org/wiki/Rylands_Library_Papyrus_P52",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Manchester%2C_John_Rylands_Library_Ms_Greek_P_457_%28Papyrus_52%29_recto_John_18%2C_31-33.jpg/500px-Manchester%2C_John_Rylands_Library_Ms_Greek_P_457_%28Papyrus_52%29_recto_John_18%2C_31-33.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-ptolemy-almagest",
+        "title": "Almagest & Coğrafya (Batlamyus / Ptolemaios)",
+        "year": 150,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Papirüs · Astronomi & Haritacılık",
+        "priority": 10,
+        "note": "İskenderiyeli Batlamyus'un yıldız kataloğunu, yer merkezli gezegen modelini ve enlem-boylam koordinatlı dünya haritasını sunan çığır açıcı eserleri.",
+        "wiki": "https://en.wikipedia.org/wiki/Almagest",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Claudius_Ptolemaeus%2C_Almagestum%2C_1515.djvu/page1-500px-Claudius_Ptolemaeus%2C_Almagestum%2C_1515.djvu.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-golden-ass",
+        "title": "Altın Eşek (Apuleius — Metamorphoses)",
+        "year": 170,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Rulo · Roman",
+        "priority": 8,
+        "note": "Antik Roma edebiyatından günümüze eksiksiz ulaşan tek Latin romanı; büyü, macera ve Psykhe ile Eros masalını içerir.",
+        "wiki": "https://en.wikipedia.org/wiki/The_Golden_Ass",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Apuleius1650.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-meditations",
+        "title": "Kendime Düşünceler (Marcus Aurelius)",
+        "year": 175,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Günlük · Stoacı Felsefe",
+        "priority": 10,
+        "note": "Roma İmparatoru Marcus Aurelius'un Tuna cephesindeki askeri seferler sırasında Yunanca olarak yalnızca kendine tuttuğu ölümsüz felsefe günlüğü.",
+        "wiki": "https://en.wikipedia.org/wiki/Meditations",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Marcus_Aurelius._De_seipso%2C_seu_vita_sua_%28Xylander%2C_1558%29.jpg/500px-Marcus_Aurelius._De_seipso%2C_seu_vita_sua_%28Xylander%2C_1558%29.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-galen-corpus",
+        "title": "Galen Tıp Külliyatı (Bergamalı Galenos)",
+        "year": 180,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Papirüs · Tıp & Anatomi",
+        "priority": 10,
+        "note": "Bergamalı hekim Galenos'un yüzlerce anatomi, fizyoloji ve farmakoloji incelemesi; 1.300 yıl boyunca hem İslam dünyasında hem Avrupa'da tıbbın otoritesi oldu.",
+        "wiki": "https://en.wikipedia.org/wiki/Galen",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/8/80/Galenus.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-mishnah",
+        "title": "Mişna (Yahuda ha-Nasi)",
+        "year": 200,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Parşömen · Hukuk / Kutsal Metin",
+        "priority": 9,
+        "note": "Yahudi sözlü hukuk ve geleneklerinin ilk kapsamlı yazılı derlemesi; daha sonra Talmud'un temel çekirdeğini oluşturmuştur.",
+        "wiki": "https://en.wikipedia.org/wiki/Mishnah",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Adolf_Behrman_-_Talmudysci.jpg/500px-Adolf_Behrman_-_Talmudysci.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-kama-sutra",
+        "title": "Kama Sutra (Vatsyayana)",
+        "year": 250,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Sanskrit · Kültür / Yaşam Sanatı",
+        "priority": 8,
+        "note": "Antik Hindistan'da sevgi, evlilik, şehir kültürü ve insan ilişkileri üzerine yazılmış klasik Sanskrit rehber metin.",
+        "wiki": "https://en.wikipedia.org/wiki/Kama_Sutra",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/3rd_or_4th_century_CE_Kamasutra%2C_Vatsyayana%2C_13th-century_Jayamangala_commentary_of_Yashodhara%2C_Bendall_purchase_1885CE_in_Nepal%2C_Sanskrit%2C_Devanagari.jpg/500px-3rd_or_4th_century_CE_Kamasutra%2C_Vatsyayana%2C_13th-century_Jayamangala_commentary_of_Yashodhara%2C_Bendall_purchase_1885CE_in_Nepal%2C_Sanskrit%2C_Devanagari.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-diophantus-arithmetica",
+        "title": "Arithmetica (İskenderiyeli Diophantos)",
+        "year": 250,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Papirüs · Cebir / Matematik",
+        "priority": 10,
+        "note": "Bilinmeyenler için kısaltılmış semboller kullanan ve 130 cebirsel denklemi çözen, modern cebirin ve sayılar teorisinin (Fermat'nın Son Teoremi dahil) temel eseri.",
+        "wiki": "https://en.wikipedia.org/wiki/Arithmetica",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Diophantus-cover-Fermat.jpg/500px-Diophantus-cover-Fermat.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-mani-scriptures",
+        "title": "Mani'nin Kutsal Kitapları (Şapuragan vb.)",
+        "year": 250,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kodeks · Dini Metin",
+        "priority": 8,
+        "note": "Maniheizmin kurucusu Mani'nin bizzat yazıp minyatürlerle süslediği, Sasani İmparatorluğu'ndan Uygurlara kadar yayılan kutsal metinler.",
+        "wiki": "https://en.wikipedia.org/wiki/Manichaeism",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Seal_of_Mani_%28cleaned_up%29._Seal_with_figure_of_Mani%2C_possibly_3rd_century_CE%2C_possibly_Irak._Cabinet_des_M%C3%A9dailles%2C_Paris.jpg/500px-Seal_of_Mani_%28cleaned_up%29._Seal_with_figure_of_Mani%2C_possibly_3rd_century_CE%2C_possibly_Irak._Cabinet_des_M%C3%A9dailles%2C_Paris.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-nine-chapters-liu-hui",
+        "title": "Dokuz Bölümde Matematik Sanatı (Liu Hui Şerhi)",
+        "year": 263,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kağıt & Bambu · Matematik",
+        "priority": 9,
+        "note": "Antik Çin'in negatif sayılar, matris eliminasyonu ve 3.1416 hassasiyetinde pi hesabını içeren temel matematik klasiğinin Liu Hui tarafından yapılan şerhi.",
+        "wiki": "https://en.wikipedia.org/wiki/The_Nine_Chapters_on_the_Mathematical_Art",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/e/e0/%E4%B9%9D%E7%AB%A0%E7%AE%97%E8%A1%93%E7%B4%B0%E8%8D%89%E5%9C%96%E8%AA%AA.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-plotinus-enneads",
+        "title": "Enneadlar (Plotinos)",
+        "year": 270,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kodeks · Felsefe",
+        "priority": 8,
+        "note": "Plotinos'un öğrencisi Porfirios tarafından 6 dokuzluk grup halinde derlenen, Yeni Platonculuğun temel felsefe eseri.",
+        "wiki": "https://en.wikipedia.org/wiki/Enneads",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Plotin.jpg/500px-Plotin.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-records-three-kingdoms",
+        "title": "Üç Krallık Kayıtları (Sanguozhi — Chen Shou)",
+        "year": 285,
+        "recordType": "work",
+        "category": "eser",
+        "genre": "Kağıt · Resmi Tarih",
+        "priority": 9,
+        "note": "Han sonrası Wei, Shu ve Wu devletlerinin resmi tarihi; yüzyıllar sonra yazılan ünlü Üç Krallık Romansı'nın ana tarihsel kaynağıdır.",
+        "wiki": "https://en.wikipedia.org/wiki/Records_of_the_Three_Kingdoms",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/A_Fragment_of_Biography_of_Bu_Zhi_History_Books_of_Three_Kingdoms_01_2012-12.JPG/500px-A_Fragment_of_Biography_of_Bu_Zhi_History_Books_of_Three_Kingdoms_01_2012-12.JPG",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-deir-el-medina",
+        "title": "Deir el-Medina İşçi Grevi (Tarihin İlk Grevi)",
+        "year": -1159,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Halk & İşçi Mücadelesi",
+        "priority": 10,
+        "note": "Firavun III. Ramses döneminde Krallar Vadisi mezar işçilerinin tahıl ücretleri gecikince 'Açız!' diyerek işi bırakıp oturma eylemi yaptığı, tarihin belgelenmiş ilk grevi.",
+        "wiki": "https://en.wikipedia.org/wiki/Deir_el-Medina",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Deir_el-Medina%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_18.jpg/500px-Deir_el-Medina%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_18.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-secessio-plebis",
+        "title": "Roma Pleblerinin Ayrılması (Secessio Plebis)",
+        "year": -494,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Halk Mücadelesi · Sivil Direniş",
+        "priority": 9,
+        "note": "Roma halkının (plebler) borç köleliği ve patrici baskısına karşı kenti terk ederek genel greve gitmesi; Halk Tribünlüğü kurumunun ve veto hakkının doğuşunu sağladı.",
+        "wiki": "https://en.wikipedia.org/wiki/Secessio_plebis",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Secessio_plebis.JPG/500px-Secessio_plebis.JPG",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-dazexiang",
+        "title": "Daze Köyü Köylü İsyanı (Chen Sheng & Wu Guang)",
+        "year": -209,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Köylü İsyanı",
+        "priority": 9,
+        "note": "Çin'de Qin Hanedanı'nın sert yasalarına karşı 'Krallar ve soylular doğuştan mı olur?' sloganıyla başlayan ve Qin'in çöküşünü tetikleyen ilk büyük köylü ayaklanması.",
+        "wiki": "https://en.wikipedia.org/wiki/Dazexiang_uprising",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Qin_Uprisings.png/500px-Qin_Uprisings.png",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-maccabean",
+        "title": "Makabi İsyanı",
+        "year": -167,
+        "endYear": -160,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Bağımsızlık İsyanı",
+        "priority": 8,
+        "note": "Yahuda'da Seleukos İmparatorluğu'nun zorla Helenleştirme politikalarına karşı patlak veren ve Haşmonayim Krallığı'nı kuran ayaklanma.",
+        "wiki": "https://en.wikipedia.org/wiki/Maccabean_Revolt",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Maccabean_revolt.jpg/500px-Maccabean_revolt.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-spartacus",
+        "title": "Spartaküs Köle İsyanı (III. Köle Savaşı)",
+        "year": -73,
+        "endYear": -71,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Köle İsyanı",
+        "priority": 10,
+        "note": "Trakyalı gladyatör Spartaküs önderliğinde 100.000'i aşkın kölenin Roma lejyonlarını defalarca yenerek özgürlük için ayaklandığı antik çağın en ünlü isyanı.",
+        "wiki": "https://en.wikipedia.org/wiki/Third_Servile_War",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Italy_and_environs%2C_218_BC.gif/500px-Italy_and_environs%2C_218_BC.gif",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-boudica",
+        "title": "Boudica İsyanı (Britanya)",
+        "year": 60,
+        "endYear": 61,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Bağımsızlık İsyanı",
+        "priority": 9,
+        "note": "İceni Kraliçesi Boudica önderliğinde Kelt kabilelerinin Roma sömürüsüne karşı Londinium ve Camulodunum'u yakarak başlattığı büyük direniş.",
+        "wiki": "https://en.wikipedia.org/wiki/Boudican_revolt",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Roman_Empire_-_Britannia_%28125_AD%29.svg/500px-Roman_Empire_-_Britannia_%28125_AD%29.svg.png",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-bar-kokhba",
+        "title": "Bar Kohba İsyanı",
+        "year": 132,
+        "endYear": 136,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Bağımsızlık İsyanı",
+        "priority": 8,
+        "note": "Şimon Bar Kohba önderliğinde Roma İmparatoru Hadrianus'a karşı Yahuda'da girişilen son büyük bağımsızlık ayaklanması.",
+        "wiki": "https://en.wikipedia.org/wiki/Bar_Kokhba_revolt",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Bar_kochba22.jpg/500px-Bar_kochba22.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-yellow-turban",
+        "title": "Sarı Sarıklılar İsyanı (Çin)",
+        "year": 184,
+        "endYear": 205,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Köylü İsyanı",
+        "priority": 9,
+        "note": "Doğu Han Hanedanı'nda kıtlık, ağır vergiler ve yolsuzluğa karşı Taocu lider Zhang Jue önderliğinde yüz binlerce köylünün başlattığı dev ayaklanma.",
+        "wiki": "https://en.wikipedia.org/wiki/Yellow_Turban_Rebellion",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Yellow_Turban_Rebellion.jpg/500px-Yellow_Turban_Rebellion.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-nika",
+        "title": "Nika İsyanı (Konstantinopolis)",
+        "year": 532,
+        "month": 1,
+        "day": 13,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Kent Ayaklanması",
+        "priority": 9,
+        "note": "Konstantinopolis Hipodromu'nda ağır vergilere karşı birleşen halkın 'Nika!' (Zafer!) sloganıyla I. Justinianus'un tahtını sarstığı büyük ayaklanma.",
+        "wiki": "https://en.wikipedia.org/wiki/Nika_riots",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Turkey-03228_-_Hippodrome_of_Constantinople_%2811312626353%29.jpg/500px-Turkey-03228_-_Hippodrome_of_Constantinople_%2811312626353%29.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-babak",
+        "title": "Babek Hürremi İsyanı",
+        "year": 816,
+        "endYear": 837,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Halk & Eşitlik Ayaklanması",
+        "priority": 9,
+        "note": "Babek Hürremi önderliğinde Azerbaycan ve İran dağlarında Abbâsî Halifeliği'ne karşı 21 yıl süren büyük toplumsal eşitlik ve bağımsızlık hareketi.",
+        "wiki": "https://en.wikipedia.org/wiki/Babak_Khorramdin",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Illustrated_leaf_from_the_Tarikhnama_of_Abu_%27Ali_Muhammad_ibn_Muhammad_al-Bal%27ami%3B_Afshin_and_Babak_arriving_at_Samarra._Persia%2C_Safavid_dynasty%2C_16th_century_%28Babak_detail%29.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-zanj",
+        "title": "Zenc İsyanı (Basra Köle Ayaklanması)",
+        "year": 869,
+        "endYear": 883,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Köle İsyanı",
+        "priority": 9,
+        "note": "Güney Irak'taki tuz bataklıklarında çalıştırılan Doğu Afrikalı kölelerin Abbâsîlere karşı 14 yıl boyunca kendi şehirlerini kurarak sürdürdüğü dev ayaklanma.",
+        "wiki": "https://en.wikipedia.org/wiki/Zanj_Rebellion",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Zanj_Rebellion.svg/500px-Zanj_Rebellion.svg.png",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-magna-carta",
+        "title": "Magna Carta Direnişi (İngiltere)",
+        "year": 1215,
+        "month": 6,
+        "day": 15,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Anayasal Hak Mücadelesi",
+        "priority": 10,
+        "note": "İngiliz baronların Kral John'a imzalattığı, hükümdarın da hukuka tabi olduğunu ilan eden modern anayasacılığın ve kişi özgürlüğünün dönüm noktası.",
+        "wiki": "https://en.wikipedia.org/wiki/Magna_Carta",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Magna_Carta_%28British_Library_Cotton_MS_Augustus_II.106%29.jpg/500px-Magna_Carta_%28British_Library_Cotton_MS_Augustus_II.106%29.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-babai",
+        "title": "Babailer İsyanı (Anadolu Selçuklu)",
+        "year": 1240,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Halk & Köylü İsyanı",
+        "priority": 9,
+        "note": "Baba İlyas ve Baba İshak önderliğinde Anadolu Türkmenlerinin yoksulluk ve merkezi vergi baskısına karşı başlattığı, Selçuklu devletini derinden sarsan ayaklanma.",
+        "wiki": "https://en.wikipedia.org/wiki/Babai_revolt"
+      },
+      {
+        "id": "up-red-turban",
+        "title": "Kızıl Sarıklılar İsyanı (Çin)",
+        "year": 1351,
+        "endYear": 1368,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Halk İsyanı · Devrim",
+        "priority": 9,
+        "note": "Moğol Yuan Hanedanı'na karşı Sarı Nehir işçileri ve köylülerinin başlattığı, Çin'de Ming Hanedanı'nın kuruluşunu sağlayan dev halk ayaklanması.",
+        "wiki": "https://en.wikipedia.org/wiki/Red_Turban_Rebellions",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Red_Turban.png/500px-Red_Turban.png",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-jacquerie",
+        "title": "Jacquerie Köylü İsyanı (Fransa)",
+        "year": 1358,
+        "month": 5,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Köylü İsyanı",
+        "priority": 8,
+        "note": "Yüzyıl Savaşları'nın yıktığı Kuzey Fransa'da köylülerin feodal soylulara ve ağır vergilere karşı şatoları basarak başlattığı büyük isyan.",
+        "wiki": "https://en.wikipedia.org/wiki/Jacquerie",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Jacquerie_repression.jpg/500px-Jacquerie_repression.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-wat-tyler",
+        "title": "İngiltere Köylü İsyanı (Wat Tyler & John Ball)",
+        "year": 1381,
+        "month": 6,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Köylü İsyanı",
+        "priority": 9,
+        "note": "Kelle vergisi ve serfliğe karşı Wat Tyler ile rahip John Ball önderliğinde Londra'ya yürüyen, İngiltere'de serfliğin çözülüşünü hızlandıran halk ayaklanması.",
+        "wiki": "https://en.wikipedia.org/wiki/Peasants%27_Revolt",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Jean_Froissart%2C_Chroniques%2C_154v%2C_12148_btv1b8438605hf336%2C_crop.jpg/500px-Jean_Froissart%2C_Chroniques%2C_154v%2C_12148_btv1b8438605hf336%2C_crop.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-seyh-bedreddin",
+        "title": "Şeyh Bedreddin & Börklüce Mustafa İsyanı",
+        "year": 1416,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Halk & Eşitlik Ayaklanması",
+        "priority": 10,
+        "note": "Fetret Devri sonrası Karaburun, Manisa ve Deliorman'da Börklüce Mustafa, Torlak Kemal ve Şeyh Bedreddin etrafında gelişen eşitlikçi ve paylaşımcı halk ayaklanması.",
+        "wiki": "https://en.wikipedia.org/wiki/Sheikh_Bedreddin"
+      },
+      {
+        "id": "up-hussite",
+        "title": "Hussit Devrimi ve Halk Hareketi (Bohemya)",
+        "year": 1419,
+        "endYear": 1434,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Reform & Halk Devrimi",
+        "priority": 8,
+        "note": "Reformcu Jan Hus'un yakılması sonrası Bohemya halkının Kilise ve Kutsal Roma ordularına karşı Jan Žižka komutasında yürüttüğü devrimci direniş.",
+        "wiki": "https://en.wikipedia.org/wiki/Hussite_Wars",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Hussitenkriege.tif/lossy-page1-500px-Hussitenkriege.tif.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-celali",
+        "title": "Celâlî İsyanları (Osmanlı Anadolu)",
+        "year": 1519,
+        "endYear": 1610,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Halk & Köylü İsyanları",
+        "priority": 9,
+        "note": "Bozoklu Celâl, Karayazıcı ve Kalenderoğlu önderliğinde tımar sisteminin bozulması, enflasyon ve ağır vergilere karşı Anadolu'yu sarsan geniş halk ayaklanmaları.",
+        "wiki": "https://en.wikipedia.org/wiki/Celali_rebellions",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/The_Celali_revolt._%C5%9E%C3%BCkri-i_Bidlisi%2C_Sel%C4%ABmn%C4%81me-i_%C5%9E%C3%BCkr%C4%AB%2C_probably_Mara%C5%9F-Istanbul%2C_ca._1525%E2%80%9330%2C_Topkap%C4%B1_Palace_Museum_Library%2C_Ms._H._1597-98%2C_fol._264a.jpg/500px-thumbnail.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-german-peasants",
+        "title": "Alman Köylü Savaşı (Thomas Müntzer)",
+        "year": 1524,
+        "endYear": 1525,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Köylü İsyanı · Devrim Girişimi",
+        "priority": 9,
+        "note": "300.000 köylünün 'On İki Madde' hak bildirgesiyle serfliğe ve feodal sömürüye karşı ayaklandığı, Avrupa'nın en büyük köylü devrimi girişimi.",
+        "wiki": "https://en.wikipedia.org/wiki/German_Peasants%27_War",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Karte_bauernkrieg3.jpg/500px-Karte_bauernkrieg3.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-english-levellers",
+        "title": "İngiliz Devrimi & Levellers (Eşitlikçiler) Hareketi",
+        "year": 1642,
+        "endYear": 1649,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Devrim · Demokrasi Hareketi",
+        "priority": 9,
+        "note": "Kral I. Charles'ın mutlakiyetine karşı parlamento devrimi ve Levellers'ın (Eşitlikçiler) yazılı anayasa, halk egemenliği ve geniş oy hakkı mücadelesi.",
+        "wiki": "https://en.wikipedia.org/wiki/Levellers",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/1/11/Agreement_of_the_People_%281647-1649%29.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-glorious-rev",
+        "title": "Şanlı Devrim (Glorious Revolution — 1688)",
+        "year": 1688,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Anayasal Devrim",
+        "priority": 9,
+        "note": "1689 Haklar Bildirgesi (Bill of Rights) ile kralın yetkilerini kalıcı olarak parlamentoya bağlayan ve modern parlamenter demokrasinin önünü açan devrim.",
+        "wiki": "https://en.wikipedia.org/wiki/Glorious_Revolution",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/William_of_Orange_III_and_his_Dutch_army_land_in_Brixham%2C_1688.jpg/500px-William_of_Orange_III_and_his_Dutch_army_land_in_Brixham%2C_1688.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-patrona-halil",
+        "title": "Patrona Halil İsyanı (İstanbul)",
+        "year": 1730,
+        "month": 9,
+        "day": 28,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Kent Ayaklanması",
+        "priority": 9,
+        "note": "İstanbul esnafı ve yeniçerilerin artan vergiler ve ekonomik bunalıma karşı ayaklanarak Lale Devri'ne ve III. Ahmed'in saltanatına son verdiği isyan.",
+        "wiki": "https://en.wikipedia.org/wiki/Patrona_Halil",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Patrona_khalil_calkoen.jpeg/500px-Patrona_khalil_calkoen.jpeg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-american-rev",
+        "title": "Amerikan Devrimi (Bağımsızlık & Cumhuriyet)",
+        "year": 1765,
+        "endYear": 1783,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Devrim · Bağımsızlık",
+        "priority": 10,
+        "note": "Boston Çay Partisi'nden 1776 Bağımsızlık Bildirgesi'ne, sömürge vergilerine karşı halk egemenliğine dayalı ilk modern anayasal cumhuriyeti kuran devrim.",
+        "wiki": "https://en.wikipedia.org/wiki/American_Revolution",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Declaration_of_Independence_%281819%29%2C_by_John_Trumbull.jpg/500px-Declaration_of_Independence_%281819%29%2C_by_John_Trumbull.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-pugachev",
+        "title": "Pugaçev Köylü İsyanı (Rusya)",
+        "year": 1773,
+        "endYear": 1775,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Köylü İsyanı",
+        "priority": 8,
+        "note": "Yemelyan Pugaçev önderliğinde Kazaklar, Başkurtlar ve Rus serflerinin Çariçe II. Katerina'ya karşı başlattığı, Rusya tarihinin en büyük köylü ayaklanması.",
+        "wiki": "https://en.wikipedia.org/wiki/Pugachev%27s_Rebellion",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Pugachev-1773%E2%80%941775.png/500px-Pugachev-1773%E2%80%941775.png",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-tupac-amaru",
+        "title": "Túpac Amaru II İsyanı (Andlar / Peru)",
+        "year": 1780,
+        "endYear": 1783,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Sömürge Karşıtı Ayaklanma",
+        "priority": 9,
+        "note": "İnka soyundan Túpac Amaru II'nin İspanyol sömürge yönetimine, ağır vergilere ve madenlerdeki zorunlu çalışma (mita) zulmüne karşı başlattığı büyük yerli halk isyanı.",
+        "wiki": "https://en.wikipedia.org/wiki/Rebellion_of_T%C3%BApac_Amaru_II",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Rebeli%C3%B3n_de_Tupac_Amaru%2C_de_Tadeo_Escalante_%281802-1840%29.jpg/500px-Rebeli%C3%B3n_de_Tupac_Amaru%2C_de_Tadeo_Escalante_%281802-1840%29.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-french-rev",
+        "title": "Fransız Devrimi (Bastille & İnsan Hakları)",
+        "year": 1789,
+        "endYear": 1799,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Devrim",
+        "priority": 10,
+        "note": "14 Temmuz 1789 Bastille Baskını ile patlak veren; feodalizmi ve mutlak monarşiyi yıkıp İnsan ve Yurttaş Hakları Bildirgesi ile tüm dünyayı dönüştüren büyük halk devrimi.",
+        "wiki": "https://en.wikipedia.org/wiki/French_Revolution",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Anonymous_-_Prise_de_la_Bastille.jpg/500px-Anonymous_-_Prise_de_la_Bastille.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-haitian-rev",
+        "title": "Haiti Devrimi (Toussaint Louverture)",
+        "year": 1791,
+        "endYear": 1804,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Köle Devrimi · Bağımsızlık",
+        "priority": 10,
+        "note": "Tarihte zaferle sonuçlanan tek büyük köle devrimi. Fransız sömürge ordularını yenerek köleliği kesin olarak kaldıran ilk bağımsız siyah cumhuriyeti kurdu.",
+        "wiki": "https://en.wikipedia.org/wiki/Haitian_Revolution",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Incendie_de_la_Plaine_du_Cap._Massacre_des_Blancs_par_les_esclaves_noirs_r%C3%A9volt%C3%A9s._France_militaire._Martinet_et_Masson.jpg/500px-Incendie_de_la_Plaine_du_Cap._Massacre_des_Blancs_par_les_esclaves_noirs_r%C3%A9volt%C3%A9s._France_militaire._Martinet_et_Masson.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-greek-revolt",
+        "title": "Yunan Bağımsızlık İsyanı (1821)",
+        "year": 1821,
+        "endYear": 1829,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Bağımsızlık Ayaklanması",
+        "priority": 9,
+        "note": "Mora Yarımadası'nda başlayıp Balkanlar'da ulus-devlet çağını açan, Osmanlı yönetimine karşı bağımsızlık ayaklanması.",
+        "wiki": "https://en.wikipedia.org/wiki/Greek_War_of_Independence",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Greek_revolution_collage.jpg/500px-Greek_revolution_collage.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-decembrist",
+        "title": "Dekabristler Devrim Girişimi (Rusya, 1825)",
+        "year": 1825,
+        "month": 12,
+        "day": 26,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Devrim Girişimi",
+        "priority": 8,
+        "note": "St. Petersburg'da reformcu subayların Çarlık otokrasisini ve serfliği sona erdirmek için başlattığı ilk modern Rus anayasal devrim girişimi.",
+        "wiki": "https://en.wikipedia.org/wiki/Decembrist_revolt",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Georg_Wilhelm_Timm_-_Dekabristen-Aufstand.jpg/500px-Georg_Wilhelm_Timm_-_Dekabristen-Aufstand.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-july-rev-1830",
+        "title": "1830 Temmuz Devrimi (Fransa)",
+        "year": 1830,
+        "month": 7,
+        "day": 27,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Devrim",
+        "priority": 9,
+        "note": "Basın özgürlüğünü kaldıran X. Charles'ı üç günlük Paris barikat çatışmalarıyla deviren ve Delacroix'nın 'Halka Yol Gösteren Özgürlük' tablosuna ilham veren devrim.",
+        "wiki": "https://en.wikipedia.org/wiki/July_Revolution",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/La_Libert%C3%A9_guidant_le_peuple_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_129_-_apr%C3%A8s_restauration_2024.jpg/500px-La_Libert%C3%A9_guidant_le_peuple_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_129_-_apr%C3%A8s_restauration_2024.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-chartism",
+        "title": "Çartist İşçi Demokrasi Hareketi (İngiltere)",
+        "year": 1838,
+        "endYear": 1857,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "İşçi & Halk Mücadelesi",
+        "priority": 9,
+        "note": "Genel oy hakkı, gizli oylama ve mülkiyet şartının kaldırılması için milyonlarca işçinin imza ve yürüyüşlerle yürüttüğü ilk kitlesel işçi sınıfı demokrasi mücadelesi.",
+        "wiki": "https://en.wikipedia.org/wiki/Chartism",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Chartist_meeting_on_Kennington_Common_by_William_Edward_Kilburn_1848_-_restoration1.jpg/500px-Chartist_meeting_on_Kennington_Common_by_William_Edward_Kilburn_1848_-_restoration1.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-1848-revolutions",
+        "title": "1848 Avrupa Devrimleri (Halkların Baharı)",
+        "year": 1848,
+        "endYear": 1849,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Devrim Dalgası",
+        "priority": 10,
+        "note": "Fransa, Almanya, İtalya, Avusturya, Macaristan ve 50'den fazla bölgede eşzamanlı patlak veren anayasa, basın özgürlüğü, serfliğin kaldırılması ve ulusal kurtuluş devrimleri.",
+        "wiki": "https://en.wikipedia.org/wiki/Revolutions_of_1848",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Horace_Vernet-Barricade_rue_Soufflot.jpg/500px-Horace_Vernet-Barricade_rue_Soufflot.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-womens-suffrage",
+        "title": "Kadınların Oy Hakkı Mücadelesi (Süfrajetler)",
+        "year": 1848,
+        "endYear": 1928,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Halk & Hak Mücadelesi",
+        "priority": 10,
+        "note": "1848 Seneca Falls Bildirgesi'nden Emmeline Pankhurst ve süfrajet direnişine, kadınların eşit yurttaşlık ve oy hakkını kazandığı küresel toplumsal mücadele.",
+        "wiki": "https://en.wikipedia.org/wiki/Women%27s_suffrage",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Universal_suffrage_women_lexical%2C_World%2C_2025_%28cropped%29.svg/500px-Universal_suffrage_women_lexical%2C_World%2C_2025_%28cropped%29.svg.png",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-indian-1857",
+        "title": "1857 Hindistan Büyük Ayaklanması",
+        "year": 1857,
+        "endYear": 1858,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Sömürge Karşıtı Ayaklanma",
+        "priority": 9,
+        "note": "Britanya Doğu Hindistan Şirketi'nin sömürüsüne karşı Meerut'tan Delhi'ye yayılan, Hindistan'ın ilk büyük bağımsızlık ayaklanması.",
+        "wiki": "https://en.wikipedia.org/wiki/Indian_Rebellion_of_1857",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Indian_Rebellion_of_1857.jpg/500px-Indian_Rebellion_of_1857.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-meiji-restoration",
+        "title": "Meiji Restorasyonu (Japonya, 1868)",
+        "year": 1868,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Siyasi Devrim",
+        "priority": 9,
+        "note": "Tokugawa şogunluğunu ve feodal samuray kastını sona erdirerek Japonya'yı hızla sanayileşen modern bir anayasal devlete dönüştüren köklü devrim.",
+        "wiki": "https://en.wikipedia.org/wiki/Meiji_Restoration",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Emperor_Meiji_by_Takahashi_Yuichi.jpg/500px-Emperor_Meiji_by_Takahashi_Yuichi.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-paris-commune",
+        "title": "Paris Komünü (1871)",
+        "year": 1871,
+        "month": 3,
+        "day": 18,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Devrim · İşçi Özyönetimi",
+        "priority": 10,
+        "note": "72 gün boyunca Paris işçileri ve yurttaşlarının seçtiği konseyle yönetilen, seküler eğitim ve işçi hakları kararları alan tarihin ilk halk komünü.",
+        "wiki": "https://en.wikipedia.org/wiki/Paris_Commune",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Barricade18March1871_%28cropped%29.jpg/500px-Barricade18March1871_%28cropped%29.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-haymarket-1may",
+        "title": "Haymarket & 8 Saatlik İş Günü Mücadelesi (1 Mayıs)",
+        "year": 1886,
+        "month": 5,
+        "day": 1,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "İşçi Mücadelesi",
+        "priority": 10,
+        "note": "Chicago'da 8 saatlik iş günü için başlatılan genel grev ve Haymarket olayı; tüm dünyada 1 Mayıs İşçi Bayramı'nın tarihsel doğuş noktasıdır.",
+        "wiki": "https://en.wikipedia.org/wiki/Haymarket_affair",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/HaymarketRiot-Harpers.jpg/500px-HaymarketRiot-Harpers.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-boxer-rebellion",
+        "title": "Boxer Ayaklanması (Çin)",
+        "year": 1899,
+        "endYear": 1901,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Sömürge Karşıtı İsyan",
+        "priority": 8,
+        "note": "Kuzey Çin'de yabancı sömürge imtiyazlarına ve dış müdahaleye karşı kitlesel halk direnişi.",
+        "wiki": "https://en.wikipedia.org/wiki/Boxer_Rebellion",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Taku_Forts_Landing.JPG",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-russian-1905",
+        "title": "1905 Rus Devrimi Girişimi (Kanlı Pazar)",
+        "year": 1905,
+        "endYear": 1907,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Devrim Girişimi",
+        "priority": 9,
+        "note": "St. Petersburg'da barışçıl işçi yürüyüşüne ateş açılmasıyla başlayan genel grev, Potemkin zırhlısı isyanı ve ilk Rus parlamentosu (Duma) ile sonuçlanan devrim dalgası.",
+        "wiki": "https://en.wikipedia.org/wiki/1905_Russian_Revolution",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Bloody_Sunday_in_1905_by_Wojciech_Kossak.png/500px-Bloody_Sunday_in_1905_by_Wojciech_Kossak.png",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-persian-const-rev",
+        "title": "İran Meşrutiyet Devrimi",
+        "year": 1905,
+        "endYear": 1911,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Anayasal Devrim",
+        "priority": 9,
+        "note": "Kaçar mutlakiyetine karşı İran'da ilk yazılı anayasayı ve meclisi (Meclis-i Şura) kuran Orta Doğu'nun ilk büyük anayasal halk devrimi.",
+        "wiki": "https://en.wikipedia.org/wiki/Persian_Constitutional_Revolution",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Collage_illustrating_key_moments_of_the_Persian_Constitutional_Revolution_%281905%E2%80%931911%29.jpg/500px-Collage_illustrating_key_moments_of_the_Persian_Constitutional_Revolution_%281905%E2%80%931911%29.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-young-turk-1908",
+        "title": "II. Meşrutiyet / Jön Türk Devrimi (1908)",
+        "year": 1908,
+        "month": 7,
+        "day": 23,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Anayasal Devrim",
+        "priority": 10,
+        "note": "Rumeli'de Hürriyet'in ilanıyla 1876 Anayasası'nı yeniden yürürlüğe koyan, Meclis-i Mebusan'ı açan ve çok partili siyaseti başlatan Osmanlı anayasal devrimi.",
+        "wiki": "https://en.wikipedia.org/wiki/Young_Turk_Revolution",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Declaration_of_the_1908_Revolution_in_Ottoman_Empire.png/500px-Declaration_of_the_1908_Revolution_in_Ottoman_Empire.png",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-mexican-rev",
+        "title": "Meksika Devrimi (Zapata & Pancho Villa)",
+        "year": 1910,
+        "endYear": 1920,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Devrim · Köylü & İşçi",
+        "priority": 10,
+        "note": "'Toprak ve Özgürlük' sloganıyla 35 yıllık Díaz diktatörlüğünü yıkan ve 1917'de dünyanın en ileri sosyal haklar anayasalarından birini çıkaran devrim.",
+        "wiki": "https://en.wikipedia.org/wiki/Mexican_Revolution",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Decena_tr%C3%A1gica.JPG/500px-Decena_tr%C3%A1gica.JPG",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-xinhai-1911",
+        "title": "Xinhai Devrimi (1911 Çin Devrimi — Sun Yat-sen)",
+        "year": 1911,
+        "endYear": 1912,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Devrim",
+        "priority": 10,
+        "note": "Wuchang Ayaklanması ile başlayıp 2.000 yılı aşkın imparatorluk rejimine son veren ve Çin Cumhuriyeti'ni kuran devrim.",
+        "wiki": "https://en.wikipedia.org/wiki/1911_Revolution",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Opstanden%2C_revolutie%2C_SFA022823302.jpg/500px-Opstanden%2C_revolutie%2C_SFA022823302.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-easter-rising",
+        "title": "Paskalya Ayaklanması (İrlanda, 1916)",
+        "year": 1916,
+        "month": 4,
+        "day": 24,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Bağımsızlık Ayaklanması",
+        "priority": 8,
+        "note": "Dublin'de Britanya sömürge yönetimine karşı İrlanda Cumhuriyeti'ni ilan eden ve İrlanda bağımsızlığının yolunu açan ayaklanma.",
+        "wiki": "https://en.wikipedia.org/wiki/Easter_Rising",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/The_shell_of_the_G.P.O._on_Sackville_Street_after_the_Easter_Rising_%286937669789%29.jpg/500px-The_shell_of_the_G.P.O._on_Sackville_Street_after_the_Easter_Rising_%286937669789%29.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-russian-rev-1917",
+        "title": "1917 Rus Devrimi (Şubat & Ekim Devrimleri)",
+        "year": 1917,
+        "month": 11,
+        "day": 7,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Devrim",
+        "priority": 10,
+        "note": "Şubat'ta Çarlık monarşisini deviren halk ayaklanması ve ardından Ekim'de Bolşeviklerin iktidara gelerek Sovyetler Birliği'ni kurduğu 20. yüzyılın en etkili devrimi.",
+        "wiki": "https://en.wikipedia.org/wiki/Russian_Revolution",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/%D0%9C%D0%B8%D1%82%D0%B8%D0%BD%D0%B3_%D0%BD%D0%B0_%D0%9D%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%BC_%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%B5_%281917%29.jpg/500px-%D0%9C%D0%B8%D1%82%D0%B8%D0%BD%D0%B3_%D0%BD%D0%B0_%D0%9D%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%BC_%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%B5_%281917%29.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-german-rev-1918",
+        "title": "1918–1919 Alman Devrimi & Spartakist Ayaklanma",
+        "year": 1918,
+        "endYear": 1919,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Devrim · Devrim Girişimi",
+        "priority": 9,
+        "note": "Kiel denizci isyanıyla imparatorluğu yıkıp Weimar Cumhuriyeti'ni kuran Kasım Devrimi ve ardından Rosa Luxemburg ile Karl Liebknecht'in Spartakist ayaklanması.",
+        "wiki": "https://en.wikipedia.org/wiki/German_Revolution_of_1918%E2%80%931919",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Proclamation_of_Weimar_Republic_by_Philipp_Scheidemann%2C_9_November_1918_%28cropped%29.jpg/500px-Proclamation_of_Weimar_Republic_by_Philipp_Scheidemann%2C_9_November_1918_%28cropped%29.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-turkish-rev",
+        "title": "Türk Devrimi & Cumhuriyet Reformları (Atatürk)",
+        "year": 1919,
+        "endYear": 1938,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Devrim · Ulusal Kurtuluş",
+        "priority": 10,
+        "note": "Emperyalist işgale karşı tam bağımsızlık mücadelesinin ardından saltanatın kaldırılması, Cumhuriyet'in ilanı, laik hukuk, eğitim, harf ve kadınlara seçme-seçilme hakkı devrimi.",
+        "wiki": "https://en.wikipedia.org/wiki/Atat%C3%BCrk%27s_Reforms",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/%C4%B0nk%C4%B1lap_Yolunda_%281933%29_by_Zeki_Faik_%C4%B0zer.jpg/500px-%C4%B0nk%C4%B1lap_Yolunda_%281933%29_by_Zeki_Faik_%C4%B0zer.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-indian-independence",
+        "title": "Hindistan Bağımsızlık & Tuz Yürüyüşü Mücadelesi (Gandhi)",
+        "year": 1919,
+        "endYear": 1947,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Halk Mücadelesi · Sivil İtaatsizlik",
+        "priority": 10,
+        "note": "Mahatma Gandhi önderliğinde Satyagraha (şiddetsiz direniş), 1930 Tuz Yürüyüşü ve boykotlarla Britanya sömürgeciliğini sona erdiren büyük halk mücadelesi.",
+        "wiki": "https://en.wikipedia.org/wiki/Indian_independence_movement",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/India%2C_by_British_Information_Services%2C_1944_restored_version.jpg/500px-India%2C_by_British_Information_Services%2C_1944_restored_version.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-chinese-comm-rev",
+        "title": "Çin Devrimi (1949)",
+        "year": 1945,
+        "endYear": 1949,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Devrim",
+        "priority": 10,
+        "note": "Uzun Yürüyüş ve iç savaş sonrası Mao Zedong önderliğinde 1 Ekim 1949'da Çin Halk Cumhuriyeti'nin kurulmasıyla sonuçlanan devrim.",
+        "wiki": "https://en.wikipedia.org/wiki/Chinese_Communist_Revolution",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Communists_Being_Arrested_in_the_Shanghai_Massacre.jpg/500px-Communists_Being_Arrested_in_the_Shanghai_Massacre.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-apartheid-struggle",
+        "title": "Apartheid Karşıtı Özgürlük Mücadelesi (Nelson Mandela)",
+        "year": 1948,
+        "endYear": 1994,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Halk & Özgürlük Mücadelesi",
+        "priority": 10,
+        "note": "Güney Afrika'da ırkçı Apartheid rejimine karşı Sharpeville, Soweto ayaklanmaları ve Nelson Mandela önderliğindeki 46 yıllık direnişin demokratik zaferi.",
+        "wiki": "https://en.wikipedia.org/wiki/Internal_resistance_to_apartheid",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Mandela_burn_pass_1960.jpg/500px-Mandela_burn_pass_1960.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-cuban-rev",
+        "title": "Küba Devrimi",
+        "year": 1953,
+        "endYear": 1959,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Devrim",
+        "priority": 9,
+        "note": "Moncada Kışlası baskınıyla başlayıp Fidel Castro ve Che Guevara önderliğinde 1 Ocak 1959'da Batista diktatörlüğünü deviren devrim.",
+        "wiki": "https://en.wikipedia.org/wiki/Cuban_Revolution",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Fidel_Castro_and_his_men_in_the_Sierra_Maestra.jpg/500px-Fidel_Castro_and_his_men_in_the_Sierra_Maestra.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-us-civil-rights",
+        "title": "ABD Sivil Haklar Hareketi (Rosa Parks & M. Luther King)",
+        "year": 1954,
+        "endYear": 1968,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Halk & Eşitlik Mücadelesi",
+        "priority": 10,
+        "note": "Montgomery otobüs boykotu, Selma yürüyüşü ve 'Bir Hayalim Var' konuşmasıyla ırk ayrımcılığı (Jim Crow) yasalarını tarihe gömen sivil direniş hareketi.",
+        "wiki": "https://en.wikipedia.org/wiki/Civil_rights_movement",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Civil_Rights_March_on_Washington%2C_D.C._%28Leaders_marching_from_the_Washington_Monument_to_the_Lincoln_Memorial%29_-_NARA_-_542010.jpg/500px-Civil_Rights_March_on_Washington%2C_D.C._%28Leaders_marching_from_the_Washington_Monument_to_the_Lincoln_Memorial%29_-_NARA_-_542010.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-hungary-1956",
+        "title": "1956 Macar Devrimi Girişimi",
+        "year": 1956,
+        "month": 10,
+        "day": 23,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Devrim Girişimi",
+        "priority": 9,
+        "note": "Budapeşte'de öğrenci ve işçilerin Sovyet denetimine karşı özgürlük ve çok partili demokrasi için başlattığı, Sovyet askeri müdahalesiyle bastırılan halk ayaklanması.",
+        "wiki": "https://en.wikipedia.org/wiki/Hungarian_Revolution_of_1956",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Hungarian_Revolution_of_1956_collage.jpg/500px-Hungarian_Revolution_of_1956_collage.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-1968-protests",
+        "title": "1968 Dünya Gençlik & İşçi Hareketi (Mayıs 68 & Prag Baharı)",
+        "year": 1968,
+        "month": 5,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Halk, Gençlik & İşçi Hareketi",
+        "priority": 10,
+        "note": "Paris'te 10 milyon işçinin katıldığı Mayıs 68 genel grevi, Prag Baharı, Vietnam Savaşı karşıtı gösteriler ve dünya çapında özgürlükçü toplumsal dalga.",
+        "wiki": "https://en.wikipedia.org/wiki/Protests_of_1968",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Demonstratie_tegen_oorlog_in_Vietnam%2C_NATO_enz._in_Amsterdam%2C_Bestanddeelnr_921-2506.jpg/500px-Demonstratie_tegen_oorlog_in_Vietnam%2C_NATO_enz._in_Amsterdam%2C_Bestanddeelnr_921-2506.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-carnation-rev",
+        "title": "Karanfil Devrimi (Portekiz, 1974)",
+        "year": 1974,
+        "month": 4,
+        "day": 25,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Demokratik Devrim",
+        "priority": 9,
+        "note": "Halkın askerlerin tüfek namlularına kırmızı karanfiller takarak 48 yıllık otoriter Estado Novo rejimini kansız biçimde sona erdirdiği devrim.",
+        "wiki": "https://en.wikipedia.org/wiki/Carnation_Revolution",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Revolu%C3%A7%C3%A3o_dos_Cravos.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-iranian-rev-1979",
+        "title": "İran Devrimi (1979)",
+        "year": 1978,
+        "endYear": 1979,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Devrim",
+        "priority": 10,
+        "note": "Milyonların katıldığı grev ve gösterilerle Pehlevi monarşisini devirip İran İslam Cumhuriyeti'ni kuran ve Orta Doğu tarihini derinden değiştiren devrim.",
+        "wiki": "https://en.wikipedia.org/wiki/Iranian_Revolution",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Mass_demonstration_in_Iran%2C_date_unknown.jpg/500px-Mass_demonstration_in_Iran%2C_date_unknown.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-solidarity-poland",
+        "title": "Dayanışma (Solidarność) İşçi Hareketi (Polonya)",
+        "year": 1980,
+        "endYear": 1989,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "İşçi & Demokrasi Mücadelesi",
+        "priority": 9,
+        "note": "Gdańsk tersanesi işçilerinin Lech Wałęsa önderliğinde kurduğu 10 milyon üyeli bağımsız sendika; Doğu Bloku'nda demokratik dönüşümün fitilini ateşledi.",
+        "wiki": "https://en.wikipedia.org/wiki/Solidarity_(Polish_trade_union)",
+        "image": "https://upload.wikimedia.org/wikipedia/en/thumb/c/cd/Solidarity_%28Polish_trade_union%29_logo.svg/500px-Solidarity_%28Polish_trade_union%29_logo.svg.png",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-people-power-1986",
+        "title": "Halkın Gücü Devrimi (Filipinler — EDSA, 1986)",
+        "year": 1986,
+        "month": 2,
+        "day": 22,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Barışçıl Halk Devrimi",
+        "priority": 8,
+        "note": "Manila'da milyonlarca yurttaşın barışçıl direnişiyle Ferdinand Marcos'un 20 yıllık diktatörlüğüne kansız son veren halk devrimi.",
+        "wiki": "https://en.wikipedia.org/wiki/People_Power_Revolution",
+        "image": "https://upload.wikimedia.org/wikipedia/en/thumb/3/3b/EDSA_Revolution_pic1.jpg/330px-EDSA_Revolution_pic1.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-tiananmen-1989",
+        "title": "1989 Tiananmen Meydanı Demokrasi Hareketi (Çin)",
+        "year": 1989,
+        "month": 6,
+        "day": 4,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Demokrasi Girişimi",
+        "priority": 10,
+        "note": "Pekin'de yüz binlerce öğrenci ve işçinin basın özgürlüğü, yolsuzlukla mücadele ve demokratik reform talebiyle başlattığı, sert askeri müdahaleyle bastırılan hareket.",
+        "wiki": "https://en.wikipedia.org/wiki/1989_Tiananmen_Square_protests_and_massacre",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Ud%C3%A1losti_na_n%C3%A1m%C4%9Bst%C3%AD_Tian_an_men%2C_%C4%8C%C3%ADna_1989%2C_foto_Ji%C5%99%C3%AD_Tondl.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-revolutions-1989",
+        "title": "1989 Devrimleri (Berlin Duvarı & Kadife Devrim)",
+        "year": 1989,
+        "month": 11,
+        "day": 9,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Devrim Dalgası",
+        "priority": 10,
+        "note": "Berlin Duvarı'nın yıkılışı, Çekoslovakya Kadife Devrimi ve Romanya ayaklanmasıyla Doğu Avrupa'daki otoriter rejimleri sona erdirip Soğuk Savaş'ı bitiren devrimler.",
+        "wiki": "https://en.wikipedia.org/wiki/Revolutions_of_1989",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/West_and_East_Germans_at_the_Brandenburg_Gate_in_1989.jpg/500px-West_and_East_Germans_at_the_Brandenburg_Gate_in_1989.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-arab-spring",
+        "title": "Arap Baharı (Tunus, Tahrir & Orta Doğu)",
+        "year": 2010,
+        "endYear": 2012,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Halk Ayaklanmaları Dalgası",
+        "priority": 10,
+        "note": "Tunus'ta Yasemin Devrimi ile başlayıp Mısır Tahrir Meydanı, Libya, Yemen ve Suriye'ye yayılan 21. yüzyılın en geniş demokrasi ve onur ayaklanmaları dalgası.",
+        "wiki": "https://en.wikipedia.org/wiki/Arab_Spring",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Tunisian_Revolution_Protest.jpg/500px-Tunisian_Revolution_Protest.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-gezi-2013",
+        "title": "Gezi Parkı Direnişi (Türkiye, 2013)",
+        "year": 2013,
+        "month": 5,
+        "day": 28,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Sivil Halk Hareketi",
+        "priority": 10,
+        "note": "İstanbul Taksim Gezi Parkı'ndaki ağaçların kesilmesine karşı barışçıl nöbetle başlayıp Türkiye'nin neredeyse tüm illerine yayılan kent, çevre ve ifade özgürlüğü hareketi.",
+        "wiki": "https://en.wikipedia.org/wiki/Gezi_Park_protests",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Each_day_protestants_return_to_the_square._Events_of_June_7%2C_2013.jpg/500px-Each_day_protestants_return_to_the_square._Events_of_June_7%2C_2013.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-euromaidan",
+        "title": "Onur Devrimi (Euromaidan — Ukrayna)",
+        "year": 2013,
+        "endYear": 2014,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Halk Devrimi",
+        "priority": 9,
+        "note": "Kiev Bağımsızlık Meydanı'nda yolsuzluk karşıtlığı ve Avrupa entegrasyonu talebiyle aylarca süren direniş sonucu Yanukoviç hükümetini deviren halk ayaklanması.",
+        "wiki": "https://en.wikipedia.org/wiki/Revolution_of_Dignity",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/SState_flag_of_Ukraine_carried_by_a_protester_to_the_heart_of_developing_clashes_in_Kyiv%2C_Ukraine._Events_of_February_18%2C_2014.jpg/500px-SState_flag_of_Ukraine_carried_by_a_protester_to_the_heart_of_developing_clashes_in_Kyiv%2C_Ukraine._Events_of_February_18%2C_2014.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-hong-kong-2019",
+        "title": "Hong Kong Demokrasi Hareketi (2019–2020)",
+        "year": 2019,
+        "endYear": 2020,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Halk & Demokrasi Mücadelesi",
+        "priority": 9,
+        "note": "İade yasasına ve sivil özgürlüklerin kısıtlanmasına karşı milyonlarca Hong Konglunun katıldığı, barışçıl yürüyüşler ve sivil direnişle simgeleşen demokrasi hareketi.",
+        "wiki": "https://en.wikipedia.org/wiki/2019%E2%80%932020_Hong_Kong_protests",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Hong_Kong_anti-extradition_bill_protest_%2848108527758%29.jpg/500px-Hong_Kong_anti-extradition_bill_protest_%2848108527758%29.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "up-mahsa-amini",
+        "title": "İran 'Kadın, Yaşam, Özgürlük' Hareketi",
+        "year": 2022,
+        "endYear": 2023,
+        "recordType": "uprising",
+        "category": "isyan",
+        "genre": "Halk & Özgürlük Mücadelesi",
+        "priority": 9,
+        "note": "Mahsa Amini'nin gözaltında yaşamını yitirmesi üzerine İran genelinde kadınların öncülüğünde 'Jin, Jiyan, Azadî' sloganıyla patlak veren özgürlük ve eşitlik direnişi.",
+        "wiki": "https://en.wikipedia.org/wiki/Mahsa_Amini_protests",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Amir_Kabir_University_uprising_September_2022_%283%29.jpg/500px-Amir_Kabir_University_uprising_September_2022_%283%29.jpg",
+        "imageKind": "image"
       }
     ];
 
@@ -4633,10 +5969,12 @@
       warLaneMeta: {}, // Ana iskelet üzerindeki süregelen savaşların çakışmasız şeritleri
       warColorMeta: {}, // Eşzamanlı savaş/muharebelere farklı renkler; tekil olanlar kırmızı
       workLaneMeta: {}, // Ana iskelet üzerindeki yazılı eserlerin çakışmasız konumu
+      uprisingLaneMeta: {}, // Ana iskelet üzerindeki isyan/devrim/halk mücadelelerinin konumu
       cam: { zoom: 0.02, panX: 80, panY: 80 },
       targetCam: null,
       targetCamSpeed: 0.22,
       selectedEventId: null,
+      isolatedEventId: null, // Tek bir medeniyeti izole etmek için
       hoveredEventId: null,
       hoveredWikiId: null,
       hoverCurve: null,
@@ -4645,9 +5983,10 @@
       measureB: null,
       drawerOpen: false,
       drawerTab: "list",
-      filterCategory: "all", // "all" | region id | "savas" | "eser"
+      filterCategory: "all", // "all" | region id | "savas" | "eser" | "isyan"
       showWars: true,        // Ana iskelet üzerinde savaş/muharebe görünürlüğü
       showWorks: true,       // Ana iskelet üzerinde yazılı eserler görünürlüğü
+      showUprisings: true,   // Ana iskelet üzerinde isyan, devrim ve halk mücadeleleri görünürlüğü
       listSearch: "",
       zenMode: false,
       hitTargets: [],
@@ -4659,7 +5998,13 @@
     function isOngoingWar(ev) { return ev && ev.recordType === "war" && ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== ""; }
     function isSingleBattle(ev) { return ev && ev.recordType === "battle"; }
     function isWorkRecord(ev) { return ev && (ev.recordType === "work" || ev.category === "eser"); }
+    function isUprisingRecord(ev) { return ev && (ev.recordType === "uprising" || ev.category === "isyan"); }
+    function isOngoingUprising(ev) { return isUprisingRecord(ev) && ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== ""; }
+    function isRegionFilterActive() {
+      return state.filterCategory !== "all" && state.filterCategory !== "savas" && state.filterCategory !== "eser" && state.filterCategory !== "isyan";
+    }
     const WORK_COLOR = { main: "#b45309", bright: "#d97706", light: "#fef3c7", dark: "#78350f" };
+    const UPRISING_COLOR = { main: "#c026d3", bright: "#d946ef", light: "#fae8ff", dark: "#86198f" };
 
     // Tek başına gerçekleşen savaş/muharebeler kırmızı (#dc2626); aynı anda çakışanlar yüksek kontrastlı farklı renkler alır
     const WAR_PALETTE = [
@@ -4701,7 +6046,7 @@
         for (let gi = 0; gi < indices.length; gi++) {
           const cat = CATEGORIES[indices[gi]];
           const spans = state.events
-            .filter(ev => !isWarRecord(ev) && !isWorkRecord(ev) && ev.category === cat.id && ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "")
+            .filter(ev => !isWarRecord(ev) && !isWorkRecord(ev) && !isUprisingRecord(ev) && ev.category === cat.id && ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "")
             .sort((a, b) => a.year - b.year);
 
           const laneEndYears = [];
@@ -4828,6 +6173,33 @@
         workMeta[wk.id] = { slot };
       }
       state.workLaneMeta = workMeta;
+
+      // İsyan, devrim ve halk mücadelelerini ana iskelet koridorunda kompakt ve çakışmasız şeritlere diz
+      const upMeta = {};
+      const uprisings = state.events
+        .filter(ev => isUprisingRecord(ev))
+        .sort((a, b) => dateToDecimalYear(a.year, a.month, a.day) - dateToDecimalYear(b.year, b.month, b.day));
+      const upEnds = [];
+      const upPattern = [1, -1, 2, -2, 0];
+      for (const u of uprisings) {
+        const y0 = dateToDecimalYear(u.year, u.month, u.day);
+        const y1 = isOngoingUprising(u) ? dateToDecimalYear(u.endYear, u.endMonth, u.endDay) : y0;
+        let assigned = -1;
+        for (let i = 0; i < upEnds.length; i++) {
+          if (y0 >= upEnds[i] + 6) {
+            assigned = i;
+            upEnds[i] = y1;
+            break;
+          }
+        }
+        if (assigned === -1) {
+          assigned = upEnds.length;
+          upEnds.push(y1);
+        }
+        const slot = assigned < upPattern.length ? upPattern[assigned] : ((assigned % 2 === 0 ? 1 : -1) * Math.ceil(assigned / 2));
+        upMeta[u.id] = { slot };
+      }
+      state.uprisingLaneMeta = upMeta;
     }
 
     function getWarLaneOffsetPx(ev) {
@@ -4843,6 +6215,13 @@
       if (!m) return 0;
       // Ana iskelet ile savaş çizgilerinden net ayrılması için hafif ve temiz dikey kademe
       const step = Math.max(8, Math.min(16, getLaneStepPx() * 0.55));
+      return m.slot * step;
+    }
+
+    function getUprisingLaneOffsetPx(ev) {
+      const m = state.uprisingLaneMeta[ev.id];
+      if (!m) return 0;
+      const step = Math.max(7.5, Math.min(15, getLaneStepPx() * 0.50));
       return m.slot * step;
     }
 
@@ -5303,17 +6682,189 @@
     }
 
     function getActiveEvents() {
+      if (state.isolatedEventId) {
+        return state.events.filter(ev => ev.id === state.isolatedEventId);
+      }
       if (state.filterCategory === "savas") {
         return state.events.filter(ev => isWarRecord(ev));
       }
       if (state.filterCategory === "eser") {
         return state.events.filter(ev => isWorkRecord(ev));
       }
+      if (state.filterCategory === "isyan") {
+        return state.events.filter(ev => isUprisingRecord(ev));
+      }
+      if (isRegionFilterActive()) {
+        // Yukarıdan bir medeniyet bölgesi seçildiğinde SADECE o bölge görünsün
+        return state.events.filter(ev => !isWarRecord(ev) && !isWorkRecord(ev) && !isUprisingRecord(ev) && ev.category === state.filterCategory);
+      }
       return state.events.filter(ev => {
         if (isWarRecord(ev)) return state.showWars;
         if (isWorkRecord(ev)) return state.showWorks;
-        return state.filterCategory === "all" || ev.category === state.filterCategory;
+        if (isUprisingRecord(ev)) return state.showUprisings;
+        return true;
       });
+    }
+
+    // Vektörel devrim / halk mücadelesi meşale-yıldız sembolü (✊)
+    function drawUprisingEmblem(x, y, r, isFocus) {
+      ctx.save();
+      ctx.translate(x, y);
+      if (isFocus) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 1.55, 0, Math.PI * 2);
+        ctx.fillStyle = UPRISING_COLOR.bright;
+        ctx.globalAlpha = 0.25;
+        ctx.fill();
+        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = UPRISING_COLOR.bright;
+        ctx.globalAlpha = 0.65;
+        ctx.stroke();
+        ctx.restore();
+      }
+      // Kontrastlı altıgen/elmas devrim rozeti
+      const rad = r * 1.05;
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = -Math.PI / 2 + (i * Math.PI) / 3;
+        const px = Math.cos(a) * rad, py = Math.sin(a) * rad;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = isFocus ? UPRISING_COLOR.bright : UPRISING_COLOR.main;
+      ctx.fill();
+      ctx.lineWidth = isFocus ? 2.2 : 1.6;
+      ctx.strokeStyle = theme.card;
+      ctx.stroke();
+
+      // İçinde parlak 5 köşeli özgürlük yıldızı
+      const outerR = r * 0.56, innerR = r * 0.24;
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const rr = i % 2 === 0 ? outerR : innerR;
+        const a = -Math.PI / 2 + (i * Math.PI) / 5;
+        const px = Math.cos(a) * rr, py = Math.sin(a) * rr;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // İsyan, devrim ve halk mücadelelerini tarih doğrusu üzerinde çizer
+    function drawUprisings(visibleIntervals) {
+      if (state.isolatedEventId) {
+        const iso = state.events.find(e => e.id === state.isolatedEventId);
+        if (!iso || !isUprisingRecord(iso)) return;
+      } else {
+        if (isRegionFilterActive()) return;
+        if (state.filterCategory === "savas" || state.filterCategory === "eser") return;
+        if (!state.showUprisings && state.filterCategory !== "isyan") return;
+      }
+
+      const k = PX_PER_CM * state.cam.zoom;
+      const visMinS = visibleIntervals.length ? Math.min(...visibleIntervals.map(v => v.s0)) : 0;
+      const visMaxS = visibleIntervals.length ? Math.max(...visibleIntervals.map(v => v.s1)) : state.geom.totalCm;
+
+      const ups = state.isolatedEventId
+        ? state.events.filter(ev => ev.id === state.isolatedEventId)
+        : state.events.filter(ev => isUprisingRecord(ev));
+
+      const ordered = [...ups].sort((a, b) => {
+        const aHi = (a.id === state.selectedEventId || a.id === state.hoveredEventId) ? 1 : 0;
+        const bHi = (b.id === state.selectedEventId || b.id === state.hoveredEventId) ? 1 : 0;
+        if (aHi !== bHi) return aHi - bHi;
+        return (isOngoingUprising(a) ? 0 : 1) - (isOngoingUprising(b) ? 0 : 1);
+      });
+
+      for (const ev of ordered) {
+        const isFocus = ev.id === state.selectedEventId || ev.id === state.hoveredEventId;
+        const s0 = yearToArcCm(dateToDecimalYear(ev.year, ev.month, ev.day));
+        const offsetPx = getUprisingLaneOffsetPx(ev);
+
+        if (isOngoingUprising(ev)) {
+          const s1 = yearToArcCm(dateToDecimalYear(ev.endYear, ev.endMonth, ev.endDay));
+          if (s1 < visMinS - 10 || s0 > visMaxS + 10) continue;
+
+          ctx.save();
+          ctx.beginPath();
+          drawRibbonSubpath(Math.max(s0, visMinS - 30), Math.min(s1, visMaxS + 30), offsetPx, 8);
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+
+          ctx.lineWidth = isFocus ? 10 : 6.5;
+          ctx.strokeStyle = UPRISING_COLOR.bright;
+          ctx.globalAlpha = isFocus ? 0.34 : 0.20;
+          ctx.stroke();
+
+          ctx.setLineDash([7, 4]);
+          ctx.lineWidth = isFocus ? 3.8 : 2.6;
+          ctx.strokeStyle = isFocus ? UPRISING_COLOR.bright : UPRISING_COLOR.main;
+          ctx.globalAlpha = isFocus ? 1 : 0.92;
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          const ptStart = evalCurveAtCm(state.geom, s0);
+          const spStart = worldToScreen(ptStart.x + ptStart.ty * (offsetPx / k), ptStart.y - ptStart.tx * (offsetPx / k));
+          if (spStart.x >= -28 && spStart.x <= canvasW + 28 && spStart.y >= -28 && spStart.y <= canvasH + 28) {
+            const rad = isFocus ? 11.5 : (state.cam.zoom < 0.01 ? 6.5 : 8.6);
+            ctx.globalAlpha = 1;
+            drawUprisingEmblem(spStart.x, spStart.y, rad, isFocus);
+            state.hitTargets.push({ id: ev.id, box: null, dotX: spStart.x, dotY: spStart.y, dotR: rad + 5 });
+          }
+
+          const visS0 = Math.max(s0, visMinS), visS1 = Math.min(s1, visMaxS);
+          const visLenPx = (visS1 - visS0) * k;
+          if (visLenPx >= 115) {
+            const midPt = evalCurveAtCm(state.geom, (visS0 + visS1) / 2);
+            if (midPt.kind === "straight") {
+              const spMid = worldToScreen(midPt.x + midPt.ty * (offsetPx / k), midPt.y - midPt.tx * (offsetPx / k));
+              if (spMid.x >= 50 && spMid.x <= canvasW - 50 && spMid.y >= 24 && spMid.y <= canvasH - 24) {
+                const label = `✊ ${ev.title} (${formatYearLabel(ev.year)}–${formatYearLabel(ev.endYear)})`;
+                ctx.font = isFocus ? "700 12px system-ui, -apple-system, sans-serif" : "600 12px system-ui, -apple-system, sans-serif";
+                const maxChars = Math.max(10, Math.floor((visLenPx - 54) / 7));
+                const shortLbl = label.length > maxChars ? label.slice(0, maxChars - 1) + "…" : label;
+                const tw = ctx.measureText(shortLbl).width;
+                const totalW = tw + (ev.wiki ? 38 : 0);
+                const leftX = spMid.x - totalW / 2;
+                ctx.fillStyle = theme.card;
+                ctx.globalAlpha = 0.90;
+                ctx.fillRect(leftX - 5, spMid.y - 20, totalW + 10, 17);
+                ctx.textAlign = "left";
+                ctx.textBaseline = "middle";
+                ctx.fillStyle = isFocus ? UPRISING_COLOR.main : theme.fg;
+                ctx.globalAlpha = 1;
+                ctx.fillText(shortLbl, leftX, spMid.y - 11.5);
+                if (ev.wiki) drawWikiPill(leftX + tw + 5, spMid.y - 19.5, ev);
+              }
+            }
+          }
+          ctx.restore();
+        } else {
+          if (s0 < visMinS - 8 || s0 > visMaxS + 8) continue;
+          const pt = evalCurveAtCm(state.geom, s0);
+          const spSpine = worldToScreen(pt.x, pt.y);
+          const sp = worldToScreen(pt.x + pt.ty * (offsetPx / k), pt.y - pt.tx * (offsetPx / k));
+          if (sp.x < -28 || sp.x > canvasW + 28 || sp.y < -28 || sp.y > canvasH + 28) continue;
+
+          if (Math.abs(offsetPx) > 1.5) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(spSpine.x, spSpine.y);
+            ctx.lineTo(sp.x, sp.y);
+            ctx.strokeStyle = UPRISING_COLOR.bright;
+            ctx.lineWidth = isFocus ? 1.8 : 1.0;
+            ctx.globalAlpha = isFocus ? 0.9 : 0.45;
+            ctx.stroke();
+            ctx.restore();
+          }
+          const rad = isFocus ? 11.5 : (state.cam.zoom < 0.01 ? 6.5 : 8.6);
+          drawUprisingEmblem(sp.x, sp.y, rad, isFocus);
+          state.hitTargets.push({ id: ev.id, box: null, dotX: sp.x, dotY: sp.y, dotR: rad + 5 });
+        }
+      }
     }
 
     // Vektörel kil tablet / parşömen rulosu yazılı eser sembolü (📜)
@@ -5368,13 +6919,21 @@
 
     // Tarih doğrusu üzerinde yazılı eserleri (kil tabletler, papirüsler, klasikler) çizer
     function drawWrittenWorks(visibleIntervals) {
-      if (!state.showWorks && state.filterCategory !== "eser") return;
-      if (state.filterCategory === "savas") return;
+      if (state.isolatedEventId) {
+        const iso = state.events.find(e => e.id === state.isolatedEventId);
+        if (!iso || !isWorkRecord(iso)) return;
+      } else {
+        if (isRegionFilterActive()) return;
+        if (state.filterCategory === "savas" || state.filterCategory === "isyan") return;
+        if (!state.showWorks && state.filterCategory !== "eser") return;
+      }
       const k = PX_PER_CM * state.cam.zoom;
       const visMinS = visibleIntervals.length ? Math.min(...visibleIntervals.map(v => v.s0)) : 0;
       const visMaxS = visibleIntervals.length ? Math.max(...visibleIntervals.map(v => v.s1)) : state.geom.totalCm;
 
-      const works = state.events.filter(ev => isWorkRecord(ev));
+      const works = state.isolatedEventId
+        ? state.events.filter(ev => ev.id === state.isolatedEventId)
+        : state.events.filter(ev => isWorkRecord(ev));
       const ordered = [...works].sort((a, b) => {
         const aHi = (a.id === state.selectedEventId || a.id === state.hoveredEventId) ? 1 : 0;
         const bHi = (b.id === state.selectedEventId || b.id === state.hoveredEventId) ? 1 : 0;
@@ -5550,13 +7109,21 @@
 
     // Ana iskelet üzerinde süregelen savaş çizgileri (⚔━━) ve tekil muharebe sembolleri (⚔)
     function drawWarsAndBattles(visibleIntervals) {
-      if (!state.showWars && state.filterCategory !== "savas") return;
-      if (state.filterCategory === "eser") return;
+      if (state.isolatedEventId) {
+        const iso = state.events.find(e => e.id === state.isolatedEventId);
+        if (!iso || !isWarRecord(iso)) return;
+      } else {
+        if (isRegionFilterActive()) return;
+        if (state.filterCategory === "eser" || state.filterCategory === "isyan") return;
+        if (!state.showWars && state.filterCategory !== "savas") return;
+      }
       const k = PX_PER_CM * state.cam.zoom;
       const visMinS = visibleIntervals.length ? Math.min(...visibleIntervals.map(v => v.s0)) : 0;
       const visMaxS = visibleIntervals.length ? Math.max(...visibleIntervals.map(v => v.s1)) : state.geom.totalCm;
 
-      const wars = state.events.filter(ev => isWarRecord(ev));
+      const wars = state.isolatedEventId
+        ? state.events.filter(ev => ev.id === state.isolatedEventId)
+        : state.events.filter(ev => isWarRecord(ev));
       const ordered = [...wars].sort((a, b) => {
         const aHi = (a.id === state.selectedEventId || a.id === state.hoveredEventId) ? 1 : 0;
         const bHi = (b.id === state.selectedEventId || b.id === state.hoveredEventId) ? 1 : 0;
@@ -5672,7 +7239,7 @@
       });
 
       for (const ev of ordered) {
-        if (isWarRecord(ev) || isWorkRecord(ev)) continue;
+        if (isWarRecord(ev) || isWorkRecord(ev) || isUprisingRecord(ev)) continue;
         const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
         if (!hasEnd) continue;
 
@@ -5836,25 +7403,26 @@
         const pt = evalCurveAtCm(state.geom, sAnchor);
         const isWar = isWarRecord(ev);
         const isWork = isWorkRecord(ev);
-        const offsetPx = isWar ? getWarLaneOffsetPx(ev) : (isWork ? getWorkLaneOffsetPx(ev) : (hasEnd ? getEventLaneOffsetPx(ev) : 0));
+        const isUp = isUprisingRecord(ev);
+        const offsetPx = isWar ? getWarLaneOffsetPx(ev) : (isWork ? getWorkLaneOffsetPx(ev) : (isUp ? getUprisingLaneOffsetPx(ev) : (hasEnd ? getEventLaneOffsetPx(ev) : 0)));
         const sp = worldToScreen(pt.x + pt.ty * (offsetPx / k), pt.y - pt.tx * (offsetPx / k));
         if (sp.x < -220 || sp.x > canvasW + 220 || sp.y < -160 || sp.y > canvasH + 160) continue;
 
         const wc = isWar ? getWarColorInfo(ev) : null;
-        const col = isWar ? wc.main : (isWork ? WORK_COLOR.bright : (theme.catColors[ev.category] || theme.primary));
+        const col = isWar ? wc.main : (isWork ? WORK_COLOR.bright : (isUp ? UPRISING_COLOR.main : (theme.catColors[ev.category] || theme.primary)));
         const isSelected = ev.id === state.selectedEventId;
         const isHovered = ev.id === state.hoveredEventId;
-        const badge = isWar ? { symbol: "⚔" } : (isWork ? { symbol: "📜" } : statusBadgeInfo(ev.status));
+        const badge = isWar ? { symbol: "⚔" } : (isWork ? { symbol: "📜" } : (isUp ? { symbol: "✊" } : statusBadgeInfo(ev.status)));
 
         // Yakınlaşınca çizgi üstünde zaten adı + W ↗ rozeti görünen şeritler için (seçili/hover değilse) ek yüzen kart çizme
         const visSpanPx = (Math.min(sEnd, visMaxS) - Math.max(sStart, visMinS)) * k;
-        if (!isSelected && !isHovered && hasEnd && ((isWar && visSpanPx >= 110) || (!isWar && getLaneStepPx() >= 11 && visSpanPx >= 85))) {
+        if (!isSelected && !isHovered && hasEnd && (((isWar || isUp) && visSpanPx >= 115) || (!isWar && !isUp && getLaneStepPx() >= 11 && visSpanPx >= 85))) {
           continue;
         }
 
-        const prefix = isWar ? "⚔ " : (isWork ? "📜 " : "");
+        const prefix = isWar ? "⚔ " : (isWork ? "📜 " : (isUp ? "✊ " : ""));
         const dateStr = hasEnd
-          ? `${prefix}${formatYearLabel(ev.year)}–${ev.status === "ongoing" ? "Günümüz" : formatYearLabel(ev.endYear)} ${isWar || isWork ? "" : badge.symbol}`.trim()
+          ? `${prefix}${formatYearLabel(ev.year)}–${ev.status === "ongoing" ? "Günümüz" : formatYearLabel(ev.endYear)} ${isWar || isWork || isUp ? "" : badge.symbol}`.trim()
           : `${prefix}${formatEventDate(ev)}`;
         const titleStr = ev.title.length > 26 ? ev.title.slice(0, 25) + "…" : ev.title;
 
@@ -5894,13 +7462,13 @@
               w: cardW, h: cardH
             };
           } else {
-            if (!hasEnd && !isWar && !isWork) {
+            if (!hasEnd && !isWar && !isWork && !isUp) {
               ctx.save();
               ctx.beginPath(); ctx.arc(sp.x, sp.y, 4.5, 0, Math.PI * 2);
               ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = theme.card; ctx.stroke();
               ctx.restore();
             }
-            if (!isWar && !isWork) state.hitTargets.push({ id: ev.id, box: null, dotX: sp.x, dotY: sp.y });
+            if (!isWar && !isWork && !isUp) state.hitTargets.push({ id: ev.id, box: null, dotX: sp.x, dotY: sp.y });
             continue;
           }
         }
@@ -5921,6 +7489,9 @@
         } else if (isWork) {
           ctx.globalAlpha = 1;
           drawWorkEmblem(sp.x, sp.y, isSelected || isHovered ? 11 : 8.5, isSelected || isHovered);
+        } else if (isUp) {
+          ctx.globalAlpha = 1;
+          drawUprisingEmblem(sp.x, sp.y, isSelected || isHovered ? 11.5 : 8.8, isSelected || isHovered);
         } else {
           ctx.beginPath(); ctx.arc(sp.x, sp.y, isSelected || isHovered ? 5.5 : 4, 0, Math.PI * 2);
           ctx.fillStyle = col; ctx.globalAlpha = 1; ctx.fill();
@@ -6074,6 +7645,7 @@
       drawTicks(visibleIntervals);
       drawWarsAndBattles(visibleIntervals);
       drawWrittenWorks(visibleIntervals);
+      drawUprisings(visibleIntervals);
       drawMeasurement();
       drawEvents(visibleIntervals);
       drawHoverIndicator();
@@ -6126,7 +7698,7 @@
           const s0 = yearToArcCm(dateToDecimalYear(ev.year, ev.month, ev.day));
           const s1 = yearToArcCm(dateToDecimalYear(ev.endYear, ev.endMonth, ev.endDay));
           if (s < s0 - (8 / k) || s > s1 + (8 / k)) continue;
-          const lanePx = isWarRecord(ev) ? getWarLaneOffsetPx(ev) : getEventLaneOffsetPx(ev);
+          const lanePx = isWarRecord(ev) ? getWarLaneOffsetPx(ev) : (isUprisingRecord(ev) ? getUprisingLaneOffsetPx(ev) : getEventLaneOffsetPx(ev));
           const d = Math.abs(normalPx - lanePx);
           if (d < bestDist) { bestDist = d; bestId = ev.id; }
         }
@@ -6143,15 +7715,16 @@
 
       const isWar = isWarRecord(ev);
       const isWork = isWorkRecord(ev);
-      const col = isWar ? getWarColorInfo(ev).main : (isWork ? WORK_COLOR.bright : (theme.catColors[ev.category] || theme.primary));
+      const isUp = isUprisingRecord(ev);
+      const col = isWar ? getWarColorInfo(ev).main : (isWork ? WORK_COLOR.bright : (isUp ? UPRISING_COLOR.main : (theme.catColors[ev.category] || theme.primary)));
       const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
       const durYears = hasEnd ? Math.abs(dateToDecimalYear(ev.endYear, ev.endMonth, ev.endDay) - dateToDecimalYear(ev.year, ev.month, ev.day)) : 0;
 
       document.getElementById("htDot").style.background = col;
-      document.getElementById("htTitle").textContent = (isWar ? "⚔ " : (isWork ? "📜 " : "")) + ev.title;
+      document.getElementById("htTitle").textContent = (isWar ? "⚔ " : (isWork ? "📜 " : (isUp ? "✊ " : ""))) + ev.title;
       document.getElementById("htDates").textContent = hasEnd
-        ? `${formatEventDate(ev)} – ${formatEventDate(ev, true)} · ${formatCmLength(durYears * state.config.cmPerYear)}`
-        : `${isSingleBattle(ev) ? "Tekil Muharebe · " : (isWork ? ((ev.genre || "Yazılı Eser") + " · ") : "")}${formatEventDate(ev)}`;
+        ? `${isUp && ev.genre ? ev.genre + " · " : ""}${formatEventDate(ev)} – ${formatEventDate(ev, true)} · ${formatCmLength(durYears * state.config.cmPerYear)}`
+        : `${isSingleBattle(ev) ? "Tekil Muharebe · " : ((isWork || isUp) ? ((ev.genre || (isUp ? "İsyan / Devrim" : "Yazılı Eser")) + " · ") : "")}${formatEventDate(ev)}`;
       document.getElementById("htTransition").textContent = ev.transition || (ev.note ? ev.note.slice(0, 125) + (ev.note.length > 125 ? "…" : "") : "");
       const wikiHint = document.getElementById("htWikiHint");
       if (ev.wiki) {
@@ -6453,8 +8026,47 @@
 
     document.getElementById("btnToggleWorksHeader").addEventListener("click", () => toggleWorksVisibility());
     document.getElementById("btnZenWorks").addEventListener("click", () => toggleWorksVisibility());
+
+    function updateUprisingToggleButtons() {
+      const on = state.showUprisings;
+      const hdrBtn = document.getElementById("btnToggleUprisingsHeader");
+      const hdrLbl = document.getElementById("btnToggleUprisingsLabel");
+      if (hdrBtn && hdrLbl) {
+        hdrBtn.setAttribute("aria-pressed", String(on));
+        hdrLbl.textContent = on ? "İsyan & Devrim: Açık" : "İsyan & Devrim: Kapalı";
+        hdrBtn.className = `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
+          on
+            ? "bg-fuchsia-500/15 text-fuchsia-600 dark:text-fuchsia-400 border-fuchsia-500/40 hover:bg-fuchsia-500/25"
+            : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:bg-[var(--accent)] opacity-85"
+        }`;
+      }
+      const zenBtn = document.getElementById("btnZenUprisings");
+      if (zenBtn) {
+        zenBtn.textContent = on ? "✊ İsyan & Devrim: Açık" : "✊ İsyan & Devrim: Kapalı";
+        zenBtn.className = `px-2.5 py-1 rounded-lg border transition cursor-pointer ${
+          on
+            ? "border-fuchsia-500/40 bg-fuchsia-500/15 text-fuchsia-600 dark:text-fuchsia-400 font-medium hover:bg-fuchsia-500/25"
+            : "border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:bg-[var(--accent)]"
+        }`;
+      }
+    }
+
+    function toggleUprisingsVisibility(force = null) {
+      state.showUprisings = force !== null ? Boolean(force) : !state.showUprisings;
+      if (!state.showUprisings && state.filterCategory === "isyan") {
+        state.filterCategory = "all";
+      }
+      updateUprisingToggleButtons();
+      renderRegionBar();
+      renderCategoryFilters();
+      if (state.drawerOpen) renderEventList();
+      requestRender();
+    }
+
+    document.getElementById("btnToggleUprisingsHeader").addEventListener("click", () => toggleUprisingsVisibility());
+    document.getElementById("btnZenUprisings").addEventListener("click", () => toggleUprisingsVisibility());
     document.getElementById("btnOpenMapHeader").addEventListener("click", () => {
-      const sel = state.events.find(e => e.id === state.selectedEventId && !isWarRecord(e) && !isWorkRecord(e));
+      const sel = state.events.find(e => e.id === state.selectedEventId && !isWarRecord(e) && !isWorkRecord(e) && !isUprisingRecord(e));
       openHistoryMap(sel ? sel.id : null);
     });
 
@@ -6463,36 +8075,67 @@
     // =========================================================================
     function renderRegionBar() {
       const bar = document.getElementById("regionBar");
-      const civCount = state.events.filter(e => !isWarRecord(e) && !isWorkRecord(e)).length;
+      const civCount = state.events.filter(e => !isWarRecord(e) && !isWorkRecord(e) && !isUprisingRecord(e)).length;
       const warCount = state.events.filter(e => isWarRecord(e)).length;
       const workCount = state.events.filter(e => isWorkRecord(e)).length;
+      const upCount = state.events.filter(e => isUprisingRecord(e)).length;
       const items = [
         { id: "all", label: `Tüm Bölgeler (${civCount})`, color: null },
         ...CATEGORIES.map(c => ({
           id: c.id,
-          label: `${c.short} (${state.events.filter(e => !isWarRecord(e) && !isWorkRecord(e) && e.category === c.id).length})`,
+          label: `${c.short} (${state.events.filter(e => !isWarRecord(e) && !isWorkRecord(e) && !isUprisingRecord(e) && e.category === c.id).length})`,
           color: theme.catColors[c.id] || c.fallback
         })),
         { id: "savas", label: `⚔ Sadece Savaşlar (${warCount})`, color: "#ef4444" },
-        { id: "eser", label: `📜 Sadece Yazılı Eserler (${workCount})`, color: WORK_COLOR.bright }
+        { id: "eser", label: `📜 Sadece Yazılı Eserler (${workCount})`, color: WORK_COLOR.bright },
+        { id: "isyan", label: `✊ İsyan, Devrim ve Halk Mücadeleleri (${upCount})`, color: UPRISING_COLOR.main }
       ];
-      bar.innerHTML = items.map(item => {
-        const active = state.filterCategory === item.id;
+
+      let isolatedChipHtml = "";
+      if (state.isolatedEventId) {
+        const isoEv = state.events.find(e => e.id === state.isolatedEventId);
+        if (isoEv) {
+          isolatedChipHtml = `<button id="btnClearIsolatedCiv" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs whitespace-nowrap border border-transparent bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition cursor-pointer" title="Tekil odaklamayı kapatıp tüm kayıtları göster">🎯 ${escapeHtml(isoEv.title)} <span class="opacity-90">✕</span></button>`;
+        }
+      }
+
+      bar.innerHTML = isolatedChipHtml + items.map(item => {
+        const active = !state.isolatedEventId && state.filterCategory === item.id;
+        const canToggleOff = active && item.id !== "all";
         return `<button type="button" data-region="${item.id}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs whitespace-nowrap border transition cursor-pointer ${
           active ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent font-medium"
                  : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
-        }">${item.color && item.id !== "savas" && item.id !== "eser" ? `<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${item.color}"></span>` : ""}<span>${item.label}</span></button>`;
+        }" title="${canToggleOff ? "Kapatıp tümünü göstermek için tekrar tıklayın" : (item.id === "all" ? "Tüm bölgeleri göster" : "Sadece bunu görmek için tıklayın")}">${item.color && item.id !== "savas" && item.id !== "eser" && item.id !== "isyan" ? `<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${item.color}"></span>` : ""}<span>${item.label}</span>${canToggleOff ? `<span class="ml-0.5 opacity-85 font-bold">✕</span>` : ""}</button>`;
       }).join("");
+
+      const clearIsoBtn = document.getElementById("btnClearIsolatedCiv");
+      if (clearIsoBtn) {
+        clearIsoBtn.addEventListener("click", () => {
+          state.isolatedEventId = null;
+          renderRegionBar(); renderCategoryFilters();
+          if (state.drawerOpen) { renderEventList(); renderDetailView(); }
+          requestRender();
+        });
+      }
 
       bar.querySelectorAll("button[data-region]").forEach(btn => {
         btn.addEventListener("click", () => {
-          state.filterCategory = btn.dataset.region;
-          if (state.filterCategory === "savas") state.showWars = true;
-          if (state.filterCategory === "eser") state.showWorks = true;
+          const targetId = btn.dataset.region;
+          state.isolatedEventId = null;
+          // Aynı medeniyet/kategori butonuna tekrar tıklanırsa filtre kapanır ve "all" moduna dönülür
+          if (targetId !== "all" && state.filterCategory === targetId) {
+            state.filterCategory = "all";
+          } else {
+            state.filterCategory = targetId;
+            if (state.filterCategory === "savas") state.showWars = true;
+            if (state.filterCategory === "eser") state.showWorks = true;
+            if (state.filterCategory === "isyan") state.showUprisings = true;
+          }
           updateWarToggleButtons();
           updateWorkToggleButtons();
+          updateUprisingToggleButtons();
           renderRegionBar(); renderCategoryFilters();
-          if (state.drawerOpen) renderEventList();
+          if (state.drawerOpen) { renderEventList(); renderDetailView(); }
           requestRender();
         });
       });
@@ -6551,10 +8194,11 @@
         { id: "all", label: "Tümü" },
         { id: "savas", label: "⚔ Savaşlar" },
         { id: "eser", label: "📜 Eserler" },
+        { id: "isyan", label: "✊ İsyan & Devrim" },
         ...CATEGORIES.map(c => ({ id: c.id, label: c.short }))
       ];
       wrap.innerHTML = items.map(c => {
-        const active = state.filterCategory === c.id;
+        const active = !state.isolatedEventId && state.filterCategory === c.id;
         return `<button type="button" data-cat="${c.id}" class="px-2 py-1 rounded-md text-xs whitespace-nowrap cursor-pointer border transition ${
           active ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent"
                  : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]"
@@ -6562,10 +8206,13 @@
       }).join("");
       wrap.querySelectorAll("button").forEach(btn => {
         btn.addEventListener("click", () => {
-          state.filterCategory = btn.dataset.cat;
+          const target = btn.dataset.cat;
+          state.isolatedEventId = null;
+          state.filterCategory = (target !== "all" && state.filterCategory === target) ? "all" : target;
           if (state.filterCategory === "savas") state.showWars = true;
           if (state.filterCategory === "eser") state.showWorks = true;
-          updateWarToggleButtons(); updateWorkToggleButtons();
+          if (state.filterCategory === "isyan") state.showUprisings = true;
+          updateWarToggleButtons(); updateWorkToggleButtons(); updateUprisingToggleButtons();
           renderRegionBar(); renderCategoryFilters(); renderEventList(); requestRender();
         });
       });
@@ -6576,10 +8223,12 @@
       const q = state.listSearch.trim().toLowerCase();
       const filtered = [...state.events]
         .filter(ev => {
+          if (state.isolatedEventId) return ev.id === state.isolatedEventId;
           if (state.filterCategory === "savas") return isWarRecord(ev);
           if (state.filterCategory === "eser") return isWorkRecord(ev);
+          if (state.filterCategory === "isyan") return isUprisingRecord(ev);
           if (state.filterCategory === "all") return true;
-          return !isWarRecord(ev) && !isWorkRecord(ev) && ev.category === state.filterCategory;
+          return !isWarRecord(ev) && !isWorkRecord(ev) && !isUprisingRecord(ev) && ev.category === state.filterCategory;
         })
         .filter(ev => !q || ev.title.toLowerCase().includes(q) || (ev.note || "").toLowerCase().includes(q) || (ev.genre || "").toLowerCase().includes(q) || (ev.transition || "").toLowerCase().includes(q) || String(ev.year).includes(q) || formatEventDate(ev).toLowerCase().includes(q))
         .sort((a, b) => dateToDecimalYear(a.year, a.month, a.day) - dateToDecimalYear(b.year, b.month, b.day));
@@ -6592,11 +8241,13 @@
       containerEl.innerHTML = filtered.map(ev => {
         const isWar = isWarRecord(ev);
         const isWork = isWorkRecord(ev);
-        const col = isWar ? getWarColorInfo(ev).main : (isWork ? WORK_COLOR.bright : (theme.catColors[ev.category] || theme.primary));
+        const isUp = isUprisingRecord(ev);
+        const col = isWar ? getWarColorInfo(ev).main : (isWork ? WORK_COLOR.bright : (isUp ? UPRISING_COLOR.main : (theme.catColors[ev.category] || theme.primary)));
         const active = ev.id === state.selectedEventId;
         const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
         const dateText = hasEnd ? `${formatEventDate(ev)} – ${formatEventDate(ev, true)}` : formatEventDate(ev);
-        const badgeSym = isSingleBattle(ev) ? "⚔" : (isOngoingWar(ev) ? "⚔━━" : (isWork ? "📜" : statusBadgeInfo(ev.status).symbol));
+        const badgeSym = isSingleBattle(ev) ? "⚔" : (isOngoingWar(ev) ? "⚔━━" : (isWork ? "📜" : (isUp ? (hasEnd ? "✊━━" : "✊") : statusBadgeInfo(ev.status).symbol)));
+        const genreColClass = isUp ? "text-fuchsia-600 dark:text-fuchsia-400" : "text-amber-600 dark:text-amber-400";
         return `
           <div class="p-2.5 rounded-xl border transition ${active ? "bg-[var(--accent)] border-[var(--primary)]" : "bg-[var(--background)] border-[var(--border)] hover:bg-[var(--accent)]"}">
             <div class="flex items-center justify-between gap-2 mb-0.5">
@@ -6610,8 +8261,8 @@
               </div>
             </div>
             <button type="button" data-id="${ev.id}" class="w-full text-left cursor-pointer">
-              <div class="text-xs font-semibold text-[var(--foreground)]">${isWar ? "⚔ " : (isWork ? "📜 " : "")}${escapeHtml(ev.title)}</div>
-              ${ev.genre ? `<div class="text-[11px] text-amber-600 dark:text-amber-400 mt-0.5 font-medium">${escapeHtml(ev.genre)}</div>` : ""}
+              <div class="text-xs font-semibold text-[var(--foreground)]">${isWar ? "⚔ " : (isWork ? "📜 " : (isUp ? "✊ " : ""))}${escapeHtml(ev.title)}</div>
+              ${ev.genre ? `<div class="text-[11px] ${genreColClass} mt-0.5 font-medium">${escapeHtml(ev.genre)}</div>` : ""}
               ${ev.transition ? `<p class="text-xs text-[var(--muted-foreground)] mt-1 line-clamp-2">${escapeHtml(ev.transition)}</p>` : (ev.note ? `<p class="text-xs text-[var(--muted-foreground)] mt-1 line-clamp-2">${escapeHtml(ev.note)}</p>` : "")}
             </button>
           </div>`;
@@ -6734,7 +8385,7 @@
       if (!ev.wiki) return null;
       const title = getWikiTitleFromUrl(ev.wiki);
       if (!title) return null;
-      const preferFlag = !isWarRecord(ev) && !isWorkRecord(ev);
+      const preferFlag = !isWarRecord(ev) && !isWorkRecord(ev) && !isUprisingRecord(ev);
       const cacheKey = `${preferFlag ? "civ" : "other"}:${title}`;
 
       if (state.wikiMediaCache[cacheKey]) return state.wikiMediaCache[cacheKey];
@@ -6861,20 +8512,22 @@
       }
       const isWar = isWarRecord(ev);
       const isWork = isWorkRecord(ev);
+      const isUp = isUprisingRecord(ev);
       const cat = isWar
         ? { label: isSingleBattle(ev) ? "Tekil Muharebe (Battle)" : "Süregelen Savaş (War)" }
-        : (isWork ? { label: ev.genre || "Yazılı Eser" } : (CATEGORY_MAP[ev.category] || CATEGORIES[0]));
-      const col = isWar ? getWarColorInfo(ev).main : (isWork ? WORK_COLOR.bright : (theme.catColors[ev.category] || theme.primary));
+        : (isWork ? { label: ev.genre || "Yazılı Eser" } : (isUp ? { label: ev.genre || "İsyan / Devrim / Halk Mücadelesi" } : (CATEGORY_MAP[ev.category] || CATEGORIES[0])));
+      const col = isWar ? getWarColorInfo(ev).main : (isWork ? WORK_COLOR.bright : (isUp ? UPRISING_COLOR.main : (theme.catColors[ev.category] || theme.primary)));
       const badge = isWar
         ? (isSingleBattle(ev) ? { symbol: "⚔", text: "Muharebe" } : { symbol: "⚔━━", text: "Savaş Dönemi" })
-        : (isWork ? { symbol: "📜", text: "Yazılı Eser" } : statusBadgeInfo(ev.status));
+        : (isWork ? { symbol: "📜", text: "Yazılı Eser" } : (isUp ? { symbol: "✊", text: "İsyan & Devrim" } : statusBadgeInfo(ev.status)));
       const decStart = dateToDecimalYear(ev.year, ev.month, ev.day);
       const cmStart = yearToArcCm(decStart);
       const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
       const decEnd = hasEnd ? dateToDecimalYear(ev.endYear, ev.endMonth, ev.endDay) : null;
       const spanYears = hasEnd ? Math.abs(decEnd - decStart) : null;
       const spanCm = hasEnd ? spanYears * state.config.cmPerYear : null;
-      const hasTerritory = !isWar && !isWork && window.CIVILIZATION_TERRITORIES && Boolean(window.CIVILIZATION_TERRITORIES[ev.id]);
+      const hasTerritory = !isWar && !isWork && !isUp && window.CIVILIZATION_TERRITORIES && Boolean(window.CIVILIZATION_TERRITORIES[ev.id]);
+      const isIsolated = state.isolatedEventId === ev.id;
 
       const sorted = [...getActiveEvents()].sort((a, b) => dateToDecimalYear(a.year, a.month, a.day) - dateToDecimalYear(b.year, b.month, b.day));
       const pos = sorted.findIndex(e => e.id === ev.id);
@@ -6892,26 +8545,30 @@
               </span>
               <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs bg-[var(--accent)] text-[var(--foreground)]">${badge.symbol} ${escapeHtml(badge.text)}</span>
             </div>
-            <h3 class="text-base font-semibold leading-snug">${isWar ? "⚔ " : (isWork ? "📜 " : "")}${escapeHtml(ev.title)}</h3>
+            <h3 class="text-base font-semibold leading-snug">${isWar ? "⚔ " : (isWork ? "📜 " : (isUp ? "✊ " : ""))}${escapeHtml(ev.title)}</h3>
             <p class="text-xs font-mono text-[var(--muted-foreground)] mt-1">${escapeHtml(formatEventDate(ev))}${hasEnd ? " – " + escapeHtml(formatEventDate(ev, true)) : ""}</p>
             ${hasVisual ? `<div id="wikiVisualContainer" class="mt-2.5"><div class="h-28 rounded-xl border border-[var(--border)] bg-[var(--accent)]/60 animate-pulse flex items-center justify-center text-xs text-[var(--muted-foreground)]">Görsel yükleniyor...</div></div>` : ""}
-            <div class="mt-2.5 flex flex-wrap items-center gap-2">
-              ${hasTerritory ? `<button id="btnViewOnMap" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-medium hover:bg-emerald-700 transition cursor-pointer">
+            <div class="mt-2.5 flex flex-wrap items-center gap-1.5">
+              ${hasTerritory ? `<button id="btnViewOnMap" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-medium hover:bg-emerald-700 transition cursor-pointer">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
                 <span>Haritada Gör</span>
               </button>` : ""}
-              ${ev.wiki ? `<a href="${escapeHtml(ev.wiki)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 transition">Wikipedia'da Oku (English) ↗</a>` : ""}
+              <button id="btnIsolateSelected" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
+                isIsolated ? "bg-emerald-600 text-white border-transparent hover:bg-emerald-700"
+                           : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
+              }">${isIsolated ? "🎯 Tekil Görünüm: Açık ✕" : "🎯 Sadece Bunu Göster"}</button>
+              ${ev.wiki ? `<a href="${escapeHtml(ev.wiki)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 transition">Wikipedia (EN) ↗</a>` : ""}
             </div>
           </div>
           ${ev.transition ? `<div class="p-3 rounded-xl bg-[var(--accent)] border border-[var(--border)] text-xs leading-relaxed"><div class="text-xs font-semibold text-[var(--primary)] mb-0.5">Tarihsel Geçiş / Dönüşüm</div><div>${escapeHtml(ev.transition)}</div></div>` : ""}
           <div class="grid grid-cols-2 gap-2 text-xs">
-            <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">${isWork ? "Tarih Konumu" : "Kuruluş Konumu"}</div><div class="font-mono font-semibold mt-0.5">${formatCmLength(cmStart)}</div></div>
+            <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">${(isWork || isUp) ? "Tarih Konumu" : "Kuruluş Konumu"}</div><div class="font-mono font-semibold mt-0.5">${formatCmLength(cmStart)}</div></div>
             <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">${hasEnd ? "Ömür / Şerit Uzunluğu" : "Başlangıçtan Fark"}</div><div class="font-mono font-semibold mt-0.5">${hasEnd ? `${formatCmLength(spanCm)}<div class="text-[var(--muted-foreground)] font-normal">${formatDurationYears(spanYears)}</div>` : formatDurationYears(decStart - state.config.startYear)}</div></div>
           </div>
           <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs leading-relaxed whitespace-pre-wrap min-h-20">${ev.note ? escapeHtml(ev.note) : '<span class="text-[var(--muted-foreground)] italic">Henüz not eklenmedi.</span>'}</div>
           <div class="flex flex-wrap items-center gap-1.5">
-            <button id="btnFocusStart" type="button" class="flex-1 px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">${isWar ? "Başlangıca Git" : (isWork ? "Esere Git" : "Kuruluşa Git")}</button>
-            ${hasEnd ? `<button id="btnFocusEnd" type="button" class="flex-1 px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">${isWar ? "Bitişe Git" : "Yıkılışa Git"}</button>` : ""}
+            <button id="btnFocusStart" type="button" class="flex-1 px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">${(isWar || isUp) ? "Başlangıca Git" : (isWork ? "Esere Git" : "Kuruluşa Git")}</button>
+            ${hasEnd ? `<button id="btnFocusEnd" type="button" class="flex-1 px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">${(isWar || isUp) ? "Bitişe Git" : "Yıkılışa Git"}</button>` : ""}
             <button id="btnFocusDaySelected" type="button" class="px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">Gün</button>
             <button id="btnEditSelected" type="button" class="px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 cursor-pointer">Düzenle</button>
           </div>
@@ -6943,6 +8600,14 @@
 
       const mapBtn = document.getElementById("btnViewOnMap");
       if (mapBtn) mapBtn.addEventListener("click", () => openHistoryMap(ev.id));
+
+      const isoBtn = document.getElementById("btnIsolateSelected");
+      if (isoBtn) {
+        isoBtn.addEventListener("click", () => {
+          state.isolatedEventId = (state.isolatedEventId === ev.id) ? null : ev.id;
+          renderRegionBar(); renderCategoryFilters(); renderDetailView(); requestRender();
+        });
+      }
 
       document.getElementById("btnFocusStart").addEventListener("click", () => flyToYear(decStart, Math.max(state.cam.zoom, 0.2)));
       if (hasEnd) document.getElementById("btnFocusEnd").addEventListener("click", () => flyToYear(decEnd, Math.max(state.cam.zoom, 0.2)));
@@ -7179,7 +8844,7 @@
 
       // 1) Aynı tarihte (Y) yaşayan DİĞER medeniyetleri daha silik şekilde çiz
       const otherActiveCivs = [];
-      const civEvents = state.events.filter(e => !isWarRecord(e) && !isWorkRecord(e) && terrMap[e.id]);
+      const civEvents = state.events.filter(e => !isWarRecord(e) && !isWorkRecord(e) && !isUprisingRecord(e) && terrMap[e.id]);
 
       for (const ev of civEvents) {
         if (ev.id === mapState.focusCivId) continue;
@@ -7418,7 +9083,7 @@
         document.getElementById("evYear").value = ev.year;
         document.getElementById("evMonth").value = ev.month || "";
         document.getElementById("evDay").value = ev.day || "";
-        document.getElementById("evCategory").value = (isWarRecord(ev) || isWorkRecord(ev)) ? "mezopotamya" : (ev.category || "mezopotamya");
+        document.getElementById("evCategory").value = (isWarRecord(ev) || isWorkRecord(ev) || isUprisingRecord(ev)) ? "mezopotamya" : (ev.category || "mezopotamya");
         document.getElementById("evRecordType").value = ev.recordType || "civilization";
         document.getElementById("evWiki").value = ev.wiki || "";
         document.getElementById("evStatus").value = ev.status || "transformed";
@@ -7438,8 +9103,8 @@
         document.getElementById("evYear").value = prefillDate ? prefillDate.year : 0;
         document.getElementById("evMonth").value = prefillDate ? prefillDate.month : "";
         document.getElementById("evDay").value = prefillDate ? prefillDate.day : "";
-        document.getElementById("evCategory").value = (state.filterCategory !== "all" && state.filterCategory !== "savas" && state.filterCategory !== "eser") ? state.filterCategory : "mezopotamya";
-        document.getElementById("evRecordType").value = state.filterCategory === "savas" ? "battle" : (state.filterCategory === "eser" ? "work" : "civilization");
+        document.getElementById("evCategory").value = isRegionFilterActive() ? state.filterCategory : "mezopotamya";
+        document.getElementById("evRecordType").value = state.filterCategory === "savas" ? "battle" : (state.filterCategory === "eser" ? "work" : (state.filterCategory === "isyan" ? "uprising" : "civilization"));
         document.getElementById("evWiki").value = "";
         document.getElementById("evStatus").value = "transformed";
         document.getElementById("evTransition").value = "";
@@ -7475,7 +9140,7 @@
         id, title: document.getElementById("evTitle").value.trim(),
         year, month, day,
         recordType: recType,
-        category: (recType === "war" || recType === "battle") ? "savas" : (recType === "work" ? "eser" : document.getElementById("evCategory").value),
+        category: (recType === "war" || recType === "battle") ? "savas" : (recType === "work" ? "eser" : (recType === "uprising" ? "isyan" : document.getElementById("evCategory").value)),
         wiki: document.getElementById("evWiki").value.trim() || undefined,
         status: document.getElementById("evStatus").value,
         transition: document.getElementById("evTransition").value.trim(),
@@ -7647,6 +9312,8 @@
       if (match) {
         if (isWarRecord(match) && !state.showWars) { state.showWars = true; updateWarToggleButtons(); }
         if (isWorkRecord(match) && !state.showWorks) { state.showWorks = true; updateWorkToggleButtons(); }
+        if (isUprisingRecord(match) && !state.showUprisings) { state.showUprisings = true; updateUprisingToggleButtons(); }
+        state.isolatedEventId = null;
         if (state.filterCategory !== "all" && state.filterCategory !== match.category) {
           state.filterCategory = "all"; renderRegionBar(); renderCategoryFilters();
         }
@@ -7706,10 +9373,11 @@
       else if (e.key === "n" || e.key === "N") openEventModal();
       else if (e.key === "s" || e.key === "S") toggleWarsVisibility();
       else if (e.key === "y" || e.key === "Y") toggleWorksVisibility();
+      else if (e.key === "d" || e.key === "D") toggleUprisingsVisibility();
       else if (e.key === "h" || e.key === "H") {
         if (mapState.open) closeHistoryMap();
         else {
-          const sel = state.events.find(ev => ev.id === state.selectedEventId && !isWarRecord(ev) && !isWorkRecord(ev));
+          const sel = state.events.find(ev => ev.id === state.selectedEventId && !isWarRecord(ev) && !isWorkRecord(ev) && !isUprisingRecord(ev));
           openHistoryMap(sel ? sel.id : null);
         }
       }
@@ -7761,6 +9429,7 @@
     rebuildGeometry();
     updateWarToggleButtons();
     updateWorkToggleButtons();
+    updateUprisingToggleButtons();
     renderRegionBar();
     renderCategoryFilters();
     resizeCanvas();
