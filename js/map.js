@@ -13,7 +13,10 @@ const mapState = {
   currentYear: 0,
   rangeMode: "civ", // "civ" | "all"
   playing: false,
-  playTimer: null
+  playTimer: null,
+  playSpeed: 1,
+  playFloatYear: 0,
+  playLastTs: 0
 };
 
 function resampleRing(ring, n = 44) {
@@ -152,6 +155,46 @@ function ensureLeafletMap() {
   mapState.eventsLayerGroup = L.layerGroup().addTo(mapState.map);
 }
 
+function getMapYearsPerSec() {
+  const slider = document.getElementById("mapYearSlider");
+  const minY = slider ? Number(slider.min) : -4500;
+  const maxY = slider ? Number(slider.max) : 2026;
+  const span = Math.max(10, maxY - minY);
+  // Base 1x sweeps the current range in ~18 seconds (min 2 yr/s), scaled by playSpeed
+  const baseRate = Math.max(2, span / 18);
+  return Math.max(0.5, baseRate * (mapState.playSpeed || 1));
+}
+
+function updateMapSpeedUI() {
+  const spd = mapState.playSpeed || 1;
+  document.querySelectorAll("#mapSpeedControls button[data-map-speed]").forEach(btn => {
+    const val = Number(btn.dataset.mapSpeed);
+    const active = Math.abs(val - spd) < 0.001;
+    btn.className = `map-speed-btn px-1.5 py-0.5 rounded font-mono cursor-pointer transition ${
+      active
+        ? "bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold"
+        : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+    }`;
+  });
+  const rateLbl = document.getElementById("mapSpeedRateLbl");
+  if (rateLbl) {
+    const yps = getMapYearsPerSec();
+    const formatted = yps >= 10 ? Math.round(yps) : (Math.round(yps * 10) / 10);
+    rateLbl.textContent = `~${formatted} ${t("yearsPerSecUnit")}`;
+  }
+}
+
+function setMapPlaySpeed(speed) {
+  const val = Number(speed);
+  if (!Number.isFinite(val) || val <= 0) return;
+  mapState.playSpeed = val;
+  try { localStorage.setItem("tarih_dogrusu_map_speed", String(val)); } catch {}
+  if (mapState.playing) {
+    mapState.playLastTs = performance.now();
+  }
+  updateMapSpeedUI();
+}
+
 function stopMapAnimation() {
   mapState.playing = false;
   if (mapState.playTimer) { clearInterval(mapState.playTimer); mapState.playTimer = null; }
@@ -165,14 +208,25 @@ function toggleMapAnimation() {
   const minY = Number(slider.min), maxY = Number(slider.max);
   if (mapState.currentYear >= maxY) mapState.currentYear = minY;
   mapState.playing = true;
+  mapState.playFloatYear = mapState.currentYear;
+  mapState.playLastTs = performance.now();
   const icon = document.getElementById("mapPlayIcon");
   if (icon) icon.innerHTML = `<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>`;
-  const step = Math.max(1, Math.round((maxY - minY) / 140));
   mapState.playTimer = setInterval(() => {
-    const nextY = Math.min(maxY, mapState.currentYear + step);
-    setMapYear(nextY);
-    if (nextY >= maxY) stopMapAnimation();
-  }, 90);
+    const now = performance.now();
+    const dt = Math.min(0.25, Math.max(0.01, (now - mapState.playLastTs) / 1000));
+    mapState.playLastTs = now;
+    const curMax = Number(slider.max);
+    mapState.playFloatYear = Math.min(curMax, mapState.playFloatYear + getMapYearsPerSec() * dt);
+    const nextY = Math.round(mapState.playFloatYear);
+    if (nextY !== mapState.currentYear) {
+      setMapYear(nextY);
+    }
+    if (mapState.playFloatYear >= curMax) {
+      setMapYear(curMax);
+      stopMapAnimation();
+    }
+  }, 50);
 }
 
 function syncMapSliderBounds() {
@@ -201,6 +255,7 @@ function syncMapSliderBounds() {
   btnAll.className = `px-2.5 py-1 rounded-md font-medium cursor-pointer transition ${
     !useCiv ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
   }`;
+  updateMapSpeedUI();
 }
 
 function setMapYear(year) {
@@ -570,6 +625,16 @@ document.getElementById("mapYearSlider").addEventListener("input", (e) => {
   setMapYear(Number(e.target.value));
 });
 document.getElementById("btnMapPlay").addEventListener("click", toggleMapAnimation);
+try {
+  const savedSpeed = Number(localStorage.getItem("tarih_dogrusu_map_speed"));
+  if (Number.isFinite(savedSpeed) && savedSpeed >= 0.25 && savedSpeed <= 8) {
+    mapState.playSpeed = savedSpeed;
+  }
+} catch {}
+document.querySelectorAll("#mapSpeedControls button[data-map-speed]").forEach(btn => {
+  btn.addEventListener("click", () => setMapPlaySpeed(Number(btn.dataset.mapSpeed)));
+});
+updateMapSpeedUI();
 document.getElementById("btnMapRangeCiv").addEventListener("click", () => {
   stopMapAnimation();
   mapState.rangeMode = "civ";

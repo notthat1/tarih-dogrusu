@@ -613,12 +613,22 @@
       </div>
 
       <div class="shrink-0 px-4 py-3 border-t border-[var(--border)] bg-[var(--card)] space-y-2.5">
-        <div class="flex items-center gap-3">
-          <button id="btnMapPlay" type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer shrink-0">
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
+          <button id="btnMapPlay" type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer shrink-0" title="Oynat / Duraklat">
             <svg id="mapPlayIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
           </button>
+          <div id="mapSpeedControls" class="inline-flex items-center gap-0.5 rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5 text-[11px] shrink-0" title="Harita oynatma akış hızı">
+            <span id="mapSpeedTitle" class="hidden md:inline px-1.5 text-[var(--muted-foreground)] font-medium">Hız</span>
+            <button type="button" data-map-speed="0.25" class="map-speed-btn px-1.5 py-0.5 rounded font-mono text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer transition">0.25×</button>
+            <button type="button" data-map-speed="0.5" class="map-speed-btn px-1.5 py-0.5 rounded font-mono text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer transition">0.5×</button>
+            <button type="button" data-map-speed="1" class="map-speed-btn px-1.5 py-0.5 rounded font-mono bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer transition">1×</button>
+            <button type="button" data-map-speed="2" class="map-speed-btn px-1.5 py-0.5 rounded font-mono text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer transition">2×</button>
+            <button type="button" data-map-speed="4" class="map-speed-btn px-1.5 py-0.5 rounded font-mono text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer transition">4×</button>
+            <button type="button" data-map-speed="8" class="map-speed-btn px-1.5 py-0.5 rounded font-mono text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer transition">8×</button>
+            <span id="mapSpeedRateLbl" class="hidden lg:inline px-1.5 font-mono text-[10px] text-[var(--muted-foreground)] border-l border-[var(--border)] ml-0.5">~10 yıl/sn</span>
+          </div>
           <span id="mapSliderMinLbl" class="text-xs font-mono text-[var(--muted-foreground)] whitespace-nowrap w-16 text-right">MÖ 4500</span>
-          <input id="mapYearSlider" type="range" min="-4500" max="2026" step="1" value="0" class="flex-1 accent-[var(--primary)] cursor-pointer" />
+          <input id="mapYearSlider" type="range" min="-4500" max="2026" step="1" value="0" class="flex-1 min-w-[140px] accent-[var(--primary)] cursor-pointer" />
           <span id="mapSliderMaxLbl" class="text-xs font-mono text-[var(--muted-foreground)] whitespace-nowrap w-16">2026</span>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">

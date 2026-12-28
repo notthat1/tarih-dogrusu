@@ -38,7 +38,7 @@ const I18N = {
   tr: {
     appTitle: "Tarih Doğrusu", addNote: "Not Ekle", mapBtn: "Harita", measureBtn: "Ölçüm", recordsBtn: "Kayıtlar", fullscreenBtn: "Tam Ekran",
     allRecordsTab: "Tüm Kayıtlar", detailTab: "Seçili Detay",
-    mapRangeCiv: "Medeniyet Dönemi", mapRangeAll: "Tüm Tarih", mapJumpTimeline: "Doğruda Bu Yıla Git", mapTitle: "Tarihsel Dünya Haritası",
+    mapRangeCiv: "Medeniyet Dönemi", mapRangeAll: "Tüm Tarih", mapJumpTimeline: "Doğruda Bu Yıla Git", mapTitle: "Tarihsel Dünya Haritası", mapSpeed: "Hız", yearsPerSecUnit: "yıl/sn",
     mapYearEventsTitle: "Dönemin Eser & Olayları",
     searchPlaceholder: "Tarih, medeniyet, eser veya savaş ara (ör. Sümer, Enlil, 1453)...",
     listSearchPlaceholder: "Medeniyet, dönüşüm, tarih veya not ara...",
@@ -85,7 +85,7 @@ const I18N = {
   en: {
     appTitle: "Timeline of History", addNote: "Add Note", mapBtn: "Map", measureBtn: "Measure", recordsBtn: "Records", fullscreenBtn: "Fullscreen",
     allRecordsTab: "All Records", detailTab: "Details",
-    mapRangeCiv: "Civ Era", mapRangeAll: "All History", mapJumpTimeline: "Go to Year on Line", mapTitle: "Historical World Map",
+    mapRangeCiv: "Civ Era", mapRangeAll: "All History", mapJumpTimeline: "Go to Year on Line", mapTitle: "Historical World Map", mapSpeed: "Speed", yearsPerSecUnit: "yr/s",
     mapYearEventsTitle: "Works & Events of Era",
     searchPlaceholder: "Search date, civilization, work, or war (e.g. Sumer, Enlil, 1453)...",
     listSearchPlaceholder: "Search civilization, transition, date, or note...",
@@ -132,7 +132,7 @@ const I18N = {
   ru: {
     appTitle: "Линия Истории", addNote: "Добавить", mapBtn: "Карта", measureBtn: "Замер", recordsBtn: "Записи", fullscreenBtn: "Полный экран",
     allRecordsTab: "Все записи", detailTab: "Детали",
-    mapRangeCiv: "Эпоха цив.", mapRangeAll: "Вся история", mapJumpTimeline: "К году на линии", mapTitle: "Историческая карта мира",
+    mapRangeCiv: "Эпоха цив.", mapRangeAll: "Вся история", mapJumpTimeline: "К году на линии", mapTitle: "Историческая карта мира", mapSpeed: "Скорость", yearsPerSecUnit: "л./с",
     mapYearEventsTitle: "Труды и события эпохи",
     searchPlaceholder: "Поиск даты, цивилизации, труда или войны (напр. Шумер, 1453)...",
     listSearchPlaceholder: "Поиск цивилизации, даты или заметки...",

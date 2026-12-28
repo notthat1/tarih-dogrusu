@@ -1482,6 +1482,8 @@ function applyLanguageToUI() {
   setText("btnMapRangeCiv", "mapRangeCiv");
   setText("btnMapRangeAll", "mapRangeAll");
   setText("btnMapJumpTimeline", "mapJumpTimeline");
+  setText("mapSpeedTitle", "mapSpeed");
+  if (typeof updateMapSpeedUI === "function") updateMapSpeedUI();
   setText("btnFitAll", "allLabel");
   setText("btnFocusSumer", "sumerShortBtn");
   setText("btnZoomDay", "dayBtn");
