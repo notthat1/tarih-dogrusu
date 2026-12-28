@@ -1,0 +1,346 @@
+// =========================================================================
+// 1. KANONİK VERİ: TARIM DEVRİMİ + SÜMERLERDEN GÜNÜMÜZE TÜM MEDENİYETLER
+// =========================================================================
+const DATA_REVISION = "rev-2026-12-28-v16-sumer-eserleri-i18n-sehirler-panteon";
+
+const CATEGORIES = [
+  { id: "mezopotamya", label: "Mezopotamya & Yakın Doğu",     short: "Mezopotamya",      cssVar: "--chart-1", fallback: "#3b82f6", lane: -2.5 },
+  { id: "afrika",      label: "Mısır & Afrika",               short: "Mısır & Afrika",   cssVar: "--chart-2", fallback: "#10b981", lane: -1.5 },
+  { id: "avrupa",      label: "Anadolu, Akdeniz & Avrupa",    short: "Anadolu & Avrupa", cssVar: "--chart-3", fallback: "#f59e0b", lane: -0.5 },
+  { id: "asya_bati",   label: "İran, Orta Asya & Türk-İslam", short: "İran & Türk-İslam", cssVar: "--chart-4", fallback: "#8b5cf6", lane: 0.5 },
+  { id: "asya_dogu",   label: "Hindistan & Doğu Asya",        short: "Hint & Doğu Asya", cssVar: "--chart-5", fallback: "#ef4444", lane: 1.5 },
+  { id: "amerika",     label: "Amerika Kıtası",               short: "Amerika",          cssVar: "--chart-6", fallback: "#06b6d4", lane: 2.5 }
+];
+
+const CANONICAL_CONFIG = {
+  startYear: -315000,  // İlk Homo sapiens fosilleri — Jebel Irhoud (MÖ ~315.000)
+  endYear: 2030,       // Günümüz + yakın gelecek
+  cmPerYear: 1.0,      // Birebir sabit orantılı ölçek: 1 cm = 1 yıl (toplam 3,17 km)
+  rowLengthCm: 24000,  // Düz satır uzunluğu 24.000 cm (son düz satır MÖ 18.451 – MS 2030 kesintisiz!)
+  bendRadiusCm: 1800,  // Doğrular arası ferah mesafe (satır aralığı 3.600 cm)
+  customBendYears: []
+};
+
+
+let CANONICAL_EVENTS = [];
+
+// =========================================================================
+// 2. FİZİKSEL ÖLÇEK VE TARİH MATEMATİĞİ
+// =========================================================================
+const PX_PER_CM = 96 / 2.54;
+const MONTHS_TR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+const MONTHS_SHORT_TR = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
+const MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const MONTHS_RU = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+const CATEGORY_MAP = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
+
+const I18N = {
+  tr: {
+    appTitle: "Tarih Doğrusu", addNote: "Not Ekle", mapBtn: "Harita", measureBtn: "Ölçüm", recordsBtn: "Kayıtlar", fullscreenBtn: "Tam Ekran",
+    allRecordsTab: "Tüm Kayıtlar", detailTab: "Seçili Detay",
+    mapRangeCiv: "Medeniyet Dönemi", mapRangeAll: "Tüm Tarih", mapJumpTimeline: "Doğruda Bu Yıla Git", mapTitle: "Tarihsel Dünya Haritası",
+    mapYearEventsTitle: "Dönemin Eser & Olayları",
+    searchPlaceholder: "Tarih, medeniyet, eser veya savaş ara (ör. Sümer, Enlil, 1453)...",
+    listSearchPlaceholder: "Medeniyet, dönüşüm, tarih veya not ara...",
+    noMatch: "Eşleşen kayıt bulunamadı.", jumpToDate: "Tarihe Git", enterCivTimeline: "Medeniyet Doğrusuna Gir",
+    allLabel: "Tümü", hideLabel: "Gizle", onlyLabel: "Sadece", onLabel: "Açık", offLabel: "Kapalı", present: "Günümüz", totalLabel: "Toplam",
+    civsShort: "Medeniyetler", civSingular: "Medeniyet", focusPrefix: "Doğru", singleShort: "Tekil",
+    civsMenuTitle: "Medeniyetler & Kategoriler", singleCivPickerTitle: "Tekil Medeniyet Seç veya Doğrusuna Gir", clearSingle: "Tekili Kapat",
+    civSearchPlaceholder: "Medeniyet ara (ör. Osmanlı, Roma, Sümer, Fransa)...", timelineBtnShort: "Doğrusu",
+    warsShort: "Savaşlar", worksShort: "Eserler", worksMenuTitle: "Yazılı Eser Grupları",
+    uprisingsShort: "İsyan & Devrim", religionsShort: "Din & İnanç", prehistoryShort: "Tarih Öncesi", eventsShort: "Olaylar", eventShort: "Olay",
+    periodsLabel: "Dönemler", periodsCountUnit: "dönem", backToWorld: "Ana Doğruya Dön", viewOnMap: "Haritada Gör",
+    beliefSchemaBtn: "İnanç / İdeoloji Şeması",
+    beliefTypePantheon: "Panteon & Mitoloji", beliefTypeReligion: "Din Sistemi", beliefTypePhilosophy: "Felsefe & Gelenek", beliefTypeIdeology: "Devlet İdeolojisi",
+    wikiLinkLabel: "Wikipedia (EN)", wikiFlagLabel: "Bayrak · Wikipedia", wikiEmblemLabel: "Arma / Sembol · Wikipedia", wikiImageLabel: "Temsili Görsel · Wikipedia",
+    wikiHoverOpen: "↗ Wikipedia (EN) makalesini yeni sekmede açmak için tıklayın",
+    wikiHoverHint: "W Wikipedia (EN) bağlantısı için W ↗ rozetine veya karta tıklayın",
+    selectPrompt: "Detaylarını görmek için doğru üzerindeki bir şeride veya karta tıklayın.",
+    singleBattle: "Tekil Muharebe (Battle)", ongoingWar: "Süregelen Savaş (War)", battleShort: "Muharebe", warPeriodShort: "Savaş Dönemi",
+    isolatedOn: "Tekil Görünüm: Açık", isolateOnly: "Sadece Bunu Göster", transitionTitle: "Tarihsel Geçiş / Dönüşüm",
+    datePosLabel: "Tarih Konumu", foundingPosLabel: "Kuruluş Konumu", spanLenLabel: "Ömür / Şerit Uzunluğu", fromStartLabel: "Başlangıçtan Fark",
+    noNote: "Henüz not eklenmedi.", goStart: "Başlangıca Git", goEnd: "Bitişe Git", dayBtn: "Gün", editBtn: "Düzenle", prevBtn: "Önceki", nextBtn: "Sonraki",
+    sumerShortBtn: "Sümer→",
+    measurePromptStart: "Ölçüm modu: Doğru üzerinde başlangıç noktasını tıklayın.", measureStartLabel: "Başlangıç", measurePromptEnd: "Bitiş noktasını tıklayın.",
+    yearUnitShort: "yıl", monthUnitShort: "ay", dayUnitShort: "gün",
+    capitalCity: "Başkent", majorCity: "Önemli Kent", activeCivsShort: "aktif medeniyet", clickToFocus: "Odaklanmak için tıklayın",
+    sameYearLabel: "Aynı yılda", noOtherCivs: "Bu yılda başka kayıtlı medeniyet yok.",
+    statusTransformed: "Dönüştü (A → B)", statusCollapsed: "Yıkıldı / Sona Erdi", statusOngoing: "Devam Ediyor", statusMilestone: "Dönüm Noktası",
+    beliefViewGraph: "🕸 İlişkisel Şema (SVG)", beliefViewCards: "▦ Katmanlı Kartlar", beliefSelectNodeHint: "Detayını ve bağlantılarını görmek için bir düğüme tıklayın veya üzerine gelin.",
+    eraMinimapLabel: "Çağlar", eraPaleolithic: "Paleolitik", eraNeolithic: "Neolitik", eraBronze: "Tunç & Sümer", eraClassical: "Antik Çağ", eraMedieval: "Orta Çağ", eraEarlyMod: "Erken Modern", eraModern: "Modern",
+    notesSyncTitle: "Kişisel Notlar (Cihazlar Arası Taşınabilir)", shareNotesLinkBtn: "🔗 Notlarla Paylaşım Linki", exportMyNotesBtn: "💾 Yalnızca Notlarım (JSON)", importMyNotesBtn: "📂 Not Yükle", syncLocalFileBtn: "📁 Yerel Dosya Senkronu",
+    shareLinkCopied: "Kişisel notlarınızı içeren paylaşım bağlantısı panoya kopyalandı! Bu linki herhangi bir cihazda açtığınızda notlarınız otomatik yüklenir.",
+    noCustomNotesYet: "Henüz özel eklenmiş veya düzenlenmiş kişisel notunuz yok.",
+    geocodedBadge: "Gerçek Konum",
+    cats: {
+      mezopotamya: ["Mezopotamya & Yakın Doğu", "Mezopotamya"],
+      afrika: ["Mısır & Afrika", "Mısır & Afrika"],
+      avrupa: ["Anadolu, Akdeniz & Avrupa", "Anadolu & Avrupa"],
+      asya_bati: ["İran, Orta Asya & Türk-İslam", "İran & Türk-İslam"],
+      asya_dogu: ["Hindistan & Doğu Asya", "Hint & Doğu Asya"],
+      amerika: ["Amerika Kıtası", "Amerika"]
+    },
+    workGroups: { edebi: "Edebi", felsefi: "Felsefi", bilimsel: "Bilimsel", dinsel: "Dinsel", kayit: "Kayıt", tarih: "Tarih" }
+  },
+  en: {
+    appTitle: "Timeline of History", addNote: "Add Note", mapBtn: "Map", measureBtn: "Measure", recordsBtn: "Records", fullscreenBtn: "Fullscreen",
+    allRecordsTab: "All Records", detailTab: "Details",
+    mapRangeCiv: "Civ Era", mapRangeAll: "All History", mapJumpTimeline: "Go to Year on Line", mapTitle: "Historical World Map",
+    mapYearEventsTitle: "Works & Events of Era",
+    searchPlaceholder: "Search date, civilization, work, or war (e.g. Sumer, Enlil, 1453)...",
+    listSearchPlaceholder: "Search civilization, transition, date, or note...",
+    noMatch: "No matching records found.", jumpToDate: "Jump to Date", enterCivTimeline: "Enter Civilization Timeline",
+    allLabel: "All", hideLabel: "Hide", onlyLabel: "Only", onLabel: "On", offLabel: "Off", present: "Present", totalLabel: "Total",
+    civsShort: "Civilizations", civSingular: "Civ", focusPrefix: "Line", singleShort: "Single",
+    civsMenuTitle: "Civilizations & Regions", singleCivPickerTitle: "Pick Single Civilization or Deep-Dive", clearSingle: "Clear Single",
+    civSearchPlaceholder: "Search civilization (e.g. Ottoman, Rome, Sumer, France)...", timelineBtnShort: "Timeline",
+    warsShort: "Wars", worksShort: "Works", worksMenuTitle: "Written Work Groups",
+    uprisingsShort: "Uprisings & Revolutions", religionsShort: "Religions", prehistoryShort: "Prehistory", eventsShort: "Events", eventShort: "Event",
+    periodsLabel: "Periods", periodsCountUnit: "periods", backToWorld: "Back to World Line", viewOnMap: "View on Map",
+    beliefSchemaBtn: "Belief / Ideology Diagram",
+    beliefTypePantheon: "Pantheon & Mythology", beliefTypeReligion: "Religious System", beliefTypePhilosophy: "Philosophy & Tradition", beliefTypeIdeology: "State Ideology",
+    wikiLinkLabel: "Wikipedia (EN)", wikiFlagLabel: "Flag · Wikipedia", wikiEmblemLabel: "Emblem · Wikipedia", wikiImageLabel: "Image · Wikipedia",
+    wikiHoverOpen: "↗ Click to open Wikipedia (EN) article in new tab",
+    wikiHoverHint: "W Click W ↗ badge or card for Wikipedia (EN)",
+    selectPrompt: "Click a ribbon or card on the timeline to view details.",
+    singleBattle: "Single Battle", ongoingWar: "Ongoing War", battleShort: "Battle", warPeriodShort: "War Period",
+    isolatedOn: "Single View: On", isolateOnly: "Show Only This", transitionTitle: "Historical Transition",
+    datePosLabel: "Timeline Position", foundingPosLabel: "Founding Position", spanLenLabel: "Lifespan / Ribbon Length", fromStartLabel: "From Start",
+    noNote: "No notes yet.", goStart: "Go to Start", goEnd: "Go to End", dayBtn: "Day", editBtn: "Edit", prevBtn: "Prev", nextBtn: "Next",
+    sumerShortBtn: "Sumer→",
+    measurePromptStart: "Measure mode: Click a starting point on the timeline.", measureStartLabel: "Start", measurePromptEnd: "Click an end point.",
+    yearUnitShort: "yr", monthUnitShort: "mo", dayUnitShort: "d",
+    capitalCity: "Capital", majorCity: "Major City", activeCivsShort: "active civilizations", clickToFocus: "Click to focus",
+    sameYearLabel: "Same year", noOtherCivs: "No other recorded civilizations in this year.",
+    statusTransformed: "Transformed (A → B)", statusCollapsed: "Collapsed / Ended", statusOngoing: "Ongoing", statusMilestone: "Milestone",
+    beliefViewGraph: "🕸 Relational Graph (SVG)", beliefViewCards: "▦ Layered Cards", beliefSelectNodeHint: "Click or hover any node to inspect its role and connections.",
+    eraMinimapLabel: "Eras", eraPaleolithic: "Paleolithic", eraNeolithic: "Neolithic", eraBronze: "Bronze & Sumer", eraClassical: "Classical", eraMedieval: "Medieval", eraEarlyMod: "Early Modern", eraModern: "Modern",
+    notesSyncTitle: "Personal Notes (Portable Cross-Device Sync)", shareNotesLinkBtn: "🔗 Share Link with Notes", exportMyNotesBtn: "💾 Export My Notes", importMyNotesBtn: "📂 Import Notes", syncLocalFileBtn: "📁 Sync Local File",
+    shareLinkCopied: "Shareable URL containing your personal notes was copied to clipboard! Open it on any device to restore your notes.",
+    noCustomNotesYet: "You have no custom added or edited notes yet.",
+    geocodedBadge: "Exact Site",
+    cats: {
+      mezopotamya: ["Mesopotamia & Near East", "Mesopotamia"],
+      afrika: ["Egypt & Africa", "Egypt & Africa"],
+      avrupa: ["Anatolia, Mediterranean & Europe", "Anatolia & Europe"],
+      asya_bati: ["Persia, Central Asia & Turkic-Islamic", "Persia & Turkic"],
+      asya_dogu: ["India & East Asia", "India & East Asia"],
+      amerika: ["The Americas", "Americas"]
+    },
+    workGroups: { edebi: "Literary", felsefi: "Philosophical", bilimsel: "Scientific", dinsel: "Religious", kayit: "Records", tarih: "History" }
+  },
+  ru: {
+    appTitle: "Линия Истории", addNote: "Добавить", mapBtn: "Карта", measureBtn: "Замер", recordsBtn: "Записи", fullscreenBtn: "Полный экран",
+    allRecordsTab: "Все записи", detailTab: "Детали",
+    mapRangeCiv: "Эпоха цив.", mapRangeAll: "Вся история", mapJumpTimeline: "К году на линии", mapTitle: "Историческая карта мира",
+    mapYearEventsTitle: "Труды и события эпохи",
+    searchPlaceholder: "Поиск даты, цивилизации, труда или войны (напр. Шумер, 1453)...",
+    listSearchPlaceholder: "Поиск цивилизации, даты или заметки...",
+    noMatch: "Совпадений не найдено.", jumpToDate: "Перейти к дате", enterCivTimeline: "Войти в линию цивилизации",
+    allLabel: "Все", hideLabel: "Скрыть", onlyLabel: "Только", onLabel: "Вкл", offLabel: "Выкл", present: "Наши дни", totalLabel: "Всего",
+    civsShort: "Цивилизации", civSingular: "Цив.", focusPrefix: "Линия", singleShort: "Одна",
+    civsMenuTitle: "Цивилизации и регионы", singleCivPickerTitle: "Выбрать цивилизацию или её линию", clearSingle: "Сбросить",
+    civSearchPlaceholder: "Поиск цивилизации (напр. Рим, Шумер, СССР, Франция)...", timelineBtnShort: "Линия",
+    warsShort: "Войны", worksShort: "Труды", worksMenuTitle: "Группы письменных трудов",
+    uprisingsShort: "Восстания и революции", religionsShort: "Религии", prehistoryShort: "Предыстория", eventsShort: "События", eventShort: "Событие",
+    periodsLabel: "Периоды", periodsCountUnit: "пер.", backToWorld: "К мировой линии", viewOnMap: "На карте",
+    beliefSchemaBtn: "Схема веры / идеологии",
+    beliefTypePantheon: "Пантеон и мифология", beliefTypeReligion: "Религиозная система", beliefTypePhilosophy: "Философия и традиция", beliefTypeIdeology: "Идеология",
+    wikiLinkLabel: "Википедия (RU)", wikiFlagLabel: "Флаг · Википедия", wikiEmblemLabel: "Герб · Википедия", wikiImageLabel: "Изображение · Википедия",
+    wikiHoverOpen: "↗ Нажмите, чтобы открыть статью в Википедии (RU)",
+    wikiHoverHint: "W Нажмите значок W ↗ или карточку для Википедии (RU)",
+    selectPrompt: "Нажмите на полосу или карточку на линии, чтобы увидеть подробности.",
+    singleBattle: "Отдельное сражение", ongoingWar: "Продолжительная война", battleShort: "Битва", warPeriodShort: "Война",
+    isolatedOn: "Одиночный вид: Вкл", isolateOnly: "Показать только это", transitionTitle: "Исторический переход",
+    datePosLabel: "Позиция на линии", foundingPosLabel: "Позиция основания", spanLenLabel: "Длительность / Длина", fromStartLabel: "От начала",
+    noNote: "Заметок пока нет.", goStart: "К началу", goEnd: "К концу", dayBtn: "День", editBtn: "Править", prevBtn: "Пред.", nextBtn: "След.",
+    sumerShortBtn: "Шумер→",
+    measurePromptStart: "Режим замера: выберите начальную точку на линии.", measureStartLabel: "Начало", measurePromptEnd: "Выберите конечную точку.",
+    yearUnitShort: "г.", monthUnitShort: "мес.", dayUnitShort: "дн.",
+    capitalCity: "Столица", majorCity: "Крупный город", activeCivsShort: "активных цивилизаций", clickToFocus: "Нажмите для фокуса",
+    sameYearLabel: "В тот же год", noOtherCivs: "Других записанных цивилизаций в этом году нет.",
+    statusTransformed: "Преобразована (A → B)", statusCollapsed: "Пала / Завершилась", statusOngoing: "Продолжается", statusMilestone: "Веха",
+    beliefViewGraph: "🕸 Граф связей (SVG)", beliefViewCards: "▦ Карточки", beliefSelectNodeHint: "Нажмите или наведите на узел, чтобы увидеть его роль и связи.",
+    eraMinimapLabel: "Эпохи", eraPaleolithic: "Палеолит", eraNeolithic: "Неолит", eraBronze: "Бронза и Шумер", eraClassical: "Античность", eraMedieval: "Средневековье", eraEarlyMod: "Новое время", eraModern: "Современность",
+    notesSyncTitle: "Личные заметки (синхронизация между устройствами)", shareNotesLinkBtn: "🔗 Ссылка с заметками", exportMyNotesBtn: "💾 Экспорт заметок", importMyNotesBtn: "📂 Импорт заметок", syncLocalFileBtn: "📁 Синхр. с файлом",
+    shareLinkCopied: "Ссылка с вашими личными заметками скопирована! Откройте её на любом устройстве для восстановления.",
+    noCustomNotesYet: "У вас пока нет добавленных или изменённых личных заметок.",
+    geocodedBadge: "Точное место",
+    cats: {
+      mezopotamya: ["Месопотамия и Ближний Восток", "Месопотамия"],
+      afrika: ["Египет и Африка", "Египет и Африка"],
+      avrupa: ["Анатолия, Средиземноморье и Европа", "Европа"],
+      asya_bati: ["Персия, Центр. Азия и Тюркский мир", "Персия и Восток"],
+      asya_dogu: ["Индия и Восточная Азия", "Индия и Вост. Азия"],
+      amerika: ["Америка", "Америка"]
+    },
+    workGroups: { edebi: "Литература", felsefi: "Философия", bilimsel: "Наука", dinsel: "Религия", kayit: "Архивы", tarih: "История" }
+  }
+};
+
+// Lazy-loaded rich content translations (locales/en.json & locales/ru.json)
+const localeBundles = { tr: null, en: null, ru: null };
+const localeLoading = {};
+
+async function ensureLocaleLoaded(lang) {
+  if (!lang || lang === "tr") return null;
+  if (localeBundles[lang]) return localeBundles[lang];
+  if (localeLoading[lang]) return localeLoading[lang];
+  localeLoading[lang] = fetch(`./locales/${lang}.json`)
+    .then(r => (r && r.ok ? r.json() : null))
+    .then(data => {
+      if (data) localeBundles[lang] = data;
+      return data;
+    })
+    .catch(() => null)
+    .finally(() => { delete localeLoading[lang]; });
+  return localeLoading[lang];
+}
+
+function getLang() { return (typeof state !== "undefined" && state && state.lang && I18N[state.lang]) ? state.lang : "tr"; }
+function t(key) { const d = I18N[getLang()] || I18N.tr; return (d[key] !== undefined) ? d[key] : (I18N.tr[key] || key); }
+function getLocaleCode() { const l = getLang(); return l === "ru" ? "ru-RU" : (l === "en" ? "en-US" : "tr-TR"); }
+function getMonthsList() { const l = getLang(); return l === "ru" ? MONTHS_RU : (l === "en" ? MONTHS_EN : MONTHS_TR); }
+function getCatLabel(cat) {
+  if (!cat) return "";
+  const c = (I18N[getLang()] && I18N[getLang()].cats && I18N[getLang()].cats[cat.id]);
+  return c ? c[0] : cat.label;
+}
+function getCatShort(cat) {
+  if (!cat) return "";
+  const c = (I18N[getLang()] && I18N[getLang()].cats && I18N[getLang()].cats[cat.id]);
+  return c ? c[1] : cat.short;
+}
+function getWorkGroupLabel(wg) {
+  if (!wg) return "";
+  const m = I18N[getLang()] && I18N[getLang()].workGroups;
+  return (m && m[wg.id]) || wg.label;
+}
+function getLocalizedTitle(ev) {
+  if (!ev) return "";
+  const lang = getLang();
+  if (lang === "tr") return ev.title || "";
+  const entry = window.I18N_TITLES && window.I18N_TITLES[ev.id];
+  if (lang === "ru") return (entry && (entry.ru || entry.en)) || ev.title || "";
+  if (lang === "en") return (entry && entry.en) || ev.title || "";
+  return ev.title || "";
+}
+function getLocalizedNote(ev) {
+  if (!ev) return "";
+  const lang = getLang();
+  if (lang !== "tr" && !ev.isUserCustom) {
+    const bundle = localeBundles[lang];
+    if (bundle && bundle.notes && bundle.notes[ev.id]) return bundle.notes[ev.id];
+  }
+  return ev.note || "";
+}
+function getLocalizedPeriodTitle(period) {
+  if (!period) return "";
+  const lang = getLang();
+  if (lang !== "tr") {
+    const bundle = localeBundles[lang];
+    if (bundle && bundle.periods && bundle.periods[period.id]) return bundle.periods[period.id];
+  }
+  return period.title || "";
+}
+function getWikiUrl(ev) {
+  if (!ev) return null;
+  const lang = getLang();
+  if (lang === "ru") {
+    const entry = window.I18N_TITLES && window.I18N_TITLES[ev.id];
+    if (entry && entry.ruWiki) return entry.ruWiki;
+    if (ev.wiki) return `https://ru.wikipedia.org/w/index.php?search=${encodeURIComponent(getLocalizedTitle(ev))}&go=%D0%9F%D0%B5%D1%80%D0%B5%D0%B9%D1%82%D0%B8`;
+    return null;
+  }
+  return ev.wiki || null;
+}
+
+function isLeapYear(y) { return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0); }
+function monthLengths(y) { return [31, isLeapYear(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]; }
+
+function dateToDecimalYear(year, month, day) {
+  const y = Number(year);
+  if (!month) return y;
+  const m = Math.max(1, Math.min(12, Number(month)));
+  const ml = monthLengths(y);
+  const d = day ? Math.max(1, Math.min(ml[m - 1], Number(day))) : 1;
+  let dayOfYear = d - 1;
+  for (let i = 0; i < m - 1; i++) dayOfYear += ml[i];
+  return y + dayOfYear / (isLeapYear(y) ? 366 : 365);
+}
+
+function decimalYearToDate(dec) {
+  const y = Math.floor(dec);
+  const totalDays = isLeapYear(y) ? 366 : 365;
+  let dayIndex = Math.min(totalDays - 1, Math.max(0, Math.floor((dec - y) * totalDays)));
+  const ml = monthLengths(y);
+  let m = 1;
+  for (let i = 0; i < 12; i++) {
+    if (dayIndex < ml[i]) { m = i + 1; break; }
+    dayIndex -= ml[i];
+  }
+  return { year: y, month: m, day: dayIndex + 1 };
+}
+
+function formatYearLabel(y) {
+  const yi = Math.round(y);
+  if (yi < 0) {
+    const abs = Math.abs(yi);
+    const lang = getLang();
+    const absStr = abs >= 1000 ? abs.toLocaleString(getLocaleCode()) : String(abs);
+    if (lang === "ru") return `${absStr} до н.э.`;
+    if (lang === "en") return `${absStr} BC`;
+    return `MÖ ${absStr}`;
+  }
+  return String(yi);
+}
+
+function formatEventDate(ev, useEnd = false) {
+  const y = useEnd ? ev.endYear : ev.year;
+  const m = useEnd ? ev.endMonth : ev.month;
+  const d = useEnd ? ev.endDay : ev.day;
+  if (useEnd && ev.status === "ongoing" && y >= 2026) return t("present");
+  const yStr = formatYearLabel(y);
+  const months = getMonthsList();
+  if (m && d) return `${d} ${months[m - 1]} ${yStr}`;
+  if (m) return `${months[m - 1]} ${yStr}`;
+  return yStr;
+}
+
+function formatFullDateFromDecimal(dec) {
+  const { year, month, day } = decimalYearToDate(dec);
+  const months = getMonthsList();
+  return `${day} ${months[month - 1]} ${formatYearLabel(year)}`;
+}
+
+function formatDurationYears(deltaYears) {
+  const absY = Math.abs(deltaYears);
+  const years = Math.floor(absY);
+  const remMonths = (absY - years) * 12;
+  const months = Math.floor(remMonths);
+  const days = Math.round((remMonths - months) * 30.4375);
+  const parts = [];
+  if (years > 0) parts.push(`${years.toLocaleString(getLocaleCode())} ${t("yearUnitShort")}`);
+  if (months > 0) parts.push(`${months} ${t("monthUnitShort")}`);
+  if ((days > 0 && years < 5) || parts.length === 0) parts.push(`${days} ${t("dayUnitShort")}`);
+  return parts.join(", ");
+}
+
+function formatCmLength(cm) {
+  const loc = getLocaleCode();
+  if (cm >= 100000) {
+    return `${(cm / 100000).toLocaleString(loc, { maximumFractionDigits: 2 })} km (${cm.toLocaleString(loc, { maximumFractionDigits: 0 })} cm)`;
+  }
+  if (cm >= 100) {
+    return `${cm.toLocaleString(loc, { maximumFractionDigits: 1 })} cm (${(cm / 100).toLocaleString(loc, { maximumFractionDigits: 2 })} m)`;
+  }
+  return `${cm.toFixed(2)} cm`;
+}
+
+function statusBadgeInfo(status) {
+  if (status === "transformed") return { text: t("statusTransformed"), symbol: "→" };
+  if (status === "collapsed") return { text: t("statusCollapsed"), symbol: "✕" };
+  if (status === "ongoing") return { text: t("statusOngoing"), symbol: "▶" };
+  return { text: t("statusMilestone"), symbol: "●" };
+}
+
