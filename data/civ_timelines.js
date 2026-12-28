@@ -5752,6 +5752,32 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "uprising",
         "note": "Romanov yönetimi devrildi; Sovyet dönemine geçildi."
       }
+    ],
+    "relatedIds": [
+      "work-domostroy",
+      "work-sobornoye-ulozheniye",
+      "work-avvakum-life",
+      "work-lomonosov-grammar",
+      "work-radishchev-journey",
+      "work-karamzin-history",
+      "work-lobachevsky-geometry",
+      "work-pushkin-onegin",
+      "work-lermontov-hero",
+      "work-gogol-dead-souls",
+      "work-turgenev-fathers-sons",
+      "work-chernyshevsky-what-is-to-be-done",
+      "work-crime-and-punishment",
+      "work-war-and-peace",
+      "work-mendeleev-periodic-table",
+      "work-bakunin-statism-anarchy",
+      "work-tolstoy-anna-karenina",
+      "work-solovyov-divine-humanity",
+      "work-dostoevsky-karamazov",
+      "work-pavlov-digestive-glands",
+      "work-kropotkin-mutual-aid",
+      "work-tsiolkovsky-rocket-equation",
+      "work-chekhov-cherry-orchard",
+      "work-gorky-mother"
     ]
   },
   "civ-safevi": {
@@ -6374,6 +6400,29 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "event",
         "note": "Soğuk Savaş sona erdi; 15 bağımsız cumhuriyet ortaya çıktı."
       }
+    ],
+    "relatedIds": [
+      "work-florensky-iconostasis",
+      "work-zamyatin-we",
+      "work-babel-red-cavalry",
+      "work-sholokhov-quiet-don",
+      "work-platonov-foundation-pit",
+      "work-kolmogorov-probability",
+      "work-vygotsky-thought-language",
+      "work-ostrovsky-tempered-steel",
+      "work-soviet-constitution-1936",
+      "work-landau-lifshitz-physics",
+      "work-akhmatova-requiem",
+      "work-bulgakov-master-margarita",
+      "work-pasternak-doctor-zhivago",
+      "work-grossman-life-and-fate",
+      "work-bakhtin-rabelais",
+      "work-sakharov-progress-coexistence",
+      "work-strugatsky-roadside-picnic",
+      "work-solzhenitsyn-gulag",
+      "work-aitmatov-day-lasts",
+      "work-alexievich-unwomanly-face",
+      "work-gorbachev-perestroika"
     ]
   },
   "civ-sui-tang": {
