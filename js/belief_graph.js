@@ -7,48 +7,41 @@ const beliefViewState = {
   selectedNodeKey: null
 };
 
-function wrapBeliefSvgText(text, maxChars, maxLines) {
+// Metni ASLA yarıda kesmeden ("…" kullanmadan) tüm kelimeleri satırlara sarar
+function wrapBeliefSvgTextFull(text, maxChars) {
   const clean = String(text || "").trim();
   if (!clean) return [];
   const words = clean.split(/\s+/);
   const lines = [];
   let cur = "";
   for (const w of words) {
-    const cand = cur ? `${cur} ${w}` : w;
-    if (cand.length <= maxChars) {
-      cur = cand;
+    if (!cur) {
+      cur = w;
+    } else if ((cur.length + 1 + w.length) <= maxChars) {
+      cur = `${cur} ${w}`;
     } else {
-      if (cur) lines.push(cur);
-      cur = w.length > maxChars ? w.slice(0, maxChars - 1) + "…" : w;
-      if (lines.length === maxLines - 1) break;
+      lines.push(cur);
+      cur = w;
     }
   }
-  if (cur && lines.length < maxLines) lines.push(cur);
-  // Eğer hâlâ kalan kelime varsa son satıra "…" ekle
-  const joinedLen = lines.join(" ").length;
-  if (joinedLen < clean.length - 2 && lines.length > 0) {
-    const last = lines[lines.length - 1];
-    if (!last.endsWith("…")) {
-      lines[lines.length - 1] = last.length >= maxChars ? last.slice(0, maxChars - 1) + "…" : last + "…";
-    }
-  }
-  return lines.slice(0, maxLines);
+  if (cur) lines.push(cur);
+  return lines;
 }
 
 function buildBeliefGraphLayout(belief, col) {
   const layers = Array.isArray(belief.layers) ? belief.layers : [];
   const edges = Array.isArray(belief.edges) ? belief.edges : [];
-  const svgW = 940;
+  const svgW = 1020;
   const outerPadX = 16;
   const tierPadX = 18;
   const topPad = 18;
-  const headerH = 30;
-  const bodyPadTop = 12;
-  const bodyPadBottom = 16;
-  const nodeH = 74;
-  const rowGapY = 16;
-  const interTierGap = 52;
-  const maxPerRow = 4;
+  const headerH = 32;
+  const bodyPadTop = 14;
+  const bodyPadBottom = 18;
+  const rowGapY = 18;
+  const interTierGap = 54;
+  const nameLineH = 15;
+  const roleLineH = 14.5;
 
   // Tek katmanlı şemalarda görsel hiyerarşi için düğüm 0'ı üst çekirdek, kalanları alt katman yap
   let layoutTiers = [];
@@ -72,16 +65,36 @@ function buildBeliefGraphLayout(belief, col) {
   layoutTiers.forEach((tier, ti) => {
     const items = tier.items;
     const count = Math.max(1, items.length);
+    // Uzun açıklamalı kartların rahatça nefes alması için satır başına en fazla 3 kart (kısa 4'lü katmanlarda 4)
+    const avgRoleLen = items.reduce((s, it) => s + ((it.node.role || "").length), 0) / count;
+    const maxPerRow = (avgRoleLen > 75 || count > 4) ? 3 : 4;
     const numRows = Math.ceil(count / maxPerRow);
     const perRow = Math.ceil(count / numRows);
     const usableW = svgW - (outerPadX + tierPadX) * 2;
-    const gapX = perRow >= 4 ? 14 : 18;
-    const maxNodeW = perRow === 1 ? 330 : (perRow === 2 ? 290 : (perRow === 3 ? 255 : 210));
-    const nodeW = Math.min(maxNodeW, Math.max(150, (usableW - gapX * (perRow - 1)) / perRow));
+    const gapX = 16;
+    const maxNodeW = perRow === 1 ? 420 : (perRow === 2 ? 390 : (perRow === 3 ? 308 : 228));
+    const nodeW = Math.min(maxNodeW, Math.max(210, (usableW - gapX * (perRow - 1)) / perRow));
+
+    // Her satırın kartlarını metin satır sayısına göre dinamik yükseklikle ölç (ASLA kırpma yok!)
+    const maxNameChars = Math.max(16, Math.floor((nodeW - 46) / 7.2));
+    const maxRoleChars = Math.max(24, Math.floor((nodeW - 26) / 6.0));
+
+    const rowSpecs = [];
+    for (let r = 0; r < numRows; r++) {
+      const rowItems = items.slice(r * perRow, (r + 1) * perRow);
+      const prepared = rowItems.map(it => {
+        const nameLines = wrapBeliefSvgTextFull(it.node.name || "", maxNameChars);
+        const roleLines = wrapBeliefSvgTextFull(it.node.role || "", maxRoleChars);
+        const h = Math.max(76, 16 + nameLines.length * nameLineH + 8 + roleLines.length * roleLineH + 14);
+        return { it, nameLines, roleLines, h };
+      });
+      const rowH = Math.max(...prepared.map(p => p.h));
+      rowSpecs.push({ prepared, rowH });
+    }
 
     const hasHeader = Boolean(tier.label);
     const hdrOffset = hasHeader ? headerH : 0;
-    const contentH = numRows * nodeH + (numRows - 1) * rowGapY;
+    const contentH = rowSpecs.reduce((sum, rs) => sum + rs.rowH, 0) + Math.max(0, numRows - 1) * rowGapY;
     const tierH = hdrOffset + bodyPadTop + contentH + bodyPadBottom;
     const tierTop = cursorY;
 
@@ -96,27 +109,32 @@ function buildBeliefGraphLayout(belief, col) {
       tierNum: ti + 1
     });
 
-    for (let r = 0; r < numRows; r++) {
-      const rowItems = items.slice(r * perRow, (r + 1) * perRow);
-      const rc = rowItems.length;
+    let rowY = tierTop + hdrOffset + bodyPadTop;
+    rowSpecs.forEach((rs, r) => {
+      const rc = rs.prepared.length;
       const rowTotalW = rc * nodeW + (rc - 1) * gapX;
       const startX = (svgW - rowTotalW) / 2;
-      const y = tierTop + hdrOffset + bodyPadTop + r * (nodeH + rowGapY);
-      const cy = y + nodeH / 2;
+      const cy = rowY + rs.rowH / 2;
 
-      rowItems.forEach((it, colIdx) => {
+      rs.prepared.forEach((p, colIdx) => {
         const x = startX + colIdx * (nodeW + gapX);
-        nodeMap.set(it.key, {
-          ...it,
+        nodeMap.set(p.it.key, {
+          ...p.it,
           ti,
           rowInTier: r,
           colInRow: colIdx,
-          x, y, w: nodeW, h: nodeH,
+          x, y: rowY, w: nodeW, h: rs.rowH,
           cx: x + nodeW / 2,
-          cy
+          cy,
+          nameLines: p.nameLines,
+          roleLines: p.roleLines,
+          nameLineH,
+          roleLineH
         });
       });
-    }
+
+      rowY += rs.rowH + rowGapY;
+    });
 
     cursorY = tierTop + tierH + interTierGap;
   });
@@ -132,7 +150,7 @@ function buildBeliefGraphLayout(belief, col) {
     resolvedEdges.push({ fromKey: fk, toKey: tk, a, b, label: e.label || "" });
   }
 
-  const svgH = Math.max(220, cursorY - interTierGap + 22);
+  const svgH = Math.max(220, cursorY - interTierGap + 24);
   return { svgW, svgH, col, tierBoxes, interTierGap, nodes: [...nodeMap.values()], nodeMap, edges: resolvedEdges };
 }
 
@@ -152,7 +170,7 @@ function renderBeliefSvgGraph(belief, col) {
     }
   }
 
-  // Engel kutuları: tüm düğüm kartları + tüm katman başlık şeritleri (kenar etiketleri bunların üstüne ASLA binmez!)
+  // Engel kutuları: tüm düğüm kartları + tüm katman başlık şeritleri
   const obstacleRects = [
     ...layout.nodes.map(nd => ({ x: nd.x, y: nd.y, w: nd.w, h: nd.h })),
     ...layout.tierBoxes.filter(tb => tb.headerH > 0).map(tb => ({ x: tb.x, y: tb.y, w: tb.w, h: tb.headerH }))
@@ -163,9 +181,9 @@ function renderBeliefSvgGraph(belief, col) {
     <g>
       <rect x="${tb.x}" y="${tb.y}" width="${tb.w}" height="${tb.h}" rx="12" fill="var(--background)" fill-opacity="0.72" stroke="var(--border)" stroke-width="1" />
       ${tb.label ? `
-        <path d="M ${tb.x + 12} ${tb.y} H ${tb.x + tb.w - 12} Q ${tb.x + tb.w} ${tb.y} ${tb.x + tb.w} ${tb.y + 12} V ${tb.y + tb.headerH} H ${tb.x} V ${tb.y + 12} Q ${tb.x} ${tb.y} ${tb.x + 12} ${tb.y} Z" fill="${col}" fill-opacity="0.09" />
+        <path d="M ${tb.x + 12} ${tb.y} H ${tb.x + tb.w - 12} Q ${tb.x + tb.w} ${tb.y} ${tb.x + tb.w} ${tb.y + 12} V ${tb.y + tb.headerH} H ${tb.x} V ${tb.y + 12} Q ${tb.x} ${tb.y} ${tb.x + 12} ${tb.y} Z" fill="${col}" fill-opacity="0.1" />
         <line x1="${tb.x}" y1="${tb.y + tb.headerH}" x2="${tb.x + tb.w}" y2="${tb.y + tb.headerH}" stroke="var(--border)" stroke-width="0.9" />
-        <text x="${tb.x + 14}" y="${tb.y + 19.5}" font-size="10.5" font-weight="700" fill="${col}" letter-spacing="0.45">${escapeHtml(tb.label.toUpperCase())}</text>
+        <text x="${tb.x + 14}" y="${tb.y + 20.5}" font-size="11" font-weight="700" fill="${col}" letter-spacing="0.4">${escapeHtml(tb.label.toUpperCase())}</text>
       ` : ""}
     </g>
   `).join("");
@@ -174,7 +192,7 @@ function renderBeliefSvgGraph(belief, col) {
   const edgePillsSvg = [];
 
   layout.edges.forEach((e, idx) => {
-    const isSameRow = Math.abs(e.a.cy - e.b.cy) < 10;
+    const isSameRow = Math.abs(e.a.cy - e.b.cy) < 12;
     let d, anchorX, anchorY;
 
     if (isSameRow) {
@@ -186,14 +204,13 @@ function renderBeliefSvgGraph(belief, col) {
         const y1 = e.a.cy;
         d = `M ${x1} ${y1} L ${x2} ${y1}`;
         anchorX = (x1 + x2) / 2;
-        anchorY = e.a.y + e.a.h + 9;
+        anchorY = e.a.y + e.a.h + 10;
       } else {
-        // Arada başka kart varsa kart sırasının altından temiz yay çiz
         const x1 = e.a.cx;
         const x2 = e.b.cx;
         const y1 = e.a.y + e.a.h;
         const y2 = e.b.y + e.b.h + 2;
-        const dipY = Math.max(y1, y2) + 14;
+        const dipY = Math.max(y1, y2) + 15;
         d = `M ${x1} ${y1} C ${x1} ${dipY}, ${x2} ${dipY}, ${x2} ${y2}`;
         anchorX = (x1 + x2) / 2;
         anchorY = dipY;
@@ -205,7 +222,6 @@ function renderBeliefSvgGraph(belief, col) {
       const x2 = e.b.cx;
       const y2 = down ? e.b.y - 3 : e.b.y + e.b.h + 3;
 
-      // Bitişik katmanlar arası kenarları doğrudan iki katman arasındaki açık kanala yerleştir
       const tbA = layout.tierBoxes[e.a.ti];
       const tbB = layout.tierBoxes[e.b.ti];
       let channelY = (y1 + y2) / 2;
@@ -220,7 +236,7 @@ function renderBeliefSvgGraph(belief, col) {
     }
 
     const isHi = !selKey || e.fromKey === selKey || e.toKey === selKey;
-    const pathOpacity = isHi ? (selKey ? 0.92 : 0.62) : 0.12;
+    const pathOpacity = isHi ? (selKey ? 0.92 : 0.6) : 0.12;
     const strokeW = selKey && isHi ? 2.3 : 1.5;
 
     edgePathsSvg.push(`
@@ -229,17 +245,14 @@ function renderBeliefSvgGraph(belief, col) {
       </g>
     `);
 
-    // Kenar etiketi yalnızca odaklanılan kenarlarda (veya seçim yokken çakışmayan açık kanallarda) en üst katmana çizilir
     if (e.label && isHi) {
-      const lblTxt = e.label.length > 20 ? e.label.slice(0, 19) + "…" : e.label;
-      const lblW = Math.min(132, Math.max(46, lblTxt.length * 6.0 + 16));
-      const lblH = 17;
-
-      // Çakışmasız pozisyon ara: merkez, yatay/dikey nazik kaymalar
+      const lblTxt = e.label;
+      const lblW = Math.max(52, lblTxt.length * 6.2 + 16);
+      const lblH = 18;
       const candidates = [
-        [0, 0], [0, -14], [0, 14], [-55, 0], [55, 0],
-        [-55, -14], [55, -14], [-55, 14], [55, 14],
-        [-110, 0], [110, 0], [0, -26], [0, 26]
+        [0, 0], [0, -14], [0, 14], [-65, 0], [65, 0],
+        [-65, -14], [65, -14], [-65, 14], [65, 14],
+        [-130, 0], [130, 0], [0, -26], [0, 26]
       ];
       let bestRect = null;
       for (const [dx, dy] of candidates) {
@@ -253,44 +266,26 @@ function renderBeliefSvgGraph(belief, col) {
           break;
         }
       }
-      // Seçili düğümün kenarı için hiçbir tam boşluk bulunamazsa en azından diğer pillerle çakışmayanı yerleştir
-      if (!bestRect && selKey) {
-        for (const [dx, dy] of candidates) {
-          const cx = Math.max(24 + lblW / 2, Math.min(layout.svgW - 24 - lblW / 2, anchorX + dx));
-          const cy = Math.max(12 + lblH / 2, Math.min(layout.svgH - 12 - lblH / 2, anchorY + dy));
-          const rect = { x: cx - lblW / 2, y: cy - lblH / 2, w: lblW, h: lblH };
-          const hitsPill = placedPillRects.some(p => rectsOverlap(rect, p, 3));
-          if (!hitsPill) { bestRect = rect; break; }
-        }
-      }
       if (bestRect) {
         placedPillRects.push(bestRect);
         const mx = bestRect.x + bestRect.w / 2;
         const my = bestRect.y + bestRect.h / 2;
         edgePillsSvg.push(`
           <g class="belief-edge-pill" pointer-events="none">
-            <rect x="${bestRect.x}" y="${bestRect.y}" width="${bestRect.w}" height="${bestRect.h}" rx="8.5" fill="var(--card)" stroke="${col}" stroke-opacity="0.8" stroke-width="1.1" />
-            <text x="${mx}" y="${my + 3.2}" text-anchor="middle" font-size="9.3" font-weight="600" fill="var(--foreground)">${escapeHtml(lblTxt)}</text>
+            <rect x="${bestRect.x}" y="${bestRect.y}" width="${bestRect.w}" height="${bestRect.h}" rx="9" fill="var(--card)" stroke="${col}" stroke-opacity="0.85" stroke-width="1.15" />
+            <text x="${mx}" y="${my + 3.4}" text-anchor="middle" font-size="9.6" font-weight="600" fill="var(--foreground)">${escapeHtml(lblTxt)}</text>
           </g>
         `);
       }
     }
   });
 
-  const clipDefs = layout.nodes.map((nd, i) => `
-    <clipPath id="beliefClip_${i}">
-      <rect x="${nd.x + 8}" y="${nd.y + 4}" width="${Math.max(20, nd.w - 14)}" height="${nd.h - 8}" rx="4" />
-    </clipPath>
-  `).join("");
-
-  const nodesSvg = layout.nodes.map((nd, i) => {
+  const nodesSvg = layout.nodes.map(nd => {
     const isSel = selKey === nd.key;
     const isConn = !selKey || connectedNodes.has(nd.key);
     const opacity = isConn ? 1 : 0.34;
-    const maxNameChars = Math.max(12, Math.floor((nd.w - 42) / 7.2));
-    const maxRoleChars = Math.max(16, Math.floor((nd.w - 22) / 5.9));
-    const nameTxt = nd.node.name.length > maxNameChars ? nd.node.name.slice(0, maxNameChars - 1) + "…" : nd.node.name;
-    const roleLines = wrapBeliefSvgText(nd.node.role || "", maxRoleChars, 2);
+    const nameStartY = nd.y + 23;
+    const roleStartY = nameStartY + (nd.nameLines.length - 1) * nd.nameLineH + 19;
     return `
       <g class="belief-node" data-node-key="${nd.key}" opacity="${opacity}" style="cursor:pointer;">
         <title>${escapeHtml(nd.node.name)}${nd.node.role ? " — " + escapeHtml(nd.node.role) : ""}</title>
@@ -298,11 +293,9 @@ function renderBeliefSvgGraph(belief, col) {
           fill="var(--card)" stroke="${isSel ? col : "var(--border)"}"
           stroke-width="${isSel ? 2.5 : 1.25}" />
         <rect x="${nd.x}" y="${nd.y}" width="4.5" height="${nd.h}" rx="2" fill="${col}" />
-        <g clip-path="url(#beliefClip_${i})">
-          <text x="${nd.x + 12}" y="${nd.y + 23}" font-size="14.5">${escapeHtml(nd.node.icon || "✦")}</text>
-          <text x="${nd.x + 33}" y="${nd.y + 22.5}" font-size="11.5" font-weight="700" fill="var(--foreground)">${escapeHtml(nameTxt)}</text>
-          ${roleLines.map((ln, li) => `<text x="${nd.x + 12}" y="${nd.y + 42 + li * 13.5}" font-size="9.8" fill="var(--muted-foreground)">${escapeHtml(ln)}</text>`).join("")}
-        </g>
+        <text x="${nd.x + 12}" y="${nameStartY}" font-size="15">${escapeHtml(nd.node.icon || "✦")}</text>
+        ${nd.nameLines.map((ln, li) => `<text x="${nd.x + 34}" y="${nameStartY + li * nd.nameLineH}" font-size="11.8" font-weight="700" fill="var(--foreground)">${escapeHtml(ln)}</text>`).join("")}
+        ${nd.roleLines.map((ln, li) => `<text x="${nd.x + 13}" y="${roleStartY + li * nd.roleLineH}" font-size="10.2" fill="var(--muted-foreground)">${escapeHtml(ln)}</text>`).join("")}
       </g>`;
   }).join("");
 
@@ -324,7 +317,7 @@ function renderBeliefSvgGraph(belief, col) {
           <span class="text-xl leading-none mt-0.5">${escapeHtml(sel.node.icon || "✦")}</span>
           <div class="min-w-0 flex-1">
             <div class="text-xs font-bold text-[var(--foreground)]">${escapeHtml(sel.node.name)}</div>
-            <div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-relaxed">${escapeHtml(sel.node.role || "")}</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">${escapeHtml(sel.node.role || "")}</div>
             ${rels ? `<div class="flex flex-wrap gap-1.5 mt-2">${rels}</div>` : ""}
           </div>
         </div>
@@ -334,12 +327,11 @@ function renderBeliefSvgGraph(belief, col) {
   return `
     ${inspectorHtml}
     <div class="rounded-xl border border-[var(--border)] bg-[var(--background)]/45 p-2 overflow-x-auto thin-scroll">
-      <svg viewBox="0 0 ${layout.svgW} ${layout.svgH}" class="w-full min-w-[680px] h-auto block select-none" role="img" aria-label="${escapeHtml(belief.title)}">
+      <svg viewBox="0 0 ${layout.svgW} ${layout.svgH}" class="w-full min-w-[740px] h-auto block select-none" role="img" aria-label="${escapeHtml(belief.title)}">
         <defs>
           <marker id="beliefArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
             <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="${col}" />
           </marker>
-          ${clipDefs}
         </defs>
         ${tierSvg}
         ${edgePathsSvg.join("")}
@@ -360,13 +352,13 @@ function renderBeliefCardsView(belief, col) {
             <span class="w-5 h-5 rounded-full text-[10px] font-bold flex items-center justify-center text-white shrink-0" style="background:${col}">${lIdx + 1}</span>
             <span class="text-xs font-bold text-[var(--foreground)] uppercase tracking-wide">${escapeHtml(layer.label)}</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-            ${(layer.nodes || []).map((nd, nIdx) => `
-              <div class="p-2.5 rounded-xl border border-[var(--border)] bg-[var(--card)] flex items-start gap-2 shadow-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            ${(layer.nodes || []).map(nd => `
+              <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--card)] flex items-start gap-2.5 shadow-xs">
                 <span class="text-base leading-none shrink-0 mt-0.5">${escapeHtml(nd.icon || "✦")}</span>
                 <div class="min-w-0">
                   <div class="text-xs font-bold text-[var(--foreground)] leading-snug">${escapeHtml(nd.name)}</div>
-                  <div class="text-[11px] text-[var(--muted-foreground)] leading-snug mt-0.5">${escapeHtml(nd.role || "")}</div>
+                  <div class="text-[11.5px] text-[var(--muted-foreground)] leading-relaxed mt-1">${escapeHtml(nd.role || "")}</div>
                 </div>
               </div>
             `).join("")}
@@ -406,7 +398,6 @@ function renderBeliefModalContent() {
   const wikiUrl = getWikiUrl({ id: civId, wiki: belief.wiki || (civ && civ.wiki), title: civ ? civ.title : belief.title });
   const isGraph = beliefViewState.mode === "graph";
 
-  // İlgili okunabilir kutsal/edebi metinler varsa şema içinde hızlı okuma bağlantısı göster (ör. Sümer ilahileri)
   let linkedTextsHtml = "";
   if (window.READABLE_TEXTS) {
     const linked = Object.entries(window.READABLE_TEXTS).filter(([, txt]) => txt.civId === civId);
@@ -414,10 +405,10 @@ function renderBeliefModalContent() {
       const lang = getLang();
       linkedTextsHtml = `
         <div class="p-2.5 rounded-xl border border-amber-500/30 bg-amber-500/8 flex flex-wrap items-center gap-1.5 text-xs">
-          <span class="font-semibold text-amber-700 dark:text-amber-300 mr-1">📜 ${escapeHtml(t("primaryTextsTitle"))}:</span>
+          <span class="font-semibold text-[var(--foreground)] mr-1">📜 ${escapeHtml(t("primaryTextsTitle"))}:</span>
           ${linked.map(([workId, txt]) => {
             const loc = txt[lang] || txt.tr;
-            return `<button type="button" data-open-text="${workId}" class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-amber-500 hover:text-amber-600 dark:hover:text-amber-300 font-medium text-[11px] cursor-pointer transition">📖 ${escapeHtml(loc.shortTitle || loc.title)}</button>`;
+            return `<button type="button" data-open-text="${workId}" class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] hover:text-[var(--primary)] font-medium text-[11px] cursor-pointer transition">📖 ${escapeHtml(loc.shortTitle || loc.title)}</button>`;
           }).join("")}
         </div>`;
     }

@@ -2376,18 +2376,18 @@ function renderDetailView() {
     const locTxt = readableEntry[lang] || readableEntry.tr;
     const firstSec = (locTxt.sections && locTxt.sections[0]) || null;
     readablePreviewHtml = `
-      <div class="p-3.5 rounded-xl border border-amber-500/40 bg-amber-500/8 space-y-2 text-xs">
+      <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--accent)]/55 space-y-2 text-xs">
         <div class="flex items-center justify-between gap-2">
-          <span class="font-bold text-amber-700 dark:text-amber-300 flex items-center gap-1.5"><span>📜</span><span>${escapeHtml(locTxt.title)}</span></span>
-          <span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 font-mono text-[10px]">${escapeHtml(readableEntry.sourceCode || "ETCSL")}</span>
+          <span class="font-bold text-[var(--foreground)] flex items-center gap-1.5"><span>📜</span><span>${escapeHtml(locTxt.title)}</span></span>
+          <span class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] font-mono text-[10px]">${escapeHtml(readableEntry.sourceCode || "ETCSL")}</span>
         </div>
         ${firstSec ? `
-          <div class="p-2.5 rounded-lg bg-[var(--card)]/90 border border-[var(--border)] italic leading-relaxed text-[11.5px] text-[var(--foreground)]/90 space-y-0.5">
-            <div class="not-italic font-semibold text-[10.5px] text-amber-700 dark:text-amber-400 mb-1">${escapeHtml(firstSec.heading)}</div>
+          <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] italic leading-relaxed text-[11.5px] text-[var(--foreground)] space-y-0.5">
+            <div class="not-italic font-semibold text-[10.5px] text-[var(--primary)] mb-1">${escapeHtml(firstSec.heading)}</div>
             ${firstSec.lines.slice(0, 4).map(ln => `<div>${escapeHtml(ln)}</div>`).join("")}
             <div class="not-italic text-[10.5px] text-[var(--muted-foreground)] pt-0.5">…</div>
           </div>` : ""}
-        <button id="btnOpenTextReaderInline" type="button" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-amber-600 text-white text-xs font-semibold hover:bg-amber-700 transition cursor-pointer shadow-xs">
+        <button id="btnOpenTextReaderInline" type="button" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition cursor-pointer shadow-xs">
           <span>📖</span>
           <span>${escapeHtml(t("openFullReaderBtn"))} (${getLang().toUpperCase()})</span>
         </button>
@@ -2541,15 +2541,23 @@ function renderTextReaderModal() {
     .filter(([id]) => id !== textReaderState.workId);
 
   body.innerHTML = `
-    <div class="p-3.5 rounded-xl border border-amber-500/30 bg-amber-500/8 text-xs leading-relaxed text-[var(--foreground)]">
+    <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--accent)]/65 text-xs leading-relaxed text-[var(--foreground)]">
       ${escapeHtml(loc.intro || "")}
     </div>
     <div class="space-y-4">
       ${(loc.sections || []).map(sec => `
-        <section class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)]/80 space-y-2">
-          <h3 class="text-xs font-bold uppercase tracking-wide text-amber-700 dark:text-amber-400 border-b border-[var(--border)] pb-1.5">${escapeHtml(sec.heading)}</h3>
-          <div class="space-y-1.5 text-[13.5px] leading-relaxed font-serif text-[var(--foreground)]">
-            ${(sec.lines || []).map(ln => `<p class="${ln.startsWith("—") ? "pt-1 italic font-semibold text-amber-700 dark:text-amber-300" : (ln.startsWith("(") ? "pt-1 text-xs font-sans text-[var(--muted-foreground)]" : "")}">${escapeHtml(ln)}</p>`).join("")}
+        <section class="p-4 sm:p-5 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2.5">
+          <h3 class="text-xs font-bold uppercase tracking-wide text-[var(--foreground)] border-b border-[var(--border)] pb-2 flex items-center gap-2"><span class="w-1.5 h-4 rounded-full bg-[var(--primary)] shrink-0"></span><span>${escapeHtml(sec.heading)}</span></h3>
+          <div class="space-y-1.5 text-[14px] leading-relaxed font-serif text-[var(--foreground)]">
+            ${(sec.lines || []).map(ln => {
+              if (ln.startsWith("—")) {
+                return `<blockquote class="mt-2.5 pl-3.5 py-2 pr-3 rounded-r-lg border-l-[3px] border-[var(--primary)] bg-[var(--accent)]/75 text-[13.5px] font-medium not-italic text-[var(--foreground)] leading-relaxed">${escapeHtml(ln.replace(/^—\s*/, ""))}</blockquote>`;
+              }
+              if (ln.startsWith("(")) {
+                return `<p class="pt-1.5 text-xs font-sans text-[var(--muted-foreground)]">${escapeHtml(ln)}</p>`;
+              }
+              return `<p>${escapeHtml(ln)}</p>`;
+            }).join("")}
           </div>
         </section>
       `).join("")}
@@ -2563,7 +2571,7 @@ function renderTextReaderModal() {
         <span class="text-[var(--muted-foreground)] font-medium mr-1">${escapeHtml(t("otherPrimaryTexts"))}:</span>
         ${others.map(([id, ent]) => {
           const oLoc = ent[activeLang] || ent.tr;
-          return `<button type="button" data-switch-text="${id}" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-amber-500 hover:text-amber-600 dark:hover:text-amber-300 font-medium cursor-pointer transition">📖 ${escapeHtml(oLoc.shortTitle || oLoc.title)}</button>`;
+          return `<button type="button" data-switch-text="${id}" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] hover:text-[var(--primary)] font-medium cursor-pointer transition">📖 ${escapeHtml(oLoc.shortTitle || oLoc.title)}</button>`;
         }).join("")}
       </div>` : ""}
   `;
