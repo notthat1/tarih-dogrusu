@@ -226,12 +226,30 @@ function renderBeliefCardsView(belief, col) {
 
 function renderBeliefModalContent() {
   const civId = beliefViewState.civId;
-  const belief = window.CIVILIZATION_BELIEFS && window.CIVILIZATION_BELIEFS[civId];
+  const belief = (typeof getLocalizedBelief === "function")
+    ? getLocalizedBelief(civId)
+    : (window.CIVILIZATION_BELIEFS && window.CIVILIZATION_BELIEFS[civId]);
   const civ = state.events.find(e => e.id === civId);
   const body = document.getElementById("beliefModalBody");
   if (!belief || !body) return;
 
   const col = belief.color || (civ ? (theme.catColors[civ.category] || theme.primary) : theme.primary);
+  const typeLabels = {
+    pantheon: t("beliefTypePantheon"),
+    religion: t("beliefTypeReligion"),
+    philosophy: t("beliefTypePhilosophy"),
+    ideology: t("beliefTypeIdeology")
+  };
+  const titleEl = document.getElementById("beliefModalTitle");
+  if (titleEl) titleEl.textContent = belief.title;
+  const civNameEl = document.getElementById("beliefModalCivName");
+  if (civNameEl) civNameEl.textContent = civ ? getLocalizedTitle(civ) : "";
+  const badgeEl = document.getElementById("beliefModalTypeBadge");
+  if (badgeEl) {
+    badgeEl.textContent = typeLabels[belief.type] || belief.type;
+    badgeEl.style.background = col;
+  }
+
   const wikiUrl = getWikiUrl({ id: civId, wiki: belief.wiki || (civ && civ.wiki), title: civ ? civ.title : belief.title });
   const isGraph = beliefViewState.mode === "graph";
 
@@ -269,29 +287,26 @@ function renderBeliefModalContent() {
 }
 
 function openBeliefModal(civId) {
-  const belief = window.CIVILIZATION_BELIEFS && window.CIVILIZATION_BELIEFS[civId];
-  const civ = state.events.find(e => e.id === civId);
+  const belief = (typeof getLocalizedBelief === "function")
+    ? getLocalizedBelief(civId)
+    : (window.CIVILIZATION_BELIEFS && window.CIVILIZATION_BELIEFS[civId]);
   const modal = document.getElementById("beliefModal");
   if (!belief || !modal) return;
 
   state.beliefModalOpen = true;
   beliefViewState.civId = civId;
   beliefViewState.selectedNodeKey = "0-0";
-  const col = belief.color || (civ ? (theme.catColors[civ.category] || theme.primary) : theme.primary);
-  const typeLabels = {
-    pantheon: t("beliefTypePantheon"),
-    religion: t("beliefTypeReligion"),
-    philosophy: t("beliefTypePhilosophy"),
-    ideology: t("beliefTypeIdeology")
-  };
-  document.getElementById("beliefModalTitle").textContent = belief.title;
-  document.getElementById("beliefModalCivName").textContent = civ ? getLocalizedTitle(civ) : "";
-  const badgeEl = document.getElementById("beliefModalTypeBadge");
-  badgeEl.textContent = typeLabels[belief.type] || belief.type;
-  badgeEl.style.background = col;
 
   renderBeliefModalContent();
   modal.classList.remove("hidden");
+  const lang = getLang();
+  if (lang !== "tr" && typeof ensureLocaleLoaded === "function" && (!localeBundles || !localeBundles[lang])) {
+    ensureLocaleLoaded(lang).then(() => {
+      if (state.beliefModalOpen && beliefViewState.civId === civId && getLang() === lang) {
+        renderBeliefModalContent();
+      }
+    });
+  }
 }
 
 function closeBeliefModal() {

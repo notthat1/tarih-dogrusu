@@ -864,7 +864,7 @@ function renderCivFocusBanner() {
   const cntUp = events.filter(isUprisingRecord).length;
   const cntRel = events.filter(isReligionRecord).length;
   const hasTerritory = window.CIVILIZATION_TERRITORIES && Boolean(window.CIVILIZATION_TERRITORIES[civ.id]);
-  const beliefSpec = window.CIVILIZATION_BELIEFS && window.CIVILIZATION_BELIEFS[civ.id];
+  const beliefSpec = (typeof getLocalizedBelief === "function") ? getLocalizedBelief(civ.id) : (window.CIVILIZATION_BELIEFS && window.CIVILIZATION_BELIEFS[civ.id]);
 
   const layers = [
     { key: "periods",    label: `📊 ${t("periodsLabel")} (${periods.length})` },

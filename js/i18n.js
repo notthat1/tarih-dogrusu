@@ -243,6 +243,42 @@ function getLocalizedPeriodTitle(period) {
   }
   return period.title || "";
 }
+function getLocalizedBelief(civId) {
+  const base = window.CIVILIZATION_BELIEFS && window.CIVILIZATION_BELIEFS[civId];
+  if (!base) return null;
+  const lang = getLang();
+  if (lang === "tr") return base;
+  const bundle = localeBundles[lang];
+  const loc = bundle && bundle.beliefs && bundle.beliefs[civId];
+  const edgeMap = (bundle && bundle.beliefEdges) || null;
+  if (!loc && !edgeMap) return base;
+  const layers = (base.layers || []).map((layer, li) => {
+    const locLayer = loc && loc.layers && loc.layers[li];
+    return {
+      label: (locLayer && locLayer.label) || layer.label,
+      nodes: (layer.nodes || []).map((nd, ni) => {
+        const locNd = locLayer && locLayer.nodes && locLayer.nodes[ni];
+        return {
+          name: (locNd && locNd[0]) || nd.name,
+          role: (locNd && locNd[1]) || nd.role,
+          icon: nd.icon
+        };
+      })
+    };
+  });
+  const edges = (base.edges || []).map(e => ({
+    from: e.from,
+    to: e.to,
+    label: (e.label && edgeMap && edgeMap[e.label]) ? edgeMap[e.label] : (e.label || "")
+  }));
+  return {
+    ...base,
+    title: (loc && loc.title) || base.title,
+    summary: (loc && loc.summary) || base.summary,
+    layers,
+    edges
+  };
+}
 function getWikiUrl(ev) {
   if (!ev) return null;
   const lang = getLang();
