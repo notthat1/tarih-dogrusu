@@ -1,5 +1,5 @@
 {
-  "revision": "rev-2026-12-28-v13-homo-sapiens-315k-katolik-ortodoks-alevilik",
+  "revision": "rev-2026-12-28-v14-eser-gruplari-antik-filozoflar",
   "config": {
     "startYear": -315000,
     "endYear": 2030,
@@ -3306,7 +3306,8 @@
       "note": "Sümer'in Kiş kentinde bulunan, bilinen en eski yazılı kireçtaşı tabletlerden biri. Piktografik proto-çivi yazısıyla kaydedilmiş erken bir idari/ekonomik sayım belgesidir.",
       "wiki": "https://en.wikipedia.org/wiki/Kish_tablet",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Tableta_con_trillo.png/500px-Tableta_con_trillo.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-uruk-proto-tablets",
@@ -3319,7 +3320,8 @@
       "note": "Uruk'taki Eanna Tapınağı'nda bulunan ~5.000 proto-çivi yazılı kil tablet. Arpa, bira, koyun, kumaş alışverişi, işçi tayın listeleri ve meslek sözlüklerini içerir.",
       "wiki": "https://en.wikipedia.org/wiki/Cuneiform",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Xerxes_Cuneiform_Van.JPG/500px-Xerxes_Cuneiform_Van.JPG",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-kushim-tablet",
@@ -3332,7 +3334,8 @@
       "note": "Tarihte adı yazılı olarak kaydedilen bilinen ilk insan: 'Kuşim'. 37 ay boyunca 29.086 ölçek arpanın teslim alındığını gösteren erken bir muhasebe/alışveriş tabletidir.",
       "wiki": "https://en.wikipedia.org/wiki/Kushim_(Uruk_period)",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Kushim_Illustration.png/500px-Kushim_Illustration.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-abydos-tags",
@@ -3345,7 +3348,8 @@
       "note": "Antik Mısır'da bulunan bilinen en eski hiyeroglif yazıtlar. Kral Akrep I'in mezarındaki yağ, keten ve vergi teslimatlarını işaretleyen küçük fildişi etiketlerdir.",
       "wiki": "https://en.wikipedia.org/wiki/Egyptian_hieroglyphs",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Hieroglyphs_from_the_tomb_of_Seti_I.jpg/500px-Hieroglyphs_from_the_tomb_of_Seti_I.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-narmer-palette",
@@ -3358,7 +3362,8 @@
       "note": "Yukarı ve Aşağı Mısır'ın birleşmesini ve Kral Narmer'in adını erken Mısır hiyeroglifleriyle kaydeden en eski anıtsal tarihi belgelerden biri.",
       "wiki": "https://en.wikipedia.org/wiki/Narmer_Palette",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Narmer_Palette.jpg/500px-Narmer_Palette.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-jemdet-nasr-tablets",
@@ -3371,7 +3376,8 @@
       "note": "Bira, tahıl, arazi ölçümü ve işçi tayın dağıtımlarını kaydeden, proto-çivi yazısının sistemleştiği döneme ait Sümer idari kil tabletleri.",
       "wiki": "https://en.wikipedia.org/wiki/Jemdet_Nasr_period",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Uruk-jemdetnasr.png/500px-Uruk-jemdetnasr.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-shuruppak",
@@ -3384,7 +3390,8 @@
       "note": "Abu Salabikh ve Adab'da bulunan, bilinen en eski edebi bilgelik metni. Bir babanın oğluna (Ziusudra) günlük yaşam, adalet ve ölçülülük üzerine Sümer öğütlerini içerir.",
       "wiki": "https://en.wikipedia.org/wiki/Instructions_of_Shuruppak",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Instructions_of_Shurrupak%2C_Sumerian_proverb_collection%2C_c._2400_BC_-_Oriental_Institute_Museum%2C_University_of_Chicago_-_DSC07114.JPG/500px-Instructions_of_Shurrupak%2C_Sumerian_proverb_collection%2C_c._2400_BC_-_Oriental_Institute_Museum%2C_University_of_Chicago_-_DSC07114.JPG",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-kesh-temple-hymn",
@@ -3397,7 +3404,8 @@
       "note": "İnsanlık tarihinin bilinen en eski edebi eserlerinden ve ilk tapınak ilahilerinden biri. Tanrıça Ninhursag'ın Keş kentindeki kutsal tapınağını yücelten Sümerce ilahidir.",
       "wiki": "https://en.wikipedia.org/wiki/Kesh_temple_hymn",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/SumerianZiggurat.jpg/500px-SumerianZiggurat.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-diary-of-merer",
@@ -3410,7 +3418,8 @@
       "note": "Günümüze ulaşan en eski papirüs belge. Müfettiş Merer'in, Büyük Keops Piramidi'nin dış kaplaması için Tura'dan Gize'ye kireçtaşı taşıyan 40 işçilik ekibinin günlük sevkiyat kayıtlarıdır.",
       "wiki": "https://en.wikipedia.org/wiki/Diary_of_Merer",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Kheops-Pyramid.jpg/500px-Kheops-Pyramid.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-ebla-tablets",
@@ -3423,7 +3432,8 @@
       "note": "Suriye'deki Ebla sarayında bulunan ~17.000 kil tablet. Tekstil ve gümüş alışveriş listeleri, diplomatik antlaşmalar ve bilinen en eski Sümerce–Eblaca iki dilli sözlükleri içerir.",
       "wiki": "https://en.wikipedia.org/wiki/Ebla_tablets",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Calco_di_tavoletta_in_terracotta_da_Ebla_-_Museo_d%27Arte_Orientale_Roma.jpg/500px-Calco_di_tavoletta_in_terracotta_da_Ebla_-_Museo_d%27Arte_Orientale_Roma.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-palermo-stone",
@@ -3436,7 +3446,8 @@
       "note": "Eski Krallık dönemine ait siyah bazalt stel. İlk beş hanedan firavunlarının yıllara göre Nil taşkın yüksekliklerini, sığır sayımlarını ve vergi kayıtlarını listeler.",
       "wiki": "https://en.wikipedia.org/wiki/Palermo_Stone",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/240911_CvZ-Palermo-stone.jpg/500px-240911_CvZ-Palermo-stone.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-pyramid-texts",
@@ -3449,7 +3460,8 @@
       "note": "Firavun Unas'ın Sakkara'daki piramidinin duvarlarına kazınmış, bilinen en eski kapsamlı dini ve cenaze metinleri derlemesi.",
       "wiki": "https://en.wikipedia.org/wiki/Pyramid_Texts",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Hieroglyph_Text_from_Teti_I_pyramid.jpg/500px-Hieroglyph_Text_from_Teti_I_pyramid.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-urukagina-reforms",
@@ -3462,7 +3474,8 @@
       "note": "Lagaş hükümdarı Urukagina'nın vergi suiistimallerini yasaklayan reform metni. İnsanlık tarihinde 'özgürlük' (amagi) kavramının geçtiği bilinen ilk yazılı belgedir.",
       "wiki": "https://en.wikipedia.org/wiki/Urukagina",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Iraq_physical_map.svg/500px-Iraq_physical_map.svg.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-enheduanna-hymn",
@@ -3475,7 +3488,8 @@
       "note": "Tarihte adı bilinen ilk yazar ve şair olan Akad prensesi ve başrahibe Enheduanna'nın tanrıça İnanna'ya yazdığı tapınak ilahileri derlemesi.",
       "wiki": "https://en.wikipedia.org/wiki/Enheduanna",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Enheduanna%2C_daughter_of_Sargon_of_Akkad.jpg/500px-Enheduanna%2C_daughter_of_Sargon_of_Akkad.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-code-ur-nammu",
@@ -3488,7 +3502,8 @@
       "note": "III. Ur Hanedanı kurucusu Ur-Nammu tarafından Sümerce yazdırılan, günümüze ulaşmış bilinen en eski yazılı hukuk kanunnamesi.",
       "wiki": "https://en.wikipedia.org/wiki/Code_of_Ur-Nammu",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Ur_Nammu_code_Istanbul.jpg/500px-Ur_Nammu_code_Istanbul.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-sumerian-king-list",
@@ -3501,7 +3516,8 @@
       "note": "Tufan öncesi efsanevi krallardan İsin Hanedanı'na kadar Mezopotamya şehir devletlerinin hükümdarlarını ve iktidar sürelerini sıralayan Sümerce kronik.",
       "wiki": "https://en.wikipedia.org/wiki/Sumerian_King_List",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Weld-Blundell_Prism_with_transcription_by_Stephen_Herbert_Langdon_%281876-1937%29.jpg/500px-Weld-Blundell_Prism_with_transcription_by_Stephen_Herbert_Langdon_%281876-1937%29.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-gilgamesh",
@@ -3514,7 +3530,8 @@
       "note": "Uruk Kralı Gılgamış'ın dostluk, ölümsüzlük arayışı ve Büyük Tufan anlatısını işleyen, insanlığın bilinen en eski büyük edebi destanı.",
       "wiki": "https://en.wikipedia.org/wiki/Epic_of_Gilgamesh",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/British_Museum_Flood_Tablet.jpg/500px-British_Museum_Flood_Tablet.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-coffin-texts",
@@ -3527,7 +3544,8 @@
       "note": "Orta Krallık Mısır'ında soyluların ve halkın lahitlerine yazılan, ahiret yolculuğunu kolaylaştıran 1.185 büyü ve ilahi metni.",
       "wiki": "https://en.wikipedia.org/wiki/Coffin_Texts",
       "image": "https://upload.wikimedia.org/wikipedia/commons/1/14/Coffin_of_Gua.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-sinuhe",
@@ -3540,7 +3558,8 @@
       "note": "Saray görevlisi Sinuhe'nin sürgün yaşamını ve Mısır'a dönüşünü anlatan, Antik Mısır edebiyatının en ünlü klasik anlatısı.",
       "wiki": "https://en.wikipedia.org/wiki/Story_of_Sinuhe",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Lintel_of_Amenemhat_I_and_Deities_MET_DP322051.jpg/1280px-Lintel_of_Amenemhat_I_and_Deities_MET_DP322051.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-kultepe-tablets",
@@ -3553,7 +3572,8 @@
       "note": "Kayseri Kültepe'de bulunan ~23.500 kil tablet. Anadolu'daki en eski yazılı belgeler olup kalay-kumaş alışveriş faturaları, kervan listeleri, borç senetleri ve tüccar mektuplarından oluşur.",
       "wiki": "https://en.wikipedia.org/wiki/K%C3%BCltepe",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/K%C3%BCltepeOberstadtPalast.jpg/500px-K%C3%BCltepeOberstadtPalast.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-plimpton-322",
@@ -3566,7 +3586,8 @@
       "note": "Eski Babil dönemine ait ünlü kil tablet. Pisagor'dan bin yıl önce altmışlık sayı sisteminde 15 farklı Pisagor üçlüsü tablosunu içerir.",
       "wiki": "https://en.wikipedia.org/wiki/Plimpton_322",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Plimpton_322.jpg/500px-Plimpton_322.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-hammurabi-code",
@@ -3579,7 +3600,8 @@
       "note": "Babil Kralı Hammurabi tarafından siyah bazalt dikilitaşa kazıtılan 282 maddelik kapsamlı hukuk, ticaret, aile ve ceza kanunnamesi.",
       "wiki": "https://en.wikipedia.org/wiki/Code_of_Hammurabi",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/P1050763_Louvre_code_Hammurabi_face_rwk.JPG/500px-P1050763_Louvre_code_Hammurabi_face_rwk.JPG",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-ea-nasir",
@@ -3592,7 +3614,8 @@
       "note": "Ur kentinde bulunan, müşteri Nanni'nin kalitesiz bakır külçe teslim ettiği ve elçisine kaba davrandığı için tüccar Ea-nāṣir'e yazdığı tarihin bilinen en eski müşteri şikâyet tableti!",
       "wiki": "https://en.wikipedia.org/wiki/Complaint_tablet_to_Ea-n%C4%81%E1%B9%A3ir",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Complaint_tablet_to_Ea-Nasir_2023.JPG/500px-Complaint_tablet_to_Ea-Nasir_2023.JPG",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-atrahasis",
@@ -3605,7 +3628,8 @@
       "note": "İnsanın topraktan yaratılışı, nüfus artışı ve tanrıların gönderdiği Büyük Tufan'ı anlatan Eski Babil Akadca destanı.",
       "wiki": "https://en.wikipedia.org/wiki/Atra-Hasis",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Chaos_Monster_and_Sun_God.png/500px-Chaos_Monster_and_Sun_God.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-ybc-7289",
@@ -3618,7 +3642,8 @@
       "note": "Bir karenin köşegeni üzerinden √2 değerini 6 ondalık basamağa kadar doğru hesaplayan Babil öğrenci alıştırma tableti.",
       "wiki": "https://en.wikipedia.org/wiki/YBC_7289",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/YBC-7289-OBV-REV.jpg/500px-YBC-7289-OBV-REV.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-edwin-smith",
@@ -3631,7 +3656,8 @@
       "note": "Büyü yerine gözlem, muayene, tanı ve tedaviye dayanan, 48 travma ve cerrahi vakasını inceleyen bilinen en eski bilimsel tıp metni.",
       "wiki": "https://en.wikipedia.org/wiki/Edwin_Smith_Papyrus",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Edwin_Smith_Papyrus_v2.jpg/500px-Edwin_Smith_Papyrus_v2.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-rhind-papyrus",
@@ -3644,7 +3670,8 @@
       "note": "Yazıcı Ahmes'in kopyaladığı, 84 aritmetik, kesir, alan ve piramit eğimi problemini çözen Antik Mısır matematik el kitabı.",
       "wiki": "https://en.wikipedia.org/wiki/Rhind_Mathematical_Papyrus",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Rhind_Mathematical_Papyrus.jpg/500px-Rhind_Mathematical_Papyrus.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-ebers-papyrus",
@@ -3657,7 +3684,8 @@
       "note": "20 metre uzunluğunda, 700'den fazla bitkisel reçete, kalp-damar gözlemi ve hastalık tedavisini içeren kapsamlı Antik Mısır tıp papirüsü.",
       "wiki": "https://en.wikipedia.org/wiki/Ebers_Papyrus",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/PEbers_c41-bc.jpg/500px-PEbers_c41-bc.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-book-of-dead",
@@ -3670,7 +3698,8 @@
       "note": "Yeni Krallık döneminden itibaren mezarlara konulan, öte dünyada ruhun kalp tartımından geçmesini sağlayan resimli papirüs ilahileri.",
       "wiki": "https://en.wikipedia.org/wiki/Book_of_the_Dead",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/El_pesado_del_coraz%C3%B3n_en_el_Papiro_de_Hunefer.jpg/500px-El_pesado_del_coraz%C3%B3n_en_el_Papiro_de_Hunefer.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-rigveda",
@@ -3683,7 +3712,8 @@
       "note": "Vedik Sanskritçe bestelenmiş 1.028 ilahiden oluşan, Hindistan'ın ve Hint-Avrupa dillerinin bilinen en eski kutsal metni.",
       "wiki": "https://en.wikipedia.org/wiki/Rigveda",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Rigveda_MS2097.jpg/500px-Rigveda_MS2097.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-linear-b",
@@ -3696,7 +3726,8 @@
       "note": "Miken Yunanistanı'na ait Yunanca en eski yazılı belgeler. Saray depolarındaki zeytinyağı, koyun, bronz, tekerlek ve köle sayım/vergi listelerinden oluşur.",
       "wiki": "https://en.wikipedia.org/wiki/Linear_B",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/NAMA_Linear_B_tablet_of_Pylos.jpg/500px-NAMA_Linear_B_tablet_of_Pylos.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-hurrian-hymn",
@@ -3709,7 +3740,8 @@
       "note": "Ugarit'te bulunan, lir akort talimatları ve müzik notasyonuyla günümüze ulaşan dünyanın bilinen en eski eksiksiz bestesi ve tapınak ilahisi.",
       "wiki": "https://en.wikipedia.org/wiki/Hurrian_songs",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Duck_container_Louvre_AO14779.jpg/500px-Duck_container_Louvre_AO14779.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-amarna-letters",
@@ -3722,7 +3754,8 @@
       "note": "Mısır Firavunları III. Amenhotep ve Akhenaten ile Hitit, Babil, Mitanni, Asur ve Kenan kralları arasındaki 382 çivi yazılı diplomatik mektup arşivi.",
       "wiki": "https://en.wikipedia.org/wiki/Amarna_letters",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Five_Amarna_letters_on_display_at_the_British_Museum%2C_LondonA.jpg/500px-Five_Amarna_letters_on_display_at_the_British_Museum%2C_LondonA.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-kadesh-treaty",
@@ -3735,7 +3768,8 @@
       "note": "Mısır Firavunu II. Ramses ile Hitit Kralı III. Hattuşili arasında imzalanan, bilinen en eski yazılı uluslararası barış antlaşması (kopyası BM binasındadır).",
       "wiki": "https://en.wikipedia.org/wiki/Egyptian%E2%80%93Hittite_peace_treaty",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Karnak_%C3%84gyptisch-Hethitischer_Friedensvertrag_06.jpg/500px-Karnak_%C3%84gyptisch-Hethitischer_Friedensvertrag_06.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-oracle-bones",
@@ -3748,7 +3782,8 @@
       "note": "Çin yazısının bilinen en eski kanıtları. Öküz kürek kemikleri ve kaplumbağa kabuklarına kazınmış hasat, hava durumu, vergi ve savaş kehanet kayıtlarıdır.",
       "wiki": "https://en.wikipedia.org/wiki/Oracle_bone_script",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Shang_Inscribed_Ox_Scapula_%28for_divination%29.jpg/500px-Shang_Inscribed_Ox_Scapula_%28for_divination%29.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-enuma-elish",
@@ -3761,7 +3796,8 @@
       "note": "Kaos tanrıçası Tiamat'ın yenilişini, evrenin ve insanın yaratılışını ve Marduk'un baş tanrı oluşunu anlatan 7 tabletlik Babil destanı.",
       "wiki": "https://en.wikipedia.org/wiki/En%C5%ABma_Eli%C5%A1",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Chaos_Monster_and_Sun_God.png/500px-Chaos_Monster_and_Sun_God.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-i-ching",
@@ -3774,7 +3810,8 @@
       "note": "Batı Zhou döneminden itibaren şekillenen, 64 heksagram üzerine kurulu Antik Çin'in en eski kehanet ve felsefe klasiği.",
       "wiki": "https://en.wikipedia.org/wiki/I_Ching",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/I_Ching_Song_Dynasty_print.jpg/500px-I_Ching_Song_Dynasty_print.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-avesta",
@@ -3787,7 +3824,8 @@
       "note": "Zerdüştlüğün en eski çekirdeğini oluşturan ve doğrudan Zerdüşt'e atfedilen Gatha ilahileri ile kadim İran kutsal metinleri.",
       "wiki": "https://en.wikipedia.org/wiki/Avesta",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Videvdad_Sadah_%28Zoroastrian_religious_code%29%2C_opened_to_first_chapter%2C_unknown_copyist%2C_Yazd%2C_Iran%2C_1647_AD_-_British_Library%2C_London_-_DSC00550.jpg/500px-Videvdad_Sadah_%28Zoroastrian_religious_code%29%2C_opened_to_first_chapter%2C_unknown_copyist%2C_Yazd%2C_Iran%2C_1647_AD_-_British_Library%2C_London_-_DSC00550.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-shijing",
@@ -3800,7 +3838,8 @@
       "note": "MÖ 11–7. yüzyıllar arasında derlenen 305 halk türküsü, saray ezgisi ve tapınak ilahisiyle Çin'in bilinen en eski şiir antolojisi.",
       "wiki": "https://en.wikipedia.org/wiki/Classic_of_Poetry",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/%E6%9C%A8%E9%90%B8_---_Confucian_wooden-clapper_bell.svg/500px-%E6%9C%A8%E9%90%B8_---_Confucian_wooden-clapper_bell.svg.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-mesha-stele",
@@ -3813,7 +3852,8 @@
       "note": "Moab Kralı Meşa'nın İsrail Krallığı'na karşı zaferlerini Fenike/Moab alfabesiyle kaydettiği, Levant Demir Çağı'nın en uzun taş yazıtı.",
       "wiki": "https://en.wikipedia.org/wiki/Mesha_Stele",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/P1120870_Louvre_st%C3%A8le_de_M%C3%A9sha_AO5066_rwk.JPG/500px-P1120870_Louvre_st%C3%A8le_de_M%C3%A9sha_AO5066_rwk.JPG",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-upanishads",
@@ -3826,7 +3866,8 @@
       "note": "Brahman, Atman, karma ve mokşa kavramlarını işleyerek Hinduizm, Budizm ve Hint felsefesinin temelini atan kadim Sanskrit metinler.",
       "wiki": "https://en.wikipedia.org/wiki/Upanishads",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Guru_and_DiscipleI.jpg/500px-Guru_and_DiscipleI.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-iliad",
@@ -3839,7 +3880,8 @@
       "note": "Truva Savaşı'nın son yılında Akhilleus'un öfkesini anlatan, Yunan alfabesiyle yazıya geçirilen Batı edebiyatının temel epik eseri.",
       "wiki": "https://en.wikipedia.org/wiki/Iliad",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Illiad_fragmented_papyrus.png/500px-Illiad_fragmented_papyrus.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-odyssey",
@@ -3852,7 +3894,8 @@
       "note": "Truva'nın düşüşünden sonra İthaka Kralı Odysseus'un on yıllık eve dönüş serüvenini anlatan Antik Yunan destanı.",
       "wiki": "https://en.wikipedia.org/wiki/Odyssey",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Fragment_Odyssee_2245_2.jpg/500px-Fragment_Odyssee_2245_2.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-hesiod",
@@ -3865,7 +3908,8 @@
       "note": "Yunan tanrılarının soyağacını (Teogonia) ve Antik Yunan çiftçisinin mevsimlik takvimini (İşler ve Günler) anlatan didaktik şiirler.",
       "wiki": "https://en.wikipedia.org/wiki/Hesiod",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Bust_of_Hesiod_%28%3F%29-Ancient_Roman_busts_in_the_Neues_Museum.jpg/500px-Bust_of_Hesiod_%28%3F%29-Ancient_Roman_busts_in_the_Neues_Museum.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-ashurbanipal-lib",
@@ -3878,7 +3922,8 @@
       "note": "Asur Kralı Asurbanipal'in Ninova'da sistematik biçimde katalogladığı 30.000'den fazla çivi yazılı tablet. Gılgamış Destanı'nın standart 12 tabletlik sürümü buradan çıkmıştır.",
       "wiki": "https://en.wikipedia.org/wiki/Library_of_Ashurbanipal",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Library_of_Ashurbanipal.jpg/500px-Library_of_Ashurbanipal.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-sappho",
@@ -3891,7 +3936,8 @@
       "note": "Midilli Adası'ndan Antik Yunan şairi Sappho'nun aşk ve özlem temalı, Antik Çağ'da 'Onuncu İlham Perisi' diye anılan lirik şiirleri.",
       "wiki": "https://en.wikipedia.org/wiki/Sappho",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Malarz_Safony_-_Kalpis_wykonana_technik%C4%85_Six.jpg/500px-Malarz_Safony_-_Kalpis_wykonana_technik%C4%85_Six.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-cyrus-cylinder",
@@ -3904,7 +3950,8 @@
       "note": "Büyük Kiros'un Babil'i fethini, yerel tapınakların onarımını ve sürgün halkların yurtlarına dönüşünü Babil çivi yazısıyla ilan eden kil silindir.",
       "wiki": "https://en.wikipedia.org/wiki/Cyrus_Cylinder",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Cyrus_Cylinder_front.jpg/500px-Cyrus_Cylinder_front.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-behistun",
@@ -3917,7 +3964,8 @@
       "note": "Pers Kralı I. Darius'un İran'da sarp kayalığa Eski Farsça, Elamca ve Babilce kazıttığı anıtsal metin; çivi yazısının çözülmesinde Rosetta Taşı rolü oynamıştır.",
       "wiki": "https://en.wikipedia.org/wiki/Behistun_Inscription",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/%DA%A9%D8%AA%DB%8C%D8%A8%D9%87_%D8%AF%D8%A7%D8%B1%DB%8C%D9%88%D8%B4_%28_%D8%A8%DB%8C%D8%B3%D8%AA%D9%88%D9%86%28.jpg/500px-%DA%A9%D8%AA%DB%8C%D8%A8%D9%87_%D8%AF%D8%A7%D8%B1%DB%8C%D9%88%D8%B4_%28_%D8%A8%DB%8C%D8%B3%D8%AA%D9%88%D9%86%28.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-art-of-war",
@@ -3930,7 +3978,8 @@
       "note": "Çinli komutan ve düşünür Sun Tzu'ya atfedilen 13 bölümlük askeri strateji, istihbarat ve diplomasi başyapıtı.",
       "wiki": "https://en.wikipedia.org/wiki/The_Art_of_War",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Bamboo_book_-_unfolded_-_UCR.jpg/500px-Bamboo_book_-_unfolded_-_UCR.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-torah",
@@ -3943,7 +3992,8 @@
       "note": "Babil Sürgünü ve Pers döneminde bugünkü kanonik biçimine kavuşan İbranice Kutsal Kitap'ın ilk beş kitabı (Yaratılış–Yasanın Tekrarı).",
       "wiki": "https://en.wikipedia.org/wiki/Torah",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/%D0%A2%D0%BE%D1%80%D0%B0._%D0%9D%D0%B0%D1%86%D1%8B%D1%8F%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B1%D1%96%D0%B1%D0%BB%D1%96%D1%8F%D1%82%D1%8D%D0%BA%D0%B0_%D0%91%D0%B5%D0%BB%D0%B0%D1%80%D1%83%D1%81%D1%96.jpg/500px-%D0%A2%D0%BE%D1%80%D0%B0._%D0%9D%D0%B0%D1%86%D1%8B%D1%8F%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B1%D1%96%D0%B1%D0%BB%D1%96%D1%8F%D1%82%D1%8D%D0%BA%D0%B0_%D0%91%D0%B5%D0%BB%D0%B0%D1%80%D1%83%D1%81%D1%96.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-analects",
@@ -3956,7 +4006,8 @@
       "note": "Konfüçyüs ve öğrencilerinin ahlak, erdemli yönetim, eğitim ve toplumsal uyum üzerine diyaloglarını derleyen temel Doğu Asya klasiği.",
       "wiki": "https://en.wikipedia.org/wiki/Analects",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Rongo_Analects_02.jpg/500px-Rongo_Analects_02.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-oresteia",
@@ -3969,7 +4020,8 @@
       "note": "Agamemnon, Adak Sunucular ve Eumenides oyunlarından oluşan, Antik Yunan'dan günümüze eksiksiz ulaşan tek trajedi üçlemesi.",
       "wiki": "https://en.wikipedia.org/wiki/Oresteia",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Ajshil%2C_Oresteia%2C_Drama_SNG_v_Ljubljani_%284%29.jpg/500px-Ajshil%2C_Oresteia%2C_Drama_SNG_v_Ljubljani_%284%29.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-twelve-tables",
@@ -3982,7 +4034,8 @@
       "note": "Roma Forumu'na asılarak tüm yurttaşlara açık kılınan, Roma Cumhuriyeti hukukunun ve Batı hukuk geleneğinin ilk yazılı temeli.",
       "wiki": "https://en.wikipedia.org/wiki/Twelve_Tables",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Roman_SPQR_banner.svg/500px-Roman_SPQR_banner.svg.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-herodotus",
@@ -3995,7 +4048,8 @@
       "note": "Halikarnaslı Herodotos'un Yunan–Pers Savaşları'nı ve Mısır'dan İskitlere eski halkların kültürlerini anlattığı, tarih biliminin kurucu eseri.",
       "wiki": "https://en.wikipedia.org/wiki/Histories_(Herodotus)",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/POxy_v0017_n2099_a_01_hires.jpg/500px-POxy_v0017_n2099_a_01_hires.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-oedipus-rex",
@@ -4008,7 +4062,8 @@
       "note": "Sofokles'in kader, hakikat arayışı ve insan sorumluluğunu işleyen, Aristoteles'in 'kusursuz trajedi' olarak nitelediği şaheseri.",
       "wiki": "https://en.wikipedia.org/wiki/Oedipus_Rex",
       "image": "https://upload.wikimedia.org/wikipedia/commons/6/69/Oedipus.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-thucydides",
@@ -4021,7 +4076,8 @@
       "note": "Atina–Sparta savaşını tanrısal müdahale yerine kanıt, siyaset ve insan doğasıyla açıklayan ilk eleştirel-bilimsel tarih eseri.",
       "wiki": "https://en.wikipedia.org/wiki/History_of_the_Peloponnesian_War",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Thucydides_Manuscript.jpg/500px-Thucydides_Manuscript.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-tao-te-ching",
@@ -4034,7 +4090,8 @@
       "note": "Laozi'ye atfedilen 81 bölümlük kısa ama derin metin; Taoizm felsefesinin, 'wu wei' (doğal akış) ve denge düşüncesinin temel kaynağıdır.",
       "wiki": "https://en.wikipedia.org/wiki/Tao_Te_Ching",
       "image": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Mawangdui_LaoTsu_Ms2.JPG",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-hippocratic-corpus",
@@ -4047,7 +4104,8 @@
       "note": "İstanköylü Hipokrat ve okuluna ait ~60 tıp metni. Hastalıkları doğal nedenlere bağlamış ve Hipokrat Yemini ile tıp etiğini tanımlamıştır.",
       "wiki": "https://en.wikipedia.org/wiki/Hippocratic_Corpus",
       "image": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Hippocrates.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-mahabharata",
@@ -4060,7 +4118,8 @@
       "note": "Yaklaşık 200.000 dizeyle dünya edebiyatının en uzun epik şiiri; içinde Hint düşüncesinin başyapıtı Bhagavad Gita'yı barındırır.",
       "wiki": "https://en.wikipedia.org/wiki/Mahabharata",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Kurukshetra.jpg/500px-Kurukshetra.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-ramayana",
@@ -4073,7 +4132,8 @@
       "note": "Prens Rama'nın sürgün ve adalet mücadelesini anlatan, Güney ve Güneydoğu Asya kültürünü derinden etkileyen 24.000 beyitlik Sanskrit destanı.",
       "wiki": "https://en.wikipedia.org/wiki/Ramayana",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/R%C4%81ma_slays_R%C4%81va%E1%B9%87a.png/500px-R%C4%81ma_slays_R%C4%81va%E1%B9%87a.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-plato-republic",
@@ -4086,7 +4146,8 @@
       "note": "Sokrates diyalogları üzerinden adalet, ideal devlet, filozof-kral ve Mağara Alegorisi'ni inceleyen Batı felsefesinin temel taşı.",
       "wiki": "https://en.wikipedia.org/wiki/Republic_(Plato)",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Politeia_beginning._Codex_Parisinus_graecus_1807.jpg/500px-Politeia_beginning._Codex_Parisinus_graecus_1807.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-aristotle-corpus",
@@ -4099,7 +4160,8 @@
       "note": "Biçimsel mantık (Organon), Nikomakhos'a Etik, Politika, Metafizik, Poetika ve biyoloji eserleriyle iki bin yıl boyunca bilim ve felsefeyi şekillendirdi.",
       "wiki": "https://en.wikipedia.org/wiki/Aristotle",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Aristotle_Altemps_Inv8575.jpg/500px-Aristotle_Altemps_Inv8575.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-arthashastra",
@@ -4112,7 +4174,8 @@
       "note": "Maurya İmparatorluğu'nun başdanışmanı Kautilya'ya atfedilen devlet yönetimi, vergi politikası, diplomasi ve istihbarat incelemesi.",
       "wiki": "https://en.wikipedia.org/wiki/Arthashastra",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Om_symbol.svg/330px-Om_symbol.svg.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-euclid-elements",
@@ -4125,7 +4188,8 @@
       "note": "İskenderiyeli Öklid'in aksiyom ve ispat yöntemini kuran 13 kitaplık geometri ve sayılar teorisi şaheseri; 2.000 yılı aşkın süre temel ders kitabı oldu.",
       "wiki": "https://en.wikipedia.org/wiki/Euclid%27s_Elements",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/P.Penn._Museum_inv._E02748_Euclid%27s_Elements_2.5.jpg/500px-P.Penn._Museum_inv._E02748_Euclid%27s_Elements_2.5.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-ashoka-edicts",
@@ -4138,7 +4202,8 @@
       "note": "Maurya İmparatoru Aşoka'nın Hindistan boyunca kaya ve sütunlara Brahmi, Kharoşthi, Yunanca ve Aramice kazıttığı barış, hoşgörü ve dhamma fermanları.",
       "wiki": "https://en.wikipedia.org/wiki/Edicts_of_Ashoka",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Ashoka_Lauriya_Areraj_inscription.jpg/500px-Ashoka_Lauriya_Areraj_inscription.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-dead-sea-scrolls",
@@ -4151,7 +4216,8 @@
       "note": "Kumran mağaralarında bulunan İbranice Kutsal Kitap'ın günümüze ulaşan en eski elyazmaları ve İkinci Tapınak dönemi topluluk kuralları.",
       "wiki": "https://en.wikipedia.org/wiki/Dead_Sea_Scrolls",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Psalms_Scroll_%28cropped%29.jpg/500px-Psalms_Scroll_%28cropped%29.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-rosetta-stone",
@@ -4164,7 +4230,8 @@
       "note": "V. Ptolemaios adına Hiyeroglif, Demotik ve Antik Yunanca üç yazı sistemiyle kazınmış kraliyet kararnamesi; 1822'de Mısır hiyerogliflerinin çözülmesini sağladı.",
       "wiki": "https://en.wikipedia.org/wiki/Rosetta_Stone",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Rosetta_Stone.JPG/500px-Rosetta_Stone.JPG",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-shiji",
@@ -4177,7 +4244,8 @@
       "note": "Han Hanedanı tarihçisi Sima Qian'ın Sarı İmparator'dan kendi dönemine kadar 2.500 yıllık Çin tarihini anlattığı 130 bölümlük anıtsal eser.",
       "wiki": "https://en.wikipedia.org/wiki/Shiji",
       "image": "https://upload.wikimedia.org/wikipedia/commons/e/ed/%E5%8F%B2%E8%AE%B0.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-de-rerum-natura",
@@ -4190,7 +4258,8 @@
       "note": "Romalı şair ve filozof Lucretius'un Epikürcülüğü, atom teorisini ve doğa yasalarını Latin şiiriyle anlattığı felsefi başyapıt.",
       "wiki": "https://en.wikipedia.org/wiki/De_rerum_natura",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Lucretius%2C_De_rerum_natura.jpg/500px-Lucretius%2C_De_rerum_natura.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-bello-gallico",
@@ -4203,7 +4272,8 @@
       "note": "Jül Sezar'ın MÖ 58–50 yılları arasındaki Galya seferlerini yalın Latinceyle bizzat kaleme aldığı askeri ve etnografik savaş günlüğü.",
       "wiki": "https://en.wikipedia.org/wiki/Commentarii_de_Bello_Gallico",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Caesar_bsb_beck.jpg/500px-Caesar_bsb_beck.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-vitruvius",
@@ -4216,7 +4286,8 @@
       "note": "Romalı mühendis Vitruvius'un 10 kitaplık mimarlık, şehir planlama ve makine eseri; Antik Çağ'dan eksiksiz ulaşan tek mimarlık kitabıdır.",
       "wiki": "https://en.wikipedia.org/wiki/De_architectura",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/De_architectura.jpg/500px-De_architectura.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-aeneid",
@@ -4229,7 +4300,8 @@
       "note": "Romalı şair Vergilius'un Truvalı Aeneas'ın İtalya'ya yolculuğunu ve Roma'nın destansı kökenini anlattığı 12 kitaplık ulusal Latin destanı.",
       "wiki": "https://en.wikipedia.org/wiki/Aeneid",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Aeneas%27_Flight_from_Troy_by_Federico_Barocci.jpg/500px-Aeneas%27_Flight_from_Troy_by_Federico_Barocci.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-ovid-metamorphoses",
@@ -4242,7 +4314,8 @@
       "note": "Romalı şair Ovidius'un dünyanın yaratılışından Jül Sezar'ın tanrılaştırılmasına kadar 250'den fazla miti anlattığı 15 kitaplık Latin şaheseri.",
       "wiki": "https://en.wikipedia.org/wiki/Metamorphoses",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Ovidius_Naso_-_Metamorphoses%2C_del_MCCCCLXXXXVII_Adi_X_del_mese_di_aprile_-_1583162_Carta_a1r.jpeg/500px-Ovidius_Naso_-_Metamorphoses%2C_del_MCCCCLXXXXVII_Adi_X_del_mese_di_aprile_-_1583162_Carta_a1r.jpeg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-res-gestae",
@@ -4255,7 +4328,8 @@
       "note": "İlk Roma İmparatoru Augustus'un kendi icraatlarını anlattığı resmi yazıt; günümüze ulaşan en eksiksiz kopyası Ankara'daki Augustus Tapınağı duvarlarındadır.",
       "wiki": "https://en.wikipedia.org/wiki/Res_Gestae_Divi_Augusti",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/The_Temple_of_Augustus_and_Rome_with_the_Res_Gestae_Divi_Augusti_%28%22Deeds_of_the_Divine_Augustus%22%29_inscribed_on_the_walls_of_the_cella%2C_Ancyra%2C_Ankara_%28Turkey%29_%2826028202241%29.jpg/500px-thumbnail.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-strabo-geographica",
@@ -4268,7 +4342,8 @@
       "note": "Amasyalı coğrafyacı Strabon'un Britanya'dan Hindistan'a Antik Dünya'nın halklarını, şehirlerini ve tarihini anlattığı 17 kitaplık dev eser.",
       "wiki": "https://en.wikipedia.org/wiki/Geographica",
       "image": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Strabon_Rerum_geographicarum_1620.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-pauline-epistles",
@@ -4281,7 +4356,8 @@
       "note": "Tarsuslu Pavlus'un Akdeniz'deki ilk Hristiyan topluluklara yazdığı mektuplar; Yeni Ahit'in bilinen en eski yazılı metinleridir.",
       "wiki": "https://en.wikipedia.org/wiki/Pauline_epistles",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Rembrandt_Harmensz._van_Rijn_163.jpg/500px-Rembrandt_Harmensz._van_Rijn_163.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-seneca-letters",
@@ -4294,7 +4370,8 @@
       "note": "Romalı filozof Seneca'nın dostu Lucilius'a zaman, ölüm, erdem ve iç huzur üzerine yazdığı 124 Stoacı felsefe mektubu.",
       "wiki": "https://en.wikipedia.org/wiki/Epistulae_Morales_ad_Lucilium",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Seneca_the_Younger%2C_Letters%2C_Florence%2C_Plut._45.33.jpg/500px-Seneca_the_Younger%2C_Letters%2C_Florence%2C_Plut._45.33.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-gospel-of-mark",
@@ -4307,7 +4384,8 @@
       "note": "Dört kanonik İncil arasında yazıya geçirilen en eski anlatı; Matta ve Luka İncillerine de temel kaynak oluşturmuştur.",
       "wiki": "https://en.wikipedia.org/wiki/Gospel_of_Mark",
       "image": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Mark_16_first_lines%2C_Codex_Sinaiticus.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-josephus-jewish-war",
@@ -4320,7 +4398,8 @@
       "note": "Kudüs'ün MS 70'teki yıkılışına bizzat tanık olan tarihçi Josephus'un I. Yahudi–Roma Savaşı'nı anlattığı 7 kitaplık tarih eseri.",
       "wiki": "https://en.wikipedia.org/wiki/The_Jewish_War",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Jewish_war%2C_josephus_flavius_1559.jpg/500px-Jewish_war%2C_josephus_flavius_1559.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-pliny-natural-history",
@@ -4333,7 +4412,8 @@
       "note": "Yaşlı Plinius'un astronomi, botanik, tıp, madencilik ve sanat tarihini kapsayan 37 kitaplık ilk büyük Roma ansiklopedisi.",
       "wiki": "https://en.wikipedia.org/wiki/Natural_History_(Pliny)",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/First_page_from_the_Editio_Princeps_of_the_Pliny%27s_%22Historia_Naturalis%22.jpg/500px-First_page_from_the_Editio_Princeps_of_the_Pliny%27s_%22Historia_Naturalis%22.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-pompeii-tablets",
@@ -4346,7 +4426,8 @@
       "note": "Vezüv patlamasıyla korunan günlük Roma duvar yazıları (seçim afişleri, aşk notları, han yorumları) ve banker Caecilius Jucundus'un 153 alışveriş/kira makbuzu.",
       "wiki": "https://en.wikipedia.org/wiki/Lucius_Caecilius_Iucundus",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Lucius_Caecilius_Iucundus%2C_plaster_cast_of_Roman_bronze_and_marble_original%2C_House_of_Caecilius_Iucundus_%28V-i-26%29%2C_Pompeii%2C_c._79_AD%2C_National_Archaeological_Museum%2C_Naples_-_Spurlock_Museum%2C_UIUC_-_DSC05672_%28cropped%29.jpg/500px-thumbnail.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-new-testament",
@@ -4359,7 +4440,8 @@
       "note": "MS 1. yüzyıl sonunda tamamlanan ve Hristiyanlığın temel kutsal metin derlemesini oluşturan İnciller ve Vahiy kitabı.",
       "wiki": "https://en.wikipedia.org/wiki/New_Testament",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Ann_Arbor%2C_University_of_Michigan_P.Mich.inv._6238_%28Papyrus_46%29_fol._142r_-_2_Corinthians_11%2C33-12%2C9.jpg/1280px-Ann_Arbor%2C_University_of_Michigan_P.Mich.inv._6238_%28Papyrus_46%29_fol._142r_-_2_Corinthians_11%2C33-12%2C9.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-vindolanda-tablets",
@@ -4372,7 +4454,8 @@
       "note": "Britanya'daki Roma kalesi Vindolanda'da bulunan ~1.000 ince ahşap mektup: doğum günü davetiyesi, çorap/bira/erzak alışveriş listeleri ve asker yazışmaları.",
       "wiki": "https://en.wikipedia.org/wiki/Vindolanda_tablets",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Roman_writing_tablet_02.jpg/500px-Roman_writing_tablet_02.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-plutarch-lives",
@@ -4385,7 +4468,8 @@
       "note": "Büyük İskender–Jül Sezar gibi Yunan ve Romalı liderlerin hayatlarını ahlaki karakter üzerinden karşılaştıran klasik biyografi dizisi.",
       "wiki": "https://en.wikipedia.org/wiki/Parallel_Lives",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Plutarch%2C_Parallel_Lives%2C_Oxford%2C_MS._Canonici_Greek_93_%28cropped%29.jpg/500px-Plutarch%2C_Parallel_Lives%2C_Oxford%2C_MS._Canonici_Greek_93_%28cropped%29.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-charaka-samhita",
@@ -4398,7 +4482,8 @@
       "note": "Antik Hindistan tıbbının (Ayurveda) temel taşı olan, tanı, beslenme, bitkisel tedavi ve hekim etiği üzerine kapsamlı Sanskrit eser.",
       "wiki": "https://en.wikipedia.org/wiki/Charaka_Samhita",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/A_section_of_the_Carakasamhita_-_sutrasthana_Wellcome_L0040423.jpg/500px-A_section_of_the_Carakasamhita_-_sutrasthana_Wellcome_L0040423.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-sangam-literature",
@@ -4411,7 +4496,8 @@
       "note": "Güney Hindistan'ın aşk (akam) ve savaş/toplum (puram) temalarını işleyen 2.381 şiirlik en eski klasik Tamil edebiyat derlemesi.",
       "wiki": "https://en.wikipedia.org/wiki/Sangam_literature",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/WLA_lacma_12th_century_Maharishi_Agastya.jpg/500px-WLA_lacma_12th_century_Maharishi_Agastya.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-book-of-han",
@@ -4424,7 +4510,8 @@
       "note": "Batı Han Hanedanı'nın 100 bölümlük resmi tarihi; eseri tamamlayan Ban Zhao, Çin tarihinin bilinen ilk kadın tarihçisidir.",
       "wiki": "https://en.wikipedia.org/wiki/Book_of_Han",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Ming_Dynasty_wood_carving_books_in_Tian_Yi_Chamber_colllection.JPG/500px-Ming_Dynasty_wood_carving_books_in_Tian_Yi_Chamber_colllection.JPG",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-tacitus-annals",
@@ -4437,7 +4524,8 @@
       "note": "Romalı tarihçi Tacitus'un Tiberius'tan Nero'ya Roma İmparatorluğu'nun iktidar entrikalarını ve tiranlığı keskin bir dille anlattığı başyapıtı.",
       "wiki": "https://en.wikipedia.org/wiki/Annals_(Tacitus)",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Tacitus%2C_Annales_XI-XVI%2C_editio_princeps%2C_ca._1471-72%2C_incipit.jpg/500px-Tacitus%2C_Annales_XI-XVI%2C_editio_princeps%2C_ca._1471-72%2C_incipit.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-suetonius-caesars",
@@ -4450,7 +4538,8 @@
       "note": "Jül Sezar'dan Domitianus'a ilk on iki Roma yöneticisinin saray içi ayrıntılarını ve kişiliklerini aktaran ünlü biyografi eseri.",
       "wiki": "https://en.wikipedia.org/wiki/The_Twelve_Caesars",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Suetonius%2C_De_vita_Caesarum%2C_Berlin%2C_Ms._lat._fol._28.jpg/500px-Suetonius%2C_De_vita_Caesarum%2C_Berlin%2C_Ms._lat._fol._28.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-epictetus-enchiridion",
@@ -4463,7 +4552,8 @@
       "note": "Hierapolisli (Pamukkale) eski köle filozof Epiktetos'un elimizde olanla olmayanı ayırt etme üzerine zamansız Stoacı felsefe el kitabı.",
       "wiki": "https://en.wikipedia.org/wiki/Enchiridion_of_Epictetus",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Epictetus_Enchiridion_1683_page1.jpg/500px-Epictetus_Enchiridion_1683_page1.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-rylands-p52",
@@ -4476,7 +4566,8 @@
       "note": "Mısır'da bulunan ve Yuhanna İncili'nden dizeler içeren, günümüze ulaşmış bilinen en eski Yeni Ahit papirüs parçası.",
       "wiki": "https://en.wikipedia.org/wiki/Rylands_Library_Papyrus_P52",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Manchester%2C_John_Rylands_Library_Ms_Greek_P_457_%28Papyrus_52%29_recto_John_18%2C_31-33.jpg/500px-Manchester%2C_John_Rylands_Library_Ms_Greek_P_457_%28Papyrus_52%29_recto_John_18%2C_31-33.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-ptolemy-almagest",
@@ -4489,7 +4580,8 @@
       "note": "İskenderiyeli Batlamyus'un yıldız kataloğunu, yer merkezli gezegen modelini ve enlem-boylam koordinatlı dünya haritasını sunan çığır açıcı eserleri.",
       "wiki": "https://en.wikipedia.org/wiki/Almagest",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Claudius_Ptolemaeus%2C_Almagestum%2C_1515.djvu/page1-500px-Claudius_Ptolemaeus%2C_Almagestum%2C_1515.djvu.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-golden-ass",
@@ -4502,7 +4594,8 @@
       "note": "Antik Roma edebiyatından günümüze eksiksiz ulaşan tek Latin romanı; büyü, macera ve Psykhe ile Eros masalını içerir.",
       "wiki": "https://en.wikipedia.org/wiki/The_Golden_Ass",
       "image": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Apuleius1650.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-meditations",
@@ -4515,7 +4608,8 @@
       "note": "Roma İmparatoru Marcus Aurelius'un Tuna cephesindeki askeri seferler sırasında Yunanca olarak yalnızca kendine tuttuğu ölümsüz felsefe günlüğü.",
       "wiki": "https://en.wikipedia.org/wiki/Meditations",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Marcus_Aurelius._De_seipso%2C_seu_vita_sua_%28Xylander%2C_1558%29.jpg/500px-Marcus_Aurelius._De_seipso%2C_seu_vita_sua_%28Xylander%2C_1558%29.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-galen-corpus",
@@ -4528,7 +4622,8 @@
       "note": "Bergamalı hekim Galenos'un yüzlerce anatomi, fizyoloji ve farmakoloji incelemesi; 1.300 yıl boyunca hem İslam dünyasında hem Avrupa'da tıbbın otoritesi oldu.",
       "wiki": "https://en.wikipedia.org/wiki/Galen",
       "image": "https://upload.wikimedia.org/wikipedia/commons/8/80/Galenus.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-mishnah",
@@ -4541,7 +4636,8 @@
       "note": "Yahudi sözlü hukuk ve geleneklerinin ilk kapsamlı yazılı derlemesi; daha sonra Talmud'un temel çekirdeğini oluşturmuştur.",
       "wiki": "https://en.wikipedia.org/wiki/Mishnah",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Adolf_Behrman_-_Talmudysci.jpg/500px-Adolf_Behrman_-_Talmudysci.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-kama-sutra",
@@ -4554,7 +4650,8 @@
       "note": "Antik Hindistan'da sevgi, evlilik, şehir kültürü ve insan ilişkileri üzerine yazılmış klasik Sanskrit rehber metin.",
       "wiki": "https://en.wikipedia.org/wiki/Kama_Sutra",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/3rd_or_4th_century_CE_Kamasutra%2C_Vatsyayana%2C_13th-century_Jayamangala_commentary_of_Yashodhara%2C_Bendall_purchase_1885CE_in_Nepal%2C_Sanskrit%2C_Devanagari.jpg/500px-3rd_or_4th_century_CE_Kamasutra%2C_Vatsyayana%2C_13th-century_Jayamangala_commentary_of_Yashodhara%2C_Bendall_purchase_1885CE_in_Nepal%2C_Sanskrit%2C_Devanagari.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-diophantus-arithmetica",
@@ -4567,7 +4664,8 @@
       "note": "Bilinmeyenler için kısaltılmış semboller kullanan ve 130 cebirsel denklemi çözen, modern cebirin ve sayılar teorisinin (Fermat'nın Son Teoremi dahil) temel eseri.",
       "wiki": "https://en.wikipedia.org/wiki/Arithmetica",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Diophantus-cover-Fermat.jpg/500px-Diophantus-cover-Fermat.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-mani-scriptures",
@@ -4580,7 +4678,8 @@
       "note": "Maniheizmin kurucusu Mani'nin bizzat yazıp minyatürlerle süslediği, Sasani İmparatorluğu'ndan Uygurlara kadar yayılan kutsal metinler.",
       "wiki": "https://en.wikipedia.org/wiki/Manichaeism",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Seal_of_Mani_%28cleaned_up%29._Seal_with_figure_of_Mani%2C_possibly_3rd_century_CE%2C_possibly_Irak._Cabinet_des_M%C3%A9dailles%2C_Paris.jpg/500px-Seal_of_Mani_%28cleaned_up%29._Seal_with_figure_of_Mani%2C_possibly_3rd_century_CE%2C_possibly_Irak._Cabinet_des_M%C3%A9dailles%2C_Paris.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-nine-chapters-liu-hui",
@@ -4593,7 +4692,8 @@
       "note": "Antik Çin'in negatif sayılar, matris eliminasyonu ve 3.1416 hassasiyetinde pi hesabını içeren temel matematik klasiğinin Liu Hui tarafından yapılan şerhi.",
       "wiki": "https://en.wikipedia.org/wiki/The_Nine_Chapters_on_the_Mathematical_Art",
       "image": "https://upload.wikimedia.org/wikipedia/commons/e/e0/%E4%B9%9D%E7%AB%A0%E7%AE%97%E8%A1%93%E7%B4%B0%E8%8D%89%E5%9C%96%E8%AA%AA.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-plotinus-enneads",
@@ -4606,7 +4706,8 @@
       "note": "Plotinos'un öğrencisi Porfirios tarafından 6 dokuzluk grup halinde derlenen, Yeni Platonculuğun temel felsefe eseri.",
       "wiki": "https://en.wikipedia.org/wiki/Enneads",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Plotin.jpg/500px-Plotin.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-records-three-kingdoms",
@@ -4619,7 +4720,8 @@
       "note": "Han sonrası Wei, Shu ve Wu devletlerinin resmi tarihi; yüzyıllar sonra yazılan ünlü Üç Krallık Romansı'nın ana tarihsel kaynağıdır.",
       "wiki": "https://en.wikipedia.org/wiki/Records_of_the_Three_Kingdoms",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/A_Fragment_of_Biography_of_Bu_Zhi_History_Books_of_Three_Kingdoms_01_2012-12.JPG/500px-A_Fragment_of_Biography_of_Bu_Zhi_History_Books_of_Three_Kingdoms_01_2012-12.JPG",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "up-deir-el-medina",
@@ -5561,7 +5663,8 @@
       "note": "Kayserili Eusebios'un I. yüzyıldan İmparator I. Konstantin'e kadar erken Hristiyanlık tarihini belgelerle aktaran 10 kitaplık kurucu kroniği.",
       "wiki": "https://en.wikipedia.org/wiki/Church_History_(Eusebius)",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Ecclesiastical_History_of_Eusebius_Pamphilus%2C_1842_%28page_7_crop%29.jpg/500px-Ecclesiastical_History_of_Eusebius_Pamphilus%2C_1842_%28page_7_crop%29.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-codex-sinaiticus",
@@ -5574,7 +5677,8 @@
       "note": "Sina Dağı'ndaki Azize Katerina Manastırı'nda korunmuş, günümüze ulaşan en eski eksiksiz Yeni Ahit ve Septuaginta elyazması kodeksi.",
       "wiki": "https://en.wikipedia.org/wiki/Codex_Sinaiticus",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Codex_Sinaiticus.pdf/page1-500px-Codex_Sinaiticus.pdf.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-codex-vaticanus",
@@ -5587,7 +5691,8 @@
       "note": "4. yüzyıl ortasında ince parşömen üzerine Yunanca yazılmış, Kutsal Kitap metin eleştirisinin en önemli iki eski kodeksinden biri.",
       "wiki": "https://en.wikipedia.org/wiki/Codex_Vaticanus",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Codex_Vaticanus_B%2C_2Thess._3%2C11-18%2C_Hebr._1%2C1-2%2C2.jpg/500px-Codex_Vaticanus_B%2C_2Thess._3%2C11-18%2C_Hebr._1%2C1-2%2C2.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-nag-hammadi",
@@ -5600,7 +5705,8 @@
       "note": "Mısır'da mühürlü bir küp içinde bulunmuş, Tomas İncili dahil 52 Kıptîce Gnostik ve erken Hristiyan metnini içeren 13 deri ciltli papirüs kodeks.",
       "wiki": "https://en.wikipedia.org/wiki/Nag_Hammadi_library",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/El_Evangelio_de_Tom%C3%A1s-Gospel_of_Thomas-_Codex_II_Manuscritos_de_Nag_Hammadi-The_Nag_Hammadi_manuscripts.png/500px-El_Evangelio_de_Tom%C3%A1s-Gospel_of_Thomas-_Codex_II_Manuscritos_de_Nag_Hammadi-The_Nag_Hammadi_manuscripts.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-panchatantra",
@@ -5613,7 +5719,8 @@
       "note": "Hayvan masalları aracılığıyla devlet yönetimi ve yaşam bilgeliği öğreten klasik Hint eseri; Pehlevîce, Arapça (Kelile ve Dimne) ve Farsça üzerinden tüm dünyaya yayıldı.",
       "wiki": "https://en.wikipedia.org/wiki/Panchatantra",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Panchatantra_page.jpg/500px-Panchatantra_page.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-lantingji-xu",
@@ -5626,7 +5733,8 @@
       "note": "Doğu Jin hattatı Wang Xizhi'nin bahar şenliğinde yazdığı, Çin kaligrafi tarihinin gelmiş geçmiş en ünlü şaheseri sayılan önsöz metni.",
       "wiki": "https://en.wikipedia.org/wiki/Lantingji_Xu",
       "image": "https://upload.wikimedia.org/wikipedia/commons/1/1e/XingshuLantingxv.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-gothic-bible",
@@ -5639,7 +5747,8 @@
       "note": "Piskopos Ulfilas'ın kendi geliştirdiği Got alfabesiyle yaptığı çeviri; bir Germen dilinden günümüze ulaşan en eski büyük yazılı eserdir.",
       "wiki": "https://en.wikipedia.org/wiki/Gothic_Bible",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Codex_Argenteus_page.jpg/500px-Codex_Argenteus_page.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-jerusalem-talmud",
@@ -5652,7 +5761,8 @@
       "note": "Celile ve Taberiye akademilerindeki bilginlerin Mişna üzerine yaptığı Aramice–İbranice hukuk ve yorum derlemesi.",
       "wiki": "https://en.wikipedia.org/wiki/Jerusalem_Talmud",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Yerushalmi_Talmud.jpg/500px-Yerushalmi_Talmud.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-ammianus-res-gestae",
@@ -5665,7 +5775,8 @@
       "note": "Antakyalı asker-tarihçi Ammianus'un Hunların Avrupa'ya gelişi ve 378 Edirne Savaşı dahil Geç Roma İmparatorluğu'nu anlattığı son büyük klasik Latin tarih eseri.",
       "wiki": "https://en.wikipedia.org/wiki/Ammianus_Marcellinus",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Ammianus_Marcellinus.jpg/500px-Ammianus_Marcellinus.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-augustine-confessions",
@@ -5678,7 +5789,8 @@
       "note": "Hippolu Augustinus'un içsel hesaplaşmalarını, zaman felsefesini ve hafızayı irdelediği, Batı edebiyatının ilk modern otobiyografisi sayılan 13 kitaplık klasik.",
       "wiki": "https://en.wikipedia.org/wiki/Confessions_(Augustine)",
       "image": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Augustine_Confessiones.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-kalidasa",
@@ -5691,7 +5803,8 @@
       "note": "Gupta Altın Çağı'nın en büyük şairi ve oyun yazarı Kalidasa'nın Sanskrit edebiyatının zirvesi sayılan Abhijñānaśākuntalam ve Meghaduta eserleri.",
       "wiki": "https://en.wikipedia.org/wiki/K%C4%81lid%C4%81sa",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Kalidasa_inditing_the_cloud_Messenger%2C_A.D._375.jpg/500px-Kalidasa_inditing_the_cloud_Messenger%2C_A.D._375.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-surya-siddhanta",
@@ -5704,7 +5817,8 @@
       "note": "Gezegen yörüngeleri, tutulma hesapları, sinüs tabloları ve Dünya'nın çapını yüksek isabetle hesaplayan klasik Hint astronomi el kitabı.",
       "wiki": "https://en.wikipedia.org/wiki/Surya_Siddhanta",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/1st_verse_of_the_1st_chapter_of_the_Surya_Siddhanta_Hindu_astronomy%2C_1847_Sanskrit_manuscript_edition.jpg/500px-1st_verse_of_the_1st_chapter_of_the_Surya_Siddhanta_Hindu_astronomy%2C_1847_Sanskrit_manuscript_edition.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-vulgate",
@@ -5717,7 +5831,8 @@
       "note": "Aziz Hieronymus'un İbranice ve Yunanca asıllarından Latinceye çevirdiği ve bin yılı aşkın süre Batı Avrupa'nın ortak metin dili olan Kutsal Kitap çevirisi.",
       "wiki": "https://en.wikipedia.org/wiki/Vulgate",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Cod._Sangallensis_63_%28277%29.jpg/500px-Cod._Sangallensis_63_%28277%29.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-mesrop-armenian",
@@ -5730,7 +5845,8 @@
       "note": "Mesrop Maştots'un 36 harfli Ermeni alfabesini icat etmesiyle başlayan Altın Çağ çeviri ve tarih yazıcılığı külliyatı.",
       "wiki": "https://en.wikipedia.org/wiki/Mesrop_Mashtots",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Mesrop_Mashtots_1882_painting.jpg/500px-Mesrop_Mashtots_1882_painting.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-city-of-god",
@@ -5743,7 +5859,8 @@
       "note": "Roma'nın 410'da Vizigotlarca yağmalanmasının ardından yazılan, Orta Çağ Avrupa siyaset ve tarih düşüncesine damga vuran 22 kitaplık başyapıt.",
       "wiki": "https://en.wikipedia.org/wiki/The_City_of_God",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/City_of_God_Manuscript.jpg/500px-City_of_God_Manuscript.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-codex-theodosianus",
@@ -5756,7 +5873,8 @@
       "note": "Doğu Roma İmparatoru II. Theodosius tarafından derlenen, 312'den itibaren tüm Roma imparatorluk yasalarını bir araya getiren ilk büyük resmi hukuk kodu.",
       "wiki": "https://en.wikipedia.org/wiki/Codex_Theodosianus",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Paris%2C_BnF_Ms_Latin_9643_fol_62v-63r_Excerpt_%287.10-7.11%29_from_the_Codex_Theodosianus.jpg/500px-Paris%2C_BnF_Ms_Latin_9643_fol_62v-63r_Excerpt_%287.10-7.11%29_from_the_Codex_Theodosianus.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-aryabhatiya",
@@ -5769,7 +5887,8 @@
       "note": "23 yaşındaki Hint matematikçi Aryabhata'nın basamaklı onluk sistemi, π ≈ 3.1416 değerini ve Dünya'nın kendi ekseni etrafında döndüğünü açıkladığı devrimsel eser.",
       "wiki": "https://en.wikipedia.org/wiki/Aryabhatiya",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Aryabhatta.jpg/500px-Aryabhatta.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-babylonian-talmud",
@@ -5782,7 +5901,8 @@
       "note": "Mezopotamya'daki Sura ve Pumbedita akademilerinde yüzyıllar süren tartışmaların derlendiği, Yahudi hukuk ve düşünce geleneğinin ana anıtı.",
       "wiki": "https://en.wikipedia.org/wiki/Talmud",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Talmud-Druck_von_Daniel_Bomberg_und_Ambrosius_Froben.jpg/500px-Talmud-Druck_von_Daniel_Bomberg_und_Ambrosius_Froben.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-wenxin-diaolong",
@@ -5795,7 +5915,8 @@
       "note": "Liu Xie'nin 50 bölümlük eseri; Çin edebiyat eleştirisi ve estetik teorisinin günümüze ulaşan ilk büyük sistematik başyapıtıdır.",
       "wiki": "https://en.wikipedia.org/wiki/The_Literary_Mind_and_the_Carving_of_Dragons",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/%E6%96%87%E5%BF%83%E9%9B%95%E9%BE%8D_%E9%A1%8C%E5%AD%97.png/500px-%E6%96%87%E5%BF%83%E9%9B%95%E9%BE%8D_%E9%A1%8C%E5%AD%97.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-boethius-consolation",
@@ -5808,7 +5929,8 @@
       "note": "Romalı devlet adamı ve filozof Boethius'un idamı beklerken zindanda kaleme aldığı; talih, özgür irade ve mutluluk üzerine Orta Çağ'ın en çok okunan felsefe eseri.",
       "wiki": "https://en.wikipedia.org/wiki/The_Consolation_of_Philosophy",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Boethius%2C_Consolatio_philosophiae_%28French%29.jpg/500px-Boethius%2C_Consolatio_philosophiae_%28French%29.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-corpus-juris-civilis",
@@ -5821,7 +5943,8 @@
       "note": "Doğu Roma İmparatoru I. Justinianus'un Tribonianus başkanlığında derlettiği Digesta, Codex ve Institutiones; modern kıta Avrupası hukukunun temelidir.",
       "wiki": "https://en.wikipedia.org/wiki/Corpus_Juris_Civilis",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Corpus_Iuris_Civilis_-_Dion%C3%ADsio_Godofredo_-_1583.jpg/500px-Corpus_Iuris_Civilis_-_Dion%C3%ADsio_Godofredo_-_1583.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-rule-of-benedict",
@@ -5834,7 +5957,8 @@
       "note": "Monte Cassino'da yazılan ve Avrupa manastırlarında okuma, çalışma, kütüphanecilik ile antik elyazmalarının kopyalanmasını kurumsallaştıran kural kitabı.",
       "wiki": "https://en.wikipedia.org/wiki/Rule_of_Saint_Benedict",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/MS._Hatton_48_fol._6v-7r.jpg/500px-MS._Hatton_48_fol._6v-7r.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-qimin-yaoshu",
@@ -5847,7 +5971,8 @@
       "note": "Kuzey Wei dönemi bilgini Jia Sixie'nin ekim nöbeti, meyvecilik, hayvancılık ve fermantasyon tekniklerini anlattığı, Çin'den eksiksiz ulaşan en eski tarım ansiklopedisi.",
       "wiki": "https://en.wikipedia.org/wiki/Qimin_Yaoshu",
       "image": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Qimin_yaoshu.gif",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-procopius-wars",
@@ -5860,7 +5985,8 @@
       "note": "Bizans tarihçisi Prokopios'un Justinianus dönemi Pers-Vandal-Got savaşlarını, Ayasofya'nın inşasını ve saray kulislerini aktaran temel kaynakları.",
       "wiki": "https://en.wikipedia.org/wiki/Procopius",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Mosaic_of_Justinianus_I_-_Basilica_San_Vitale_%28Ravenna%29.jpg/1280px-Mosaic_of_Justinianus_I_-_Basilica_San_Vitale_%28Ravenna%29.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-muallaqat",
@@ -5873,7 +5999,8 @@
       "note": "İmruülkays, Tarafe, Züheyr, Lebîd ve Antere gibi şairlerin Kâbe duvarına asıldığı rivayet edilen, Arapçanın en seçkin yedi kasidesi.",
       "wiki": "https://en.wikipedia.org/wiki/Mu%27allaqat",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Maq%C4%81ma_21_%28fols._58v%E2%80%9359r%2C_double-page_spread_as_a_unit%29%2C_Maqamat_al-Harari%2C_1237.jpg/500px-Maq%C4%81ma_21_%28fols._58v%E2%80%9359r%2C_double-page_spread_as_a_unit%29%2C_Maqamat_al-Harari%2C_1237.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-karnamag-ardashir",
@@ -5884,7 +6011,8 @@
       "genre": "Pehlevîce · Sasani Edebiyatı",
       "priority": 8,
       "note": "Sasani İmparatorluğu kurucusu I. Ardeşir'in yükselişini anlatan, Firdevsî'nin Şehname'sine doğrudan kaynaklık eden Orta Farsça (Pehlevîce) eser.",
-      "wiki": "https://en.wikipedia.org/wiki/Kar-Namag-i_Ardasher-i_Pabagan"
+      "wiki": "https://en.wikipedia.org/wiki/Kar-Namag-i_Ardasher-i_Pabagan",
+      "workGroup": "edebi"
     },
     {
       "id": "work-early-arabic-inscriptions",
@@ -5897,7 +6025,8 @@
       "note": "Suriye'deki Zebed (512) ve Harran (568) taş yazıtları; Nebatî yazısından gelişen klasik Arap alfabesinin İslam öncesi bilinen en eski tarihli belgeleridir.",
       "wiki": "https://en.wikipedia.org/wiki/Arabic_alphabet",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Arabic_Language.svg/500px-Arabic_Language.svg.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-gregory-franks",
@@ -5910,7 +6039,8 @@
       "note": "Piskopos Gregorius'un Merovenj Krallığı ve Erken Orta Çağ Galya/Fransa toplumunu canlı ayrıntılarla belgelediği 10 kitaplık ana kaynak.",
       "wiki": "https://en.wikipedia.org/wiki/Gregory_of_Tours",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Gregory_of_Tours_cour_Napoleon_Louvre.jpg/500px-Gregory_of_Tours_cour_Napoleon_Louvre.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-tang-code",
@@ -5921,7 +6051,8 @@
       "genre": "Hukuk · Çin İmparatorluk Kanunu",
       "priority": 9,
       "note": "Tang Hanedanı döneminde yürürlüğe giren ve Doğu Asya'da (Çin, Kore, Japonya, Vietnam) yüzyıllarca hukuk sistemlerinin temelini oluşturan kanunname.",
-      "wiki": "https://en.wikipedia.org/wiki/Tang_Code"
+      "wiki": "https://en.wikipedia.org/wiki/Tang_Code",
+      "workGroup": "kayit"
     },
     {
       "id": "work-etymologiae",
@@ -5934,7 +6065,8 @@
       "note": "Antik çağ bilgisini 20 kitapta derleyen ve Orta Çağ Avrupa'sında neredeyse bin yıl boyunca temel başvuru ansiklopedisi olarak okunan eser.",
       "wiki": "https://en.wikipedia.org/wiki/Etymologiae",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Brussels%2C_Royal_Library_of_Belgium_Ms_II_4856_fol._1r_Etymologiae_title_page.jpg/330px-Brussels%2C_Royal_Library_of_Belgium_Ms_II_4856_fol._1r_Etymologiae_title_page.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-brahmasphutasiddhanta",
@@ -5945,7 +6077,8 @@
       "genre": "El Yazması · Matematik & Astronomi",
       "priority": 10,
       "note": "Hint matematikçi Brahmagupta'nın sıfırı (0) bir sayı olarak tanımlayıp aritmetik kurallarını ve negatif sayıları ilk kez sistemli biçimde yazdığı eser.",
-      "wiki": "https://en.wikipedia.org/wiki/Br%C4%81hmasphu%E1%B9%ADasiddh%C4%81nta"
+      "wiki": "https://en.wikipedia.org/wiki/Br%C4%81hmasphu%E1%B9%ADasiddh%C4%81nta",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-quran",
@@ -5958,7 +6091,8 @@
       "note": "610–632 yılları arasında vahyedilen, Hz. Ebû Bekir ve Hz. Osman dönemlerinde yazılı mushaf olarak derlenip çoğaltılan İslam'ın kutsal kitabı.",
       "wiki": "https://en.wikipedia.org/wiki/Quran",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Birmingham_Quran_manuscript_full.jpg/330px-Birmingham_Quran_manuscript_full.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-harshacharita",
@@ -5971,7 +6105,8 @@
       "note": "Kuzey Hindistan hükümdarı İmparator Harşa'nın yaşamını ve 7. yüzyıl Hint saray kültürünü anlatan Sanskritçe ilk büyük tarihsel biyografi.",
       "wiki": "https://en.wikipedia.org/wiki/Harshacharita",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Folio_of_a_manuscript_of_the_Harshacharita_by_Banabhatta%2C_written_in_Sharada_script.jpg/330px-Folio_of_a_manuscript_of_the_Harshacharita_by_Banabhatta%2C_written_in_Sharada_script.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-xuanzang-records",
@@ -5984,7 +6119,8 @@
       "note": "Çinli Budist keşiş Xuanzang'ın 17 yıllık Orta Asya ve Hindistan yolculuğunu anlattığı, İpek Yolu tarihi için eşsiz birinci el kaynak.",
       "wiki": "https://en.wikipedia.org/wiki/Records_of_the_Western_Regions",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/%E5%A4%A7%E5%94%90%E8%A5%BF%E5%9F%9F%E8%A8%98%EF%BC%88%E5%9B%9B%E5%BA%AB%EF%BC%89.jpg/330px-%E5%A4%A7%E5%94%90%E8%A5%BF%E5%9F%9F%E8%A8%98%EF%BC%88%E5%9B%9B%E5%BA%AB%EF%BC%89.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-xinxiu-bencao",
@@ -5995,7 +6131,8 @@
       "genre": "Tıp · Dünyanın İlk Devlet Farmakopesi",
       "priority": 8,
       "note": "Tang İmparatorluğu tarafından resmen yayımlanan, 844 şifalı maddeyi resimli olarak sınıflandıran dünyanın ilk resmî devlet farmakopesi.",
-      "wiki": "https://en.wikipedia.org/wiki/Xinxiu_bencao"
+      "wiki": "https://en.wikipedia.org/wiki/Xinxiu_bencao",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-caedmon-hymn",
@@ -6008,7 +6145,8 @@
       "note": "Whitby Manastırı'ndaki çoban Cædmon'a atfedilen, yazarının adı bilinen en eski Eski İngilizce (Anglosakson) şiir.",
       "wiki": "https://en.wikipedia.org/wiki/C%C3%A6dmon's_Hymn",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Oxford%2C_Bodleian_Library%2C_MS_Hatton_43%2C_fol_129r.jpg/330px-Oxford%2C_Bodleian_Library%2C_MS_Hatton_43%2C_fol_129r.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-lindisfarne-gospels",
@@ -6021,7 +6159,8 @@
       "note": "Northumbria'daki Lindisfarne Manastırı'nda üretilen, Kelt ve Anglosakson bezemelerini birleştiren ve Eski İngilizce satır arası çeviriler içeren el yazması.",
       "wiki": "https://en.wikipedia.org/wiki/Lindisfarne_Gospels",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/LindisfarneFol27rIncipitMatt.jpg/330px-LindisfarneFol27rIncipitMatt.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-kojiki",
@@ -6032,7 +6171,8 @@
       "genre": "Kronik · Japonya'nın En Eski Kitabı",
       "priority": 10,
       "note": "Japon mitolojisini, Şinto yaradılış anlatılarını ve erken dönem imparatorluk soy kütüğünü bir araya getiren Japonya'nın günümüze ulaşan en eski kitabı.",
-      "wiki": "https://en.wikipedia.org/wiki/Kojiki"
+      "wiki": "https://en.wikipedia.org/wiki/Kojiki",
+      "workGroup": "tarih"
     },
     {
       "id": "work-nihon-shoki",
@@ -6045,7 +6185,8 @@
       "note": "Kojiki'den daha ayrıntılı ve diplomatik bir tarih sunan, Japonya'nın 7. yüzyıl sonuna kadar olan siyasal gelişimini belgeleyen ikinci büyük klasik kronik.",
       "wiki": "https://en.wikipedia.org/wiki/Nihon_Shoki",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Nihonshoki_tanaka_version.jpg/330px-Nihonshoki_tanaka_version.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-bede-ecclesiastical",
@@ -6058,7 +6199,8 @@
       "note": "Aziz Bede'nin Erken Orta Çağ Britanya tarihini yazdığı ve Avrupa'da 'Anno Domini' (Milattan Sonra) tarihleme sistemini yaygınlaştıran başyapıt.",
       "wiki": "https://en.wikipedia.org/wiki/Ecclesiastical_History_of_the_English_People",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Beda_Petersburgiensis_f3v.jpg/330px-Beda_Petersburgiensis_f3v.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-orkhon-inscriptions",
@@ -6071,7 +6213,8 @@
       "note": "İkinci Göktürk Kağanlığı döneminden günümüze ulaşan, Türk dilinin ve tarih yazıcılığının bilinen en eski büyük yazılı anıtları (Moğolistan / Orhun Vadisi).",
       "wiki": "https://en.wikipedia.org/wiki/Orkhon_inscriptions",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Kultigin_Monument_of_Orkhon_Inscriptions.jpeg/330px-Kultigin_Monument_of_Orkhon_Inscriptions.jpeg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-kalila-wa-dimna",
@@ -6084,7 +6227,8 @@
       "note": "Hint Pançatantra masallarının Pehlevîceden İbnü'l-Mukaffa tarafından klasik Arapçaya aktarılmasıyla İslam ve Avrupa edebiyatlarına damga vuran şaheser.",
       "wiki": "https://en.wikipedia.org/wiki/Kal%C4%ABla_wa-Dimna",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Kalila-wa-Dimna_1.jpg/330px-Kalila-wa-Dimna_1.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-manyoshu",
@@ -6095,7 +6239,8 @@
       "genre": "Şiir · En Eski Japon Şiir Derlemesi",
       "priority": 9,
       "note": "İmparatorlardan sıradan köylülere kadar farklı kesimlerden 4.500'den fazla waka şiirini içeren Japon edebiyatının en eski ve en kapsamlı şiir antolojisi.",
-      "wiki": "https://en.wikipedia.org/wiki/Man'y%C5%8Dsh%C5%AB"
+      "wiki": "https://en.wikipedia.org/wiki/Man'y%C5%8Dsh%C5%AB",
+      "workGroup": "edebi"
     },
     {
       "id": "work-classic-of-tea",
@@ -6108,7 +6253,8 @@
       "note": "Tang döneminden Lu Yu'nun çayın yetiştirilmesini, demlenmesini ve felsefesini anlattığı dünyanın ilk çay kitabı.",
       "wiki": "https://en.wikipedia.org/wiki/The_Classic_of_Tea",
       "image": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Chajing.jpeg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-li-bai-du-fu",
@@ -6121,7 +6267,8 @@
       "note": "Çin edebiyatının zirvesi sayılan Tang Hanedanı döneminde 'Şiir Ölümsüzü' Li Bai ve 'Şiir Bilgesi' Du Fu'nun yarattığı ölümsüz klasikler.",
       "wiki": "https://en.wikipedia.org/wiki/Tang_poetry",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/%E6%9D%9C%E5%A0%87%E7%94%BB%E5%8F%A4%E8%B4%A4%E8%AF%97%E6%84%8F%E5%8D%B7%E5%B1%80%E9%83%A8_%E9%A5%AE%E4%B8%AD%E5%85%AB%E4%BB%99.jpg/330px-%E6%9D%9C%E5%A0%87%E7%94%BB%E5%8F%A4%E8%B4%A4%E8%AF%97%E6%84%8F%E5%8D%B7%E5%B1%80%E9%83%A8_%E9%A5%AE%E4%B8%AD%E5%85%AB%E4%BB%99.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-sira-ibn-ishaq",
@@ -6132,7 +6279,8 @@
       "genre": "Tarih & Biyografi · Erken İslam",
       "priority": 9,
       "note": "Hz. Muhammed'in hayatını ve erken İslam tarihini derleyen, İbn Hişâm'ın redaksiyonuyla günümüze ulaşan en eski kapsamlı siyer kaynağı.",
-      "wiki": "https://en.wikipedia.org/wiki/Ibn_Ishaq"
+      "wiki": "https://en.wikipedia.org/wiki/Ibn_Ishaq",
+      "workGroup": "tarih"
     },
     {
       "id": "work-kitab-al-ayn",
@@ -6143,7 +6291,8 @@
       "genre": "Dilbilim · İlk Arapça Sözlük",
       "priority": 8,
       "note": "Basralı dilbilimci Halîl bin Ahmed'in fonetik sıraya göre düzenlediği, Arapçanın ve İslam dünyasının bilinen ilk kapsamlı sözlüğü.",
-      "wiki": "https://en.wikipedia.org/wiki/Kitab_al-'Ayn"
+      "wiki": "https://en.wikipedia.org/wiki/Kitab_al-'Ayn",
+      "workGroup": "kayit"
     },
     {
       "id": "work-sibawayh-kitab",
@@ -6156,7 +6305,8 @@
       "note": "Fars asıllı dilbilimci Sîbeveyhi'nin Arapçanın sözdizimi ve sesbilimini benzersiz bir sistematikle çözümlediği temel gramer eseri.",
       "wiki": "https://en.wikipedia.org/wiki/Sibawayh",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Sibuye1.jpg/330px-Sibuye1.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-book-of-kells",
@@ -6169,7 +6319,8 @@
       "note": "İrlanda ve İskoçya'daki Kolumba manastırlarında üretilen, olağanüstü karmaşık düğüm motifleri ve minyatürleriyle ünlü dört İncil el yazması.",
       "wiki": "https://en.wikipedia.org/wiki/Book_of_Kells",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/KellsFol032vChristEnthroned.jpg/330px-KellsFol032vChristEnthroned.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-beowulf",
@@ -6182,7 +6333,8 @@
       "note": "İskandinav kahraman Beowulf'un Grendel ve ejderhayla mücadelesini anlatan, Eski İngilizce edebiyatın en büyük ve en ünlü destansı şiiri.",
       "wiki": "https://en.wikipedia.org/wiki/Beowulf",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Beowulf_Cotton_MS_Vitellius_A_XV_f._132r.jpg/330px-Beowulf_Cotton_MS_Vitellius_A_XV_f._132r.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-adi-shankara",
@@ -6195,7 +6347,8 @@
       "note": "Hint filozof Adi Şankara'nın Upanişadlar ve Brahma Sutralar üzerine yazdığı, Hindu felsefesinde ikiliksiz (Advaita) geleneği sistemleştiren başyapıt.",
       "wiki": "https://en.wikipedia.org/wiki/Adi_Shankara",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Raja_Ravi_Varma_-_Sankaracharya.jpg/330px-Raja_Ravi_Varma_-_Sankaracharya.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-al-khwarizmi-algebra",
@@ -6208,7 +6361,8 @@
       "note": "Bağdat Beytü'l-Hikme bilgini Hârizmî'nin doğrusal ve ikinci derece denklemlerin sistemli çözümünü sunarak 'cebir' (algebra) disiplinini kurduğu eser.",
       "wiki": "https://en.wikipedia.org/wiki/Al-Jabr",
       "image": "https://upload.wikimedia.org/wikipedia/commons/2/23/Image-Al-Kit%C4%81b_al-mu%E1%B8%ABta%E1%B9%A3ar_f%C4%AB_%E1%B8%A5is%C4%81b_al-%C4%9Fabr_wa-l-muq%C4%81bala.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-vita-karoli",
@@ -6221,7 +6375,8 @@
       "note": "Saray bilgini Einhard'ın İmparator Şarlman'ın yaşamını ve Karolenj İmparatorluğu'nu Suetonius üslubuyla anlattığı Orta Çağ'ın en ünlü biyografisi.",
       "wiki": "https://en.wikipedia.org/wiki/Vita_Karoli_Magni",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/%C3%89ginhard_Vita_Caroli_magni_imperatoris-Lettrine_V_histori%C3%A9e_Charlemagne_assis.jpg/330px-%C3%89ginhard_Vita_Caroli_magni_imperatoris-Lettrine_V_histori%C3%A9e_Charlemagne_assis.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-sahih-bukhari",
@@ -6234,7 +6389,8 @@
       "note": "Buharalı bilgin Muhammed el-Buhârî'nin sıkı isnad eleştirisiyle derlediği ve Sünni İslam dünyasında Kur'an'dan sonraki en güvenilir kaynak kabul edilen hadis külliyatı.",
       "wiki": "https://en.wikipedia.org/wiki/Sahih_al-Bukhari",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Khalili_Collection_Islamic_Art_mss_0311_fol_190b-191a.jpg/330px-Khalili_Collection_Islamic_Art_mss_0311_fol_190b-191a.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-kavirajamarga",
@@ -6247,7 +6403,8 @@
       "note": "Raştrakuta sarayında yazılan, Kannada dilinde günümüze ulaşan en eski retorik, şiir kuramı ve dilbilgisi eseri.",
       "wiki": "https://en.wikipedia.org/wiki/Kavirajamarga",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Stanza_from_Kavirajamarga.svg/330px-Stanza_from_Kavirajamarga.svg.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-kitab-al-hayawan",
@@ -6260,7 +6417,8 @@
       "note": "Basralı yazar Câhiz'in 350'den fazla canlı türünü incelediği, besin zinciri ve çevreye uyum üzerine erken gözlemler içeren 7 ciltlik ansiklopedik eser.",
       "wiki": "https://en.wikipedia.org/wiki/Al-Jahiz",
       "image": "https://upload.wikimedia.org/wikipedia/commons/0/02/Al-Jahiz_stamp%2C_1968%2C_Syria.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-photios-bibliotheca",
@@ -6273,7 +6431,8 @@
       "note": "Konstantinopolis Patriği Fotios'un 279 antik ve erken Bizans eserinin özet ve eleştirilerini derlediği, pek çok kayıp antik eseri günümüze taşıyan çalışma.",
       "wiki": "https://en.wikipedia.org/wiki/Bibliotheca_(Photius)",
       "image": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Bibliotheca_cover.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-diamond-sutra",
@@ -6286,7 +6445,8 @@
       "note": "Tang Çin'inde Wang Jie tarafından ahşap kalıpla basılıp Dunhuang Mağarası'nda korunan, tam tarihli olduğu bilinen dünyanın en eski matbaa kitabı.",
       "wiki": "https://en.wikipedia.org/wiki/Diamond_Sutra",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Jingangjing.jpg/330px-Jingangjing.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-al-kindi-first-philosophy",
@@ -6299,7 +6459,8 @@
       "note": "'Arapların Filozofu' Kindî'nin Antik Yunan felsefesini İslam düşüncesiyle buluşturduğu ve kriptanaliz gibi alanlara öncülük ettiği felsefe külliyatı.",
       "wiki": "https://en.wikipedia.org/wiki/Al-Kindi",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Stamp_IQ_1962_6f.jpg/330px-Stamp_IQ_1962_6f.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-cyril-methodius-slavic",
@@ -6312,7 +6473,8 @@
       "note": "Selanikli kardeşler Kiril ve Metodios'un Glagolitik alfabeyi tasarlayıp Slav dillerine yaptığı çeviriler; ardından Bulgaristan'da Kiril alfabesinin doğuşuna zemin hazırladı.",
       "wiki": "https://en.wikipedia.org/wiki/Old_Church_Slavonic",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Codex_Zographensis_77r.jpg/330px-Codex_Zographensis_77r.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-anglo-saxon-chronicle",
@@ -6325,7 +6487,8 @@
       "note": "Büyük Alfred döneminde başlatılan ve yüzyıllar boyunca manastırlarda güncellenen, İngiltere'nin Erken Orta Çağ tarihinin en temel yerel kaynağı.",
       "wiki": "https://en.wikipedia.org/wiki/Anglo-Saxon_Chronicle",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Peterborough.Chronicle.firstpage.jpg/330px-Peterborough.Chronicle.firstpage.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-al-razi-hawi",
@@ -6338,7 +6501,8 @@
       "note": "Râzî'nin çiçek ve kızamık hastalıklarını tarihte ilk kez klinik olarak ayırt ettiği ve Avrupa tıp fakültelerinde yüzyıllarca okutulan tıp ansiklopedisi.",
       "wiki": "https://en.wikipedia.org/wiki/Abu_Bakr_al-Razi",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/%D8%B2%DA%A9%D8%B1%DB%8C%D8%A7%DB%8C_%D8%B1%D8%A7%D8%B2%DB%8C_%D8%A7%D8%AB%D8%B1_%D8%AD%D8%B3%DB%8C%D9%86_%D8%A8%D9%87%D8%B2%D8%A7%D8%AF_%28cropped%29.jpg/330px-%D8%B2%DA%A9%D8%B1%DB%8C%D8%A7%DB%8C_%D8%B1%D8%A7%D8%B2%DB%8C_%D8%A7%D8%AB%D8%B1_%D8%AD%D8%B3%DB%8C%D9%86_%D8%A8%D9%87%D8%B2%D8%A7%D8%AF_%28cropped%29.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-tabari-history",
@@ -6351,7 +6515,8 @@
       "note": "Taberî'nin yaradılıştan MS 915 yılına kadar Orta Doğu, İran ve İslam dünyası tarihini rivayet zincirleriyle aktardığı anıtsal evrensel tarih.",
       "wiki": "https://en.wikipedia.org/wiki/History_of_the_Prophets_and_Kings",
       "image": "https://upload.wikimedia.org/wikipedia/en/thumb/0/01/Tabari-history.jpg/330px-Tabari-history.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-ibn-fadlan",
@@ -6362,7 +6527,8 @@
       "genre": "Seyahatname · Oğuzlar, İtil Bulgarları & Ruslar",
       "priority": 9,
       "note": "Abbasi elçisi Ahmed bin Fadlan'ın 921–922'de Volga'ya yaptığı yolculukta Oğuz Türkleri, İtil Bulgarları ve Viking/Vareg cenaze törenlerini canlı biçimde anlattığı eser.",
-      "wiki": "https://en.wikipedia.org/wiki/Ahmad_ibn_Fadlan"
+      "wiki": "https://en.wikipedia.org/wiki/Ahmad_ibn_Fadlan",
+      "workGroup": "tarih"
     },
     {
       "id": "work-irk-bitig",
@@ -6375,7 +6541,8 @@
       "note": "Dunhuang'daki Bin Buda Mağaraları'nda bulunan, Göktürk alfabesiyle kâğıt kitap biçiminde yazılmış günümüze ulaşan tek eksiksiz Eski Türkçe eser.",
       "wiki": "https://en.wikipedia.org/wiki/Irk_Bitig",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Irk_bitig_06.jpg/330px-Irk_bitig_06.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-al-farabi-virtuous-city",
@@ -6388,7 +6555,8 @@
       "note": "Türkistanlı filozof Fârâbî'nin ideal toplum, mutluluk, akıl ve erdemli yönetim anlayışını sistemleştirdiği İslam siyaset felsefesinin zirve eseri.",
       "wiki": "https://en.wikipedia.org/wiki/Al-Farabi",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Alpharabius_in_Liber_Chronicarum_1493_AD.png/330px-Alpharabius_in_Liber_Chronicarum_1493_AD.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-masudi-meadows",
@@ -6401,7 +6569,8 @@
       "note": "'Arapların Herodotu' Mes'ûdî'nin Hindistan'dan Bizans'a ve Hazarlara kadar gezdiği coğrafyaların tarihini, kültürünü ve doğasını harmanladığı başyapıt.",
       "wiki": "https://en.wikipedia.org/wiki/The_Meadows_of_Gold",
       "image": "https://upload.wikimedia.org/wikipedia/en/6/61/The_Meadows_of_Gold.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-de-administrando",
@@ -6414,7 +6583,8 @@
       "note": "Bizans İmparatoru VII. Konstantinos'un oğluna yazdığı gizli diplomasi el kitabı; Peçenekler, Hazarlar, Macarlar, Slavlar ve Ruslar hakkında paha biçilmez bilgiler içerir.",
       "wiki": "https://en.wikipedia.org/wiki/De_Administrando_Imperio",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Constantine_VII_Porphyrogenitus_%282%29.jpeg/330px-Constantine_VII_Porphyrogenitus_%282%29.jpeg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-suda",
@@ -6427,7 +6597,8 @@
       "note": "10. yüzyıl Bizans'ında derlenen, antik Akdeniz dünyasının tarih, edebiyat, dil ve biyografi bilgisini 30.000 maddede toplayan dev ansiklopedik sözlük.",
       "wiki": "https://en.wikipedia.org/wiki/Suda",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Suda.jpg/330px-Suda.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-taiping-yulan",
@@ -6440,7 +6611,8 @@
       "note": "Song Hanedanı döneminde Li Fang öncülüğünde 1.000 bölüm halinde derlenen ve 2.500'ü aşkın eski Çin kaynağından alıntılar barındıran anıtsal ansiklopedi.",
       "wiki": "https://en.wikipedia.org/wiki/Taiping_Yulan",
       "image": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Imperial_Readings.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-kitab-al-fihrist",
@@ -6453,7 +6625,8 @@
       "note": "Bağdatlı kitapçı İbnü'n-Nedîm'in kendi çağında Arapça bilinen bütün dinler, bilimler, diller ve kitapları listelediği eşsiz entelektüel tarih kataloğu.",
       "wiki": "https://en.wikipedia.org/wiki/Al-Fihrist",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Al-Fihrist_li-Ibn_al-Nad%C4%ABm%281929%29_book_cover.png/330px-Al-Fihrist_li-Ibn_al-Nad%C4%ABm%281929%29_book_cover.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-pillow-book",
@@ -6466,7 +6639,8 @@
       "note": "İmparatoriçe Teishi'nin nedimesi Sei Shōnagon'un Heian saray yaşamını keskin gözlem gücü, listeler ve ince mizahla anlattığı Japon nesrinin klasiği.",
       "wiki": "https://en.wikipedia.org/wiki/The_Pillow_Book",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Sei_Shonagon2.jpg/330px-Sei_Shonagon2.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-shahnameh",
@@ -6479,7 +6653,8 @@
       "note": "Firdevsî'nin yaklaşık 50.000 beyitte İran'ın mitolojik çağlarından Sasani yıkılışına dek uzanan tarihini anlattığı, Farsçayı canlandıran dünyanın en uzun tek yazarlı destanı.",
       "wiki": "https://en.wikipedia.org/wiki/Shahnameh",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/The_Court_of_Gayumars_%28Cropped%29.jpg/330px-The_Court_of_Gayumars_%28Cropped%29.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-tale-of-genji",
@@ -6492,7 +6667,8 @@
       "note": "Heian dönemi saray yazarı Murasaki Shikibu tarafından 11. yüzyılın eşiğinde kaleme alınan, 54 bölümlük derin psikolojik inceliğe sahip dünya edebiyatı başyapıtı.",
       "wiki": "https://en.wikipedia.org/wiki/The_Tale_of_Genji",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Genji_emaki_01003_002.jpg/330px-Genji_emaki_01003_002.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-ibn-al-haytham-optics",
@@ -6505,7 +6681,8 @@
       "note": "İbnü'l-Heysem'in ışığın gözden değil nesnelerden göze geldiğini deneylerle kanıtladığı, modern bilimsel yöntemin ve optik biliminin kurucu eseri.",
       "wiki": "https://en.wikipedia.org/wiki/Book_of_Optics",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Book_of_Optics_Cover_Page.jpg/330px-Book_of_Optics_Cover_Page.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-ibn-sina-canon",
@@ -6518,7 +6695,8 @@
       "note": "İbn Sînâ'nın (Avicenna) klinik deney, bulaşıcı hastalıklar ve farmakolojiyi sistemleştirdiği, Avrupa ve İslam üniversitelerinde 600 yıl okutulan başyapıt.",
       "wiki": "https://en.wikipedia.org/wiki/The_Canon_of_Medicine",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/The_Canon_of_Medicine.jpg/330px-The_Canon_of_Medicine.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-kutadgu-bilig",
@@ -6531,7 +6709,8 @@
       "note": "Karahanlı bilgini Yûsuf Has Hâcib'in adalet, akıl, devlet yönetimi ve mutluluk üzerine yazdığı İslami dönem Türk edebiyatının ilk büyük eseri.",
       "wiki": "https://en.wikipedia.org/wiki/Kutadgu_Bilig",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/QutadughuBiliq_wien_p.10.jpg/330px-QutadughuBiliq_wien_p.10.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-divanu-lugatit-turk",
@@ -6544,7 +6723,8 @@
       "note": "Kaşgarlı Mahmud'un Türk lehçelerini, atasözlerini, destanlarını ve bilinen ilk Türk dünyası haritasını derlediği paha biçilmez ansiklopedik sözlük.",
       "wiki": "https://en.wikipedia.org/wiki/D%C4%ABw%C4%81n_Lugh%C4%81t_al-Turk",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Mahmud_al-Kashgari.jpg/330px-Mahmud_al-Kashgari.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-zizhi-tongjian",
@@ -6557,7 +6737,8 @@
       "note": "Sima Guang'ın MÖ 403'ten MS 959'a kadar 1.362 yıllık Çin tarihini 294 ciltte kronolojik olarak özetlediği başyapıt.",
       "wiki": "https://en.wikipedia.org/wiki/Zizhi_Tongjian",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Zizhi_Tongjian_by_Sima_Guang.jpg/330px-Zizhi_Tongjian_by_Sima_Guang.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-ghazali-tahafut",
@@ -6568,7 +6749,8 @@
       "genre": "Felsefe & Kelam · Eleştirel Düşünce",
       "priority": 9,
       "note": "Gazzâlî'nin nedensellik ve metafizik üzerine Meşşaî filozofları eleştirdiği, İslam düşünce tarihinin akışını derinden etkileyen eser.",
-      "wiki": "https://en.wikipedia.org/wiki/The_Incoherence_of_the_Philosophers"
+      "wiki": "https://en.wikipedia.org/wiki/The_Incoherence_of_the_Philosophers",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-omar-khayyam-rubaiyat",
@@ -6581,7 +6763,8 @@
       "note": "Matematikçi ve astronom Ömer Hayyâm'a atfedilen; zaman, varoluş, kuşku ve yaşam sevinci temalı dünya çapında ünlü dörtlükler.",
       "wiki": "https://en.wikipedia.org/wiki/Rubaiyat_of_Omar_Khayyam",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Houghton_AC85_M4977_Zz878o_-_Rub%C3%A1iy%C3%A1t%2C_cover.jpg/330px-Houghton_AC85_M4977_Zz878o_-_Rub%C3%A1iy%C3%A1t%2C_cover.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-tabula-rogeriana",
@@ -6594,7 +6777,8 @@
       "note": "Sicilya Kralı II. Ruggero için hazırlanan, 70 bölgesel harita ve ayrıntılı ülke betimlemeleriyle Orta Çağ'ın en gelişmiş coğrafya eseri.",
       "wiki": "https://en.wikipedia.org/wiki/Tabula_Rogeriana",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/89v_90r_%D9%86%D8%B2%D9%87%D8%A9_%D8%A7%D9%84%D9%85%D8%B4%D8%AA%D8%A7%D9%82_Arabe_2221_BNF.jpg/330px-89v_90r_%D9%86%D8%B2%D9%87%D8%A9_%D8%A7%D9%84%D9%85%D8%B4%D8%AA%D8%A7%D9%82_Arabe_2221_BNF.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-ibn-rushd-incoherence",
@@ -6607,7 +6791,8 @@
       "note": "Endülüslü filozof İbn Rüşd'ün Gazzâlî'ye yanıt vererek akıl ve felsefeyi savunduğu, Latin Avrupa'da Averroizm akımını doğuran eser.",
       "wiki": "https://en.wikipedia.org/wiki/The_Incoherence_of_the_Incoherence",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Statue_of_Averroes_in_C%C3%B3rdoba%2C_Spain.jpg/330px-Statue_of_Averroes_in_C%C3%B3rdoba%2C_Spain.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-maimonides-guide",
@@ -6620,7 +6805,8 @@
       "note": "Kurtubalı düşünür Maimonides'in Arapça kaleme aldığı, vahiy ile Aristotelesçi akılcılığı uzlaştırmaya çalışan Orta Çağ Yahudi felsefesi başyapıtı.",
       "wiki": "https://en.wikipedia.org/wiki/The_Guide_for_the_Perplexed",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Manuscript_page_by_Maimonides_Arabic_in_Hebrew_letters.jpg/330px-Manuscript_page_by_Maimonides_Arabic_in_Hebrew_letters.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-al-jazari-automata",
@@ -6633,7 +6819,8 @@
       "note": "Cizreli mucit El-Cezerî'nin su saatleri, krank-biyel mekanizmaları ve programlanabilir robotik düzenekleri çizimlerle anlattığı mühendislik şaheseri.",
       "wiki": "https://en.wikipedia.org/wiki/Ismail_al-Jazari",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Al-jazari_elephant_clock.png/330px-Al-jazari_elephant_clock.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-magna-carta",
@@ -6646,7 +6833,8 @@
       "note": "İngiltere Kralı John'un baronların baskısıyla imzaladığı, kralın dahi hukuka bağlı olduğunu ilan ederek modern anayasacılığın temelini atan belge.",
       "wiki": "https://en.wikipedia.org/wiki/Magna_Carta",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Magna_Carta_%28British_Library_Cotton_MS_Augustus_II.106%29.jpg/330px-Magna_Carta_%28British_Library_Cotton_MS_Augustus_II.106%29.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-prose-edda",
@@ -6659,7 +6847,8 @@
       "note": "İzlandalı bilgin Snorri Sturluson'un İskandinav mitolojisini ve skaldik şiir sanatını günümüze aktaran en kapsamlı kaynak.",
       "wiki": "https://en.wikipedia.org/wiki/Prose_Edda",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Edda.jpg/330px-Edda.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-secret-history-mongols",
@@ -6672,7 +6861,8 @@
       "note": "Cengiz Han'ın yükselişini ve Moğol İmparatorluğu'nun kuruluşunu doğrudan Moğol bakış açısıyla anlatan en eski yerli Moğolca metin.",
       "wiki": "https://en.wikipedia.org/wiki/Secret_History_of_the_Mongols",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/SecretHistoryMongols1947.jpg/330px-SecretHistoryMongols1947.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-rumi-masnavi",
@@ -6685,7 +6875,8 @@
       "note": "Konya'da yazılan 25.000'i aşkın beyitlik altı ciltlik eser; insan sevgisi, hoşgörü ve tasavvuf düşüncesinin dünya edebiyatındaki en etkili anıtlarından biridir.",
       "wiki": "https://en.wikipedia.org/wiki/Masnavi",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Turkey.Konya049.jpg/330px-Turkey.Konya049.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-summa-theologiae",
@@ -6698,7 +6889,8 @@
       "note": "Aquinolu Thomas'ın Hristiyan teolojisi ile Aristoteles felsefesini bütüncül bir sistemde birleştirdiği Orta Çağ Batı felsefesinin zirve eseri.",
       "wiki": "https://en.wikipedia.org/wiki/Summa_Theologica",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/SummaTheologiae.jpg/330px-SummaTheologiae.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-yunus-emre-divan",
@@ -6711,7 +6903,8 @@
       "note": "Anadolu'nun sade Türkçesiyle insan sevgisi, eşitlik ve tasavvufu dile getiren, Türk dilinin ve halk şiirinin kurucu anıtı.",
       "wiki": "https://en.wikipedia.org/wiki/Yunus_Emre",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Karaman_Yunus_Emre_monument_4725.jpg/330px-Karaman_Yunus_Emre_monument_4725.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-marco-polo-travels",
@@ -6724,7 +6917,8 @@
       "note": "Venedikli tüccar Marco Polo'nun Asya, İpek Yolu ve Yuan Hanedanı Çin'ine dair gözlemlerini aktaran, Avrupa'da Coğrafi Keşiflere ilham veren kitap.",
       "wiki": "https://en.wikipedia.org/wiki/The_Travels_of_Marco_Polo",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Marco_Polo_-_Battle_of_the_King_of_Burma_against_the_Mongols.jpg/330px-Marco_Polo_-_Battle_of_the_King_of_Burma_against_the_Mongols.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-divine-comedy",
@@ -6737,7 +6931,8 @@
       "note": "Cehennem, Araf ve Cennet yolculuğu üzerinden Orta Çağ dünya görüşünü anlatan ve modern İtalyancanın temelini atan edebiyat başyapıtı.",
       "wiki": "https://en.wikipedia.org/wiki/Divine_Comedy",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Dante_Domenico_di_Michelino.jpg/330px-Dante_Domenico_di_Michelino.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-decameron",
@@ -6750,7 +6945,8 @@
       "note": "Kara Veba'dan kaçan on gencin anlattığı 100 öyküyle modern Avrupa öykücülüğünü ve gerçekçi nesri başlatan başyapıt.",
       "wiki": "https://en.wikipedia.org/wiki/The_Decameron",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Boccaccio_-_Decameron%2C_MCCCCLXXXXII_ad_di_XX_de_giugno_-_3852856_Scan00015.tif/lossy-page1-330px-Boccaccio_-_Decameron%2C_MCCCCLXXXXII_ad_di_XX_de_giugno_-_3852856_Scan00015.tif.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-ibn-battuta-rihla",
@@ -6763,7 +6959,8 @@
       "note": "Tancalı gezgin İbn Battûta'nın 29 yılda Afrika, Anadolu, Altın Orda, Hindistan ve Çin'i gezerek kaleme aldığı Orta Çağ'ın en büyük seyahatnamesi.",
       "wiki": "https://en.wikipedia.org/wiki/The_Travels_of_Ibn_Battuta",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/MS_Arabe_2291_%D8%AA%D8%AD%D9%81%D8%A9_%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D8%B1_%D9%81%D9%8A_%D8%BA%D8%B1%D8%A7%D8%A6%D8%A8_%D8%A7%D9%84%D8%A3%D9%85%D8%B5%D8%A7%D8%B1_%D9%88%D8%B9%D8%AC%D8%A7%D8%A6%D8%A8_%D8%A7%D9%84%D8%A3%D8%B3%D9%81%D8%A7%D8%B1_%28cropped%29.jpg/330px-MS_Arabe_2291_%D8%AA%D8%AD%D9%81%D8%A9_%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D8%B1_%D9%81%D9%8A_%D8%BA%D8%B1%D8%A7%D8%A6%D8%A8_%D8%A7%D9%84%D8%A3%D9%85%D8%B5%D8%A7%D8%B1_%D9%88%D8%B9%D8%AC%D8%A7%D8%A6%D8%A8_%D8%A7%D9%84%D8%A3%D8%B3%D9%81%D8%A7%D8%B1_%28cropped%29.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-muqaddimah",
@@ -6776,7 +6973,8 @@
       "note": "İbn Haldûn'un 'asabiyet' kavramı etrafında uygarlıkların yükseliş-çöküş yasalarını, ekonomiyi ve toplumbilimi kurduğu evrensel başyapıt.",
       "wiki": "https://en.wikipedia.org/wiki/Muqaddimah",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/La_Muqaddima_d%27Ibn_Khaldoun.jpg/330px-La_Muqaddima_d%27Ibn_Khaldoun.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-canterbury-tales",
@@ -6789,7 +6987,8 @@
       "note": "Farklı toplumsal sınıflardan hacıların anlattığı öykülerle İngilizcenin edebiyat dili olarak yükselmesini sağlayan başyapıt.",
       "wiki": "https://en.wikipedia.org/wiki/The_Canterbury_Tales",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Canterbury_Tales_characters_around_table_%E2%80%94_traced.svg/330px-Canterbury_Tales_characters_around_table_%E2%80%94_traced.svg.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-book-of-dede-korkut",
@@ -6802,7 +7001,8 @@
       "note": "Oğuz Türklerinin bozkırdan Anadolu'ya uzanan kahramanlık, bilgelik ve toplumsal yaşamını 12 destansı hikâyede ölümsüzleştiren temel Türk destanı.",
       "wiki": "https://en.wikipedia.org/wiki/Book_of_Dede_Korkut",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Kitab-%C4%B1_Dede_Korkut_ala-lisan-i_Ta%27ife-i_O%C4%9Fuzhan%2C_Dresden.jpg/330px-Kitab-%C4%B1_Dede_Korkut_ala-lisan-i_Ta%27ife-i_O%C4%9Fuzhan%2C_Dresden.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-gutenberg-bible",
@@ -6815,7 +7015,8 @@
       "note": "Johannes Gutenberg'in Mainz'da hareketli metal harflerle bastığı ilk büyük kitap; bilginin kitlesel yayılımını ve Rönesans/Reform çağını başlattı.",
       "wiki": "https://en.wikipedia.org/wiki/Gutenberg_Bible",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Gutenberg_Bible%2C_Lenox_Copy%2C_New_York_Public_Library%2C_2009._Pic_01.jpg/330px-Gutenberg_Bible%2C_Lenox_Copy%2C_New_York_Public_Library%2C_2009._Pic_01.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "dinsel"
     },
     {
       "id": "work-the-prince",
@@ -6828,7 +7029,8 @@
       "note": "Machiavelli'nin siyaseti ahlaki idealizmden ayırıp gerçekçi güç ve devlet yönetimi analiziyle ele aldığı modern siyaset biliminin kurucu metni.",
       "wiki": "https://en.wikipedia.org/wiki/The_Prince",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Nicolo_Machiavelli%2C_Il_Principe%2C_1550%2C_title_page.jpg/330px-Nicolo_Machiavelli%2C_Il_Principe%2C_1550%2C_title_page.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-piri-reis-bahriye",
@@ -6841,7 +7043,8 @@
       "note": "Osmanlı denizcisi Pîrî Reis'in Amerika kıyılarını da içeren ünlü 1513 dünya haritası ve Akdeniz limanlarını belgeleyen Kitâb-ı Bahriye kılavuzu.",
       "wiki": "https://en.wikipedia.org/wiki/Kitab-%C4%B1_Bahriye",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Piri_ibn_haji_mehmed%2C_corsica%2C_nel_kitab-i_bahriye_%28libro_delle_cose_del_mare%29%2C_1590_ca._%28bnf%29_01.jpg/330px-Piri_ibn_haji_mehmed%2C_corsica%2C_nel_kitab-i_bahriye_%28libro_delle_cose_del_mare%29%2C_1590_ca._%28bnf%29_01.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-utopia-more",
@@ -6854,7 +7057,8 @@
       "note": "Özel mülkiyetin olmadığı ideal bir ada toplumunu tasvir ederek 'ütopya' kavramını ve modern toplumsal eleştiri türünü doğuran eser.",
       "wiki": "https://en.wikipedia.org/wiki/Utopia_(book)",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Isola_di_Utopia_Moro.jpg/330px-Isola_di_Utopia_Moro.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-copernicus-revolutions",
@@ -6867,7 +7071,8 @@
       "note": "Nikolaus Kopernik'in Dünya merkezli evren modelini yıkıp Güneş merkezli (helyosentrik) modeli sunduğu Bilimsel Devrim'in başlangıç kitabı.",
       "wiki": "https://en.wikipedia.org/wiki/De_revolutionibus_orbium_coelestium",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/De_revolutionibus_1543.png/330px-De_revolutionibus_1543.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-vesalius-fabrica",
@@ -6880,7 +7085,8 @@
       "note": "Kopernik'le aynı yıl yayımlanan, doğrudan diseksiyon gözlemlerine ve ayrıntılı gravürlere dayanan modern insan anatomisinin kurucu eseri.",
       "wiki": "https://en.wikipedia.org/wiki/De_Humani_Corporis_Fabrica_Libri_Septem",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Vesalius_Fabrica_fronticepiece.jpg/330px-Vesalius_Fabrica_fronticepiece.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-montaigne-essays",
@@ -6893,7 +7099,8 @@
       "note": "Montaigne'in 'Ne biliyorum?' sorusuyla kendi zihnini ve insan doğasını dürüstçe inceleyerek modern 'deneme' edebiyat türünü icat ettiği eser.",
       "wiki": "https://en.wikipedia.org/wiki/Essays_(Montaigne)",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Essais_Titelblatt_%281588%29.png/330px-Essais_Titelblatt_%281588%29.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-journey-to-the-west",
@@ -6906,7 +7113,8 @@
       "note": "Keşiş Xuanzang ve Maymun Kral Sun Wukong'un maceralarını anlatan, Ming Hanedanı döneminin en sevilen fantastik ve hicivli Çin klasiği.",
       "wiki": "https://en.wikipedia.org/wiki/Journey_to_the_West",
       "image": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Evl53201b_pic.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-shakespeare-hamlet",
@@ -6919,7 +7127,8 @@
       "note": "İnsan psikolojisi, iktidar, vicdan ve trajediyi benzersiz bir dille sahneye taşıyan Shakespeare'in en ünlü oyunu ve dünya tiyatrosunun zirvesi.",
       "wiki": "https://en.wikipedia.org/wiki/Hamlet",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Edwin_Booth_Hamlet_1870.jpg/330px-Edwin_Booth_Hamlet_1870.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-don-quixote",
@@ -6932,7 +7141,8 @@
       "note": "Şövalye romanlarının parodisinden yola çıkarak gerçeklik, hayal gücü ve insanlık durumunu işleyen, dünyanın ilk modern romanı kabul edilen başyapıt.",
       "wiki": "https://en.wikipedia.org/wiki/Don_Quixote",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Title_page_first_edition_Don_Quijote.jpg/330px-Title_page_first_edition_Don_Quijote.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-novum-organum",
@@ -6945,7 +7155,8 @@
       "note": "Francis Bacon'ın 'Bilgi güçtür' ilkesiyle gözlem ve deneye dayalı tümevarımlı modern bilimsel yöntemi tanımladığı felsefe eseri.",
       "wiki": "https://en.wikipedia.org/wiki/Novum_Organum",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Houghton_EC.B1328.620ib_-_Novum_organum_scientiarum.jpg/330px-Houghton_EC.B1328.620ib_-_Novum_organum_scientiarum.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-galileo-dialogue",
@@ -6958,7 +7169,8 @@
       "note": "Galileo Galilei'nin teleskop gözlemleriyle Güneş merkezli sistemi savunduğu ve Engizisyon yargılanmasına yol açan Bilimsel Devrim klasiği.",
       "wiki": "https://en.wikipedia.org/wiki/Dialogue_Concerning_the_Two_Chief_World_Systems",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Galileos_Dialogue_Title_Page.png/330px-Galileos_Dialogue_Title_Page.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-descartes-discourse",
@@ -6971,7 +7183,8 @@
       "note": "Descartes'ın metodik şüphe, akılcılık ve analitik geometriyi (Kartezyen koordinat sistemi) ortaya koyduğu modern felsefenin kurucu metni.",
       "wiki": "https://en.wikipedia.org/wiki/Discourse_on_the_Method",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Descartes_Discours_de_la_Methode.jpg/330px-Descartes_Discours_de_la_Methode.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-hobbes-leviathan",
@@ -6984,7 +7197,8 @@
       "note": "İngiliz İç Savaşı'nın ortasında yazılan, doğa durumu ve egemen devletin meşruiyetini toplum sözleşmesiyle açıklayan temel siyaset eseri.",
       "wiki": "https://en.wikipedia.org/wiki/Leviathan_(Hobbes_book)",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Leviathan_frontispiece_cropped_British_Museum.jpg/330px-Leviathan_frontispiece_cropped_British_Museum.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-evliya-celebi-seyahatname",
@@ -6997,7 +7211,8 @@
       "note": "Evliya Çelebi'nin 40 yılı aşkın sürede Osmanlı toprakları, Avrupa, Kafkasya ve Mısır'ı gezerek halk kültürünü, dilleri ve şehirleri belgelediği dev eser.",
       "wiki": "https://en.wikipedia.org/wiki/Seyahatn%C3%A2me",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Seyahatname_C1_Evliya_%C3%87elebi.jpg/330px-Seyahatname_C1_Evliya_%C3%87elebi.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-spinoza-ethics",
@@ -7010,7 +7225,8 @@
       "note": "Spinoza'nın 'Tanrı ya da Doğa' (Deus sive Natura) kavramıyla akıl, özgürlük ve duyguları geometrik aksiyomlarla temellendirdiği başyapıt.",
       "wiki": "https://en.wikipedia.org/wiki/Spinoza's_Ethics",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Spinoza_Ethica.jpg/330px-Spinoza_Ethica.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-newton-principia",
@@ -7023,7 +7239,8 @@
       "note": "Newton'ın üç hareket yasasını ve evrensel kütleçekim kanununu matematiksel olarak formüle ederek klasik fiziği ve modern mühendisliği kurduğu başyapıt.",
       "wiki": "https://en.wikipedia.org/wiki/Philosophi%C3%A6_Naturalis_Principia_Mathematica",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Newton%27s_Principia_title_page.png/330px-Newton%27s_Principia_title_page.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-locke-two-treatises",
@@ -7036,7 +7253,8 @@
       "note": "Yaşam, özgürlük ve mülkiyet hakları ile yönetilenlerin rızasını savunarak Amerikan ve Fransız devrimlerine doğrudan esin kaynağı olan metin.",
       "wiki": "https://en.wikipedia.org/wiki/Two_Treatises_of_Government",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Locke_treatises_of_government_page.jpg/330px-Locke_treatises_of_government_page.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-montesquieu-spirit-of-laws",
@@ -7049,7 +7267,8 @@
       "note": "Yasama, yürütme ve yargı erklerinin ayrılması ilkesini geliştirerek modern demokratik anayasaların temelini oluşturan Aydınlanma klasiği.",
       "wiki": "https://en.wikipedia.org/wiki/The_Spirit_of_Law",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Montesquieu%2C_De_l%27Esprit_des_loix_%281st_ed%2C_1748%2C_vol_1%2C_title_page%29.jpg/330px-Montesquieu%2C_De_l%27Esprit_des_loix_%281st_ed%2C_1748%2C_vol_1%2C_title_page%29.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-encyclopedie",
@@ -7062,7 +7281,8 @@
       "note": "1751–1772 arasında 28 cilt olarak yayımlanan, insanlığın tüm bilimsel, teknik ve felsefi bilgisini akıl süzgecinden geçirip halka açan dev proje.",
       "wiki": "https://en.wikipedia.org/wiki/Encyclop%C3%A9die",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Encyclopedie_de_D%27Alembert_et_Diderot_-_Premiere_Page_-_ENC_1-NA5.jpg/330px-Encyclopedie_de_D%27Alembert_et_Diderot_-_Premiere_Page_-_ENC_1-NA5.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-rousseau-social-contract",
@@ -7075,7 +7295,8 @@
       "note": "'İnsan özgür doğar, oysa her yerde zincire vurulmuştur' cümlesiyle başlayan ve genel irade ile halk egemenliğini savunan Fransız Devrimi'nin başucu kitabı.",
       "wiki": "https://en.wikipedia.org/wiki/The_Social_Contract",
       "image": "https://upload.wikimedia.org/wikipedia/commons/d/db/Social_contract_rousseau_page.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-wealth-of-nations",
@@ -7088,7 +7309,8 @@
       "note": "İş bölümü, serbest piyasa, üretkenlik ve 'görünmez el' kavramlarıyla modern ekonomi bilimini bağımsız bir disiplin olarak kuran klasik eser.",
       "wiki": "https://en.wikipedia.org/wiki/The_Wealth_of_Nations",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Wealth_of_Nations.jpg/330px-Wealth_of_Nations.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-kant-critique-pure-reason",
@@ -7101,7 +7323,8 @@
       "note": "Kant'ın deneycilik ile akılcılığı sentezleyerek insan zihninin dünyayı nasıl kavradığını incelediği modern felsefenin en etkili eserlerinden biri.",
       "wiki": "https://en.wikipedia.org/wiki/Critique_of_Pure_Reason",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Immanuel_Kant_portrait_c1790.jpg/330px-Immanuel_Kant_portrait_c1790.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-dream-red-chamber",
@@ -7114,7 +7337,8 @@
       "note": "Qing Hanedanı döneminde aristokrat Jia ailesinin yükseliş ve çöküşünü derin psikolojik incelikle anlatan Çin edebiyatının en büyük romanı.",
       "wiki": "https://en.wikipedia.org/wiki/Dream_of_the_Red_Chamber",
       "image": "https://upload.wikimedia.org/wikipedia/commons/7/79/Hongloumeng2.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-wollstonecraft-rights-women",
@@ -7127,7 +7351,8 @@
       "note": "Kadınların doğuştan erkeklerle eşit akla ve eğitim hakkına sahip olduğunu savunan modern feminist felsefenin ilk büyük manifestosu.",
       "wiki": "https://en.wikipedia.org/wiki/A_Vindication_of_the_Rights_of_Woman",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/A_Vindication_of_the_Rights_of_Woman_title_page.jpg/330px-A_Vindication_of_the_Rights_of_Woman_title_page.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-goethe-faust",
@@ -7140,7 +7365,8 @@
       "note": "Bilgiye ve sınırsız deneyime susamış Dr. Faust ile Mefistofeles arasındaki anlaşma üzerinden modern insanın trajedisini işleyen başyapıt.",
       "wiki": "https://en.wikipedia.org/wiki/Goethe's_Faust",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Auerbachs_Keller.JPG/330px-Auerbachs_Keller.JPG",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-frankenstein",
@@ -7153,7 +7379,8 @@
       "note": "Bilimsel hırs, yaratım sorumluluğu ve ötekileştirme temalarını işleyerek bilimkurgu edebiyatının kurucu eseri kabul edilen gotik roman.",
       "wiki": "https://en.wikipedia.org/wiki/Frankenstein",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Christie%27s_auction_scan_of_Frankenstein_1818.jpg/330px-Christie%27s_auction_scan_of_Frankenstein_1818.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-communist-manifesto",
@@ -7166,7 +7393,8 @@
       "note": "1848 Devrimleri arifesinde yayımlanan, sınıf mücadelesi ve kapitalizm eleştirisiyle 19. ve 20. yüzyıl dünya siyasetini derinden şekillendiren manifesto.",
       "wiki": "https://en.wikipedia.org/wiki/The_Communist_Manifesto",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Communist-manifesto.png/330px-Communist-manifesto.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-origin-of-species",
@@ -7179,7 +7407,8 @@
       "note": "Charles Darwin'in tüm canlı türlerinin ortak atalardan doğal seçilim yoluyla evrimleştiğini kanıtlarla ortaya koyduğu modern biyolojinin temeli.",
       "wiki": "https://en.wikipedia.org/wiki/On_the_Origin_of_Species",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Origin_of_Species_title_page.jpg/330px-Origin_of_Species_title_page.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-les-miserables",
@@ -7192,7 +7421,8 @@
       "note": "Jean Valjean'ın yaşamı üzerinden yoksulluk, hukuk, merhamet ve 1832 Paris ayaklanmasını anlatan dünya edebiyatının en sevilen toplumsal romanı.",
       "wiki": "https://en.wikipedia.org/wiki/Les_Mis%C3%A9rables",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Monsieur_Madeleine_par_Gustave_Brion.jpg/330px-Monsieur_Madeleine_par_Gustave_Brion.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-crime-and-punishment",
@@ -7205,7 +7435,8 @@
       "note": "Raskolnikov'un vicdan azabı ve ahlak bunalımı üzerinden modern psikolojik romanın ve varoluşçu edebiyatın sınırlarını yeniden çizen şaheser.",
       "wiki": "https://en.wikipedia.org/wiki/Crime_and_Punishment",
       "image": "https://upload.wikimedia.org/wikipedia/en/4/4b/Crimeandpunishmentcover.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-das-kapital",
@@ -7218,7 +7449,8 @@
       "note": "Meta, emek-değer kuramı, artı-değer ve sermaye birikiminin işleyişini sistematik olarak çözümleyen ekonomi politik klasiği.",
       "wiki": "https://en.wikipedia.org/wiki/Das_Kapital",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Zentralbibliothek_Z%C3%BCrich_Das_Kapital_Marx_1867.jpg/330px-Zentralbibliothek_Z%C3%BCrich_Das_Kapital_Marx_1867.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-war-and-peace",
@@ -7231,7 +7463,8 @@
       "note": "Napolyon'un Rusya seferi fonunda Rus toplumunu, özgür irade ve tarih felsefesini benzersiz bir gerçekçilikle anlatan dev roman.",
       "wiki": "https://en.wikipedia.org/wiki/War_and_Peace",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Tolstoy_-_War_and_Peace_-_first_edition%2C_1869.jpg/330px-Tolstoy_-_War_and_Peace_-_first_edition%2C_1869.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-zarathustra",
@@ -7244,7 +7477,8 @@
       "note": "Nietzsche'nin üstinsan, bengi dönüş ve geleneksel ahlak eleştirisini şiirsel bir üslupla sunduğu modern felsefenin sarsıcı eseri.",
       "wiki": "https://en.wikipedia.org/wiki/Thus_Spoke_Zarathustra",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Also_sprach_Zarathustra._Ein_Buch_f%C3%BCr_Alle_und_Keinen._In_drei_Theilen.jpg/330px-Also_sprach_Zarathustra._Ein_Buch_f%C3%BCr_Alle_und_Keinen._In_drei_Theilen.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-freud-dreams",
@@ -7257,7 +7491,8 @@
       "note": "Bilinçdışı, bastırma ve rüya sembolizmi kavramlarını ortaya koyarak 20. yüzyıl psikolojisi, sanatı ve edebiyatını dönüştüren eser.",
       "wiki": "https://en.wikipedia.org/wiki/The_Interpretation_of_Dreams",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Die_Traumdeutung_%28Congress_scan%29.jpg/330px-Die_Traumdeutung_%28Congress_scan%29.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-einstein-relativity",
@@ -7270,7 +7505,8 @@
       "note": "1905 Mucize Yılı makaleleri ve 1915 Genel Görelilik kuramıyla Newton fiziğini aşarak uzay, zaman, kütleçekim ve evren anlayışımızı kökten değiştirdi.",
       "wiki": "https://en.wikipedia.org/wiki/Annus_mirabilis_papers",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Einstein_patentoffice.jpg/330px-Einstein_patentoffice.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-kafka-metamorphosis",
@@ -7283,7 +7519,8 @@
       "note": "Gregor Samsa'nın bir sabah dev bir böceğe dönüşmüş olarak uyanmasıyla modern bürokrasi, aile ve varoluşsal yabancılaşmayı anlatan 20. yüzyıl klasiği.",
       "wiki": "https://en.wikipedia.org/wiki/The_Metamorphosis",
       "image": "https://upload.wikimedia.org/wikipedia/en/thumb/5/56/Franz_Kafka_-_Die_Verwandlung.jpg/330px-Franz_Kafka_-_Die_Verwandlung.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-joyce-ulysses",
@@ -7296,7 +7533,8 @@
       "note": "16 Haziran 1904 Dublin'indeki tek bir günü Homeros'un Odysseia'sıyla paralellik kurarak bilinç akışı tekniğiyle anlatan modernist edebiyat dönüm noktası.",
       "wiki": "https://en.wikipedia.org/wiki/Ulysses_(novel)",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/JoyceUlysses2.jpg/330px-JoyceUlysses2.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-ataturk-nutuk",
@@ -7309,7 +7547,8 @@
       "note": "Atatürk'ün 1919–1927 arasındaki Kurtuluş Savaşı'nı, Cumhuriyet'in ilanını ve devrimleri belgeleriyle bizzat anlattığı 36,5 saatlik tarihi eser.",
       "wiki": "https://en.wikipedia.org/wiki/Nutuk",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Atat%C3%BCrk_1927%27de_Nutuk%27u_okuyor.jpg/330px-Atat%C3%BCrk_1927%27de_Nutuk%27u_okuyor.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-heidegger-being-and-time",
@@ -7322,7 +7561,8 @@
       "note": "'Dasein' (orada-olma) ve zamansallık çözümlemesiyle 20. yüzyıl Kıta felsefesini ve hermenötiği derinden etkileyen temel yapıt.",
       "wiki": "https://en.wikipedia.org/wiki/Being_and_Time",
       "image": "https://upload.wikimedia.org/wikipedia/commons/3/33/Being_and_Time_%28German_edition%29.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-keynes-general-theory",
@@ -7335,7 +7575,8 @@
       "note": "Büyük Buhran sonrası toplam talep ve devletin maliye politikası rolünü kuramsallaştırarak modern makroekonomiyi kuran başyapıt.",
       "wiki": "https://en.wikipedia.org/wiki/The_General_Theory_of_Employment%2C_Interest_and_Money",
       "image": "https://upload.wikimedia.org/wikipedia/en/7/77/General_Theory_cover_%28first_edition%29.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-turing-computable",
@@ -7346,7 +7587,8 @@
       "genre": "Bilgisayar Bilimi · Turing Makinesi",
       "priority": 10,
       "note": "Alan Turing'in soyut hesaplama makinesi ('Turing Makinesi') kavramını tanımlayarak modern bilgisayar biliminin kuramsal temelini attığı makale.",
-      "wiki": "https://en.wikipedia.org/wiki/Turing's_proof"
+      "wiki": "https://en.wikipedia.org/wiki/Turing's_proof",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-udhr-1948",
@@ -7359,7 +7601,8 @@
       "note": "II. Dünya Savaşı yıkımının ardından Birleşmiş Milletler Genel Kurulu'nca kabul edilen, tüm insanların eşit onur ve haklara sahip olduğunu ilan eden temel belge.",
       "wiki": "https://en.wikipedia.org/wiki/Universal_Declaration_of_Human_Rights",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Eleanor_Roosevelt_UDHR.jpg/330px-Eleanor_Roosevelt_UDHR.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "kayit"
     },
     {
       "id": "work-shannon-information",
@@ -7372,7 +7615,8 @@
       "note": "'Bit' birimini, bilgi entropisini ve veri sıkıştırma/iletim sınırlarını tanımlayarak modern internet ve dijital iletişimin temelini atan makale.",
       "wiki": "https://en.wikipedia.org/wiki/A_Mathematical_Theory_of_Communication",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/The_Mathematical_Theory_Of_Communication_title_page.jpg/330px-The_Mathematical_Theory_Of_Communication_title_page.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-orwell-1984",
@@ -7385,7 +7629,8 @@
       "note": "Büyük Birader, Düşünce Polisi ve Yenisöylem kavramlarıyla gözetim toplumunu ve otoriter propagandayı ölümsüz biçimde uyaran distopya klasiği.",
       "wiki": "https://en.wikipedia.org/wiki/Nineteen_Eighty-Four",
       "image": "https://upload.wikimedia.org/wikipedia/commons/5/51/1984_first_edition_cover.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-beauvoir-second-sex",
@@ -7398,7 +7643,8 @@
       "note": "'Kadın doğulmaz, kadın olunur' teziyle toplumsal cinsiyetin tarihsel ve kültürel inşasını çözümleyen 20. yüzyıl feminizminin temel kitabı.",
       "wiki": "https://en.wikipedia.org/wiki/The_Second_Sex",
       "image": "https://upload.wikimedia.org/wikipedia/en/d/d0/LeDeuxiemeSexe.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-dna-double-helix",
@@ -7411,7 +7657,8 @@
       "note": "Rosalind Franklin'in X-ışını verileriyle desteklenen ve James Watson ile Francis Crick'in Nature'da yayımladığı, yaşamın genetik şifresini çözen 1 sayfalık devrim makalesi.",
       "wiki": "https://en.wikipedia.org/wiki/Molecular_Structure_of_Nucleic_Acids%3A_A_Structure_for_Deoxyribose_Nucleic_Acid",
       "image": "https://upload.wikimedia.org/wikipedia/commons/b/b8/DNA-structure-and-bases.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-ince-memed",
@@ -7424,7 +7671,8 @@
       "note": "Çukurova doğasını, ağalık düzenine başkaldırıyı ve insan onurunu destansı bir dille anlatan, 40'tan fazla dile çevrilen Türk edebiyatı başyapıtı.",
       "wiki": "https://en.wikipedia.org/wiki/Memed%2C_My_Hawk",
       "image": "https://upload.wikimedia.org/wikipedia/en/6/69/InceMemed.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-silent-spring",
@@ -7437,7 +7685,8 @@
       "note": "Kontrolsüz tarım ilaçlarının ekosistemlere verdiği yıkımı bilimsel kanıtlarla gözler önüne sererek küresel çevre koruma hareketini başlatan kitap.",
       "wiki": "https://en.wikipedia.org/wiki/Silent_Spring",
       "image": "https://upload.wikimedia.org/wikipedia/en/a/ac/SilentSpring.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-kuhn-scientific-revolutions",
@@ -7450,7 +7699,8 @@
       "note": "Bilimin doğrusal değil 'paradigma kaymaları' (devrimler) yoluyla ilerlediğini ortaya koyarak bilim tarihi ve felsefesini dönüştüren eser.",
       "wiki": "https://en.wikipedia.org/wiki/The_Structure_of_Scientific_Revolutions",
       "image": "https://upload.wikimedia.org/wikipedia/en/d/d8/Structure-of-scientific-revolutions-1st-ed-pb.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-one-hundred-years-solitude",
@@ -7463,7 +7713,8 @@
       "note": "Buendía ailesinin yedi kuşağını ve Macondo kasabasının tarihini büyülü gerçekçilikle anlatan 20. yüzyıl dünya edebiyatının zirve romanlarından biri.",
       "wiki": "https://en.wikipedia.org/wiki/One_Hundred_Years_of_Solitude",
       "image": "https://upload.wikimedia.org/wikipedia/en/a/a0/Cien_a%C3%B1os_de_soledad_%28book_cover%2C_1967%29.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "edebi"
     },
     {
       "id": "work-rawls-theory-of-justice",
@@ -7476,7 +7727,8 @@
       "note": "'Bilgisizlik peçesi' düşünce deneyiyle özgürlük ve toplumsal eşitliği uzlaştıran çağdaş siyaset ve hukuk felsefesinin en etkili kitabı.",
       "wiki": "https://en.wikipedia.org/wiki/A_Theory_of_Justice",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/A_Theory_of_Justice_-_first_American_hardcover_edition.jpg/330px-A_Theory_of_Justice_-_first_American_hardcover_edition.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-selfish-gene",
@@ -7489,7 +7741,8 @@
       "note": "Doğal seçilimi gen düzeyinde açıklayan ve kültürel aktarım birimi olarak 'mem' (meme) kavramını literatüre kazandıran popüler bilim klasiği.",
       "wiki": "https://en.wikipedia.org/wiki/The_Selfish_Gene",
       "image": "https://upload.wikimedia.org/wikipedia/en/a/a2/The_Selfish_Gene3.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-said-orientalism",
@@ -7502,7 +7755,8 @@
       "note": "Batı akademisi ve sanatının Doğu toplumlarını nasıl kurgulayıp ötekileştirdiğini çözümleyerek postkolonyal eleştiri alanını kuran başyapıt.",
       "wiki": "https://en.wikipedia.org/wiki/Orientalism_(book)",
       "image": "https://upload.wikimedia.org/wikipedia/en/5/50/Orientalism%2C_first_edition.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "felsefi"
     },
     {
       "id": "work-hawking-brief-history",
@@ -7515,7 +7769,8 @@
       "note": "Büyük Patlama, kara delikler ve zaman oku kavramlarını tüm dünyadan on milyonlarca okura ulaştıran çağdaş bilimin simge kitabı.",
       "wiki": "https://en.wikipedia.org/wiki/A_Brief_History_of_Time",
       "image": "https://upload.wikimedia.org/wikipedia/en/a/a3/BriefHistoryTime.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-berners-lee-www",
@@ -7528,7 +7783,8 @@
       "note": "CERN'de kaleme alınan 'Information Management: A Proposal' metni; HTTP, HTML ve URL standartlarıyla modern World Wide Web'i başlattı.",
       "wiki": "https://en.wikipedia.org/wiki/History_of_the_World_Wide_Web",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/WWW_logo_by_Robert_Cailliau.svg/330px-WWW_logo_by_Robert_Cailliau.svg.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "work-harari-sapiens",
@@ -7541,7 +7797,8 @@
       "note": "Bilişsel, Tarım ve Bilimsel devrimler üzerinden Homo sapiens'in 70.000 yıllık yolculuğunu bütüncül bir bakışla sentezleyen çağdaş tarih eseri.",
       "wiki": "https://en.wikipedia.org/wiki/Sapiens%3A_A_Brief_History_of_Humankind",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Sapiens-_A_Brief_History_of_Humankind.png/330px-Sapiens-_A_Brief_History_of_Humankind.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "tarih"
     },
     {
       "id": "work-attention-is-all-you-need",
@@ -7554,7 +7811,8 @@
       "note": "Öz-dikkat (self-attention) temelli Transformer mimarisini tanıtarak günümüzün üretken yapay zekâ ve büyük dil modelleri devrimini tetikleyen makale.",
       "wiki": "https://en.wikipedia.org/wiki/Attention_Is_All_You_Need",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/The-Transformer-model-architecture_%282017%2C_color%29.png/330px-The-Transformer-model-architecture_%282017%2C_color%29.png",
-      "imageKind": "image"
+      "imageKind": "image",
+      "workGroup": "bilimsel"
     },
     {
       "id": "rel-gobekli-tepe",
@@ -8215,6 +8473,754 @@
       "note": "Hz. Ali ve Ehl-i Beyt sevgisi, Hacı Bektaş-ı Velî'nin 'Dört Kapı Kırk Makam' öğretisi, cem ibadeti, semah, deyişler ve 'eline, beline, diline sahip ol' ahlak ilkesiyle Anadolu'da şekillenen özgün inanç yolu.",
       "wiki": "https://en.wikipedia.org/wiki/Alevism",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Semah_and_saz.jpg/330px-Semah_and_saz.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-ptahhotep-maxims",
+      "title": "Ptahhotep'in Öğütleri (Antik Mısır Ahlak Felsefesi)",
+      "year": -1950,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Papirüs · Antik Mısır Felsefesi & Bilgelik",
+      "priority": 8,
+      "note": "Vezir Ptahhotep'e atfedilen, adalet (Ma'at), alçakgönüllülük, dinleme sanatı ve liderlik etiği üzerine dünyanın bilinen en eski kapsamlı ahlak felsefesi metinlerinden biri.",
+      "wiki": "https://en.wikipedia.org/wiki/The_Maxims_of_Ptahhotep",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Papyrus_Prisse_187.jpg/330px-Papyrus_Prisse_187.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-thales-milesian",
+      "title": "Milet Okulu & Doğa Felsefesi (Thales)",
+      "year": -585,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Doğa Felsefesi · İlk Filozof (Milet)",
+      "priority": 10,
+      "note": "Mitolojik açıklamalar yerine evreni akıl ve gözlemle açıklamayı başlatan Miletli Thales, her şeyin temel ilkesi (arkhe) olarak suyu önerdi ve MÖ 585 güneş tutulmasını öngördü.",
+      "wiki": "https://en.wikipedia.org/wiki/Thales_of_Miletus",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Arte_romana%2C_testa_di_talete_di_mileto%2C_II_sec..JPG/330px-Arte_romana%2C_testa_di_talete_di_mileto%2C_II_sec..JPG",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-anaximander-nature",
+      "title": "Doğa Üzerine (Anaksimandros — İlk Yunanca Felsefe Düzyazısı)",
+      "year": -560,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Doğa Felsefesi · Apeiron & İlk Dünya Haritası",
+      "priority": 10,
+      "note": "Thales'in öğrencisi Anaksimandros'un bilinen ilk Yunanca felsefe düzyazısı; evrenin kaynağı olarak sınırsız 'Apeiron'u tanımladı, Dünya'nın boşlukta desteksiz durduğunu ve canlıların sudan evrimleştiğini öne sürdü.",
+      "wiki": "https://en.wikipedia.org/wiki/Anaximander",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Pietro_Bellotti_%28attr%29_Anaximander.jpg/330px-Pietro_Bellotti_%28attr%29_Anaximander.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-anaximenes-nature",
+      "title": "Doğa Üzerine (Anaksimenes — Hava / Arkhe)",
+      "year": -545,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Doğa Felsefesi · Milet Okulu",
+      "priority": 8,
+      "note": "Miletli Anaksimenes, evrenin temel maddesi olarak havayı (aer) önerdi ve maddenin seyrelme ile yoğunlaşma süreçleriyle ateş, su ve toprağa dönüştüğünü mekanik biçimde açıkladı.",
+      "wiki": "https://en.wikipedia.org/wiki/Anaximenes_of_Miletus",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Anaximenes_Milesius_-_Illustrium_philosophorum_et_sapientum_effigies_ab_eorum_numistatibus_extractae.png/330px-Anaximenes_Milesius_-_Illustrium_philosophorum_et_sapientum_effigies_ab_eorum_numistatibus_extractae.png",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-pythagorean-harmony",
+      "title": "Pisagor & Pisagorcu Öğretiler (Sayıların ve Evrenin Uyumu)",
+      "year": -530,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Felsefe & Matematik · Pisagor Okulu",
+      "priority": 9,
+      "note": "Sisamlı Pisagor ve Kroton'daki okulu; 'Her şey sayıdır' ilkesiyle müzik aralıklarındaki matematiksel oranları keşfetti ve evreni düzenli bir 'kosmos' olarak kavramsallaştırdı.",
+      "wiki": "https://en.wikipedia.org/wiki/Pythagoreanism",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Cropped_image_of_Pythagoras_from_Raphael%27s_School_of_Athens.jpg/330px-Cropped_image_of_Pythagoras_from_Raphael%27s_School_of_Athens.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-xenophanes-silloi",
+      "title": "Silloi / Hicivler & Doğa Üzerine (Kolophonlu Ksenophanes)",
+      "year": -520,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Felsefi Şiir · Bilgi Kuramı & Eleştiri",
+      "priority": 9,
+      "note": "İnsan biçimli (antropomorfik) tanrıları 'Atların elleri olsaydı tanrılarını at gibi çizerlerdi' diyerek eleştiren, fosillerden eski denizlerin varlığını çıkarsayan öncü filozof.",
+      "wiki": "https://en.wikipedia.org/wiki/Xenophanes",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Xenophanes_in_Thomas_Stanley_History_of_Philosophy.jpg/330px-Xenophanes_in_Thomas_Stanley_History_of_Philosophy.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-heraclitus-nature",
+      "title": "Doğa Üzerine (Efesli Herakleitos — Logos & 'Her Şey Akar')",
+      "year": -500,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Doğa Felsefesi · Sürekli Değişim & Diyalektik",
+      "priority": 10,
+      "note": "Efesli Herakleitos'un 'Aynı nehirde iki kez yıkanılmaz' ve 'Her şey akar (Panta Rhei)' sözleriyle ölümsüzleşen, karşıtların birliği ve evrensel akıl (Logos) üzerine fragmanları.",
+      "wiki": "https://en.wikipedia.org/wiki/Heraclitus",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Heraclitus_b_4_compressed.jpg/330px-Heraclitus_b_4_compressed.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-samkhya-kapila",
+      "title": "Samkhya Felsefesi (Bilge Kapila & Samkhya Karika)",
+      "year": -500,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Sanskrit · Antik Hint İkilikçi Felsefesi",
+      "priority": 8,
+      "note": "Evreni bilinç (Puruşa) ile madde/doğa (Prakriti) arasındaki etkileşimle açıklayan, Hindu felsefesinin en eski sistematik okullarından Samkhya geleneği.",
+      "wiki": "https://en.wikipedia.org/wiki/Samkhya"
+    },
+    {
+      "id": "work-charvaka-lokayata",
+      "title": "Bṛhaspati Sūtra (Çarvaka / Lokayata — Antik Hint Materyalizmi)",
+      "year": -500,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Sanskrit · Materyalizm & Deneycilik",
+      "priority": 8,
+      "note": "Antik Hindistan'da yalnızca doğrudan duyusal algıyı geçerli bilgi kabul eden, ruh göçünü ve kutsal metin otoritesini reddeden kuşkucu ve materyalist felsefe okulu.",
+      "wiki": "https://en.wikipedia.org/wiki/Charvaka"
+    },
+    {
+      "id": "work-parmenides-nature",
+      "title": "Doğa Üzerine (Elealı Parmenides — Varlık ve Mantık)",
+      "year": -475,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Felsefi Şiir · Ontoloji & Mantığın Doğuşu",
+      "priority": 10,
+      "note": "'Varlık vardır, yokluk yoktur' önermesiyle Batı metafiziğini ve tümdengelimli mantıksal kanıtlamayı başlatan, duyuların yanılsaması ile aklın hakikatini ayıran temel şiir.",
+      "wiki": "https://en.wikipedia.org/wiki/Parmenides",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Busto_di_Parmenide_%28cropped%29.jpg/330px-Busto_di_Parmenide_%28cropped%29.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-zeno-elea-paradoxes",
+      "title": "Paradokslar (Elealı Zenon — Aşil ile Kaplumbağa)",
+      "year": -460,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Mantık & Diyalektik · Sonsuzluk Paradoksları",
+      "priority": 9,
+      "note": "Parmenides'in öğrencisi Zenon'un çokluk ve hareket kavramlarını çürütmek için kurduğu, 2.400 yıl boyunca matematik ve sonsuzluk felsefesini besleyen ünlü paradokslar.",
+      "wiki": "https://en.wikipedia.org/wiki/Zeno's_paradoxes"
+    },
+    {
+      "id": "work-anaxagoras-nature",
+      "title": "Doğa Üzerine (Klazomenaili Anaksagoras — Nous / Kozmik Akıl)",
+      "year": -455,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Doğa Felsefesi · Urla / Atina Okulu",
+      "priority": 9,
+      "note": "İzmir Urla (Klazomenai) doğumlu Anaksagoras, Güneş'in tanrı değil akkor bir kaya olduğunu, Ay'ın ışığını Güneş'ten aldığını ve evreni düzenleyen ilkenin 'Nous' (Akıl) olduğunu savundu.",
+      "wiki": "https://en.wikipedia.org/wiki/Anaxagoras",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Anaxagoras_Lebiedzki_Rahl.jpg/330px-Anaxagoras_Lebiedzki_Rahl.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-empedocles-nature",
+      "title": "Doğa Üzerine & Arınmalar (Empedokles — Dört Element)",
+      "year": -450,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Felsefi Şiir · Dört Element, Sevgi & Nefret",
+      "priority": 10,
+      "note": "Akragaslı Empedokles'in tüm maddeyi Toprak, Su, Hava ve Ateş olmak üzere dört temel köke (element) ayırıp evrensel birleştirici Sevgi (Philia) ve ayrıştırıcı Nefret (Neikos) güçleriyle açıkladığı başyapıtları; havanın maddesel varlığını su saati (klepsidra) deneyiyle de kanıtladı.",
+      "wiki": "https://en.wikipedia.org/wiki/Empedocles",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Empedokles.jpeg/330px-Empedokles.jpeg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-protagoras-truth",
+      "title": "Hakikat / Aletheia (Protagoras — 'İnsan Her Şeyin Ölçüsüdür')",
+      "year": -440,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Felsefe · Sofizm & Görecelik",
+      "priority": 9,
+      "note": "Antik Yunan'ın en ünlü sofisti Protagoras'ın bilgi göreceliğini, demokratik tartışma kültürünü ve tanrılar konusunda agnostik duruşu savunduğu fragmanları.",
+      "wiki": "https://en.wikipedia.org/wiki/Protagoras",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Ribera_-_Protagoras%2C_1637.jpg/330px-Ribera_-_Protagoras%2C_1637.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-gorgias-non-existence",
+      "title": "Varolmayan Üzerine & Helen'e Övgü (Gorgias)",
+      "year": -430,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Felsefe & Retorik · Dil Felsefesi",
+      "priority": 8,
+      "note": "Sicilyalı Gorgias'ın 'Hiçbir şey yoktur; olsa bile bilinemez; bilinse bile aktarılamaz' teziyle dil, ikna sanatı ve ontoloji üzerine çığır açıcı sofist metinleri.",
+      "wiki": "https://en.wikipedia.org/wiki/Gorgias",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Gorgia_di_Leontini.png/330px-Gorgia_di_Leontini.png",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-mozi-book",
+      "title": "Mozi Kitabı (Evrensel Sevgi, Savaş Karşıtlığı & Optik)",
+      "year": -430,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Bambu Şerit · Antik Çin Felsefesi & Bilim",
+      "priority": 9,
+      "note": "Konfüçyüsçülüğe karşı evrensel tarafsız sevgi (Jian'ai), liyakat, saldırgan savaş karşıtlığı ve iğne deliği kamera optiği üzerine ilk kuramsal incelemeleri içeren Mohist külliyat.",
+      "wiki": "https://en.wikipedia.org/wiki/Mozi",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/%D0%A4%D0%B8%D0%BB%D0%BE%D1%81%D0%BE%D1%84_%D0%9C%D0%BE-%D0%A6%D0%B7%D1%8B.jpg/330px-%D0%A4%D0%B8%D0%BB%D0%BE%D1%81%D0%BE%D1%84_%D0%9C%D0%BE-%D0%A6%D0%B7%D1%8B.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-democritus-atomism",
+      "title": "Büyük Dünya Düzeni & Atom Kuramı (Leukippos & Demokritos)",
+      "year": -420,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Doğa Felsefesi · Antik Atomculuk",
+      "priority": 10,
+      "note": "Abderalı Demokritos ve hocası Leukippos'un evreni bölünmez parçacıklar ('atomos') ve boşluktan oluşan sonsuz dünyalar olarak açıkladığı antik materyalizmin zirvesi.",
+      "wiki": "https://en.wikipedia.org/wiki/Democritus",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Unknown_greek_pushkin.jpg/330px-Unknown_greek_pushkin.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-vaisheshika-kanada",
+      "title": "Vaisheshika Sutra (Bilge Kanada — Antik Hint Atomculuğu)",
+      "year": -400,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Sanskrit · Hint Doğa Felsefesi & Atomculuk",
+      "priority": 9,
+      "note": "Hint filozof Kanada'nın maddenin bölünmez parçacıklardan (paramanu) oluştuğunu ve hareket ile kütleçekim/düşme yasalarını sistemli biçimde sınıflandırdığı klasik felsefe metni.",
+      "wiki": "https://en.wikipedia.org/wiki/Vai%C5%9Be%E1%B9%A3ika_S%C5%ABtra",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Maharshi_Kanada.jpg/330px-Maharshi_Kanada.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-plato-apology",
+      "title": "Sokrates'in Savunması & Şölen (Platon — Sokratik Diyaloglar)",
+      "year": -399,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Diyalog · Etik & Eleştirel Sorgulama",
+      "priority": 10,
+      "note": "Sokrates'in Atina mahkemesindeki 'Sorgulanmamış hayat yaşamaya değmez' savunması ile felsefenin ahlaki ve diyalektik yöntemini ölümsüzleştiren temel diyaloglar.",
+      "wiki": "https://en.wikipedia.org/wiki/Apology_(Plato)"
+    },
+    {
+      "id": "work-diogenes-cynic",
+      "title": "Kinik Öğretiler & Fragmanlar (Sinoplu Diyojen)",
+      "year": -350,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Felsefe · Kinik Okul & Kozmopolitizm",
+      "priority": 9,
+      "note": "Sinop doğumlu Diyojen'in toplumsal yapaylıklara meydan okuyup sade yaşamı, özgür sözü (parrhesia) ve 'Ben dünya vatandaşıyım (kozmopolites)' fikrini savunduğu öğretisi.",
+      "wiki": "https://en.wikipedia.org/wiki/Diogenes",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Diogenes_Mosaic_R%C3%B6misch-Germanisches_Museum.jpg/330px-Diogenes_Mosaic_R%C3%B6misch-Germanisches_Museum.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-mencius-book",
+      "title": "Mengzi / Mencius (İnsan Doğasının İyiliği)",
+      "year": -320,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Bambu Şerit · Konfüçyüsçü Siyaset Felsefesi",
+      "priority": 9,
+      "note": "İnsan doğasının özünde merhametli ve iyi olduğunu, halkın refahını gözetmeyen zalim yöneticinin 'Gök Vekaleti'ni yitireceğini savunan klasik Çin siyaset felsefesi başyapıtı.",
+      "wiki": "https://en.wikipedia.org/wiki/Mencius_(book)",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Jiatai_Era_Mencius_title_page.jpg/330px-Jiatai_Era_Mencius_title_page.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-theophrastus-characters",
+      "title": "Karakterler & Bitkiler Üzerine Araştırma (Theophrastos)",
+      "year": -315,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Papirüs · Felsefe & Botaniğin Kuruluşu",
+      "priority": 8,
+      "note": "Aristoteles'in ardılı Midillili Theophrastos'un 30 insan karakter tipini incelediği edebi-felsefi klasiği ve 500'den fazla bitkiyi sınıflandırarak botanik bilimini kurduğu eseri.",
+      "wiki": "https://en.wikipedia.org/wiki/Theophrastus",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Teofrasto_Orto_botanico_detail.jpg/330px-Teofrasto_Orto_botanico_detail.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-pyrrho-skepticism",
+      "title": "Pyrrhonizm / Kuşkuculuk Öğretisi (Elisli Pyrrhon & Timon)",
+      "year": -300,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Felsefe · Antik Kuşkuculuk (Septisizm)",
+      "priority": 8,
+      "note": "Büyük İskender'le Hindistan'a kadar gidip Gymnosophist bilgelerle tanışan Pyrrhon'un, dogmatik yargıyı askıya alarak (epokhe) ruh dinginliğine (ataraksia) ulaşma felsefesi.",
+      "wiki": "https://en.wikipedia.org/wiki/Pyrrho"
+    },
+    {
+      "id": "work-epicurus-letters",
+      "title": "Menokeus'a Mektup & Doğa Üzerine (Epiküros)",
+      "year": -300,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Papirüs · Epikürcülük & Mutluluk Felsefesi",
+      "priority": 10,
+      "note": "Atina'daki 'Bahçe' okulunda kadınlara ve kölelere de açık felsefe yapan Epiküros'un, ölüm korkusunu aşma, dostluk, ölçülü haz ve atomcu evren üzerine mektupları.",
+      "wiki": "https://en.wikipedia.org/wiki/Epicurus",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Epikouros_BM_1843.jpg/330px-Epikouros_BM_1843.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-zeno-citium-stoicism",
+      "title": "Devlet / Politeia (Kıbrıslı Zenon — Stoacılığın Kuruluşu)",
+      "year": -300,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Papirüs · Stoacı Felsefe",
+      "priority": 10,
+      "note": "Atina'daki Stoa Poikile'de ders veren Kıbrıslı Zenon'un doğayla uyum içinde erdemli yaşamı, evrensel kardeşliği ve içsel metaneti temel alan Stoacı felsefeyi kurduğu eseri.",
+      "wiki": "https://en.wikipedia.org/wiki/Zeno_of_Citium",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Paolo_Monti_-_Servizio_fotografico_%28Napoli%2C_1969%29_-_BEIC_6353768.jpg/330px-Paolo_Monti_-_Servizio_fotografico_%28Napoli%2C_1969%29_-_BEIC_6353768.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-zhuangzi-book",
+      "title": "Zhuangzi (Kelebek Rüyası — Taocu Özgürlük Felsefesi)",
+      "year": -300,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Bambu Şerit · Taocu Felsefe & Meseller",
+      "priority": 10,
+      "note": "Ünlü 'Kelebek Rüyası' öyküsüyle gerçeklik, perspektif göreceliği ve zihinsel özgürlüğü derin bir mizah ve şiirsellikle işleyen antik Çin felsefesinin başyapıtı.",
+      "wiki": "https://en.wikipedia.org/wiki/Zhuangzi_(book)",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Dschuang-Dsi-Schmetterlingstraum-Zhuangzi-Butterfly-Dream.jpg/330px-Dschuang-Dsi-Schmetterlingstraum-Zhuangzi-Butterfly-Dream.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-xunzi-book",
+      "title": "Xunzi (Eğitim, Doğa Yasaları & Toplumsal Düzen)",
+      "year": -250,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Bambu Şerit · Konfüçyüsçü Akılcılık",
+      "priority": 8,
+      "note": "Doğanın insan dualarına kayıtsız, kendi yasalarına göre işlediğini ve insanın erdeme ancak eğitim, kültür ve toplumsal ritüellerle ulaşabileceğini savunan gerçekçi düşünür.",
+      "wiki": "https://en.wikipedia.org/wiki/Xunzi_(book)",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Ancient_prose_from_the_Xunzi%2C_in_seal_script.jpg/330px-Ancient_prose_from_the_Xunzi%2C_in_seal_script.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-chrysippus-logic",
+      "title": "Stoacı Önermeler Mantığı & Ahlak (Solili Khrisippos)",
+      "year": -240,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Papirüs · Mantık & Stoacılık (Mersin/Soli)",
+      "priority": 8,
+      "note": "Mersin (Soli) doğumlu 'Stoa'nın ikinci kurucusu' Khrisippos'un 700'den fazla rulo halinde yazdığı, modern önermeler mantığının temellerini atan devasa felsefe külliyatı.",
+      "wiki": "https://en.wikipedia.org/wiki/Chrysippus",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Chrysippos_BM_1846.jpg/330px-Chrysippos_BM_1846.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-han-feizi",
+      "title": "Han Feizi (Legalizm — Yasa ve Devlet Felsefesi)",
+      "year": -240,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Bambu Şerit · Çin Siyaset Felsefesi",
+      "priority": 9,
+      "note": "Qin Hanedanı'nın Çin'i birleştirirken benimsediği; açık yasalar, idari yöntem ve devlet otoritesi üzerine kurulu Legalizm okulunun en keskin siyaset felsefesi eseri.",
+      "wiki": "https://en.wikipedia.org/wiki/Han_Feizi",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Hanfeizi_or_Han_Feizi%2C_Qing_dynasty%2C_Hunan_Museum.jpg/330px-Hanfeizi_or_Han_Feizi%2C_Qing_dynasty%2C_Hunan_Museum.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-patanjali-yoga-sutras",
+      "title": "Yoga Sutraları (Patanjali)",
+      "year": -200,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Sanskrit · Zihin Felsefesi & Meditasyon",
+      "priority": 9,
+      "note": "Zihin dalgalanmalarının durdurulması ve sekiz basamaklı (Aştanga) disiplin üzerinden klasik Yoga felsefesini 196 özlü aforizmada sistemleştiren temel Hint metni.",
+      "wiki": "https://en.wikipedia.org/wiki/Yoga_Sutras_of_Patanjali",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Yogasutra_with_Patanjali%27s_bhasya%2C_Sanskrit%2C_Devanagari_script%2C_random_sample_pages_f1v_f2r_f3v.jpg/330px-Yogasutra_with_Patanjali%27s_bhasya%2C_Sanskrit%2C_Devanagari_script%2C_random_sample_pages_f1v_f2r_f3v.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-nyaya-sutras",
+      "title": "Nyaya Sutra (Akşapada Gautama — Antik Hint Mantığı)",
+      "year": -200,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Sanskrit · Mantık & Bilgi Kuramı",
+      "priority": 8,
+      "note": "Algı, çıkarım, benzetme ve güvenilir tanıklık olmak üzere dört bilgi kaynağını (pramana) ve beş aşamalı kıyas mantığını kuran antik Hint epistemoloji klasiği.",
+      "wiki": "https://en.wikipedia.org/wiki/Ny%C4%81ya_S%C5%ABtras",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/4_Pramanas%2C_epistemology_according_to_ancient_Nyayasutras.svg/330px-4_Pramanas%2C_epistemology_according_to_ancient_Nyayasutras.svg.png",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-carneades-skepticism",
+      "title": "Akademik Şüphecilik & Olasılık Kuramı (Kireneli Karneades)",
+      "year": -155,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Felsefe · Platon Akademisi & Olasılıkçılık",
+      "priority": 8,
+      "note": "Mutlak kesinlik yerine 'akla yatkınlık / olasılık' (pithanon) ölçütünü geliştiren ve Roma'da adalet üzerine bir gün lehte, ertesi gün aleyhte konuşarak ünlü olan filozof.",
+      "wiki": "https://en.wikipedia.org/wiki/Carneades",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Carneades_bust.jpg/330px-Carneades_bust.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-cicero-republic",
+      "title": "Devlet Üzerine & Görevler Üzerine (Çiçero)",
+      "year": -51,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Rulo · Roma Siyaset & Ahlak Felsefesi",
+      "priority": 9,
+      "note": "Roma'nın en büyük hatip ve düşünürü Marcus Tullius Cicero'nun doğal hukuk, karma anayasa, yurttaşlık ödevi ve cumhuriyet erdemi üzerine Aydınlanma'yı derinden etkileyen eserleri.",
+      "wiki": "https://en.wikipedia.org/wiki/De_re_publica",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Cicero_-_Musei_Capitolini.JPG/330px-Cicero_-_Musei_Capitolini.JPG",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-philo-alexandria",
+      "title": "Yaratılış Üzerine & Logos Felsefesi (İskenderiyeli Philon)",
+      "year": 30,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Papirüs · Yahudi-Yunan Felsefe Sentezi",
+      "priority": 8,
+      "note": "Tevrat'ı Platoncu ve Stoacı felsefeyle alegorik biçimde birleştirerek 'Logos' kavramını geliştiren, erken Hristiyan ve İslam felsefesini derinden etkileyen İskenderiyeli düşünür.",
+      "wiki": "https://en.wikipedia.org/wiki/Philo",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/PhiloThevet.jpg/330px-PhiloThevet.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-wang-chong-lunheng",
+      "title": "Lunheng (Wang Chong — Antik Çin Şüpheciliği ve Bilimsel Eleştiri)",
+      "year": 80,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Kağıt & Bambu · Eleştirel Düşünce & Doğa",
+      "priority": 8,
+      "note": "Han döneminin aykırı düşünürü Wang Chong'un batıl inançları, falcılığı ve doğaüstü açıklamaları reddedip gök gürültüsünden depremlere dek her olguyu doğal nedenlerle açıkladığı başyapıt.",
+      "wiki": "https://en.wikipedia.org/wiki/Lunheng"
+    },
+    {
+      "id": "work-nagarjuna-madhyamaka",
+      "title": "Mūlamadhyamakakārikā (Nagarjuna — Orta Yol & Boşluk Felsefesi)",
+      "year": 150,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Sanskrit · Budist Felsefe (Madhyamaka)",
+      "priority": 9,
+      "note": "Mahayana Budizminin en büyük filozofu Nagarjuna'nın her şeyin bağımlı varoluşunu ve özsüzlüğünü (Şunyata) keskin diyalektik mantıkla ortaya koyduğu başyapıt.",
+      "wiki": "https://en.wikipedia.org/wiki/M%C5%ABlamadhyamakak%C4%81rik%C4%81"
+    },
+    {
+      "id": "work-sextus-empiricus",
+      "title": "Pyrrhonculuğun Ana Hatları (Sextus Empiricus)",
+      "year": 200,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Papirüs · Kuşkuculuk (Septisizm) Külliyatı",
+      "priority": 9,
+      "note": "Antik Yunan kuşkuculuğunun günümüze eksiksiz ulaşan ana kaynağı; 16. yüzyılda yeniden keşfedilerek Montaigne, Descartes ve Hume üzerinden modern felsefeyi ateşledi.",
+      "wiki": "https://en.wikipedia.org/wiki/Sextus_Empiricus",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Sexti_Empirici_Adversus_mathematicos.djvu/page1-330px-Sexti_Empirici_Adversus_mathematicos.djvu.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-diogenes-laertius",
+      "title": "Ünlü Filozofların Yaşamları ve Öğretileri (Diogenes Laertios)",
+      "year": 230,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Papirüs · İlk Kapsamlı Felsefe Tarihi",
+      "priority": 9,
+      "note": "Thales'ten Epiküros'a kadar 80'den fazla antik filozofun biyografisini, kayıp eserlerinden alıntıları ve mektuplarını günümüze taşıyan vazgeçilmez 10 kitaplık felsefe tarihi.",
+      "wiki": "https://en.wikipedia.org/wiki/Diogenes_Laertius",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Diogenes_Laertius.jpg/330px-Diogenes_Laertius.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-porphyry-isagoge",
+      "title": "İsagoge (Porphyrios — Mantığa Giriş)",
+      "year": 270,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Kodeks · Mantık & Tümeller Tartışması",
+      "priority": 8,
+      "note": "Plotinos'un öğrencisi Porphyrios'un Aristoteles'in Kategoriler'ine giriş olarak yazdığı ve bin yıl boyunca hem İslam hem Avrupa medreselerinde okutulan temel mantık ders kitabı.",
+      "wiki": "https://en.wikipedia.org/wiki/Isagoge",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Plotin.jpg/330px-Plotin.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-vasubandhu-abhidharma",
+      "title": "Abhidharmakośa (Vasubandhu — Budist Zihin Felsefesi)",
+      "year": 380,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Sanskrit · Zihin & Fenomenoloji",
+      "priority": 8,
+      "note": "4. yüzyıl Hindistan'ında bilinç, algı, karma ve evren yapısını 600 beyitte sistemleştiren, Tibet ve Doğu Asya Budist felsefesinin temel ders kitabı.",
+      "wiki": "https://en.wikipedia.org/wiki/Abhidharmako%C5%9Ba-bh%C4%81sya"
+    },
+    {
+      "id": "work-hypatia-commentaries",
+      "title": "İskenderiyeli Hypatia'nın Şerhleri (Matematik, Astronomi & Felsefe)",
+      "year": 400,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "bilimsel",
+      "genre": "Kodeks · Matematik & Yeni Platonculuk",
+      "priority": 9,
+      "note": "Antik çağın en ünlü kadın matematikçi, astronom ve filozofu Hypatia'nın Diophantos'un Arithmetica'sı, Apollonios'un Konikleri ve Batlamyus'un Almagest'i üzerine yazdığı bilimsel şerhler.",
+      "wiki": "https://en.wikipedia.org/wiki/Hypatia"
+    },
+    {
+      "id": "work-proclus-elements",
+      "title": "Teolojinin Öğeleri (Proklos — Geç Antik Yeni Platonculuk)",
+      "year": 460,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "felsefi",
+      "genre": "Kodeks · Geometrik Metafizik",
+      "priority": 8,
+      "note": "Atina'daki Platon Akademisi'nin son büyük başkanı Proklos'un metafiziği Öklid geometrisi tarzında 211 önermeyle kurduğu, Spinoza'ya ve İslam felsefesine etki eden eser.",
+      "wiki": "https://en.wikipedia.org/wiki/Proclus",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/In_primum_Euclidis_elementorum_librum_01.jpg/330px-In_primum_Euclidis_elementorum_librum_01.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-babylonian-astro-diaries",
+      "title": "Babil Astronomi Günlükleri (600 Yıllık Gökyüzü Kayıtları)",
+      "year": -650,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "kayit",
+      "genre": "Kil Tablet Arşivi · Astronomi & Ekonomi Kaydı",
+      "priority": 9,
+      "note": "MÖ 652'den MS 1. yüzyıla kadar kesintisiz tutulan Babil kil tabletleri; tutulmalar, gezegen konumları, Fırat su seviyesi ve arpa-hurma piyasa fiyatlarını birlikte kaydeder.",
+      "wiki": "https://en.wikipedia.org/wiki/Babylonian_astronomical_diaries",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Babylonian_astronomical_diary_recording_the_death_of_Alexander_the_Great_%28British_Museum%29.jpg/330px-Babylonian_astronomical_diary_recording_the_death_of_Alexander_the_Great_%28British_Museum%29.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-euripides-medea",
+      "title": "Medea & Bakkhalar (Euripides — Antik Tragedya)",
+      "year": -431,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "edebi",
+      "genre": "Tiyatro · Psikolojik Tragedya",
+      "priority": 9,
+      "note": "İnsan tutkularını, toplumsal dışlanmışlığı ve savaşın acımasızlığını (Truvalı Kadınlar) keskin bir psikolojik derinlikle sahneye taşıyan Euripides'in ölümsüz tragedyaları.",
+      "wiki": "https://en.wikipedia.org/wiki/Medea_(play)"
+    },
+    {
+      "id": "work-aristophanes-lysistrata",
+      "title": "Lysistrata & Bulutlar (Aristophanes — Antik Komedya)",
+      "year": -411,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "edebi",
+      "genre": "Tiyatro · Siyasi Hiciv & Savaş Karşıtı Komedya",
+      "priority": 9,
+      "note": "Peloponez Savaşı'nı durdurmak için kadınların barış grevini konu alan Lysistrata ve Atina demokrasisi ile filozofları hicveden Bulutlar ile Eski Komedya'nın zirvesi.",
+      "wiki": "https://en.wikipedia.org/wiki/Lysistrata",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Lysistrata.jpg/330px-Lysistrata.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-panini-ashtadhyayi",
+      "title": "Aṣṭādhyāyī (Panini — İlk Biçimsel Dilbilgisi Sistemi)",
+      "year": -400,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "bilimsel",
+      "genre": "Sanskrit · Dilbilim & Algoritmik Kurallar",
+      "priority": 9,
+      "note": "Sanskritçeyi 3.959 özyinelemeli (rekürsif) kurala indirgeyen Panini'nin başyapıtı; modern biçimsel diller ve bilgisayar programlama dillerindeki Backus-Naur formunun antik öncüsüdür.",
+      "wiki": "https://en.wikipedia.org/wiki/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB"
+    },
+    {
+      "id": "work-xenophon-anabasis",
+      "title": "Anabasis / On Binlerin Dönüşü (Ksenophon)",
+      "year": -370,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "tarih",
+      "genre": "Papirüs · Tarih & Anı (Anadolu Geçişi)",
+      "priority": 9,
+      "note": "Sokrates'in öğrencisi Ksenophon'un, Pers içlerinden Anadolu dağlarını aşarak Karadeniz'e ('Thalatta! Thalatta! — Deniz! Deniz!') ulaşan on bin askerin yolculuğunu anlattığı klasik.",
+      "wiki": "https://en.wikipedia.org/wiki/Anabasis_(Xenophon)",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Anabasis.jpg/330px-Anabasis.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-aristarchus-heliocentric",
+      "title": "Güneş ve Ay'ın Büyüklükleri Üzerine (Sisamlı Aristarkhos)",
+      "year": -270,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "bilimsel",
+      "genre": "Papirüs · İlk Güneş Merkezli Evren Modeli",
+      "priority": 9,
+      "note": "Kopernik'ten 1.800 yıl önce Dünya'nın Güneş etrafında döndüğünü öne süren ve Güneş ile Ay'ın uzaklıklarını geometrik yöntemle hesaplayan Sisamlı astronom Aristarkhos'un eseri.",
+      "wiki": "https://en.wikipedia.org/wiki/Aristarchus_of_Samos",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/9/90/Aristarco.PNG",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-archimedes-treatises",
+      "title": "Yüzen Cisimler & Yöntem (Arşimet — Fizik ve Kalkülüs Öncüsü)",
+      "year": -250,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "bilimsel",
+      "genre": "Papirüs & Palimpsest · Matematik & Fizik",
+      "priority": 10,
+      "note": "Syrakusalı Arşimet'in kaldırma kuvveti, kaldıraç yasaları, pi sayısının hassas hesabı ve sonsuz küçükler (integral) yöntemini kurduğu antik bilimin zirve eserleri.",
+      "wiki": "https://en.wikipedia.org/wiki/Archimedes",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Domenico-Fetti_Archimedes_1620.jpg/330px-Domenico-Fetti_Archimedes_1620.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-eratosthenes-geography",
+      "title": "Coğrafya & Dünya'nın Çevresinin Ölçülmesi (Eratosthenes)",
+      "year": -240,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "bilimsel",
+      "genre": "Papirüs · Coğrafya & Jeodezi (İskenderiye)",
+      "priority": 9,
+      "note": "İskenderiye Kütüphanesi başkanı Eratosthenes, 'coğrafya' terimini icat etti, enlem-boylam ızgarası çizdi ve gölge açılarıyla Dünya'nın çevresini şaşırtıcı bir doğrulukla hesapladı.",
+      "wiki": "https://en.wikipedia.org/wiki/Eratosthenes",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Portrait_of_Eratosthenes.png",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-polybius-histories",
+      "title": "Tarihler (Polybios — Karma Anayasa & Kuvvetler Dengesi)",
+      "year": -146,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "tarih",
+      "genre": "Papirüs · Siyasi Tarih (40 Kitap)",
+      "priority": 9,
+      "note": "Roma'nın Akdeniz egemenliğine yükselişini inceleyen Polybios, 'anakyklosis' (rejimler döngüsü) ve kuvvetler dengesi kuramıyla Montesquieu ve ABD Anayasası'na doğrudan ilham verdi.",
+      "wiki": "https://en.wikipedia.org/wiki/Histories_(Polybius)",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Polybius_1548.jpg/330px-Polybius_1548.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-hipparchus-stars",
+      "title": "Yıldız Kataloğu & Trigonometri (İznikli Hipparkhos)",
+      "year": -130,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "bilimsel",
+      "genre": "Papirüs · Astronomi & Trigonometrinin Doğuşu",
+      "priority": 9,
+      "note": "İznik (Nikaia) doğumlu Hipparkhos, ilk trigonometrik kiriş tablosunu oluşturdu, 850 yıldızlık kataloğu hazırladı ve Dünya ekseninin ekinoks devinimini (presesyon) keşfetti.",
+      "wiki": "https://en.wikipedia.org/wiki/Hipparchus",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Head_of_Hipparchus_%28cropped%29.jpg/330px-Head_of_Hipparchus_%28cropped%29.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-pali-canon",
+      "title": "Pali Derlemesi / Tripitaka (Budist Kutsal Metinleri)",
+      "year": -45,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "dinsel",
+      "genre": "Palmiye Yaprağı · Budist Kutsal Külliyatı",
+      "priority": 9,
+      "note": "Sri Lanka'daki Aluvihara'da palmiye yapraklarına yazıya geçirilen 'Üç Sepet' (Vinaya, Sutta, Abhidhamma); Theravada Budizminin en eski eksiksiz kutsal metin koleksiyonudur.",
+      "wiki": "https://en.wikipedia.org/wiki/Pali_Canon",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Pali_Canon_Structure.png/330px-Pali_Canon_Structure.png",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-hero-pneumatica",
+      "title": "Pnömatik & Otomatlar (İskenderiyeli Heron — İlk Buhar Türbini)",
+      "year": 60,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "bilimsel",
+      "genre": "Papirüs · Mühendislik & İlk Buhar Makinesi",
+      "priority": 9,
+      "note": "İskenderiyeli mühendis Heron'un buharla dönen küre (aeolipile), jetonla çalışan kutsal su otomatı, rüzgârlı org ve programlanabilir mekanik tiyatro düzeneklerini anlattığı eseri.",
+      "wiki": "https://en.wikipedia.org/wiki/Hero_of_Alexandria",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Heron_Alexandrie.jpg/330px-Heron_Alexandrie.jpg",
+      "imageKind": "image"
+    },
+    {
+      "id": "work-dioscorides-materia",
+      "title": "De Materia Medica (Anazarbalı Dioskorides — Farmakoloji)",
+      "year": 65,
+      "recordType": "work",
+      "category": "eser",
+      "workGroup": "bilimsel",
+      "genre": "Papirüs · Botanik & Eczacılık (Çukurova)",
+      "priority": 9,
+      "note": "Adana (Anazarba) doğumlu hekim Dioskorides'in 600'den fazla şifalı bitki, mineral ve ilacı betimlediği, 1.500 yıl boyunca hem İslam dünyasında hem Avrupa'da temel eczacılık kitabı olan eser.",
+      "wiki": "https://en.wikipedia.org/wiki/De_materia_medica",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/49/1554Arnoullet.jpg",
       "imageKind": "image"
     }
   ]
