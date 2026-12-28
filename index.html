@@ -13,6 +13,8 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="./data/territories.js"></script>
   <script src="./data/civ_timelines.js"></script>
+  <script src="./data/civ_beliefs.js"></script>
+  <script src="./data/i18n_titles.js"></script>
   <style>
     :root {
       --background: #f8fafc;
@@ -119,8 +121,8 @@
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased flex flex-col h-full w-full select-none">
 
   <!-- Üst Kontrol Çubuğu -->
-  <header id="topHeader" class="shrink-0 z-20 bg-[var(--card)] border-b border-[var(--border)] px-3 py-2 flex items-center justify-between gap-2">
-    <div class="flex items-center gap-2.5 min-w-0">
+  <header id="topHeader" class="shrink-0 z-20 bg-[var(--card)] border-b border-[var(--border)] px-3 py-2 flex items-center justify-between gap-2 overflow-x-auto thin-scroll">
+    <div class="flex items-center gap-2 min-w-0 shrink-0">
       <div class="w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0" aria-hidden="true">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M4 6h12a4 4 0 0 1 0 8H8a4 4 0 0 0 0 8h12" />
@@ -131,19 +133,19 @@
       </div>
       <div class="min-w-0">
         <div class="flex items-center gap-2">
-          <h1 class="text-sm font-semibold tracking-tight truncate">Tarih Doğrusu</h1>
+          <h1 id="appTitle" class="text-sm font-semibold tracking-tight truncate">Tarih Doğrusu</h1>
           <span id="scaleBadge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-xs font-mono bg-[var(--accent)] text-[var(--foreground)] border border-[var(--border)] whitespace-nowrap">
-            2 cm = 1 yıl
+            1 cm = 1 yıl
           </span>
         </div>
         <p id="rangeSubtitle" class="text-xs text-[var(--muted-foreground)] truncate hidden md:block">
-          MÖ 10.000 – 2030 · Toplam 24.060 cm (240,6 m)
+          MÖ 315.000 – 2030 · Toplam 317.030 cm
         </p>
       </div>
     </div>
 
-    <!-- Tarihe Git / Medeniyet Ara -->
-    <form id="jumpForm" class="hidden sm:flex items-center relative flex-1 max-w-xs mx-2">
+    <!-- Tarihe Git / Medeniyet, Eser, Savaş Ara (Anında Açılır Öneri Listeli) -->
+    <form id="jumpForm" autocomplete="off" class="flex items-center relative flex-1 min-w-[155px] max-w-xs mx-1">
       <svg class="w-3.5 h-3.5 text-[var(--muted-foreground)] absolute left-2.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <circle cx="11" cy="11" r="8" />
         <path d="m21 21-4.3-4.3" />
@@ -151,7 +153,8 @@
       <input
         id="jumpInput"
         type="text"
-        placeholder="Medeniyet, savaş veya tarih ara (ör. Sümer, Malazgirt, 1453)..."
+        autocomplete="off"
+        placeholder="Tarih, medeniyet, eser veya savaş ara (ör. Sümer, Enlil, 1453)..."
         class="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
       />
     </form>
@@ -167,24 +170,35 @@
         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <path d="M12 5v14M5 12h14" />
         </svg>
-        <span class="hidden sm:inline">Not Ekle</span>
+        <span id="btnAddEventLabel" class="hidden sm:inline">Not Ekle</span>
       </button>
 
-      <button
-        id="btnToggleCivsHeader"
-        type="button"
-        aria-pressed="true"
-        aria-haspopup="true"
-        aria-expanded="false"
-        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border-indigo-500/40 hover:bg-indigo-500/25"
-        title="Medeniyet kategorilerini seç, tekil medeniyet odakla veya medeniyetin kendi doğrusuna gir (Kısayol: C)"
-      >
-        <span class="text-sm leading-none" aria-hidden="true">🏛</span>
-        <span id="btnToggleCivsLabel" class="whitespace-nowrap">Medeniyetler: Açık</span>
-        <svg class="w-3 h-3 shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="m6 9 6 6 6-6" />
-        </svg>
-      </button>
+      <!-- Medeniyetler: 1. Tık Aç/Kapa · ▾ Menü -->
+      <div class="inline-flex items-stretch">
+        <button
+          id="btnToggleCivsHeader"
+          type="button"
+          aria-pressed="true"
+          class="inline-flex items-center gap-1.5 pl-2.5 pr-2 py-1.5 rounded-l-lg text-xs font-medium border transition cursor-pointer bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border-indigo-500/40 hover:bg-indigo-500/25"
+          title="Medeniyetleri aç / kapat (C)"
+        >
+          <span class="text-sm leading-none" aria-hidden="true">🏛</span>
+          <span id="btnToggleCivsLabel" class="whitespace-nowrap">Medeniyetler: Açık</span>
+        </button>
+        <button
+          id="btnCivsMenuArrow"
+          type="button"
+          aria-haspopup="true"
+          aria-expanded="false"
+          class="inline-flex items-center justify-center px-1.5 py-1.5 rounded-r-lg text-xs font-medium border border-l-0 transition cursor-pointer bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border-indigo-500/40 hover:bg-indigo-500/25"
+          title="Medeniyet kategorileri &amp; tekil medeniyet menüsü"
+          aria-label="Medeniyetler Menüsü"
+        >
+          <svg class="w-3 h-3 shrink-0 opacity-85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+      </div>
 
       <button
         id="btnToggleWarsHeader"
@@ -206,26 +220,37 @@
         <span id="btnToggleWarsLabel" class="whitespace-nowrap">Savaşlar: Kapalı</span>
       </button>
 
-      <button
-        id="btnToggleWorksHeader"
-        type="button"
-        aria-pressed="false"
-        aria-haspopup="true"
-        aria-expanded="false"
-        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:bg-[var(--accent)] opacity-85"
-        title="Yazılı eser grupları menüsünü aç (Edebi, Felsefi, Bilimsel, Dinsel, Kayıt, Tarih · Kısayol: Y)"
-      >
-        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4" />
-          <path d="M19 17V5a2 2 0 0 0-2-2H4" />
-          <path d="M15 8h-5" />
-          <path d="M15 12h-5" />
-        </svg>
-        <span id="btnToggleWorksLabel" class="whitespace-nowrap">Eserler: Kapalı</span>
-        <svg class="w-3 h-3 shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="m6 9 6 6 6-6" />
-        </svg>
-      </button>
+      <!-- Yazılı Eserler: 1. Tık Aç/Kapa · ▾ Grup Menüsü -->
+      <div class="inline-flex items-stretch">
+        <button
+          id="btnToggleWorksHeader"
+          type="button"
+          aria-pressed="false"
+          class="inline-flex items-center gap-1.5 pl-2.5 pr-2 py-1.5 rounded-l-lg text-xs font-medium border transition cursor-pointer bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:bg-[var(--accent)] opacity-85"
+          title="Yazılı eserleri aç / kapat (Y)"
+        >
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4" />
+            <path d="M19 17V5a2 2 0 0 0-2-2H4" />
+            <path d="M15 8h-5" />
+            <path d="M15 12h-5" />
+          </svg>
+          <span id="btnToggleWorksLabel" class="whitespace-nowrap">Eserler: Kapalı</span>
+        </button>
+        <button
+          id="btnWorksMenuArrow"
+          type="button"
+          aria-haspopup="true"
+          aria-expanded="false"
+          class="inline-flex items-center justify-center px-1.5 py-1.5 rounded-r-lg text-xs font-medium border border-l-0 transition cursor-pointer bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:bg-[var(--accent)] opacity-85"
+          title="Yazılı eser grupları (Edebi, Felsefi, Bilimsel, Dinsel, Kayıt, Tarih)"
+          aria-label="Eserler Menüsü"
+        >
+          <svg class="w-3 h-3 shrink-0 opacity-85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+      </div>
 
       <button
         id="btnToggleUprisingsHeader"
@@ -273,7 +298,7 @@
           <line x1="9" y1="3" x2="9" y2="18" />
           <line x1="15" y1="6" x2="15" y2="21" />
         </svg>
-        <span class="hidden xl:inline">Harita</span>
+        <span id="btnOpenMapLabel" class="hidden xl:inline">Harita</span>
       </button>
 
       <button
@@ -286,7 +311,7 @@
           <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" />
           <path d="m14.5 12.5 2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2" />
         </svg>
-        <span class="hidden xl:inline">Ölçüm</span>
+        <span id="btnMeasureLabel" class="hidden xl:inline">Ölçüm</span>
       </button>
 
       <button
@@ -298,7 +323,7 @@
         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
         </svg>
-        <span class="hidden lg:inline">Kayıtlar</span>
+        <span id="btnToggleListLabel" class="hidden lg:inline">Kayıtlar</span>
         <span id="eventCountBadge" class="px-1.5 py-0.2 rounded-full text-xs font-mono bg-[var(--accent)] text-[var(--foreground)]">0</span>
       </button>
 
@@ -311,8 +336,15 @@
         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
         </svg>
-        <span class="hidden md:inline">Tam Ekran</span>
+        <span id="btnFullscreenLabel" class="hidden md:inline">Tam Ekran</span>
       </button>
+
+      <!-- Dil Seçici (TR / EN / RU — RU'da ru.wikipedia.org, TR & EN'de en.wikipedia.org) -->
+      <div id="langSwitcher" class="inline-flex items-center rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5 shrink-0" role="group" aria-label="Language">
+        <button type="button" data-lang="tr" class="px-1.5 py-0.5 rounded text-[11px] font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer transition">TR</button>
+        <button type="button" data-lang="en" class="px-1.5 py-0.5 rounded text-[11px] font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer transition">EN</button>
+        <button type="button" data-lang="ru" class="px-1.5 py-0.5 rounded text-[11px] font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer transition">RU</button>
+      </div>
 
       <button
         id="btnThemeToggle"
@@ -342,6 +374,9 @@
     </div>
   </header>
 
+  <!-- Anlık Arama Sonuçları Açılır Listesi -->
+  <div id="searchResultsDropdown" class="hidden fixed z-50 max-h-80 overflow-y-auto thin-scroll rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-2xl p-1.5 text-xs"></div>
+
   <!-- Medeniyetler & Kategoriler Menüsü (Çoklu Kategori + Tekil Medeniyet Seçici) -->
   <div id="civsDropdownMenu" role="menu" aria-label="Medeniyetler ve Kategoriler" class="hidden fixed z-50 w-96 max-w-[calc(100vw-16px)] max-h-[calc(100vh-88px)] overflow-y-auto thin-scroll rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-2xl p-2.5 text-xs"></div>
 
@@ -352,7 +387,7 @@
   <div id="regionBar" class="shrink-0 z-10 bg-[var(--card)]/95 border-b border-[var(--border)] px-3 py-1.5 flex items-center gap-1.5 overflow-x-auto thin-scroll"></div>
 
   <!-- Medeniyet İç Doğrusu (Deep-Dive) Üst Şeridi -->
-  <div id="civFocusBanner" class="hidden shrink-0 z-10 bg-indigo-500/10 border-b border-indigo-500/35 px-3 py-1.5 flex items-center gap-2 overflow-x-auto thin-scroll"></div>
+  <div id="civFocusBanner" class="hidden shrink-0 z-10 bg-indigo-500/10 border-b border-indigo-500/35 px-3 py-1.5 flex flex-col gap-1.5"></div>
 
   <!-- Ana Çalışma Alanı -->
   <main class="relative flex-1 min-h-0 flex overflow-hidden">
@@ -773,6 +808,9 @@
           <button id="btnMapReturnFocus" type="button" class="px-2 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-medium cursor-pointer">Dönemine Dön</button>
         </div>
 
+        <!-- Sol Alt: Verili Yılda Aktif Yazılı Eserler & Olaylar (Süre Zarfı Geçince Kaybolur) -->
+        <div id="mapYearEventsOverlay" class="hidden absolute bottom-3 left-3 z-[480] w-72 sm:w-80 max-w-[calc(100%-1.5rem)] rounded-xl bg-[var(--card)]/95 backdrop-blur border border-[var(--border)] shadow-xl p-2.5 text-xs"></div>
+
         <!-- Sağ Üst: Harita Gösterge Özeti -->
         <div class="hidden sm:flex absolute top-3 right-3 z-[450] flex-col gap-1 px-3 py-2 rounded-xl bg-[var(--card)]/92 backdrop-blur border border-[var(--border)] shadow text-xs pointer-events-none">
           <div class="flex items-center gap-2"><span id="mapLegendFocusDot" class="w-3 h-3 rounded-sm border-2"></span><span>Seçili medeniyet hakimiyet alanı</span></div>
@@ -800,11 +838,30 @@
     </div>
   </div>
 
+  <!-- İnanç Sistemi / Panteon / İdeoloji Şema Modalı -->
+  <div id="beliefModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-3">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="shrink-0 px-4 py-3 border-b border-[var(--border)] flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="beliefModalTypeBadge" class="px-2 py-0.5 rounded-md text-[11px] font-semibold text-white bg-violet-600">Panteon</span>
+            <h2 id="beliefModalTitle" class="text-sm font-bold text-[var(--foreground)] truncate">İnanç Sistemi &amp; İdeoloji Şeması</h2>
+          </div>
+          <p id="beliefModalCivName" class="text-xs text-[var(--muted-foreground)] truncate mt-0.5"></p>
+        </div>
+        <button id="btnCloseBeliefModal" type="button" class="p-1.5 rounded-lg hover:bg-[var(--accent)] text-[var(--muted-foreground)] cursor-pointer shrink-0" aria-label="Kapat" title="Kapat (Esc)">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="beliefModalBody" class="flex-1 min-h-0 overflow-y-auto thin-scroll p-4 space-y-3"></div>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // 1. KANONİK VERİ: TARIM DEVRİMİ + SÜMERLERDEN GÜNÜMÜZE TÜM MEDENİYETLER
     // =========================================================================
-    const DATA_REVISION = "rev-2026-12-28-v15-varsayilan-katmanlar-rus-sovyet-eserleri";
+    const DATA_REVISION = "rev-2026-12-28-v16-sumer-eserleri-i18n-sehirler-panteon";
 
     const CATEGORIES = [
       { id: "mezopotamya", label: "Mezopotamya & Yakın Doğu",     short: "Mezopotamya",      cssVar: "--chart-1", fallback: "#3b82f6", lane: -2.5 },
@@ -10640,6 +10697,130 @@
         "wiki": "https://en.wikipedia.org/wiki/Perestroika",
         "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/The_Soviet_Union_1988_CPA_5942_stamp_%28Perestroika_%28reformation%29._Worker._Industries_and_agriculture%29.jpg/330px-The_Soviet_Union_1988_CPA_5942_stamp_%28Perestroika_%28reformation%29._Worker._Industries_and_agriculture%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "imageKind": "image"
+      },
+      {
+        "id": "work-hymn-to-enlil",
+        "title": "Enlil İlahisi (Hymn to Enlil — Ekur Tapınağı)",
+        "year": -2500,
+        "recordType": "work",
+        "category": "eser",
+        "workGroup": "dinsel",
+        "genre": "Sümer Tapınak İlahisi · Nippur",
+        "priority": 9,
+        "note": "Keş Tapınak İlahisi ile aynı erken Sümer tapınak geleneğinden gelen, Nippur'daki Ekur Tapınağı'na ve hava, fırtına ile kozmik düzen tanrısı Enlil'e adanmış en ünlü Sümer ilahilerinden biri.",
+        "wiki": "https://en.wikipedia.org/wiki/Enlil",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/God_Enlil%2C_seated%2C_from_Nippur%2C_Iraq._1800-1600_BCE._Iraq_Museum.jpg/500px-God_Enlil%2C_seated%2C_from_Nippur%2C_Iraq._1800-1600_BCE._Iraq_Museum.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-gudea-cylinders",
+        "title": "Gudea Silindirleri (Lagaş Eninnu İlahisi)",
+        "year": -2125,
+        "recordType": "work",
+        "category": "eser",
+        "workGroup": "dinsel",
+        "genre": "Anıtsal Kil Silindir İlahisi · Lagaş",
+        "priority": 8,
+        "note": "Lagaş hükümdarı Gudea'nın tanrı Ningirsu için Eninnu Tapınağı'nı inşa etmesini anlatan, 1.400 satırı aşkın uzunluğuyla günümüze ulaşan en uzun Sümerce metin.",
+        "wiki": "https://en.wikipedia.org/wiki/Gudea_cylinders",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Cylindres_de_Gudea_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_orientales_AO_MNB_1511_%3B_MNB_1512.jpg/500px-Cylindres_de_Gudea_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_orientales_AO_MNB_1511_%3B_MNB_1512.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-curse-of-akkad",
+        "title": "Akad'ın Laneti (Curse of Akkad)",
+        "year": -2100,
+        "recordType": "work",
+        "category": "eser",
+        "workGroup": "tarih",
+        "genre": "Tarihsel-Mitolojik Destan · Mezopotamya",
+        "priority": 8,
+        "note": "Akad Kralı Naram-Sin'in Nippur'daki Enlil tapınağı Ekur'u tahrip etmesi ve Guti istilasıyla Akad İmparatorluğu'nun çöküşünü anlatan ünlü Sümer edebiyatı klasiği.",
+        "wiki": "https://en.wikipedia.org/wiki/Naram-Sin_of_Akkad",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Stele_of_Naram-Sin_of_Akkad.jpg/500px-Stele_of_Naram-Sin_of_Akkad.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-debate-bird-fish",
+        "title": "Kuş ile Balığın Tartışması (Sümer Münazarası)",
+        "year": -2050,
+        "recordType": "work",
+        "category": "eser",
+        "workGroup": "edebi",
+        "genre": "Sümer Münazara Edebiyatı · III. Ur",
+        "priority": 7,
+        "note": "Kral Şulgi sarayında okunan, doğadaki iki varlığın üstünlük tartışması üzerinden Sümer retoriğini ve mizah anlayışını sergileyen klasik edebi münazara metni.",
+        "wiki": "https://en.wikipedia.org/wiki/Debate_between_bird_and_fish",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Chaos_Monster_and_Sun_God.png/500px-Chaos_Monster_and_Sun_God.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-lament-for-ur",
+        "title": "Ur Kenti İçin Ağıt (Lament for Ur)",
+        "year": -2000,
+        "recordType": "work",
+        "category": "eser",
+        "workGroup": "edebi",
+        "genre": "Kent Ağıtı · Sümer",
+        "priority": 9,
+        "note": "MÖ 2004'te Elamlıların Ur kentini yıkıp yağmalamasının ardından ay tanrıçası Ningal'in ağzından yazılmış, tarihte bilinen ilk büyük kent ağıtı.",
+        "wiki": "https://en.wikipedia.org/wiki/Lament_for_Ur",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Lament_for_ur_%28cropped%29.JPG/500px-Lament_for_ur_%28cropped%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-code-of-lipit-ishtar",
+        "title": "Lipit-İştar Kanunları (İsin Yasaları)",
+        "year": -1930,
+        "recordType": "work",
+        "category": "eser",
+        "workGroup": "kayit",
+        "genre": "Sümerce Hukuk Kodu · Mezopotamya",
+        "priority": 8,
+        "note": "Hammurabi Kanunları'ndan yaklaşık 180 yıl önce İsin Kralı Lipit-İştar tarafından Sümerce ilan edilen; aile, miras, kiralama ve köle haklarını düzenleyen kanunname.",
+        "wiki": "https://en.wikipedia.org/wiki/Code_of_Lipit-Ishtar",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Prologue_code_Lipit-Ishtar_AO_5473.jpg/500px-Prologue_code_Lipit-Ishtar_AO_5473.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-descent-of-inanna",
+        "title": "İnanna'nın Yeraltı Dünyasına İnişi",
+        "year": -1900,
+        "recordType": "work",
+        "category": "eser",
+        "workGroup": "edebi",
+        "genre": "Mitolojik Destan · Sümer",
+        "priority": 9,
+        "note": "Aşk ve savaş tanrıçası İnanna'nın ölüler diyarının yedi kapısından geçip kız kardeşi Ereşkigal ile yüzleşmesini ve Dumuzi'nin mevsimsel dönüşünü anlatan başyapıt.",
+        "wiki": "https://en.wikipedia.org/wiki/Descent_of_Inanna_into_the_Underworld",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Ishtar_descent_to_the_Underworld_BM_ME_K.162.jpg/500px-Ishtar_descent_to_the_Underworld_BM_ME_K.162.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "imageKind": "image"
+      },
+      {
+        "id": "work-laws-of-eshnunna",
+        "title": "Eşnunna Kanunları (Diyala Yasaları)",
+        "year": -1770,
+        "recordType": "work",
+        "category": "eser",
+        "workGroup": "kayit",
+        "genre": "Akadca Hukuk Kodu · Babil/Mezopotamya",
+        "priority": 7,
+        "note": "Hammurabi'den hemen önce Eşnunna kentinde Akadca yazılan; ücretler, fiyat tarifeleri, aile hukuku ve yaralanma tazminatlarını belirleyen 60 maddelik hukuk tabletleri.",
+        "wiki": "https://en.wikipedia.org/wiki/Laws_of_Eshnunna"
+      },
+      {
+        "id": "work-atra-hasis",
+        "title": "Atra-Hasis Destanı (Babil Yaratılış & Tufan)",
+        "year": -1700,
+        "recordType": "work",
+        "category": "eser",
+        "workGroup": "edebi",
+        "genre": "Yaratılış & Tufan Destanı · Eski Babil",
+        "priority": 9,
+        "note": "İnsanlığın kilden yaratılışını, tanrıların gürültü nedeniyle gönderdiği büyük tufanı ve bilge Atra-Hasis'in gemiyle kurtuluşunu anlatan en eksiksiz Mezopotamya tufan metni.",
+        "wiki": "https://en.wikipedia.org/wiki/Atra-Hasis",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Chaos_Monster_and_Sun_God.png/500px-Chaos_Monster_and_Sun_God.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "imageKind": "image"
       }
     ];
 
@@ -10649,7 +10830,175 @@
     const PX_PER_CM = 96 / 2.54;
     const MONTHS_TR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
     const MONTHS_SHORT_TR = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
+    const MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    const MONTHS_RU = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
     const CATEGORY_MAP = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
+
+    const I18N = {
+      tr: {
+        appTitle: "Tarih Doğrusu", addNote: "Not Ekle", mapBtn: "Harita", measureBtn: "Ölçüm", recordsBtn: "Kayıtlar", fullscreenBtn: "Tam Ekran",
+        allRecordsTab: "Tüm Kayıtlar", detailTab: "Seçili Detay",
+        mapRangeCiv: "Medeniyet Dönemi", mapRangeAll: "Tüm Tarih", mapJumpTimeline: "Doğruda Bu Yıla Git", mapTitle: "Tarihsel Dünya Haritası",
+        mapYearEventsTitle: "Dönemin Eser & Olayları",
+        searchPlaceholder: "Tarih, medeniyet, eser veya savaş ara (ör. Sümer, Enlil, 1453)...",
+        listSearchPlaceholder: "Medeniyet, dönüşüm, tarih veya not ara...",
+        noMatch: "Eşleşen kayıt bulunamadı.", jumpToDate: "Tarihe Git", enterCivTimeline: "Medeniyet Doğrusuna Gir",
+        allLabel: "Tümü", hideLabel: "Gizle", onlyLabel: "Sadece", onLabel: "Açık", offLabel: "Kapalı", present: "Günümüz", totalLabel: "Toplam",
+        civsShort: "Medeniyetler", civSingular: "Medeniyet", focusPrefix: "Doğru", singleShort: "Tekil",
+        civsMenuTitle: "Medeniyetler & Kategoriler", singleCivPickerTitle: "Tekil Medeniyet Seç veya Doğrusuna Gir", clearSingle: "Tekili Kapat",
+        civSearchPlaceholder: "Medeniyet ara (ör. Osmanlı, Roma, Sümer, Fransa)...", timelineBtnShort: "Doğrusu",
+        warsShort: "Savaşlar", worksShort: "Eserler", worksMenuTitle: "Yazılı Eser Grupları",
+        uprisingsShort: "İsyan & Devrim", religionsShort: "Din & İnanç", prehistoryShort: "Tarih Öncesi", eventsShort: "Olaylar", eventShort: "Olay",
+        periodsLabel: "Dönemler", periodsCountUnit: "dönem", backToWorld: "Ana Doğruya Dön", viewOnMap: "Haritada Gör",
+        beliefSchemaBtn: "İnanç / İdeoloji Şeması",
+        beliefTypePantheon: "Panteon & Mitoloji", beliefTypeReligion: "Din Sistemi", beliefTypePhilosophy: "Felsefe & Gelenek", beliefTypeIdeology: "Devlet İdeolojisi",
+        wikiLinkLabel: "Wikipedia (EN)", wikiFlagLabel: "Bayrak · Wikipedia", wikiEmblemLabel: "Arma / Sembol · Wikipedia", wikiImageLabel: "Temsili Görsel · Wikipedia",
+        wikiHoverOpen: "↗ Wikipedia (EN) makalesini yeni sekmede açmak için tıklayın",
+        wikiHoverHint: "W Wikipedia (EN) bağlantısı için W ↗ rozetine veya karta tıklayın",
+        selectPrompt: "Detaylarını görmek için doğru üzerindeki bir şeride veya karta tıklayın.",
+        singleBattle: "Tekil Muharebe (Battle)", ongoingWar: "Süregelen Savaş (War)", battleShort: "Muharebe", warPeriodShort: "Savaş Dönemi",
+        isolatedOn: "Tekil Görünüm: Açık", isolateOnly: "Sadece Bunu Göster", transitionTitle: "Tarihsel Geçiş / Dönüşüm",
+        datePosLabel: "Tarih Konumu", foundingPosLabel: "Kuruluş Konumu", spanLenLabel: "Ömür / Şerit Uzunluğu", fromStartLabel: "Başlangıçtan Fark",
+        noNote: "Henüz not eklenmedi.", goStart: "Başlangıca Git", goEnd: "Bitişe Git", dayBtn: "Gün", editBtn: "Düzenle", prevBtn: "Önceki", nextBtn: "Sonraki",
+        sumerShortBtn: "Sümer→",
+        measurePromptStart: "Ölçüm modu: Doğru üzerinde başlangıç noktasını tıklayın.", measureStartLabel: "Başlangıç", measurePromptEnd: "Bitiş noktasını tıklayın.",
+        yearUnitShort: "yıl", monthUnitShort: "ay", dayUnitShort: "gün",
+        capitalCity: "Başkent", majorCity: "Önemli Kent", activeCivsShort: "aktif medeniyet", clickToFocus: "Odaklanmak için tıklayın",
+        sameYearLabel: "Aynı yılda", noOtherCivs: "Bu yılda başka kayıtlı medeniyet yok.",
+        statusTransformed: "Dönüştü (A → B)", statusCollapsed: "Yıkıldı / Sona Erdi", statusOngoing: "Devam Ediyor", statusMilestone: "Dönüm Noktası",
+        cats: {
+          mezopotamya: ["Mezopotamya & Yakın Doğu", "Mezopotamya"],
+          afrika: ["Mısır & Afrika", "Mısır & Afrika"],
+          avrupa: ["Anadolu, Akdeniz & Avrupa", "Anadolu & Avrupa"],
+          asya_bati: ["İran, Orta Asya & Türk-İslam", "İran & Türk-İslam"],
+          asya_dogu: ["Hindistan & Doğu Asya", "Hint & Doğu Asya"],
+          amerika: ["Amerika Kıtası", "Amerika"]
+        },
+        workGroups: { edebi: "Edebi", felsefi: "Felsefi", bilimsel: "Bilimsel", dinsel: "Dinsel", kayit: "Kayıt", tarih: "Tarih" }
+      },
+      en: {
+        appTitle: "Timeline of History", addNote: "Add Note", mapBtn: "Map", measureBtn: "Measure", recordsBtn: "Records", fullscreenBtn: "Fullscreen",
+        allRecordsTab: "All Records", detailTab: "Details",
+        mapRangeCiv: "Civ Era", mapRangeAll: "All History", mapJumpTimeline: "Go to Year on Line", mapTitle: "Historical World Map",
+        mapYearEventsTitle: "Works & Events of Era",
+        searchPlaceholder: "Search date, civilization, work, or war (e.g. Sumer, Enlil, 1453)...",
+        listSearchPlaceholder: "Search civilization, transition, date, or note...",
+        noMatch: "No matching records found.", jumpToDate: "Jump to Date", enterCivTimeline: "Enter Civilization Timeline",
+        allLabel: "All", hideLabel: "Hide", onlyLabel: "Only", onLabel: "On", offLabel: "Off", present: "Present", totalLabel: "Total",
+        civsShort: "Civilizations", civSingular: "Civ", focusPrefix: "Line", singleShort: "Single",
+        civsMenuTitle: "Civilizations & Regions", singleCivPickerTitle: "Pick Single Civilization or Deep-Dive", clearSingle: "Clear Single",
+        civSearchPlaceholder: "Search civilization (e.g. Ottoman, Rome, Sumer, France)...", timelineBtnShort: "Timeline",
+        warsShort: "Wars", worksShort: "Works", worksMenuTitle: "Written Work Groups",
+        uprisingsShort: "Uprisings & Revolutions", religionsShort: "Religions", prehistoryShort: "Prehistory", eventsShort: "Events", eventShort: "Event",
+        periodsLabel: "Periods", periodsCountUnit: "periods", backToWorld: "Back to World Line", viewOnMap: "View on Map",
+        beliefSchemaBtn: "Belief / Ideology Diagram",
+        beliefTypePantheon: "Pantheon & Mythology", beliefTypeReligion: "Religious System", beliefTypePhilosophy: "Philosophy & Tradition", beliefTypeIdeology: "State Ideology",
+        wikiLinkLabel: "Wikipedia (EN)", wikiFlagLabel: "Flag · Wikipedia", wikiEmblemLabel: "Emblem · Wikipedia", wikiImageLabel: "Image · Wikipedia",
+        wikiHoverOpen: "↗ Click to open Wikipedia (EN) article in new tab",
+        wikiHoverHint: "W Click W ↗ badge or card for Wikipedia (EN)",
+        selectPrompt: "Click a ribbon or card on the timeline to view details.",
+        singleBattle: "Single Battle", ongoingWar: "Ongoing War", battleShort: "Battle", warPeriodShort: "War Period",
+        isolatedOn: "Single View: On", isolateOnly: "Show Only This", transitionTitle: "Historical Transition",
+        datePosLabel: "Timeline Position", foundingPosLabel: "Founding Position", spanLenLabel: "Lifespan / Ribbon Length", fromStartLabel: "From Start",
+        noNote: "No notes yet.", goStart: "Go to Start", goEnd: "Go to End", dayBtn: "Day", editBtn: "Edit", prevBtn: "Prev", nextBtn: "Next",
+        sumerShortBtn: "Sumer→",
+        measurePromptStart: "Measure mode: Click a starting point on the timeline.", measureStartLabel: "Start", measurePromptEnd: "Click an end point.",
+        yearUnitShort: "yr", monthUnitShort: "mo", dayUnitShort: "d",
+        capitalCity: "Capital", majorCity: "Major City", activeCivsShort: "active civilizations", clickToFocus: "Click to focus",
+        sameYearLabel: "Same year", noOtherCivs: "No other recorded civilizations in this year.",
+        statusTransformed: "Transformed (A → B)", statusCollapsed: "Collapsed / Ended", statusOngoing: "Ongoing", statusMilestone: "Milestone",
+        cats: {
+          mezopotamya: ["Mesopotamia & Near East", "Mesopotamia"],
+          afrika: ["Egypt & Africa", "Egypt & Africa"],
+          avrupa: ["Anatolia, Mediterranean & Europe", "Anatolia & Europe"],
+          asya_bati: ["Persia, Central Asia & Turkic-Islamic", "Persia & Turkic"],
+          asya_dogu: ["India & East Asia", "India & East Asia"],
+          amerika: ["The Americas", "Americas"]
+        },
+        workGroups: { edebi: "Literary", felsefi: "Philosophical", bilimsel: "Scientific", dinsel: "Religious", kayit: "Records", tarih: "History" }
+      },
+      ru: {
+        appTitle: "Линия Истории", addNote: "Добавить", mapBtn: "Карта", measureBtn: "Замер", recordsBtn: "Записи", fullscreenBtn: "Полный экран",
+        allRecordsTab: "Все записи", detailTab: "Детали",
+        mapRangeCiv: "Эпоха цив.", mapRangeAll: "Вся история", mapJumpTimeline: "К году на линии", mapTitle: "Историческая карта мира",
+        mapYearEventsTitle: "Труды и события эпохи",
+        searchPlaceholder: "Поиск даты, цивилизации, труда или войны (напр. Шумер, 1453)...",
+        listSearchPlaceholder: "Поиск цивилизации, даты или заметки...",
+        noMatch: "Совпадений не найдено.", jumpToDate: "Перейти к дате", enterCivTimeline: "Войти в линию цивилизации",
+        allLabel: "Все", hideLabel: "Скрыть", onlyLabel: "Только", onLabel: "Вкл", offLabel: "Выкл", present: "Наши дни", totalLabel: "Всего",
+        civsShort: "Цивилизации", civSingular: "Цив.", focusPrefix: "Линия", singleShort: "Одна",
+        civsMenuTitle: "Цивилизации и регионы", singleCivPickerTitle: "Выбрать цивилизацию или её линию", clearSingle: "Сбросить",
+        civSearchPlaceholder: "Поиск цивилизации (напр. Рим, Шумер, СССР, Франция)...", timelineBtnShort: "Линия",
+        warsShort: "Войны", worksShort: "Труды", worksMenuTitle: "Группы письменных трудов",
+        uprisingsShort: "Восстания и революции", religionsShort: "Религии", prehistoryShort: "Предыстория", eventsShort: "События", eventShort: "Событие",
+        periodsLabel: "Периоды", periodsCountUnit: "пер.", backToWorld: "К мировой линии", viewOnMap: "На карте",
+        beliefSchemaBtn: "Схема веры / идеологии",
+        beliefTypePantheon: "Пантеон и мифология", beliefTypeReligion: "Религиозная система", beliefTypePhilosophy: "Философия и традиция", beliefTypeIdeology: "Идеология",
+        wikiLinkLabel: "Википедия (RU)", wikiFlagLabel: "Флаг · Википедия", wikiEmblemLabel: "Герб · Википедия", wikiImageLabel: "Изображение · Википедия",
+        wikiHoverOpen: "↗ Нажмите, чтобы открыть статью в Википедии (RU)",
+        wikiHoverHint: "W Нажмите значок W ↗ или карточку для Википедии (RU)",
+        selectPrompt: "Нажмите на полосу или карточку на линии, чтобы увидеть подробности.",
+        singleBattle: "Отдельное сражение", ongoingWar: "Продолжительная война", battleShort: "Битва", warPeriodShort: "Война",
+        isolatedOn: "Одиночный вид: Вкл", isolateOnly: "Показать только это", transitionTitle: "Исторический переход",
+        datePosLabel: "Позиция на линии", foundingPosLabel: "Позиция основания", spanLenLabel: "Длительность / Длина", fromStartLabel: "От начала",
+        noNote: "Заметок пока нет.", goStart: "К началу", goEnd: "К концу", dayBtn: "День", editBtn: "Править", prevBtn: "Пред.", nextBtn: "След.",
+        sumerShortBtn: "Шумер→",
+        measurePromptStart: "Режим замера: выберите начальную точку на линии.", measureStartLabel: "Начало", measurePromptEnd: "Выберите конечную точку.",
+        yearUnitShort: "г.", monthUnitShort: "мес.", dayUnitShort: "дн.",
+        capitalCity: "Столица", majorCity: "Крупный город", activeCivsShort: "активных цивилизаций", clickToFocus: "Нажмите для фокуса",
+        sameYearLabel: "В тот же год", noOtherCivs: "Других записанных цивилизаций в этом году нет.",
+        statusTransformed: "Преобразована (A → B)", statusCollapsed: "Пала / Завершилась", statusOngoing: "Продолжается", statusMilestone: "Веха",
+        cats: {
+          mezopotamya: ["Месопотамия и Ближний Восток", "Месопотамия"],
+          afrika: ["Египет и Африка", "Египет и Африка"],
+          avrupa: ["Анатолия, Средиземноморье и Европа", "Европа"],
+          asya_bati: ["Персия, Центр. Азия и Тюркский мир", "Персия и Восток"],
+          asya_dogu: ["Индия и Восточная Азия", "Индия и Вост. Азия"],
+          amerika: ["Америка", "Америка"]
+        },
+        workGroups: { edebi: "Литература", felsefi: "Философия", bilimsel: "Наука", dinsel: "Религия", kayit: "Архивы", tarih: "История" }
+      }
+    };
+
+    function getLang() { return (typeof state !== "undefined" && state && state.lang && I18N[state.lang]) ? state.lang : "tr"; }
+    function t(key) { const d = I18N[getLang()] || I18N.tr; return (d[key] !== undefined) ? d[key] : (I18N.tr[key] || key); }
+    function getLocaleCode() { const l = getLang(); return l === "ru" ? "ru-RU" : (l === "en" ? "en-US" : "tr-TR"); }
+    function getMonthsList() { const l = getLang(); return l === "ru" ? MONTHS_RU : (l === "en" ? MONTHS_EN : MONTHS_TR); }
+    function getCatLabel(cat) {
+      if (!cat) return "";
+      const c = (I18N[getLang()] && I18N[getLang()].cats && I18N[getLang()].cats[cat.id]);
+      return c ? c[0] : cat.label;
+    }
+    function getCatShort(cat) {
+      if (!cat) return "";
+      const c = (I18N[getLang()] && I18N[getLang()].cats && I18N[getLang()].cats[cat.id]);
+      return c ? c[1] : cat.short;
+    }
+    function getWorkGroupLabel(wg) {
+      if (!wg) return "";
+      const m = I18N[getLang()] && I18N[getLang()].workGroups;
+      return (m && m[wg.id]) || wg.label;
+    }
+    function getLocalizedTitle(ev) {
+      if (!ev) return "";
+      const lang = getLang();
+      if (lang === "tr") return ev.title || "";
+      const entry = window.I18N_TITLES && window.I18N_TITLES[ev.id];
+      if (lang === "ru") return (entry && (entry.ru || entry.en)) || ev.title || "";
+      if (lang === "en") return (entry && entry.en) || ev.title || "";
+      return ev.title || "";
+    }
+    function getWikiUrl(ev) {
+      if (!ev) return null;
+      const lang = getLang();
+      if (lang === "ru") {
+        const entry = window.I18N_TITLES && window.I18N_TITLES[ev.id];
+        if (entry && entry.ruWiki) return entry.ruWiki;
+        if (ev.wiki) return `https://ru.wikipedia.org/w/index.php?search=${encodeURIComponent(getLocalizedTitle(ev))}&go=%D0%9F%D0%B5%D1%80%D0%B5%D0%B9%D1%82%D0%B8`;
+        return null;
+      }
+      return ev.wiki || null;
+    }
 
     function isLeapYear(y) { return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0); }
     function monthLengths(y) { return [31, isLeapYear(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]; }
@@ -10682,7 +11031,11 @@
       const yi = Math.round(y);
       if (yi < 0) {
         const abs = Math.abs(yi);
-        return `MÖ ${abs >= 1000 ? abs.toLocaleString("tr-TR") : abs}`;
+        const lang = getLang();
+        const absStr = abs >= 1000 ? abs.toLocaleString(getLocaleCode()) : String(abs);
+        if (lang === "ru") return `${absStr} до н.э.`;
+        if (lang === "en") return `${absStr} BC`;
+        return `MÖ ${absStr}`;
       }
       return String(yi);
     }
@@ -10691,16 +11044,18 @@
       const y = useEnd ? ev.endYear : ev.year;
       const m = useEnd ? ev.endMonth : ev.month;
       const d = useEnd ? ev.endDay : ev.day;
-      if (useEnd && ev.status === "ongoing" && y >= 2026) return "Günümüz";
+      if (useEnd && ev.status === "ongoing" && y >= 2026) return t("present");
       const yStr = formatYearLabel(y);
-      if (m && d) return `${d} ${MONTHS_TR[m - 1]} ${yStr}`;
-      if (m) return `${MONTHS_TR[m - 1]} ${yStr}`;
+      const months = getMonthsList();
+      if (m && d) return `${d} ${months[m - 1]} ${yStr}`;
+      if (m) return `${months[m - 1]} ${yStr}`;
       return yStr;
     }
 
     function formatFullDateFromDecimal(dec) {
       const { year, month, day } = decimalYearToDate(dec);
-      return `${day} ${MONTHS_TR[month - 1]} ${formatYearLabel(year)}`;
+      const months = getMonthsList();
+      return `${day} ${months[month - 1]} ${formatYearLabel(year)}`;
     }
 
     function formatDurationYears(deltaYears) {
@@ -10710,27 +11065,28 @@
       const months = Math.floor(remMonths);
       const days = Math.round((remMonths - months) * 30.4375);
       const parts = [];
-      if (years > 0) parts.push(`${years.toLocaleString("tr-TR")} yıl`);
-      if (months > 0) parts.push(`${months} ay`);
-      if ((days > 0 && years < 5) || parts.length === 0) parts.push(`${days} gün`);
+      if (years > 0) parts.push(`${years.toLocaleString(getLocaleCode())} ${t("yearUnitShort")}`);
+      if (months > 0) parts.push(`${months} ${t("monthUnitShort")}`);
+      if ((days > 0 && years < 5) || parts.length === 0) parts.push(`${days} ${t("dayUnitShort")}`);
       return parts.join(", ");
     }
 
     function formatCmLength(cm) {
+      const loc = getLocaleCode();
       if (cm >= 100000) {
-        return `${(cm / 100000).toLocaleString("tr-TR", { maximumFractionDigits: 2 })} km (${cm.toLocaleString("tr-TR", { maximumFractionDigits: 0 })} cm)`;
+        return `${(cm / 100000).toLocaleString(loc, { maximumFractionDigits: 2 })} km (${cm.toLocaleString(loc, { maximumFractionDigits: 0 })} cm)`;
       }
       if (cm >= 100) {
-        return `${cm.toLocaleString("tr-TR", { maximumFractionDigits: 1 })} cm (${(cm / 100).toLocaleString("tr-TR", { maximumFractionDigits: 2 })} m)`;
+        return `${cm.toLocaleString(loc, { maximumFractionDigits: 1 })} cm (${(cm / 100).toLocaleString(loc, { maximumFractionDigits: 2 })} m)`;
       }
       return `${cm.toFixed(2)} cm`;
     }
 
     function statusBadgeInfo(status) {
-      if (status === "transformed") return { text: "Dönüştü (A → B)", symbol: "→" };
-      if (status === "collapsed") return { text: "Yıkıldı / Sona Erdi", symbol: "✕" };
-      if (status === "ongoing") return { text: "Devam Ediyor", symbol: "▶" };
-      return { text: "Dönüm Noktası", symbol: "●" };
+      if (status === "transformed") return { text: t("statusTransformed"), symbol: "→" };
+      if (status === "collapsed") return { text: t("statusCollapsed"), symbol: "✕" };
+      if (status === "ongoing") return { text: t("statusOngoing"), symbol: "▶" };
+      return { text: t("statusMilestone"), symbol: "●" };
     }
 
     // =========================================================================
@@ -10906,25 +11262,35 @@
       return { config, events };
     }
 
+    function loadInitialLang() {
+      try {
+        const saved = localStorage.getItem("tarih_dogrusu_lang");
+        if (saved && I18N[saved]) return saved;
+      } catch (_) {}
+      return "tr";
+    }
+
     const loaded = loadInitialState();
 
     const state = {
+      lang: loadInitialLang(),
+      beliefModalOpen: false,
       config: loaded.config,
       events: loaded.events,
       geom: null,
-      subLaneMeta: {}, // Medeniyet şerit konumları
-      warLaneMeta: {}, // Ana iskelet üzerindeki süregelen savaşların çakışmasız şeritleri
-      warColorMeta: {}, // Eşzamanlı savaş/muharebelere farklı renkler; tekil olanlar kırmızı
-      workLaneMeta: {}, // Ana iskelet üzerindeki yazılı eserlerin çakışmasız konumu
-      uprisingLaneMeta: {}, // Ana iskelet üzerindeki isyan/devrim/halk mücadelelerinin konumu
-      religionLaneMeta: {}, // Ana iskelet üzerindeki din, peygamber ve dinsel hareketlerin konumu
-      prehistoryLaneMeta: {}, // Ana iskelet üzerindeki tarih öncesi (fosil, göç, mağara sanatı) konumu
-      milestoneLaneMeta: {}, // Medeniyet iç doğrusundaki önemli olayların konumu
+      subLaneMeta: {},
+      warLaneMeta: {},
+      warColorMeta: {},
+      workLaneMeta: {},
+      uprisingLaneMeta: {},
+      religionLaneMeta: {},
+      prehistoryLaneMeta: {},
+      milestoneLaneMeta: {},
       cam: { zoom: 0.02, panX: 80, panY: 80 },
       targetCam: null,
       targetCamSpeed: 0.22,
       selectedEventId: null,
-      isolatedEventId: null, // Tek bir medeniyeti izole etmek için
+      isolatedEventId: null,
       hoveredEventId: null,
       hoveredWikiId: null,
       hoverCurve: null,
@@ -10933,9 +11299,9 @@
       measureB: null,
       drawerOpen: false,
       drawerTab: "list",
-      filterCategory: "all", // "all" | region id | "medeniyetler" | "savas" | "eser" | "isyan" | "din" | "tarih_oncesi"
-      showCivs: true,        // Medeniyet şeritlerinin görünürlüğü
-      civCategoryFilters: {  // 6 medeniyet bölgesinin bağımsız çoklu seçim durumu
+      filterCategory: "all",
+      showCivs: true,
+      civCategoryFilters: {
         mezopotamya: true,
         afrika: true,
         avrupa: true,
@@ -10946,13 +11312,13 @@
       civsMenuOpen: false,
       civsMenuAnchorId: "btnToggleCivsHeader",
       civPickerSearch: "",
-      civFocusId: null,      // Bir medeniyetin kendi tarih doğrusunun içindeysek o medeniyetin ID'si
-      civFocusData: null,    // { civ, periods, events }
+      civFocusId: null,
+      civFocusData: null,
       civFocusLayers: { periods: true, milestones: true, wars: true, works: true, uprisings: true, religions: true },
-      savedWorldState: null, // Medeniyet iç doğrusundan çıkarken ana dünya doğrusuna dönmek için yedek
-      showWars: false,       // İlk açılışta kapalı; kullanıcı seçimiyle açılır
-      showWorks: false,      // İlk açılışta kapalı; kullanıcı seçimiyle açılır
-      workGroupFilters: {    // 6 yazılı eser grubunun bağımsız aç/kapa durumu
+      savedWorldState: null,
+      showWars: false,
+      showWorks: false,
+      workGroupFilters: {
         edebi: true,
         felsefi: true,
         bilimsel: true,
@@ -10962,14 +11328,14 @@
       },
       worksMenuOpen: false,
       worksMenuAnchorId: "btnToggleWorksHeader",
-      showUprisings: false,  // İlk açılışta kapalı; kullanıcı seçimiyle açılır
-      showReligions: false,  // İlk açılışta kapalı; kullanıcı seçimiyle açılır
-      showPrehistory: true,  // İlk açılışta medeniyetlerle birlikte görünür
+      showUprisings: false,
+      showReligions: false,
+      showPrehistory: true,
       listSearch: "",
       zenMode: false,
       hitTargets: [],
       wikiHitTargets: [],
-      wikiMediaCache: {} // Wikipedia bayrak ve temsili görsel önbelleği
+      wikiMediaCache: {}
     };
 
     function isWarRecord(ev) { return ev && (ev.recordType === "war" || ev.recordType === "battle" || ev.category === "savas"); }
@@ -11095,13 +11461,61 @@
       return (ev && state.warColorMeta && state.warColorMeta[ev.id]) || { ...WAR_PALETTE[0], isConcurrent: false };
     }
 
-    // Medeniyetleri ana iskeletin üstüne (3 bölge) ve altına (3 bölge) ayırıp ortada savaşlar için temiz koridor bırakır
+    // Birbirini takip eden medeniyet zincirleri (aynı yatay şeritte yan yana dizilir + araya dönüşüm/devrim sembolü konur)
+    const SUCCESSION_CHAINS = {
+      mezopotamya: [
+        ["civ-sumer", "civ-babil"],
+        ["civ-akad", "civ-asur"]
+      ],
+      afrika: [
+        ["civ-misir", "civ-ptolemaios"],
+        ["civ-gana", "civ-mali", "civ-songhay"]
+      ],
+      avrupa: [
+        ["civ-minos", "civ-miken", "civ-antik-yunan", "civ-makedonya-helenistik"],
+        ["civ-etrusk", "civ-roma-cumhuriyet", "civ-roma-imp", "civ-bizans"],
+        ["civ-frank-karolenj", "civ-fransa"],
+        ["civ-kiev", "civ-rus-imp", "civ-sscb"],
+        ["civ-kutsal-roma", "civ-alman-imp", "civ-ab"]
+      ],
+      asya_bati: [
+        ["civ-med", "civ-ahamenis", "civ-part", "civ-sasani", "civ-safevi"],
+        ["civ-buyuk-hun", "civ-avrupa-hun", "civ-gokturk", "civ-uygur", "civ-karahanli-gazneli"],
+        ["civ-rasidun-emevi", "civ-abbasi", "civ-memluk"],
+        ["civ-selcuklu", "civ-osmanli", "civ-turkiye"]
+      ],
+      asya_dogu: [
+        ["civ-indus", "civ-vedik", "civ-maurya", "civ-gupta", "civ-delhi", "civ-babur"],
+        ["civ-sang-cou", "civ-qin", "civ-han", "civ-sui-tang", "civ-song", "civ-ming", "civ-qing", "civ-chc"]
+      ],
+      amerika: [
+        ["civ-olmek", "civ-teotihuacan-toltek", "civ-aztek"]
+      ]
+    };
+
+    const SUCCESSION_OVERRIDES = {
+      "civ-rus-imp->civ-sscb":   { kind: "revolution", symbol: "☭", color: "#dc2626" },
+      "civ-osmanli->civ-turkiye": { kind: "revolution", symbol: "★", color: "#dc2626" },
+      "civ-qing->civ-chc":        { kind: "revolution", symbol: "★", color: "#dc2626" }
+    };
+
+    const SUCCESSION_LINKS = [];
+    for (const chains of Object.values(SUCCESSION_CHAINS)) {
+      for (const chain of chains) {
+        for (let i = 0; i < chain.length - 1; i++) {
+          const key = `${chain[i]}->${chain[i + 1]}`;
+          const ov = SUCCESSION_OVERRIDES[key] || { kind: "transformation", symbol: "⇄" };
+          SUCCESSION_LINKS.push({ from: chain[i], to: chain[i + 1], ...ov });
+        }
+      }
+    }
+
+    // Medeniyetleri ana iskeletin üstüne (3 bölge) ve altına (3 bölge) ayırıp ardışık medeniyetleri aynı şeritte yan yana paketler
     function computeSubLanes() {
       const meta = {};
       const REGION_GAP_SLOTS = 2.2;
-      const SPINE_HALF_CLEARANCE = 1.9; // Ana iskelet (savaşlar + yıl çizgileri) için merkez boşluk
+      const SPINE_HALF_CLEARANCE = 1.9;
 
-      // Üst grup (ci = 0,1,2) ve alt grup (ci = 3,4,5) ayrı ayrı paketlenir
       function packGroup(indices, sign) {
         let cursor = SPINE_HALF_CLEARANCE;
         for (let gi = 0; gi < indices.length; gi++) {
@@ -11110,24 +11524,53 @@
             .filter(ev => !isWarRecord(ev) && !isWorkRecord(ev) && !isUprisingRecord(ev) && !isReligionRecord(ev) && !isPrehistoryRecord(ev) && ev.category === cat.id && ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "")
             .sort((a, b) => a.year - b.year);
 
-          const laneEndYears = [];
+          const byId = new Map(spans.map(e => [e.id, e]));
+          const placed = new Set();
+          const laneRanges = []; // Her şeritteki [startYear, endYear] aralıkları
+
+          // 1) Önce ardışık medeniyet zincirlerini kendi kesintisiz şeritlerine yan yana yerleştir
+          const chains = SUCCESSION_CHAINS[cat.id] || [];
+          for (const chain of chains) {
+            const members = chain.map(id => byId.get(id)).filter(Boolean);
+            if (!members.length) continue;
+            const cMin = Math.min(...members.map(m => m.year));
+            const cMax = Math.max(...members.map(m => m.endYear));
+            let laneIdx = -1;
+            for (let i = 0; i < laneRanges.length; i++) {
+              const conflict = laneRanges[i].some(r => !(cMax + 35 <= r[0] || cMin >= r[1] + 35));
+              if (!conflict) { laneIdx = i; break; }
+            }
+            if (laneIdx === -1) {
+              laneIdx = laneRanges.length;
+              laneRanges.push([]);
+            }
+            laneRanges[laneIdx].push([cMin, cMax]);
+            for (const m of members) {
+              placed.add(m.id);
+              meta[m.id] = { subIndex: laneIdx, subCount: 1, centeredGlobal: sign * (cursor + laneIdx) };
+            }
+          }
+
+          // 2) Zincir dışındaki kalan medeniyetleri çakışmasız şeritlere yerleştir
           for (const ev of spans) {
+            if (placed.has(ev.id)) continue;
             let assigned = -1;
-            for (let i = 0; i < laneEndYears.length; i++) {
-              if (ev.year >= laneEndYears[i] + 35) {
-                assigned = i;
-                laneEndYears[i] = ev.endYear;
-                break;
-              }
+            for (let i = 0; i < laneRanges.length; i++) {
+              const conflict = laneRanges[i].some(r => !(ev.endYear + 35 <= r[0] || ev.year >= r[1] + 35));
+              if (!conflict) { assigned = i; break; }
             }
             if (assigned === -1) {
-              assigned = laneEndYears.length;
-              laneEndYears.push(ev.endYear);
+              assigned = laneRanges.length;
+              laneRanges.push([]);
             }
+            laneRanges[assigned].push([ev.year, ev.endYear]);
             meta[ev.id] = { subIndex: assigned, subCount: 1, centeredGlobal: sign * (cursor + assigned) };
           }
-          const total = Math.max(1, laneEndYears.length);
-          for (const ev of spans) meta[ev.id].subCount = total;
+
+          const total = Math.max(1, laneRanges.length);
+          for (const ev of spans) {
+            if (meta[ev.id]) meta[ev.id].subCount = total;
+          }
           cursor += total + (gi < indices.length - 1 ? REGION_GAP_SLOTS : 0);
         }
         return cursor;
@@ -11952,36 +12395,48 @@
           ctx.stroke();
         }
 
-        // Düz şerit ortasında dönem başlığı etiketi
+        // Dönem başlığı etiketi: orta nokta kıvrıma denk gelse bile düz alt-parça arayarak HER dönemin adını göster!
         const visS0 = Math.max(s0, visMinS);
         const visS1 = Math.min(s1, visMaxS);
         const visLenPx = (visS1 - visS0) * k;
-        if (visLenPx >= 64) {
-          const sMid = getSpanCenterArc(s0, s1, visMinS, visMaxS);
-          const midPt = evalCurveAtCm(state.geom, sMid);
-          if (midPt.kind === "straight") {
-            const spLbl = worldToScreen(midPt.x + midPt.ty * (-30 / k), midPt.y - midPt.tx * (-30 / k));
-            if (spLbl.x >= 40 && spLbl.x <= canvasW - 40 && spLbl.y >= 18 && spLbl.y <= canvasH - 18) {
-              const fullLbl = `${p.title} (${formatYearLabel(p.startYear)}–${formatYearLabel(p.endYear)})`;
-              ctx.font = "700 11.5px system-ui, -apple-system, sans-serif";
-              const maxChars = Math.max(10, Math.floor((visLenPx - 14) / 6.8));
-              const shortLbl = fullLbl.length > maxChars ? fullLbl.slice(0, maxChars - 1) + "…" : fullLbl;
-              const tw = ctx.measureText(shortLbl).width;
-              const bw = tw + 16, bh = 20;
-              roundRect(ctx, spLbl.x - bw / 2, spLbl.y - bh / 2, bw, bh, 6);
-              ctx.fillStyle = theme.card;
-              ctx.globalAlpha = 0.94;
-              ctx.fill();
-              ctx.lineWidth = 1.4;
-              ctx.strokeStyle = col;
-              ctx.globalAlpha = 0.9;
-              ctx.stroke();
-              ctx.fillStyle = col;
-              ctx.textAlign = "center";
-              ctx.textBaseline = "middle";
-              ctx.globalAlpha = 1;
-              ctx.fillText(shortLbl, spLbl.x, spLbl.y + 0.5);
+        if (visLenPx >= 36) {
+          const prefS = getSpanCenterArc(s0, s1, visMinS, visMaxS);
+          let bestPt = evalCurveAtCm(state.geom, prefS);
+          if (bestPt.kind !== "straight") {
+            let bestDist = Infinity;
+            for (const frac of [0.5, 0.38, 0.62, 0.25, 0.75, 0.14, 0.86, 0.06, 0.94]) {
+              const candS = visS0 + (visS1 - visS0) * frac;
+              const candPt = evalCurveAtCm(state.geom, candS);
+              if (candPt.kind === "straight") {
+                const d = Math.abs(candS - prefS);
+                if (d < bestDist) { bestDist = d; bestPt = candPt; }
+              }
             }
+          }
+          const lblOff = bestPt.kind === "straight" ? -30 : -26;
+          const spLbl = worldToScreen(bestPt.x + bestPt.ty * (lblOff / k), bestPt.y - bestPt.tx * (lblOff / k));
+          if (spLbl.x >= 24 && spLbl.x <= canvasW - 24 && spLbl.y >= 16 && spLbl.y <= canvasH - 16) {
+            const fullLbl = `${p.title} (${formatYearLabel(p.startYear)}–${formatYearLabel(p.endYear)})`;
+            ctx.font = "700 11.5px system-ui, -apple-system, sans-serif";
+            const maxChars = Math.max(12, Math.floor((Math.max(visLenPx, 110) - 10) / 6.6));
+            const shortLbl = fullLbl.length > maxChars ? fullLbl.slice(0, maxChars - 1) + "…" : fullLbl;
+            const tw = ctx.measureText(shortLbl).width;
+            const bw = tw + 16, bh = 20;
+            const bx = Math.max(8, Math.min(canvasW - bw - 8, spLbl.x - bw / 2));
+            const by = Math.max(8, Math.min(canvasH - bh - 8, spLbl.y - bh / 2));
+            roundRect(ctx, bx, by, bw, bh, 6);
+            ctx.fillStyle = theme.card;
+            ctx.globalAlpha = 0.94;
+            ctx.fill();
+            ctx.lineWidth = 1.4;
+            ctx.strokeStyle = col;
+            ctx.globalAlpha = 0.9;
+            ctx.stroke();
+            ctx.fillStyle = col;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.globalAlpha = 1;
+            ctx.fillText(shortLbl, bx + bw / 2, by + bh / 2 + 0.5);
           }
         }
         ctx.restore();
@@ -13035,9 +13490,10 @@
       ctx.restore();
     }
 
-    // Tıklanabilir "W ↗" Wikipedia (EN) rozeti çizer ve hit-box kaydeder
+    // Tıklanabilir "W ↗" Wikipedia rozeti çizer ve hit-box kaydeder (RU → ru.wikipedia, TR/EN → en.wikipedia)
     function drawWikiPill(x, y, ev) {
-      if (!ev || !ev.wiki) return 0;
+      const url = getWikiUrl(ev);
+      if (!ev || !url) return 0;
       const w = 32, h = 16;
       const isHover = state.hoveredWikiId === ev.id;
       ctx.save();
@@ -13053,7 +13509,7 @@
       ctx.textBaseline = "middle";
       ctx.fillText("W ↗", x + w / 2, y + h / 2 + 0.5);
       ctx.restore();
-      state.wikiHitTargets.push({ id: ev.id, url: ev.wiki, box: { x, y, w, h } });
+      state.wikiHitTargets.push({ id: ev.id, url, box: { x, y, w, h } });
       return w;
     }
 
@@ -13080,7 +13536,6 @@
         const aHi = (a.id === state.selectedEventId || a.id === state.hoveredEventId) ? 1 : 0;
         const bHi = (b.id === state.selectedEventId || b.id === state.hoveredEventId) ? 1 : 0;
         if (aHi !== bHi) return aHi - bHi;
-        // Önce süregelen savaş şeritleri, üstüne tekil muharebe sembolleri
         return (isSingleBattle(a) ? 1 : 0) - (isSingleBattle(b) ? 1 : 0);
       });
 
@@ -13100,19 +13555,16 @@
           ctx.lineCap = "round";
           ctx.lineJoin = "round";
 
-          // Savaş şeridi parıltısı
           ctx.lineWidth = isFocus ? 11 : 7;
           ctx.strokeStyle = wc.bright;
           ctx.globalAlpha = isFocus ? 0.34 : 0.22;
           ctx.stroke();
 
-          // Ana savaş çizgisi
           ctx.lineWidth = isFocus ? 4.4 : 3.0;
           ctx.strokeStyle = isFocus ? wc.bright : wc.main;
           ctx.globalAlpha = isFocus ? 1 : 0.94;
           ctx.stroke();
 
-          // Başlangıç ve bitiş uçlarında küçük zarif sınır noktaları
           for (const sCap of [s0, s1]) {
             const ptCap = evalCurveAtCm(state.geom, sCap);
             const spCap = worldToScreen(ptCap.x + ptCap.ty * (offsetPx / k), ptCap.y - ptCap.tx * (offsetPx / k));
@@ -13128,7 +13580,6 @@
             }
           }
 
-          // Sürece yayılan savaşın merkezinde TEK bir X şeklinde çapraz kılıç (⚔) sembolü
           const sMid = getSpanCenterArc(s0, s1, visMinS, visMaxS);
           const midPt = evalCurveAtCm(state.geom, sMid);
           const spMid = worldToScreen(midPt.x + midPt.ty * (offsetPx / k), midPt.y - midPt.tx * (offsetPx / k));
@@ -13139,13 +13590,12 @@
             state.hitTargets.push({ id: ev.id, box: null, dotX: spMid.x, dotY: spMid.y, dotR: rad + 4 });
           }
 
-          // Yakınlaşınca savaş şeridinin üstünde adı + tıklanabilir W ↗ rozeti
           const visS0 = Math.max(s0, visMinS);
           const visS1 = Math.min(s1, visMaxS);
           const visLenPx = (visS1 - visS0) * k;
           if (visLenPx >= 110 && midPt.kind === "straight") {
             if (spMid.x >= 50 && spMid.x <= canvasW - 50 && spMid.y >= 38 && spMid.y <= canvasH - 24) {
-              const label = `⚔ ${ev.title} (${formatYearLabel(ev.year)}–${ev.status === "ongoing" ? "Günümüz" : formatYearLabel(ev.endYear)})`;
+              const label = `⚔ ${getLocalizedTitle(ev)} (${formatYearLabel(ev.year)}–${ev.status === "ongoing" ? t("present") : formatYearLabel(ev.endYear)})`;
               ctx.font = isFocus ? "700 12px system-ui, -apple-system, sans-serif" : "600 12px system-ui, -apple-system, sans-serif";
               const maxChars = Math.max(10, Math.floor((visLenPx - 54) / 7));
               const shortLbl = label.length > maxChars ? label.slice(0, maxChars - 1) + "…" : label;
@@ -13165,7 +13615,6 @@
           }
           ctx.restore();
         } else {
-          // Tek seferlik muharebe (battle): ana iskelet üzerinde X şeklinde iki çapraz kılıç sembolü
           if (s0 < visMinS - 5 || s0 > visMaxS + 5) continue;
           const pt = evalCurveAtCm(state.geom, s0);
           const sp = worldToScreen(pt.x, pt.y);
@@ -13221,7 +13670,6 @@
         ctx.globalAlpha = isFocus ? 1 : (state.selectedEventId ? 0.5 : 0.86);
         ctx.stroke();
 
-        // Kuruluş (●) ve Yıkılış/Dönüşüm (◆ / ○) işaretleri
         const ptStart = evalCurveAtCm(state.geom, s0);
         const spStart = worldToScreen(ptStart.x + ptStart.ty * (offsetPx / k), ptStart.y - ptStart.tx * (offsetPx / k));
         if (spStart.x >= -20 && spStart.x <= canvasW + 20 && spStart.y >= -20 && spStart.y <= canvasH + 20) {
@@ -13266,7 +13714,6 @@
           }
         }
 
-        // Medeniyet adını ve tıklanabilir Wikipedia (EN) rozetini doğrudan çizginin üstüne yerleştir
         const laneStep = getLaneStepPx();
         const visS0 = Math.max(s0, visMinS);
         const visS1 = Math.min(s1, visMaxS);
@@ -13276,7 +13723,7 @@
           if (midPt.kind === "straight") {
             const spMid = worldToScreen(midPt.x + midPt.ty * (offsetPx / k), midPt.y - midPt.tx * (offsetPx / k));
             if (spMid.x >= 40 && spMid.x <= canvasW - 40 && spMid.y >= 20 && spMid.y <= canvasH - 20) {
-              const label = `${ev.title} (${formatYearLabel(ev.year)}–${ev.status === "ongoing" ? "Günümüz" : formatYearLabel(ev.endYear)})`;
+              const label = `${getLocalizedTitle(ev)} (${formatYearLabel(ev.year)}–${ev.status === "ongoing" ? t("present") : formatYearLabel(ev.endYear)})`;
               ctx.font = isFocus ? "700 12px system-ui, -apple-system, sans-serif" : "600 12px system-ui, -apple-system, sans-serif";
               const wikiReserve = ev.wiki ? 40 : 0;
               const maxChars = Math.max(8, Math.floor((visLenPx - 18 - wikiReserve) / 7));
@@ -13295,6 +13742,72 @@
               if (ev.wiki) drawWikiPill(leftX + tw + 5, spMid.y - 19.5, ev);
             }
           }
+        }
+        ctx.restore();
+      }
+    }
+
+    // Birbirini takip eden ardışık medeniyetler (ör. Rus Çarlığı → ☭ → SSCB, Osmanlı → ★ → Türkiye) arasına dönüşüm/devrim sembolü çizer
+    function drawSuccessionConnectors(visibleIntervals) {
+      if (state.civFocusId || state.isolatedEventId) return;
+      if (!Array.isArray(SUCCESSION_LINKS) || !SUCCESSION_LINKS.length) return;
+      const activeSet = new Set(getActiveEvents().filter(isCivilizationRecord).map(e => e.id));
+      if (activeSet.size < 2) return;
+      const k = PX_PER_CM * state.cam.zoom;
+      const visMinS = visibleIntervals.length ? Math.min(...visibleIntervals.map(v => v.s0)) : 0;
+      const visMaxS = visibleIntervals.length ? Math.max(...visibleIntervals.map(v => v.s1)) : state.geom.totalCm;
+      const evMap = new Map(state.events.map(e => [e.id, e]));
+
+      for (const link of SUCCESSION_LINKS) {
+        if (!activeSet.has(link.from) || !activeSet.has(link.to)) continue;
+        const fromEv = evMap.get(link.from);
+        const toEv = evMap.get(link.to);
+        if (!fromEv || !toEv || fromEv.endYear === undefined || fromEv.endYear === null) continue;
+
+        const sA = yearToArcCm(dateToDecimalYear(fromEv.endYear, fromEv.endMonth, fromEv.endDay));
+        const sB = yearToArcCm(dateToDecimalYear(toEv.year, toEv.month, toEv.day));
+        const sLo = Math.min(sA, sB), sHi = Math.max(sA, sB);
+        if (sHi < visMinS - 15 || sLo > visMaxS + 15) continue;
+
+        const offsetPx = getEventLaneOffsetPx(fromEv);
+        const isRev = link.kind === "revolution";
+        const badgeColor = link.color || (isRev ? "#dc2626" : (theme.catColors[fromEv.category] || theme.primary));
+        const sym = link.symbol || (isRev ? "★" : "⇄");
+
+        ctx.save();
+        // İki ardışık medeniyet arasında küçük bir boşluk varsa kesikli geçiş köprüsü çiz
+        if (sHi - sLo > 0.4) {
+          ctx.beginPath();
+          drawRibbonSubpath(Math.max(sLo, visMinS - 20), Math.min(sHi, visMaxS + 20), offsetPx, 8);
+          ctx.setLineDash([4, 3]);
+          ctx.lineWidth = 2.0;
+          ctx.strokeStyle = badgeColor;
+          ctx.globalAlpha = 0.72;
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        // Geçiş/Devrim rozeti tam bağlantı noktasında
+        const sMid = (sA + sB) / 2;
+        const pt = evalCurveAtCm(state.geom, sMid);
+        const sp = worldToScreen(pt.x + pt.ty * (offsetPx / k), pt.y - pt.tx * (offsetPx / k));
+        if (sp.x >= -24 && sp.x <= canvasW + 24 && sp.y >= -24 && sp.y <= canvasH + 24) {
+          const isFocus = state.selectedEventId === fromEv.id || state.selectedEventId === toEv.id || state.hoveredEventId === fromEv.id || state.hoveredEventId === toEv.id;
+          const r = isFocus ? 10.5 : (state.cam.zoom < 0.015 ? 6.5 : 8.5);
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, r, 0, Math.PI * 2);
+          ctx.fillStyle = isRev ? badgeColor : theme.card;
+          ctx.globalAlpha = 0.96;
+          ctx.fill();
+          ctx.lineWidth = isFocus ? 2.2 : 1.6;
+          ctx.strokeStyle = isRev ? "#ffffff" : badgeColor;
+          ctx.stroke();
+
+          ctx.font = `700 ${Math.round(r * 1.15)}px system-ui, -apple-system, sans-serif`;
+          ctx.fillStyle = isRev ? "#ffffff" : badgeColor;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(sym, sp.x, sp.y + 0.5);
         }
         ctx.restore();
       }
@@ -13339,8 +13852,6 @@
       const visMinS = visibleIntervals.length ? Math.min(...visibleIntervals.map(v => v.s0)) : 0;
       const visMaxS = visibleIntervals.length ? Math.max(...visibleIntervals.map(v => v.s1)) : state.geom.totalCm;
 
-      // 1) TAMAMEN SABİT VE DETERMİNİSTİK SIRALAMA:
-      // Fareyle üzerine gelmek (hover) veya seçmek kutuların sırasını/yerini ASLA değiştirmez!
       const ordered = [...activeEvents].sort((a, b) => {
         const pDiff = (b.priority || 5) - (a.priority || 5);
         if (pDiff !== 0) return pDiff;
@@ -13370,7 +13881,6 @@
         const wg = isWork ? getWorkGroupInfo(ev) : null;
         const relSym = isRel ? getReligionSymbolChar(ev) : "";
         const preSym = isPre ? getPrehistorySymbolChar(ev) : "";
-        // Kaydırmada kutuların gezinmemesi için sabit gerçek merkez noktası
         const sAnchor = hasEnd
           ? ((isWar || isUp || isRel || isPre || isMs) ? getSpanCenterArc(sStart, sEnd, visMinS, visMaxS) : (sStart + sEnd) / 2)
           : sStart;
@@ -13382,9 +13892,10 @@
         const badge = isWar ? { symbol: "⚔" } : (isWork ? { symbol: wg.icon } : (isUp ? { symbol: "✊" } : (isRel ? { symbol: relSym } : (isPre ? { symbol: preSym } : (isMs ? { symbol: "⭐" } : statusBadgeInfo(ev.status))))));
         const prefix = isWar ? "⚔ " : (isWork ? wg.icon + " " : (isUp ? "✊ " : (isRel ? relSym + " " : (isPre ? preSym + " " : (isMs ? "⭐ " : "")))));
         const dateStr = hasEnd
-          ? `${prefix}${formatYearLabel(ev.year)}–${ev.status === "ongoing" ? "Günümüz" : formatYearLabel(ev.endYear)} ${isWar || isWork || isUp || isRel || isPre || isMs ? "" : badge.symbol}`.trim()
+          ? `${prefix}${formatYearLabel(ev.year)}–${ev.status === "ongoing" ? t("present") : formatYearLabel(ev.endYear)} ${isWar || isWork || isUp || isRel || isPre || isMs ? "" : badge.symbol}`.trim()
           : `${prefix}${formatEventDate(ev)}`;
-        const titleStr = ev.title.length > 24 ? ev.title.slice(0, 23) + "…" : ev.title;
+        const fullLocTitle = getLocalizedTitle(ev);
+        const titleStr = fullLocTitle.length > 24 ? fullLocTitle.slice(0, 23) + "…" : fullLocTitle;
 
         ctx.font = "600 11.5px system-ui, -apple-system, sans-serif";
         const titleW = ctx.measureText(titleStr).width;
@@ -13461,7 +13972,6 @@
         state.hitTargets.push({ id: ev.id, box, dotX: sp.x, dotY: sp.y, dotR: 13 });
       }
 
-      // ADIM 1: Sabit arka plan kartlarını deterministik olarak yerleştir (hover/seçim düzeni bozmaz!)
       for (const ev of ordered) {
         const decStart = dateToDecimalYear(ev.year, ev.month, ev.day);
         const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
@@ -13477,7 +13987,6 @@
           focusCandidates.set(ev.id, item);
         }
 
-        // Çizgi üstünde zaten adı okunan şeritler için ekstra yüzen kutu kalabalığı yapma
         const visSpanPx = (Math.min(sEnd, visMaxS) - Math.max(sStart, visMinS)) * k;
         const hasInlineRibbonLabel = hasEnd && (
           ((isWar || isUp || isRel || isPre) && visSpanPx >= 110) ||
@@ -13486,7 +13995,6 @@
 
         let chosenBox = null;
         if (!hasInlineRibbonLabel && staticCards.length < maxStaticCards) {
-          // Ekran içi görünecek kadar yakınsa deterministik tarafta sabit yer ara (ekran kenarından dolayı ters dönmez!)
           if (sp.x >= -20 && sp.x <= canvasW + 20 && sp.y >= -20 && sp.y <= canvasH + 20) {
             const prefSign = pt.kind === "arc" ? 1 : stableCardSide(ev.id);
             const distA = Math.max(22, Math.min(40, maxStemPx * 0.56));
@@ -13530,14 +14038,12 @@
         }
       }
 
-      // ADIM 2: Odak dışı sabit kartları çiz (hiçbiri kıpırdamaz)
       for (const entry of staticCards) {
         const id = entry.item.ev.id;
         if (id === state.selectedEventId || id === state.hoveredEventId) continue;
         paintCardItem(entry.item, entry.box, false, false);
       }
 
-      // ADIM 3: Seçili veya üzerine gelinen kartı yerinden OYNATMADAN en üstte vurgula
       const focusOrder = [];
       if (state.selectedEventId) focusOrder.push(state.selectedEventId);
       if (state.hoveredEventId && state.hoveredEventId !== state.selectedEventId) focusOrder.push(state.hoveredEventId);
@@ -13547,14 +14053,11 @@
         const isHovered = fid === state.hoveredEventId;
         const existing = staticCardMap.get(fid);
         if (existing) {
-          // Zaten sabit bir kartı varsa AYNI koordinatta vurgulayarak üstte çiz — sıfır zıplama!
           paintCardItem(existing.item, existing.box, isSelected, isHovered);
           continue;
         }
         const item = focusCandidates.get(fid);
         if (!item) continue;
-        // Uzun şeritlerin üzerine gelindiğinde (hover) ekstra zıplayan kutu açma; sol üstteki sabit bilgi bandı zaten gösterir!
-        // Yalnızca seçili kayıtta veya noktasal (muharebe/eser/isyan) işaretin üzerine gelindiğinde yerinde temiz bir kart göster.
         if (!isSelected && item.hasEnd) continue;
 
         const { sp, pt, cardW, cardH } = item;
@@ -13622,11 +14125,11 @@
       else physLabel = `${+(chosenCm * 10).toFixed(2)} mm`;
 
       let timeLabel;
-      if (yearsEq >= 1) timeLabel = `= ${yearsEq.toLocaleString("tr-TR", { maximumFractionDigits: 2 })} yıl`;
-      else if (yearsEq * 12 >= 1) timeLabel = `≈ ${+(yearsEq * 12).toFixed(1)} ay`;
+      if (yearsEq >= 1) timeLabel = `= ${yearsEq.toLocaleString(getLocaleCode(), { maximumFractionDigits: 2 })} ${t("yearUnitShort")}`;
+      else if (yearsEq * 12 >= 1) timeLabel = `≈ ${+(yearsEq * 12).toFixed(1)} ${t("monthUnitShort")}`;
       else {
         const dVal = yearsEq * 365.25;
-        timeLabel = dVal >= 1 ? `≈ ${+dVal.toFixed(1)} gün` : `≈ ${Math.round(dVal * 24)} saat`;
+        timeLabel = dVal >= 1 ? `≈ ${+dVal.toFixed(1)} ${t("dayUnitShort")}` : `≈ ${Math.round(dVal * 24)} h`;
       }
 
       document.getElementById("rulerBar").style.width = `${barPx.toFixed(1)}px`;
@@ -13635,7 +14138,7 @@
 
       const pct = state.cam.zoom * 100;
       document.getElementById("zoomPercentLabel").textContent = pct >= 10
-        ? `${Math.round(pct).toLocaleString("tr-TR")}%`
+        ? `${Math.round(pct).toLocaleString(getLocaleCode())}%`
         : `${pct.toFixed(2)}%`;
       document.getElementById("lodLevelLabel").textContent = getLodInfo().label;
       syncZoomSlider();
@@ -13690,6 +14193,7 @@
       drawFullTrack(visibleIntervals);
       drawCivFocusPeriods(visibleIntervals);
       drawSpans(visibleIntervals);
+      drawSuccessionConnectors(visibleIntervals);
       drawTicks(visibleIntervals);
       drawWarsAndBattles(visibleIntervals);
       drawWrittenWorks(visibleIntervals);
@@ -13778,17 +14282,15 @@
       const durYears = hasEnd ? Math.abs(dateToDecimalYear(ev.endYear, ev.endMonth, ev.endDay) - dateToDecimalYear(ev.year, ev.month, ev.day)) : 0;
 
       document.getElementById("htDot").style.background = col;
-      document.getElementById("htTitle").textContent = (isWar ? "⚔ " : (isWork ? wg.icon + " " : (isUp ? "✊ " : (isRel ? relSym + " " : (isPre ? preSym + " " : (isMs ? "⭐ " : "")))))) + ev.title;
+      document.getElementById("htTitle").textContent = (isWar ? "⚔ " : (isWork ? wg.icon + " " : (isUp ? "✊ " : (isRel ? relSym + " " : (isPre ? preSym + " " : (isMs ? "⭐ " : "")))))) + getLocalizedTitle(ev);
       document.getElementById("htDates").textContent = hasEnd
         ? `${(isUp || isRel || isPre || isMs) && ev.genre ? ev.genre + " · " : ""}${formatEventDate(ev)} – ${formatEventDate(ev, true)} · ${formatCmLength(durYears * state.config.cmPerYear)}`
-        : `${isSingleBattle(ev) ? "Tekil Muharebe · " : (isWork ? `${wg.label}${ev.genre ? " · " + ev.genre : ""} · ` : ((isUp || isRel || isPre || isMs) ? ((ev.genre || (isUp ? "İsyan / Devrim" : (isRel ? "Din & İnanç" : (isMs ? "Önemli Olay" : "Tarih Öncesi")))) + " · ") : ""))}${formatEventDate(ev)}`;
+        : `${isSingleBattle(ev) ? t("battleShort") + " · " : (isWork ? `${getWorkGroupLabel(wg)}${ev.genre ? " · " + ev.genre : ""} · ` : ((isUp || isRel || isPre || isMs) ? ((ev.genre || "") + " · ") : ""))}${formatEventDate(ev)}`;
       document.getElementById("htTransition").textContent = ev.transition || (ev.note ? ev.note.slice(0, 125) + (ev.note.length > 125 ? "…" : "") : "");
       const wikiHint = document.getElementById("htWikiHint");
-      if (ev.wiki) {
+      if (getWikiUrl(ev)) {
         wikiHint.classList.remove("hidden");
-        wikiHint.textContent = state.hoveredWikiId === ev.id
-          ? "↗ Wikipedia (EN) makalesini yeni sekmede açmak için tıklayın"
-          : "W Wikipedia (EN) bağlantısı için W ↗ rozetine veya karta tıklayın";
+        wikiHint.textContent = state.hoveredWikiId === ev.id ? t("wikiHoverOpen") : t("wikiHoverHint");
       } else {
         wikiHint.classList.add("hidden");
       }
@@ -14011,21 +14513,21 @@
     // =========================================================================
     function getCivsButtonLabelText() {
       if (state.civFocusId && state.civFocusData) {
-        const shortT = state.civFocusData.civ.title.split("(")[0].trim();
-        return `Doğru: ${shortT.length > 14 ? shortT.slice(0, 13) + "…" : shortT}`;
+        const shortT = getLocalizedTitle(state.civFocusData.civ).split("(")[0].trim();
+        return `${t("focusPrefix")}: ${shortT.length > 14 ? shortT.slice(0, 13) + "…" : shortT}`;
       }
       if (state.isolatedEventId) {
         const iso = state.events.find(e => e.id === state.isolatedEventId);
         if (iso && isCivilizationRecord(iso)) {
-          const shortT = iso.title.split("(")[0].trim();
-          return `Medeniyet: ${shortT.length > 13 ? shortT.slice(0, 12) + "…" : shortT}`;
+          const shortT = getLocalizedTitle(iso).split("(")[0].trim();
+          return `${t("civSingular")}: ${shortT.length > 13 ? shortT.slice(0, 12) + "…" : shortT}`;
         }
       }
       const enabled = getEnabledCivCategories();
-      if (!state.showCivs || enabled.length === 0) return "Medeniyetler: Kapalı";
-      if (enabled.length === CATEGORIES.length) return "Medeniyetler: Açık";
-      if (enabled.length === 1) return `Medeniyetler: ${enabled[0].short}`;
-      return `Medeniyetler: ${enabled.length}/${CATEGORIES.length}`;
+      if (!state.showCivs || enabled.length === 0) return `${t("civsShort")}: ${t("offLabel")}`;
+      if (enabled.length === CATEGORIES.length) return `${t("civsShort")}: ${t("onLabel")}`;
+      if (enabled.length === 1) return `${t("civsShort")}: ${getCatShort(enabled[0])}`;
+      return `${t("civsShort")}: ${enabled.length}/${CATEGORIES.length}`;
     }
 
     function updateCivToggleButtons() {
@@ -14034,18 +14536,21 @@
       const on = inFocus || (state.showCivs && enabled.length > 0);
       const labelTxt = getCivsButtonLabelText();
       const hdrBtn = document.getElementById("btnToggleCivsHeader");
+      const hdrArrow = document.getElementById("btnCivsMenuArrow");
       const hdrLbl = document.getElementById("btnToggleCivsLabel");
+      const colorCls = inFocus
+        ? "bg-indigo-600 text-white border-transparent hover:bg-indigo-700"
+        : (on
+          ? "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border-indigo-500/40 hover:bg-indigo-500/25"
+          : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:bg-[var(--accent)] opacity-85");
       if (hdrBtn && hdrLbl) {
         hdrBtn.setAttribute("aria-pressed", String(on));
-        hdrBtn.setAttribute("aria-expanded", String(Boolean(state.civsMenuOpen)));
         hdrLbl.textContent = labelTxt;
-        hdrBtn.className = `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
-          inFocus
-            ? "bg-indigo-600 text-white border-transparent hover:bg-indigo-700"
-            : (on
-              ? "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border-indigo-500/40 hover:bg-indigo-500/25"
-              : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:bg-[var(--accent)] opacity-85")
-        }`;
+        hdrBtn.className = `inline-flex items-center gap-1.5 pl-2.5 pr-2 py-1.5 rounded-l-lg text-xs font-medium border transition cursor-pointer ${colorCls}`;
+      }
+      if (hdrArrow) {
+        hdrArrow.setAttribute("aria-expanded", String(Boolean(state.civsMenuOpen)));
+        hdrArrow.className = `inline-flex items-center justify-center px-1.5 py-1.5 rounded-r-lg text-xs font-medium border border-l-0 transition cursor-pointer ${colorCls}`;
       }
       const zenBtn = document.getElementById("btnZenCivs");
       if (zenBtn) {
@@ -14205,11 +14710,11 @@
         .filter(e => isCivilizationRecord(e) && e.id && e.id.startsWith("civ-"))
         .sort((a, b) => a.year - b.year);
       const filtered = q
-        ? allCivs.filter(c => c.title.toLowerCase().includes(q) || (CATEGORY_MAP[c.category]?.label || "").toLowerCase().includes(q) || String(c.year).includes(q))
+        ? allCivs.filter(c => matchesSearchQuery(c, q) || getCatLabel(CATEGORY_MAP[c.category]).toLowerCase().includes(q))
         : allCivs.filter(c => !state.showCivs || isCivCategoryEnabled(c));
 
       if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="py-3 text-center text-[11px] text-[var(--muted-foreground)]">Eşleşen medeniyet bulunamadı.</div>`;
+        listEl.innerHTML = `<div class="py-3 text-center text-[11px] text-[var(--muted-foreground)]">${escapeHtml(t("noMatch"))}</div>`;
         return;
       }
 
@@ -14217,17 +14722,17 @@
         const col = theme.catColors[c.category] || (CATEGORY_MAP[c.category]?.fallback || "#6366f1");
         const isIso = state.isolatedEventId === c.id;
         const isFoc = state.civFocusId === c.id;
-        const yrs = `${formatYearLabel(c.year)}–${c.status === "ongoing" ? "Günümüz" : formatYearLabel(c.endYear)}`;
+        const yrs = `${formatYearLabel(c.year)}–${c.status === "ongoing" ? t("present") : formatYearLabel(c.endYear)}`;
         return `
           <div class="flex items-center gap-1 rounded-lg px-1.5 py-1 border transition ${
             isFoc ? "bg-indigo-600/15 border-indigo-500/50" : (isIso ? "bg-emerald-600/15 border-emerald-500/50" : "border-transparent hover:bg-[var(--accent)]")
           }">
-            <button type="button" data-civ-pick="${c.id}" class="flex-1 min-w-0 flex items-center gap-1.5 text-left cursor-pointer" title="Doğru üzerinde yalnızca bu medeniyeti göster ve odaklan">
+            <button type="button" data-civ-pick="${c.id}" class="flex-1 min-w-0 flex items-center gap-1.5 text-left cursor-pointer">
               <span class="w-2 h-2 rounded-full shrink-0" style="background:${col}"></span>
-              <span class="truncate text-[11px] font-medium text-[var(--foreground)]">${escapeHtml(c.title)}</span>
+              <span class="truncate text-[11px] font-medium text-[var(--foreground)]">${escapeHtml(getLocalizedTitle(c))}</span>
               <span class="shrink-0 text-[10px] font-mono text-[var(--muted-foreground)]">${escapeHtml(yrs)}</span>
             </button>
-            <button type="button" data-civ-enter="${c.id}" class="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-medium bg-indigo-600/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 hover:bg-indigo-600 hover:text-white transition cursor-pointer" title="Bu medeniyetin kendi tarih doğrusuna gir (dönemler, olaylar, savaşlar, eserler)">🔭 Doğrusu</button>
+            <button type="button" data-civ-enter="${c.id}" class="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-medium bg-indigo-600/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 hover:bg-indigo-600 hover:text-white transition cursor-pointer" title="${escapeHtml(t("enterCivTimeline"))}">🔭 ${escapeHtml(t("timelineBtnShort"))}</button>
           </div>`;
       }).join("");
 
@@ -14264,25 +14769,25 @@
         <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-[var(--border)]">
           <div class="font-semibold text-xs text-[var(--foreground)] flex items-center gap-1.5">
             <span>🏛</span>
-            <span>Medeniyetler &amp; Kategoriler</span>
+            <span>${escapeHtml(t("civsMenuTitle"))}</span>
           </div>
-          <span class="px-1.5 py-0.5 rounded-md font-mono text-[11px] bg-[var(--accent)] text-[var(--foreground)]">${state.civFocusId ? "İç Doğru" : (state.isolatedEventId ? "Tekil" : (state.showCivs ? `${activeTotal}/${allCivs.length}` : "Kapalı"))}</span>
+          <span class="px-1.5 py-0.5 rounded-md font-mono text-[11px] bg-[var(--accent)] text-[var(--foreground)]">${state.civFocusId ? t("focusPrefix") : (state.isolatedEventId ? t("singleShort") : (state.showCivs ? `${activeTotal}/${allCivs.length}` : t("offLabel")))}</span>
         </div>
         ${state.civFocusId && state.civFocusData ? `
           <button type="button" data-cm-action="exit-focus" class="w-full mb-2 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition cursor-pointer flex items-center justify-center gap-1.5">
             <span>←</span>
-            <span>Ana Dünya Doğrusuna Dön</span>
+            <span>${escapeHtml(t("backToWorld"))}</span>
           </button>` : ""}
         <div class="grid grid-cols-3 gap-1.5 mb-2">
           <button type="button" data-cm-action="all" class="px-2 py-1.5 rounded-lg text-[11px] font-medium border transition cursor-pointer ${
             allOn ? "bg-indigo-600 text-white border-transparent" : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
-          }">✓ Hepsi</button>
+          }">✓ ${escapeHtml(t("allLabel"))}</button>
           <button type="button" data-cm-action="hide" class="px-2 py-1.5 rounded-lg text-[11px] font-medium border transition cursor-pointer ${
             !state.showCivs && !state.civFocusId ? "bg-slate-700 text-white border-transparent" : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
-          }">✕ Gizle</button>
+          }">✕ ${escapeHtml(t("hideLabel"))}</button>
           <button type="button" data-cm-action="only-layer" class="px-2 py-1.5 rounded-lg text-[11px] font-medium border transition cursor-pointer ${
             onlyCivsMode ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent" : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
-          }" title="Doğru üzerinde yalnızca seçili medeniyetleri göster">🎯 Sadece Medeniyet</button>
+          }">🎯 ${escapeHtml(t("onlyLabel"))}</button>
         </div>
         <div class="space-y-1 mb-2.5">
           ${CATEGORIES.map(c => {
@@ -14301,7 +14806,7 @@
                   <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${col}"></span>
                   <span class="min-w-0 flex-1">
                     <span class="flex items-center gap-1 text-xs font-semibold text-[var(--foreground)] truncate">
-                      <span class="truncate">${c.label}</span>
+                      <span class="truncate">${escapeHtml(getCatLabel(c))}</span>
                       <span class="font-mono text-[11px] font-normal text-[var(--muted-foreground)] shrink-0">(${cnt})</span>
                     </span>
                   </span>
@@ -14310,21 +14815,17 @@
                   isSole
                     ? "text-white border-transparent"
                     : "bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] hover:border-transparent"
-                }" style="${isSole ? `background:${col};` : ""}" title="${isSole ? "Tüm bölgeleri tekrar aç" : `Yalnızca ${c.label} medeniyetlerini göster`}">${isSole ? "Tümü" : "Sadece"}</button>
+                }" style="${isSole ? `background:${col};` : ""}">${isSole ? escapeHtml(t("allLabel")) : escapeHtml(t("onlyLabel"))}</button>
               </div>`;
           }).join("")}
         </div>
         <div class="pt-2 border-t border-[var(--border)]">
           <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="text-[11px] font-semibold text-[var(--foreground)]">🎯 Tekil Medeniyet Seç veya Doğrusuna Gir</span>
-            ${state.isolatedEventId ? `<button type="button" data-cm-action="clear-iso" class="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold hover:underline cursor-pointer">Tekili Kapat ✕</button>` : ""}
+            <span class="text-[11px] font-semibold text-[var(--foreground)]">🎯 ${escapeHtml(t("singleCivPickerTitle"))}</span>
+            ${state.isolatedEventId ? `<button type="button" data-cm-action="clear-iso" class="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold hover:underline cursor-pointer">${escapeHtml(t("clearSingle"))} ✕</button>` : ""}
           </div>
-          <input id="civPickerSearch" type="text" value="${escapeHtml(state.civPickerSearch || "")}" placeholder="Medeniyet ara (ör. Osmanlı, Roma, Sümer, Fransa)..." class="w-full px-2.5 py-1.5 mb-1.5 text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="civPickerSearch" type="text" value="${escapeHtml(state.civPickerSearch || "")}" placeholder="${escapeHtml(t("civSearchPlaceholder"))}" class="w-full px-2.5 py-1.5 mb-1.5 text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           <div id="civPickerList" class="max-h-48 overflow-y-auto thin-scroll space-y-0.5 pr-0.5"></div>
-        </div>
-        <div class="mt-2 pt-1.5 border-t border-[var(--border)] text-[10px] text-[var(--muted-foreground)] flex items-center justify-between gap-2">
-          <span>Medeniyet adına tıkla: tekil seç · <strong>🔭 Doğrusu</strong>: kendi doğrusuna gir</span>
-          <span class="font-mono shrink-0">Kısayol: C</span>
         </div>
       `;
 
@@ -14381,10 +14882,19 @@
       });
     }
 
+    // Üst taba 1. tık açar, 2. tık kapatır; sağdaki ▾ oku kategori/tekil medeniyet menüsünü açar!
     document.getElementById("btnToggleCivsHeader").addEventListener("click", (e) => {
       e.stopPropagation();
-      toggleCivsDropdown("btnToggleCivsHeader");
+      closeCivsDropdown();
+      toggleCivsVisibility();
     });
+    const btnCivsArrow = document.getElementById("btnCivsMenuArrow");
+    if (btnCivsArrow) {
+      btnCivsArrow.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleCivsDropdown("btnToggleCivsHeader");
+      });
+    }
     document.getElementById("btnZenCivs").addEventListener("click", (e) => {
       e.stopPropagation();
       toggleCivsDropdown("btnZenCivs");
@@ -14394,9 +14904,11 @@
       if (!state.civsMenuOpen) return;
       const menu = document.getElementById("civsDropdownMenu");
       const hdrBtn = document.getElementById("btnToggleCivsHeader");
+      const arrowBtn = document.getElementById("btnCivsMenuArrow");
       const zenBtn = document.getElementById("btnZenCivs");
       if (menu && menu.contains(e.target)) return;
       if (hdrBtn && hdrBtn.contains(e.target)) return;
+      if (arrowBtn && arrowBtn.contains(e.target)) return;
       if (zenBtn && zenBtn.contains(e.target)) return;
       closeCivsDropdown();
     });
@@ -14440,7 +14952,6 @@
       const regexes = keywords.filter(Boolean).map(kw => new RegExp(`(?:^|[^a-zçğıöşü0-9])${escapeRegexStr(kw)}`, "i"));
       const relatedIdSet = new Set((spec && Array.isArray(spec.relatedIds)) ? spec.relatedIds : []);
 
-      // 1) Global veritabanından bu medeniyete ait savaş, yazılı eser, isyan ve din kayıtlarını eşleştir
       const matchedGlobals = [];
       for (const ev of state.events) {
         if (!isWarRecord(ev) && !isWorkRecord(ev) && !isUprisingRecord(ev) && !isReligionRecord(ev)) continue;
@@ -14456,7 +14967,6 @@
         }
       }
 
-      // 2) Medeniyete özel küratörlü olayları (milestones) ekle; halihazırda global eşleşmede olanları tekilleştir
       const normTokens = (str) => String(str || "").toLowerCase().replace(/[^a-zçğıöşü0-9\s]/g, " ").split(/\s+/).filter(w => w.length >= 4);
       const curatedEvents = [];
       const rawMilestones = (spec && Array.isArray(spec.milestones)) ? spec.milestones : [];
@@ -14571,46 +15081,75 @@
       const cntUp = events.filter(isUprisingRecord).length;
       const cntRel = events.filter(isReligionRecord).length;
       const hasTerritory = window.CIVILIZATION_TERRITORIES && Boolean(window.CIVILIZATION_TERRITORIES[civ.id]);
+      const beliefSpec = window.CIVILIZATION_BELIEFS && window.CIVILIZATION_BELIEFS[civ.id];
 
       const layers = [
-        { key: "periods",    label: `📊 Dönemler (${periods.length})` },
-        { key: "milestones", label: `⭐ Olaylar (${cntMs})` },
-        { key: "wars",       label: `⚔ Savaşlar (${cntWar})` },
-        { key: "works",      label: `📜 Eserler (${cntWork})` },
-        { key: "uprisings",  label: `✊ İsyan (${cntUp})` },
-        { key: "religions",  label: `☯ Din (${cntRel})` }
+        { key: "periods",    label: `📊 ${t("periodsLabel")} (${periods.length})` },
+        { key: "milestones", label: `⭐ ${t("eventsShort")} (${cntMs})` },
+        { key: "wars",       label: `⚔ ${t("warsShort")} (${cntWar})` },
+        { key: "works",      label: `📜 ${t("worksShort")} (${cntWork})` },
+        { key: "uprisings",  label: `✊ ${t("uprisingsShort")} (${cntUp})` },
+        { key: "religions",  label: `☯ ${t("religionsShort")} (${cntRel})` }
       ];
 
       banner.classList.remove("hidden");
+      banner.className = "shrink-0 z-10 bg-indigo-500/10 border-b border-indigo-500/35 px-3 py-1.5 flex flex-col gap-1.5";
       banner.innerHTML = `
-        <button id="btnExitCivFocus" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition cursor-pointer shrink-0 shadow-sm" title="Ana dünya tarih doğrusuna geri dön (Esc)">
-          <span>←</span>
-          <span>Ana Doğruya Dön</span>
-        </button>
-        <div class="flex items-center gap-2 min-w-0 shrink-0 pl-1">
-          <span class="w-3 h-3 rounded-full shrink-0" style="background:${col}"></span>
-          <span class="text-xs font-bold text-[var(--foreground)] whitespace-nowrap">${escapeHtml(civ.title)}</span>
-          <span class="text-[11px] font-mono text-[var(--muted-foreground)] whitespace-nowrap">${escapeHtml(formatYearLabel(civ.year))}–${civ.status === "ongoing" ? "Günümüz" : escapeHtml(formatYearLabel(cEnd))} · ${durYears.toLocaleString("tr-TR")} yıl (${formatCmLength(durYears * state.config.cmPerYear)})</span>
+        <div class="flex items-center gap-2 overflow-x-auto thin-scroll">
+          <button id="btnExitCivFocus" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition cursor-pointer shrink-0 shadow-sm">
+            <span>←</span>
+            <span>${escapeHtml(t("backToWorld"))}</span>
+          </button>
+          <div class="flex items-center gap-2 min-w-0 shrink-0 pl-1">
+            <span class="w-3 h-3 rounded-full shrink-0" style="background:${col}"></span>
+            <span class="text-xs font-bold text-[var(--foreground)] whitespace-nowrap">${escapeHtml(getLocalizedTitle(civ))}</span>
+            <span class="text-[11px] font-mono text-[var(--muted-foreground)] whitespace-nowrap">${escapeHtml(formatYearLabel(civ.year))}–${civ.status === "ongoing" ? escapeHtml(t("present")) : escapeHtml(formatYearLabel(cEnd))} · ${durYears.toLocaleString(getLocaleCode())} ${escapeHtml(t("yearUnitShort"))} (${formatCmLength(durYears * state.config.cmPerYear)})</span>
+          </div>
+          <span class="h-4 w-px bg-[var(--border)] shrink-0 mx-0.5"></span>
+          <div class="flex items-center gap-1 shrink-0">
+            ${layers.map(l => {
+              const on = Boolean(state.civFocusLayers[l.key]);
+              return `<button type="button" data-focus-layer="${l.key}" class="px-2 py-1 rounded-lg text-xs whitespace-nowrap border transition cursor-pointer ${
+                on ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent font-medium"
+                   : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] opacity-65 hover:opacity-100"
+              }">${l.label}</button>`;
+            }).join("")}
+          </div>
+          <div class="ml-auto flex items-center gap-1.5 shrink-0">
+            ${beliefSpec ? `<button id="btnCivFocusBelief" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-violet-600 text-white hover:bg-violet-700 transition cursor-pointer shrink-0 shadow-xs" title="${escapeHtml(beliefSpec.summary || beliefSpec.title)}">⚡ ${escapeHtml(beliefSpec.title.length > 26 ? beliefSpec.title.slice(0, 25) + "…" : beliefSpec.title)}</button>` : ""}
+            ${hasTerritory ? `<button id="btnCivFocusMap" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-600 text-white hover:bg-emerald-700 transition cursor-pointer shrink-0">🗺 ${escapeHtml(t("viewOnMap"))}</button>` : ""}
+          </div>
         </div>
-        <span class="h-4 w-px bg-[var(--border)] shrink-0 mx-0.5"></span>
-        <div class="flex items-center gap-1 shrink-0">
-          ${layers.map(l => {
-            const on = Boolean(state.civFocusLayers[l.key]);
-            return `<button type="button" data-focus-layer="${l.key}" class="px-2 py-1 rounded-lg text-xs whitespace-nowrap border transition cursor-pointer ${
-              on ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent font-medium"
-                 : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] opacity-65 hover:opacity-100"
-            }">${l.label}</button>`;
-          }).join("")}
-        </div>
-        ${hasTerritory ? `<button id="btnCivFocusMap" type="button" class="ml-auto inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-600 text-white hover:bg-emerald-700 transition cursor-pointer shrink-0">🗺 Haritada Gör</button>` : ""}
+        ${periods.length ? `
+          <div class="flex items-center gap-1.5 overflow-x-auto thin-scroll pt-0.5 border-t border-indigo-500/20">
+            <span class="text-[11px] font-semibold text-[var(--muted-foreground)] shrink-0">${escapeHtml(t("periodsLabel"))}:</span>
+            ${periods.map(p => {
+              const pCol = p.color || col;
+              return `<button type="button" data-focus-period-mid="${(p.startYear + p.endYear) / 2}" data-focus-period-span="${Math.max(10, p.endYear - p.startYear)}" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[var(--card)]/90 border border-[var(--border)] hover:border-[var(--primary)] text-[var(--foreground)] whitespace-nowrap cursor-pointer transition" title="${escapeHtml(p.summary || p.title)}">
+                <span class="w-2 h-2 rounded-full shrink-0" style="background:${pCol}"></span>
+                <span class="font-semibold">${escapeHtml(p.title)}</span>
+                <span class="font-mono text-[10px] text-[var(--muted-foreground)]">${escapeHtml(formatYearLabel(p.startYear))}–${escapeHtml(formatYearLabel(p.endYear))}</span>
+              </button>`;
+            }).join("")}
+          </div>` : ""}
       `;
 
       const exitBtn = document.getElementById("btnExitCivFocus");
       if (exitBtn) exitBtn.addEventListener("click", () => exitCivilizationTimeline());
+      const beliefBtn = document.getElementById("btnCivFocusBelief");
+      if (beliefBtn) beliefBtn.addEventListener("click", () => openBeliefModal(civ.id));
       const mapBtn = document.getElementById("btnCivFocusMap");
       if (mapBtn) mapBtn.addEventListener("click", () => openHistoryMap(civ.id));
       banner.querySelectorAll("button[data-focus-layer]").forEach(btn => {
         btn.addEventListener("click", () => toggleCivFocusLayer(btn.dataset.focusLayer));
+      });
+      banner.querySelectorAll("button[data-focus-period-mid]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const mid = Number(btn.dataset.focusPeriodMid);
+          const span = Number(btn.dataset.focusPeriodSpan) || 100;
+          const z = Math.max(0.02, Math.min(0.45, (canvasW * 0.6) / (span * state.config.cmPerYear * PX_PER_CM)));
+          flyToYear(mid, z);
+        });
       });
     }
 
@@ -14691,7 +15230,7 @@
       const hdrLbl = document.getElementById("btnToggleWarsLabel");
       if (hdrBtn && hdrLbl) {
         hdrBtn.setAttribute("aria-pressed", String(on));
-        hdrLbl.textContent = on ? "Savaşlar: Açık" : "Savaşlar: Kapalı";
+        hdrLbl.textContent = `${t("warsShort")}: ${on ? t("onLabel") : t("offLabel")}`;
         hdrBtn.className = `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
           on
             ? "bg-red-600/15 text-red-500 border-red-500/40 hover:bg-red-600/25"
@@ -14700,7 +15239,7 @@
       }
       const zenBtn = document.getElementById("btnZenWars");
       if (zenBtn) {
-        zenBtn.textContent = on ? "⚔ Savaşlar: Açık" : "⚔ Savaşlar: Kapalı";
+        zenBtn.textContent = `⚔ ${t("warsShort")}: ${on ? t("onLabel") : t("offLabel")}`;
         zenBtn.className = `px-2.5 py-1 rounded-lg border transition cursor-pointer ${
           on
             ? "border-red-500/40 bg-red-600/15 text-red-500 font-medium hover:bg-red-600/25"
@@ -14726,10 +15265,10 @@
 
     function getWorksButtonLabelText() {
       const enabled = getEnabledWorkGroups();
-      if (!state.showWorks || enabled.length === 0) return "Eserler: Kapalı";
-      if (enabled.length === WORK_GROUPS.length) return "Eserler: Açık";
-      if (enabled.length === 1) return `Eserler: ${enabled[0].label}`;
-      return `Eserler: ${enabled.length}/${WORK_GROUPS.length}`;
+      if (!state.showWorks || enabled.length === 0) return `${t("worksShort")}: ${t("offLabel")}`;
+      if (enabled.length === WORK_GROUPS.length) return `${t("worksShort")}: ${t("onLabel")}`;
+      if (enabled.length === 1) return `${t("worksShort")}: ${getWorkGroupLabel(enabled[0])}`;
+      return `${t("worksShort")}: ${enabled.length}/${WORK_GROUPS.length}`;
     }
 
     function updateWorkToggleButtons() {
@@ -14737,16 +15276,19 @@
       const on = state.showWorks && enabled.length > 0;
       const labelTxt = getWorksButtonLabelText();
       const hdrBtn = document.getElementById("btnToggleWorksHeader");
+      const hdrArrow = document.getElementById("btnWorksMenuArrow");
       const hdrLbl = document.getElementById("btnToggleWorksLabel");
+      const colorCls = on
+        ? "bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/40 hover:bg-amber-500/25"
+        : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:bg-[var(--accent)] opacity-85";
       if (hdrBtn && hdrLbl) {
         hdrBtn.setAttribute("aria-pressed", String(on));
-        hdrBtn.setAttribute("aria-expanded", String(Boolean(state.worksMenuOpen)));
         hdrLbl.textContent = labelTxt;
-        hdrBtn.className = `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
-          on
-            ? "bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/40 hover:bg-amber-500/25"
-            : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:bg-[var(--accent)] opacity-85"
-        }`;
+        hdrBtn.className = `inline-flex items-center gap-1.5 pl-2.5 pr-2 py-1.5 rounded-l-lg text-xs font-medium border transition cursor-pointer ${colorCls}`;
+      }
+      if (hdrArrow) {
+        hdrArrow.setAttribute("aria-expanded", String(Boolean(state.worksMenuOpen)));
+        hdrArrow.className = `inline-flex items-center justify-center px-1.5 py-1.5 rounded-r-lg text-xs font-medium border border-l-0 transition cursor-pointer ${colorCls}`;
       }
       const zenBtn = document.getElementById("btnZenWorks");
       if (zenBtn) {
@@ -14882,20 +15424,20 @@
         <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-[var(--border)]">
           <div class="font-semibold text-xs text-[var(--foreground)] flex items-center gap-1.5">
             <span>📜</span>
-            <span>Yazılı Eser Grupları</span>
+            <span>${escapeHtml(t("worksMenuTitle"))}</span>
           </div>
-          <span class="px-1.5 py-0.5 rounded-md font-mono text-[11px] bg-[var(--accent)] text-[var(--foreground)]">${state.showWorks ? `${activeTotal}/${allWorks.length}` : "Kapalı"}</span>
+          <span class="px-1.5 py-0.5 rounded-md font-mono text-[11px] bg-[var(--accent)] text-[var(--foreground)]">${state.showWorks ? `${activeTotal}/${allWorks.length}` : t("offLabel")}</span>
         </div>
         <div class="grid grid-cols-3 gap-1.5 mb-2">
           <button type="button" data-wm-action="all" class="px-2 py-1.5 rounded-lg text-[11px] font-medium border transition cursor-pointer ${
             allOn ? "bg-amber-600 text-white border-transparent" : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
-          }">✓ Hepsi</button>
+          }">✓ ${escapeHtml(t("allLabel"))}</button>
           <button type="button" data-wm-action="hide" class="px-2 py-1.5 rounded-lg text-[11px] font-medium border transition cursor-pointer ${
             !state.showWorks ? "bg-slate-700 text-white border-transparent" : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
-          }">✕ Gizle</button>
+          }">✕ ${escapeHtml(t("hideLabel"))}</button>
           <button type="button" data-wm-action="only-layer" class="px-2 py-1.5 rounded-lg text-[11px] font-medium border transition cursor-pointer ${
             onlyWorksMode ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent" : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
-          }" title="Doğru üzerinde yalnızca yazılı eserleri göster">🎯 Sadece Eserler</button>
+          }">🎯 ${escapeHtml(t("onlyLabel"))}</button>
         </div>
         <div class="space-y-1">
           ${WORK_GROUPS.map(g => {
@@ -14914,23 +15456,19 @@
                   <span class="min-w-0 flex-1">
                     <span class="flex items-center gap-1 text-xs font-semibold text-[var(--foreground)]">
                       <span>${g.icon}</span>
-                      <span>${g.label}</span>
+                      <span>${escapeHtml(getWorkGroupLabel(g))}</span>
                       <span class="font-mono text-[11px] font-normal text-[var(--muted-foreground)]">(${cnt})</span>
                     </span>
-                    <span class="block text-[10px] text-[var(--muted-foreground)] truncate">${g.desc}</span>
+                    <span class="block text-[10px] text-[var(--muted-foreground)] truncate">${escapeHtml(g.desc)}</span>
                   </span>
                 </button>
                 <button type="button" data-wg-only="${g.id}" class="shrink-0 px-2 py-1 rounded-md text-[10px] font-medium border transition cursor-pointer ${
                   isSole
                     ? "text-white border-transparent"
                     : "bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] hover:border-transparent"
-                }" style="${isSole ? `background:${g.main};` : ""}" title="${isSole ? "Tüm grupları tekrar aç" : `Yalnızca ${g.label} eserleri göster`}">${isSole ? "Tümü" : "Sadece"}</button>
+                }" style="${isSole ? `background:${g.main};` : ""}">${isSole ? escapeHtml(t("allLabel")) : escapeHtml(t("onlyLabel"))}</button>
               </div>`;
           }).join("")}
-        </div>
-        <div class="mt-2 pt-1.5 border-t border-[var(--border)] text-[10px] text-[var(--muted-foreground)] flex items-center justify-between gap-2">
-          <span>Çoklu seçim yapabilir veya <strong>Sadece</strong> ile tek gruba odaklanabilirsiniz.</span>
-          <span class="font-mono shrink-0">Kısayol: Y</span>
         </div>
       `;
 
@@ -14971,10 +15509,19 @@
       });
     }
 
+    // Üst taba 1. tık açar, 2. tık kapatır; sağdaki ▾ oku yazılı eser grup menüsünü açar!
     document.getElementById("btnToggleWorksHeader").addEventListener("click", (e) => {
       e.stopPropagation();
-      toggleWorksDropdown("btnToggleWorksHeader");
+      closeWorksDropdown();
+      toggleWorksVisibility();
     });
+    const btnWorksArrow = document.getElementById("btnWorksMenuArrow");
+    if (btnWorksArrow) {
+      btnWorksArrow.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleWorksDropdown("btnToggleWorksHeader");
+      });
+    }
     document.getElementById("btnZenWorks").addEventListener("click", (e) => {
       e.stopPropagation();
       toggleWorksDropdown("btnZenWorks");
@@ -14983,9 +15530,11 @@
       if (!state.worksMenuOpen) return;
       const menu = document.getElementById("worksDropdownMenu");
       const hdrBtn = document.getElementById("btnToggleWorksHeader");
+      const arrowBtn = document.getElementById("btnWorksMenuArrow");
       const zenBtn = document.getElementById("btnZenWorks");
       if (menu && menu.contains(e.target)) return;
       if (hdrBtn && hdrBtn.contains(e.target)) return;
+      if (arrowBtn && arrowBtn.contains(e.target)) return;
       if (zenBtn && zenBtn.contains(e.target)) return;
       closeWorksDropdown();
     });
@@ -14996,7 +15545,7 @@
       const hdrLbl = document.getElementById("btnToggleUprisingsLabel");
       if (hdrBtn && hdrLbl) {
         hdrBtn.setAttribute("aria-pressed", String(on));
-        hdrLbl.textContent = on ? "İsyan & Devrim: Açık" : "İsyan & Devrim: Kapalı";
+        hdrLbl.textContent = `${t("uprisingsShort")}: ${on ? t("onLabel") : t("offLabel")}`;
         hdrBtn.className = `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
           on
             ? "bg-fuchsia-500/15 text-fuchsia-600 dark:text-fuchsia-400 border-fuchsia-500/40 hover:bg-fuchsia-500/25"
@@ -15005,7 +15554,7 @@
       }
       const zenBtn = document.getElementById("btnZenUprisings");
       if (zenBtn) {
-        zenBtn.textContent = on ? "✊ İsyan & Devrim: Açık" : "✊ İsyan & Devrim: Kapalı";
+        zenBtn.textContent = `✊ ${t("uprisingsShort")}: ${on ? t("onLabel") : t("offLabel")}`;
         zenBtn.className = `px-2.5 py-1 rounded-lg border transition cursor-pointer ${
           on
             ? "border-fuchsia-500/40 bg-fuchsia-500/15 text-fuchsia-600 dark:text-fuchsia-400 font-medium hover:bg-fuchsia-500/25"
@@ -15035,7 +15584,7 @@
       const hdrLbl = document.getElementById("btnToggleReligionsLabel");
       if (hdrBtn && hdrLbl) {
         hdrBtn.setAttribute("aria-pressed", String(on));
-        hdrLbl.textContent = on ? "Din & İnanç: Açık" : "Din & İnanç: Kapalı";
+        hdrLbl.textContent = `${t("religionsShort")}: ${on ? t("onLabel") : t("offLabel")}`;
         hdrBtn.className = `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
           on
             ? "bg-teal-500/15 text-teal-600 dark:text-teal-400 border-teal-500/40 hover:bg-teal-500/25"
@@ -15044,7 +15593,7 @@
       }
       const zenBtn = document.getElementById("btnZenReligions");
       if (zenBtn) {
-        zenBtn.textContent = on ? "☯ Din & İnanç: Açık" : "☯ Din & İnanç: Kapalı";
+        zenBtn.textContent = `☯ ${t("religionsShort")}: ${on ? t("onLabel") : t("offLabel")}`;
         zenBtn.className = `px-2.5 py-1 rounded-lg border transition cursor-pointer ${
           on
             ? "border-teal-500/40 bg-teal-500/15 text-teal-600 dark:text-teal-400 font-medium hover:bg-teal-500/25"
@@ -15074,7 +15623,7 @@
       const hdrLbl = document.getElementById("btnTogglePrehistoryLabel");
       if (hdrBtn && hdrLbl) {
         hdrBtn.setAttribute("aria-pressed", String(on));
-        hdrLbl.textContent = on ? "Tarih Öncesi: Açık" : "Tarih Öncesi: Kapalı";
+        hdrLbl.textContent = `${t("prehistoryShort")}: ${on ? t("onLabel") : t("offLabel")}`;
         hdrBtn.className = `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
           on
             ? "bg-orange-500/15 text-orange-700 dark:text-orange-400 border-orange-500/40 hover:bg-orange-500/25"
@@ -15083,7 +15632,7 @@
       }
       const zenBtn = document.getElementById("btnZenPrehistory");
       if (zenBtn) {
-        zenBtn.textContent = on ? "🦴 Tarih Öncesi: Açık" : "🦴 Tarih Öncesi: Kapalı";
+        zenBtn.textContent = `🦴 ${t("prehistoryShort")}: ${on ? t("onLabel") : t("offLabel")}`;
         zenBtn.className = `px-2.5 py-1 rounded-lg border transition cursor-pointer ${
           on
             ? "border-orange-500/40 bg-orange-500/15 text-orange-700 dark:text-orange-400 font-medium hover:bg-orange-500/25"
@@ -15108,8 +15657,65 @@
     document.getElementById("btnZenPrehistory").addEventListener("click", () => togglePrehistoryVisibility());
     document.getElementById("btnOpenMapHeader").addEventListener("click", () => {
       const sel = state.events.find(e => e.id === state.selectedEventId && !isWarRecord(e) && !isWorkRecord(e) && !isUprisingRecord(e) && !isReligionRecord(e) && !isPrehistoryRecord(e));
-      openHistoryMap(sel ? sel.id : null);
+      openHistoryMap(state.civFocusId || (sel ? sel.id : null));
     });
+
+    // =========================================================================
+    // 9c. ÇOKLU DİL DEĞİŞTİRME MOTORU (TR / EN / RU)
+    // =========================================================================
+    function setLanguage(lang) {
+      if (!I18N[lang]) return;
+      state.lang = lang;
+      try { localStorage.setItem("tarih_dogrusu_lang", lang); } catch (_) {}
+      applyLanguageToUI();
+    }
+
+    function applyLanguageToUI() {
+      document.documentElement.lang = state.lang;
+      document.querySelectorAll("#langSwitcher button[data-lang]").forEach(btn => {
+        const active = btn.dataset.lang === state.lang;
+        btn.className = `px-1.5 py-0.5 rounded text-[11px] font-semibold cursor-pointer transition ${
+          active ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
+                 : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+        }`;
+      });
+      const setText = (id, key) => { const el = document.getElementById(id); if (el) el.textContent = t(key); };
+      setText("appTitle", "appTitle");
+      setText("btnAddEventLabel", "addNote");
+      setText("btnOpenMapLabel", "mapBtn");
+      setText("btnMeasureLabel", "measureBtn");
+      setText("btnToggleListLabel", "recordsBtn");
+      setText("btnFullscreenLabel", "fullscreenBtn");
+      setText("tabList", "allRecordsTab");
+      setText("tabDetail", "detailTab");
+      setText("btnMapRangeCiv", "mapRangeCiv");
+      setText("btnMapRangeAll", "mapRangeAll");
+      setText("btnMapJumpTimeline", "mapJumpTimeline");
+      setText("btnFitAll", "allLabel");
+      setText("btnFocusSumer", "sumerShortBtn");
+      setText("btnZoomDay", "dayBtn");
+
+      const jumpInp = document.getElementById("jumpInput");
+      if (jumpInp) jumpInp.placeholder = t("searchPlaceholder");
+      const listInp = document.getElementById("listSearchInput");
+      if (listInp) listInp.placeholder = t("listSearchPlaceholder");
+
+      updateHeaderInfo();
+      updateCivToggleButtons();
+      renderCivsDropdownMenu();
+      updateWarToggleButtons();
+      updateWorkToggleButtons();
+      renderWorksDropdownMenu();
+      updateUprisingToggleButtons();
+      updateReligionToggleButtons();
+      updatePrehistoryToggleButtons();
+      renderRegionBar();
+      renderCivFocusBanner();
+      renderCategoryFilters();
+      if (state.drawerOpen) { renderEventList(); renderDetailView(); }
+      if (mapState.open) { syncMapSliderBounds(); renderMapAtYear(); }
+      requestRender();
+    }
 
     // =========================================================================
     // 10. BÖLGE FİLTRESİ, ÇEKMECE, LİSTE & DETAY
@@ -15141,18 +15747,18 @@
         ? `${enabledWorkCount}/${workCount}`
         : `${workCount}`;
       const items = [
-        { id: "all", label: `Tümü (${civCount})`, color: null },
-        { id: "medeniyetler", label: `🏛 Sadece Medeniyetler (${civLabelCount})`, color: "#4f46e5" },
-        { id: "tarih_oncesi", label: `🦴 Tarih Öncesi & İnsanlık (${preCount})`, color: PREHISTORY_DEFAULT_COLOR },
+        { id: "all", label: `${t("allLabel")} (${civCount})`, color: null },
+        { id: "medeniyetler", label: `🏛 ${t("civsShort")} (${civLabelCount})`, color: "#4f46e5" },
+        { id: "tarih_oncesi", label: `🦴 ${t("prehistoryShort")} (${preCount})`, color: PREHISTORY_DEFAULT_COLOR },
         ...CATEGORIES.map(c => ({
           id: c.id,
-          label: `${c.short} (${allCivs.filter(e => e.category === c.id).length})`,
+          label: `${getCatShort(c)} (${allCivs.filter(e => e.category === c.id).length})`,
           color: theme.catColors[c.id] || c.fallback
         })),
-        { id: "savas", label: `⚔ Sadece Savaşlar (${warCount})`, color: "#ef4444" },
-        { id: "eser", label: `📜 Sadece Yazılı Eserler (${workLabelCount})`, color: WORK_COLOR.bright },
-        { id: "isyan", label: `✊ İsyan, Devrim ve Halk Mücadeleleri (${upCount})`, color: UPRISING_COLOR.main },
-        { id: "din", label: `☯ Dinler & Peygamberler (${relCount})`, color: RELIGION_DEFAULT_COLOR }
+        { id: "savas", label: `⚔ ${t("warsShort")} (${warCount})`, color: "#ef4444" },
+        { id: "eser", label: `📜 ${t("worksShort")} (${workLabelCount})`, color: WORK_COLOR.bright },
+        { id: "isyan", label: `✊ ${t("uprisingsShort")} (${upCount})`, color: UPRISING_COLOR.main },
+        { id: "din", label: `☯ ${t("religionsShort")} (${relCount})`, color: RELIGION_DEFAULT_COLOR }
       ];
 
       let isolatedChipHtml = "";
@@ -15160,8 +15766,8 @@
         const isoEv = state.events.find(e => e.id === state.isolatedEventId);
         if (isoEv) {
           const canEnter = isCivilizationRecord(isoEv) && isoEv.id.startsWith("civ-");
-          isolatedChipHtml = `<button id="btnClearIsolatedCiv" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs whitespace-nowrap border border-transparent bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition cursor-pointer" title="Tekil odaklamayı kapatıp tüm kayıtları göster">🎯 ${escapeHtml(isoEv.title)} <span class="opacity-90">✕</span></button>` +
-            (canEnter ? `<button id="btnEnterIsolatedCivTimeline" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs whitespace-nowrap border border-transparent bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition cursor-pointer shadow-sm" title="Bu medeniyetin kendi dönemleri, olayları, savaşları ve eserleri için doğrusuna gir">🔭 Doğrusuna Gir</button>` : "");
+          isolatedChipHtml = `<button id="btnClearIsolatedCiv" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs whitespace-nowrap border border-transparent bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition cursor-pointer">🎯 ${escapeHtml(getLocalizedTitle(isoEv))} <span class="opacity-90">✕</span></button>` +
+            (canEnter ? `<button id="btnEnterIsolatedCivTimeline" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs whitespace-nowrap border border-transparent bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition cursor-pointer shadow-sm">🔭 ${escapeHtml(t("timelineBtnShort"))}</button>` : "");
         }
       }
 
@@ -15172,7 +15778,7 @@
           `<button type="button" data-civ-sub="all" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs whitespace-nowrap border transition cursor-pointer ${
             allOn ? "bg-indigo-600 text-white border-transparent font-medium"
                   : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
-          }">Hepsi (${civCount})</button>` +
+          }">${escapeHtml(t("allLabel"))} (${civCount})</button>` +
           CATEGORIES.map(c => {
             const cOn = Boolean(state.civCategoryFilters[c.id]);
             const isSole = cOn && enabledCivCats.length === 1;
@@ -15183,7 +15789,7 @@
                 ? "text-white border-transparent font-medium"
                 : (cOn ? "bg-[var(--accent)] text-[var(--foreground)] border-[var(--border)] font-medium"
                        : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] opacity-60 hover:opacity-100")
-            }" style="${isSole ? `background:${col};` : ""}" title="Sadece ${c.label} medeniyetlerini gör"><span class="w-2 h-2 rounded-full shrink-0" style="background:${isSole ? "#fff" : col}"></span><span>${c.short} (${cnt})</span></button>`;
+            }" style="${isSole ? `background:${col};` : ""}"><span class="w-2 h-2 rounded-full shrink-0" style="background:${isSole ? "#fff" : col}"></span><span>${escapeHtml(getCatShort(c))} (${cnt})</span></button>`;
           }).join("");
       }
 
@@ -15200,7 +15806,7 @@
           `<button type="button" data-work-sub="all" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs whitespace-nowrap border transition cursor-pointer ${
             allOn ? "bg-amber-600 text-white border-transparent font-medium"
                   : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
-          }" title="Tüm yazılı eser gruplarını göster">Hepsi (${workCount})</button>` +
+          }">${escapeHtml(t("allLabel"))} (${workCount})</button>` +
           WORK_GROUPS.map(g => {
             const gOn = Boolean(state.workGroupFilters[g.id]);
             const isSole = gOn && enabledWorkGroups.length === 1;
@@ -15209,7 +15815,7 @@
                 ? "text-white border-transparent font-medium"
                 : (gOn ? "bg-[var(--accent)] text-[var(--foreground)] border-[var(--border)] font-medium"
                        : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] opacity-60 hover:opacity-100")
-            }" style="${isSole ? `background:${g.main};` : ""}" title="${g.label}: ${g.desc}"><span class="w-2 h-2 rounded-full shrink-0" style="background:${isSole ? "#fff" : g.bright}"></span><span>${g.icon} ${g.label} (${groupCounts[g.id] || 0})</span></button>`;
+            }" style="${isSole ? `background:${g.main};` : ""}"><span class="w-2 h-2 rounded-full shrink-0" style="background:${isSole ? "#fff" : g.bright}"></span><span>${g.icon} ${escapeHtml(getWorkGroupLabel(g))} (${groupCounts[g.id] || 0})</span></button>`;
           }).join("");
       }
 
@@ -15219,7 +15825,7 @@
         return `<button type="button" data-region="${item.id}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs whitespace-nowrap border transition cursor-pointer ${
           active ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent font-medium"
                  : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
-        }" title="${canToggleOff ? "Kapatıp tümünü göstermek için tekrar tıklayın" : (item.id === "all" ? "Tüm bölgeleri göster" : "Sadece bunu görmek için tıklayın")}">${item.color && item.id !== "savas" && item.id !== "eser" && item.id !== "isyan" && item.id !== "din" && item.id !== "tarih_oncesi" && item.id !== "medeniyetler" ? `<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${item.color}"></span>` : ""}<span>${item.label}</span>${canToggleOff ? `<span class="ml-0.5 opacity-85 font-bold">✕</span>` : ""}</button>`;
+        }">${item.color && item.id !== "savas" && item.id !== "eser" && item.id !== "isyan" && item.id !== "din" && item.id !== "tarih_oncesi" && item.id !== "medeniyetler" ? `<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${item.color}"></span>` : ""}<span>${escapeHtml(item.label)}</span>${canToggleOff ? `<span class="ml-0.5 opacity-85 font-bold">✕</span>` : ""}</button>`;
       }).join("") + civSubBarHtml + workSubBarHtml;
 
       const clearIsoBtn = document.getElementById("btnClearIsolatedCiv");
@@ -15296,14 +15902,14 @@
 
     function updateHeaderInfo() {
       const c = state.config;
-      document.getElementById("scaleBadge").textContent = `${c.cmPerYear} cm = 1 yıl`;
+      document.getElementById("scaleBadge").textContent = `${c.cmPerYear} cm = 1 ${t("yearUnitShort")}`;
       const totalCm = state.geom ? state.geom.totalCm : 0;
       if (state.civFocusId && state.civFocusData) {
         const civ = state.civFocusData.civ;
-        document.getElementById("rangeSubtitle").textContent = `🏛 ${civ.title} Doğrusu · ${formatYearLabel(c.startYear)} – ${formatYearLabel(c.endYear)} · Toplam ${formatCmLength(totalCm)}`;
+        document.getElementById("rangeSubtitle").textContent = `🏛 ${getLocalizedTitle(civ)} · ${formatYearLabel(c.startYear)} – ${formatYearLabel(c.endYear)} · ${t("totalLabel")} ${formatCmLength(totalCm)}`;
         document.getElementById("eventCountBadge").textContent = String(state.civFocusData.events.length);
       } else {
-        document.getElementById("rangeSubtitle").textContent = `${formatYearLabel(c.startYear)} – ${formatYearLabel(c.endYear)} · Toplam ${formatCmLength(totalCm)}`;
+        document.getElementById("rangeSubtitle").textContent = `${formatYearLabel(c.startYear)} – ${formatYearLabel(c.endYear)} · ${t("totalLabel")} ${formatCmLength(totalCm)}`;
         document.getElementById("eventCountBadge").textContent = String(state.events.length);
       }
     }
@@ -15313,9 +15919,9 @@
       const textEl = document.getElementById("measureText");
       if (!state.measureMode) { banner.classList.add("hidden"); return; }
       banner.classList.remove("hidden");
-      if (!state.measureA) { textEl.textContent = "Ölçüm modu: Doğru üzerinde başlangıç noktasını tıklayın."; return; }
+      if (!state.measureA) { textEl.textContent = t("measurePromptStart"); return; }
       const b = state.measureB || state.hoverCurve;
-      if (!b) { textEl.textContent = `Başlangıç: ${formatFullDateFromDecimal(state.measureA.yearDec)} — Bitiş noktasını tıklayın.`; return; }
+      if (!b) { textEl.textContent = `${t("measureStartLabel")}: ${formatFullDateFromDecimal(state.measureA.yearDec)} — ${t("measurePromptEnd")}`; return; }
       const dCm = Math.abs(b.s - state.measureA.s);
       const dYears = Math.abs(b.yearDec - state.measureA.yearDec);
       const t1 = Math.min(state.measureA.yearDec, b.yearDec), t2 = Math.max(state.measureA.yearDec, b.yearDec);
@@ -15352,11 +15958,11 @@
       if (!wrap) return;
       if (state.civFocusId && state.civFocusData) {
         const layerItems = [
-          { key: "milestones", label: "⭐ Olaylar" },
-          { key: "wars",       label: "⚔ Savaşlar" },
-          { key: "works",      label: "📜 Eserler" },
-          { key: "uprisings",  label: "✊ İsyan" },
-          { key: "religions",  label: "☯ Din" }
+          { key: "milestones", label: `⭐ ${t("eventsShort")}` },
+          { key: "wars",       label: `⚔ ${t("warsShort")}` },
+          { key: "works",      label: `📜 ${t("worksShort")}` },
+          { key: "uprisings",  label: `✊ ${t("uprisingsShort")}` },
+          { key: "religions",  label: `☯ ${t("religionsShort")}` }
         ];
         wrap.innerHTML = layerItems.map(it => {
           const on = Boolean(state.civFocusLayers[it.key]);
@@ -15372,14 +15978,14 @@
       }
 
       const items = [
-        { id: "all", label: "Tümü" },
-        { id: "medeniyetler", label: "🏛 Medeniyetler" },
-        { id: "tarih_oncesi", label: "🦴 Tarih Öncesi" },
-        { id: "savas", label: "⚔ Savaşlar" },
-        { id: "eser", label: "📜 Eserler" },
-        { id: "isyan", label: "✊ İsyan & Devrim" },
-        { id: "din", label: "☯ Din & İnanç" },
-        ...CATEGORIES.map(c => ({ id: c.id, label: c.short }))
+        { id: "all", label: t("allLabel") },
+        { id: "medeniyetler", label: `🏛 ${t("civsShort")}` },
+        { id: "tarih_oncesi", label: `🦴 ${t("prehistoryShort")}` },
+        { id: "savas", label: `⚔ ${t("warsShort")}` },
+        { id: "eser", label: `📜 ${t("worksShort")}` },
+        { id: "isyan", label: `✊ ${t("uprisingsShort")}` },
+        { id: "din", label: `☯ ${t("religionsShort")}` },
+        ...CATEGORIES.map(c => ({ id: c.id, label: getCatShort(c) }))
       ];
       wrap.innerHTML = items.map(c => {
         const active = !state.isolatedEventId && state.filterCategory === c.id;
@@ -15434,11 +16040,11 @@
           });
 
       const filtered = basePool
-        .filter(ev => !q || ev.title.toLowerCase().includes(q) || (ev.note || "").toLowerCase().includes(q) || (ev.genre || "").toLowerCase().includes(q) || (isWorkRecord(ev) && getWorkGroupInfo(ev).label.toLowerCase().includes(q)) || (ev.transition || "").toLowerCase().includes(q) || String(ev.year).includes(q) || formatEventDate(ev).toLowerCase().includes(q))
+        .filter(ev => !q || matchesSearchQuery(ev, q) || (isWorkRecord(ev) && getWorkGroupInfo(ev).label.toLowerCase().includes(q)) || formatEventDate(ev).toLowerCase().includes(q))
         .sort((a, b) => dateToDecimalYear(a.year, a.month, a.day) - dateToDecimalYear(b.year, b.month, b.day));
 
       if (filtered.length === 0) {
-        containerEl.innerHTML = `<div class="text-center py-10 px-4 text-xs text-[var(--muted-foreground)]">Eşleşen kayıt bulunamadı.</div>`;
+        containerEl.innerHTML = `<div class="text-center py-10 px-4 text-xs text-[var(--muted-foreground)]">${escapeHtml(t("noMatch"))}</div>`;
         return;
       }
 
@@ -15457,8 +16063,10 @@
         const active = ev.id === state.selectedEventId;
         const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
         const dateText = hasEnd ? `${formatEventDate(ev)} – ${formatEventDate(ev, true)}` : formatEventDate(ev);
-        const badgeSym = isSingleBattle(ev) ? "⚔" : (isOngoingWar(ev) ? "⚔━━" : (isWork ? `${wg.icon} ${wg.label}` : (isUp ? (hasEnd ? "✊━━" : "✊") : (isRel ? (hasEnd ? `${relSym}━━` : relSym) : (isPre ? (hasEnd ? `${preSym}━━` : preSym) : (isMs ? "⭐ Olay" : statusBadgeInfo(ev.status).symbol))))));
+        const badgeSym = isSingleBattle(ev) ? "⚔" : (isOngoingWar(ev) ? "⚔━━" : (isWork ? `${wg.icon} ${getWorkGroupLabel(wg)}` : (isUp ? (hasEnd ? "✊━━" : "✊") : (isRel ? (hasEnd ? `${relSym}━━` : relSym) : (isPre ? (hasEnd ? `${preSym}━━` : preSym) : (isMs ? `⭐ ${t("eventShort")}` : statusBadgeInfo(ev.status).symbol))))));
         const genreColClass = isUp ? "text-fuchsia-600 dark:text-fuchsia-400" : (isRel ? "text-teal-600 dark:text-teal-400" : (isPre ? "text-orange-700 dark:text-orange-400" : (isMs ? "text-amber-600 dark:text-amber-400" : "")));
+        const locTitle = getLocalizedTitle(ev);
+        const wUrl = getWikiUrl(ev);
         return `
           <div class="p-2.5 rounded-xl border transition ${active ? "bg-[var(--accent)] border-[var(--primary)]" : "bg-[var(--background)] border-[var(--border)] hover:bg-[var(--accent)]"}">
             <div class="flex items-center justify-between gap-2 mb-0.5">
@@ -15468,12 +16076,12 @@
               </button>
               <div class="flex items-center gap-1.5 shrink-0">
                 <span class="text-xs font-mono text-[var(--muted-foreground)]">${badgeSym}</span>
-                ${!state.civFocusId && isCiv ? `<button type="button" data-enter-civ="${ev.id}" class="px-1.5 py-0.5 rounded text-[11px] font-medium bg-indigo-600/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 hover:bg-indigo-600 hover:text-white transition cursor-pointer" title="Bu medeniyetin kendi doğrusuna gir">🔭</button>` : ""}
-                ${ev.wiki ? `<a href="${escapeHtml(ev.wiki)}" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded text-xs font-mono font-semibold bg-[var(--accent)] text-[var(--primary)] border border-[var(--border)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition" title="Wikipedia (EN)">W ↗</a>` : ""}
+                ${!state.civFocusId && isCiv ? `<button type="button" data-enter-civ="${ev.id}" class="px-1.5 py-0.5 rounded text-[11px] font-medium bg-indigo-600/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 hover:bg-indigo-600 hover:text-white transition cursor-pointer" title="${escapeHtml(t("enterCivTimeline"))}">🔭</button>` : ""}
+                ${wUrl ? `<a href="${escapeHtml(wUrl)}" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded text-xs font-mono font-semibold bg-[var(--accent)] text-[var(--primary)] border border-[var(--border)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition" title="${escapeHtml(t("wikiLinkLabel"))}">W ↗</a>` : ""}
               </div>
             </div>
             <button type="button" data-id="${ev.id}" class="w-full text-left cursor-pointer">
-              <div class="text-xs font-semibold text-[var(--foreground)]">${isWar ? "⚔ " : (isWork ? wg.icon + " " : (isUp ? "✊ " : (isRel ? relSym + " " : (isPre ? preSym + " " : (isMs ? "⭐ " : "")))))}${escapeHtml(ev.title)}</div>
+              <div class="text-xs font-semibold text-[var(--foreground)]">${isWar ? "⚔ " : (isWork ? wg.icon + " " : (isUp ? "✊ " : (isRel ? relSym + " " : (isPre ? preSym + " " : (isMs ? "⭐ " : "")))))}${escapeHtml(locTitle)}</div>
               ${ev.genre ? `<div class="text-[11px] ${genreColClass} mt-0.5 font-medium" ${isWork ? `style="color:${wg.main}"` : ""}>${escapeHtml(ev.genre)}</div>` : ""}
               ${ev.transition ? `<p class="text-xs text-[var(--muted-foreground)] mt-1 line-clamp-2">${escapeHtml(ev.transition)}</p>` : (ev.note ? `<p class="text-xs text-[var(--muted-foreground)] mt-1 line-clamp-2">${escapeHtml(ev.note)}</p>` : "")}
             </button>
@@ -15505,7 +16113,6 @@
       if (!url) return "";
       let u = String(url).trim();
       if (u.startsWith("//")) u = "https:" + u;
-      // Opera ve takip engelleyicilerin blokladığı thumb.wikimedia.org + ?utm_* parametrelerini temizle
       u = u.replace(/^https:\/\/thumb\.wikimedia\.org\//i, "https://upload.wikimedia.org/");
       u = u.replace(/\?.*$/, "");
       return u;
@@ -15597,7 +16204,6 @@
 
     async function fetchWikiVisual(ev, skipEmbedded = false) {
       if (!ev) return null;
-      // 1) Önceden doğrulanmış gömülü Wikimedia görseli varsa 0 ms'de anında dön!
       if (!skipEmbedded && ev.image) {
         return { url: normalizeWikimediaUrl(ev.image), fallbackUrl: null, kind: ev.imageKind || "image", caption: "", fromEmbedded: true };
       }
@@ -15656,7 +16262,6 @@
         }
       } catch (_) {}
 
-      // Son çare: Wikipedia REST Summary API
       try {
         const slug = encodeURIComponent(title.replace(/ /g, "_"));
         const sRes = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${slug}`);
@@ -15678,18 +16283,20 @@
         return;
       }
       const badgeLabel = visual.kind === "flag"
-        ? "Bayrak · Wikipedia"
-        : (visual.kind === "emblem" ? "Arma / Sembol · Wikipedia" : "Temsili Görsel · Wikipedia");
+        ? t("wikiFlagLabel")
+        : (visual.kind === "emblem" ? t("wikiEmblemLabel") : t("wikiImageLabel"));
       const isEmblemOrFlag = visual.kind === "flag" || visual.kind === "emblem";
+      const wUrl = getWikiUrl(ev) || "#";
+      const locTitle = getLocalizedTitle(ev);
 
       containerEl.classList.remove("hidden");
       containerEl.innerHTML = `
-        <a href="${escapeHtml(ev.wiki || "#")}" target="_blank" rel="noopener noreferrer" class="group block rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition">
+        <a href="${escapeHtml(wUrl)}" target="_blank" rel="noopener noreferrer" class="group block rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition">
           <div class="relative flex items-center justify-center ${isEmblemOrFlag ? "p-3 min-h-[112px]" : "p-2 min-h-[124px]"} bg-[var(--accent)]/40">
             <img
               id="wikiVisualImg"
               src="${escapeHtml(visual.url)}"
-              alt="${escapeHtml(ev.title)}"
+              alt="${escapeHtml(locTitle)}"
               class="${isEmblemOrFlag ? "max-h-32 w-auto rounded shadow-sm" : "max-h-44 w-full rounded-lg"} object-contain transition duration-200 group-hover:scale-[1.02]"
             />
           </div>
@@ -15726,7 +16333,7 @@
       const el = document.getElementById("drawerDetailView");
       const ev = findEventById(state.selectedEventId);
       if (!ev) {
-        el.innerHTML = `<div class="text-center py-12 text-xs text-[var(--muted-foreground)]">Detaylarını görmek için doğru üzerindeki bir şeride veya karta tıklayın.</div>`;
+        el.innerHTML = `<div class="text-center py-12 text-xs text-[var(--muted-foreground)]">${escapeHtml(t("selectPrompt"))}</div>`;
         return;
       }
       const isWar = isWarRecord(ev);
@@ -15737,16 +16344,17 @@
       const isMs = isMilestoneRecord(ev);
       const isCiv = isCivilizationRecord(ev);
       const canEnterCivTimeline = isCiv && ev.id && ev.id.startsWith("civ-");
+      const hasBelief = isCiv && window.CIVILIZATION_BELIEFS && Boolean(window.CIVILIZATION_BELIEFS[ev.id]);
       const wg = isWork ? getWorkGroupInfo(ev) : null;
       const relSym = isRel ? getReligionSymbolChar(ev) : "";
       const preSym = isPre ? getPrehistorySymbolChar(ev) : "";
       const cat = isWar
-        ? { label: isSingleBattle(ev) ? "Tekil Muharebe (Battle)" : "Süregelen Savaş (War)" }
-        : (isWork ? { label: ev.genre || `${wg.label} Eser` } : (isUp ? { label: ev.genre || "İsyan / Devrim / Halk Mücadelesi" } : (isRel ? { label: ev.genre || "Din / Peygamber / Dinsel Hareket" } : (isPre ? { label: ev.genre || "Tarih Öncesi / İnsanlık" } : (isMs ? { label: ev.genre || "Önemli Olay" } : (CATEGORY_MAP[ev.category] || CATEGORIES[0]))))));
+        ? { label: isSingleBattle(ev) ? t("singleBattle") : t("ongoingWar") }
+        : (isWork ? { label: ev.genre || getWorkGroupLabel(wg) } : (isUp ? { label: ev.genre || t("uprisingsShort") } : (isRel ? { label: ev.genre || t("religionsShort") } : (isPre ? { label: ev.genre || t("prehistoryShort") } : (isMs ? { label: ev.genre || t("eventShort") } : { label: getCatLabel(CATEGORY_MAP[ev.category] || CATEGORIES[0]) })))));
       const col = isWar ? getWarColorInfo(ev).main : (isWork ? wg.bright : (isUp ? UPRISING_COLOR.main : (isRel ? getReligionColor(ev) : (isPre ? getPrehistoryColor(ev) : (isMs ? MILESTONE_COLOR.bright : (theme.catColors[ev.category] || theme.primary))))));
       const badge = isWar
-        ? (isSingleBattle(ev) ? { symbol: "⚔", text: "Muharebe" } : { symbol: "⚔━━", text: "Savaş Dönemi" })
-        : (isWork ? { symbol: wg.icon, text: wg.label } : (isUp ? { symbol: "✊", text: "İsyan & Devrim" } : (isRel ? { symbol: relSym, text: "Din & İnanç" } : (isPre ? { symbol: preSym, text: "Tarih Öncesi" } : (isMs ? { symbol: "⭐", text: "Önemli Olay" } : statusBadgeInfo(ev.status))))));
+        ? (isSingleBattle(ev) ? { symbol: "⚔", text: t("battleShort") } : { symbol: "⚔━━", text: t("warPeriodShort") })
+        : (isWork ? { symbol: wg.icon, text: getWorkGroupLabel(wg) } : (isUp ? { symbol: "✊", text: t("uprisingsShort") } : (isRel ? { symbol: relSym, text: t("religionsShort") } : (isPre ? { symbol: preSym, text: t("prehistoryShort") } : (isMs ? { symbol: "⭐", text: t("eventShort") } : statusBadgeInfo(ev.status))))));
       const decStart = dateToDecimalYear(ev.year, ev.month, ev.day);
       const cmStart = yearToArcCm(decStart);
       const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
@@ -15763,12 +16371,14 @@
       const nextEv = pos < sorted.length - 1 ? sorted[pos + 1] : null;
 
       const hasVisual = Boolean(ev.image || ev.wiki);
+      const locTitle = getLocalizedTitle(ev);
+      const wUrl = getWikiUrl(ev);
 
       let civTimelineMetaText = "";
       if (canEnterCivTimeline) {
         const tlSpec = window.CIVILIZATION_TIMELINES && window.CIVILIZATION_TIMELINES[ev.id];
         if (tlSpec) {
-          civTimelineMetaText = ` (${(tlSpec.periods || []).length} dönem)`;
+          civTimelineMetaText = ` (${(tlSpec.periods || []).length} ${t("periodsCountUnit")})`;
         }
       }
 
@@ -15781,47 +16391,50 @@
               </span>
               <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs bg-[var(--accent)] text-[var(--foreground)]">${badge.symbol} ${escapeHtml(badge.text)}</span>
             </div>
-            <h3 class="text-base font-semibold leading-snug">${isWar ? "⚔ " : (isWork ? wg.icon + " " : (isUp ? "✊ " : (isRel ? relSym + " " : (isPre ? preSym + " " : (isMs ? "⭐ " : "")))))}${escapeHtml(ev.title)}</h3>
+            <h3 class="text-base font-semibold leading-snug">${isWar ? "⚔ " : (isWork ? wg.icon + " " : (isUp ? "✊ " : (isRel ? relSym + " " : (isPre ? preSym + " " : (isMs ? "⭐ " : "")))))}${escapeHtml(locTitle)}</h3>
             <p class="text-xs font-mono text-[var(--muted-foreground)] mt-1">${escapeHtml(formatEventDate(ev))}${hasEnd ? " – " + escapeHtml(formatEventDate(ev, true)) : ""}</p>
-            ${hasVisual ? `<div id="wikiVisualContainer" class="mt-2.5"><div class="h-28 rounded-xl border border-[var(--border)] bg-[var(--accent)]/60 animate-pulse flex items-center justify-center text-xs text-[var(--muted-foreground)]">Görsel yükleniyor...</div></div>` : ""}
+            ${hasVisual ? `<div id="wikiVisualContainer" class="mt-2.5"><div class="h-28 rounded-xl border border-[var(--border)] bg-[var(--accent)]/60 animate-pulse flex items-center justify-center text-xs text-[var(--muted-foreground)]">...</div></div>` : ""}
             <div class="mt-2.5 flex flex-wrap items-center gap-1.5">
               ${canEnterCivTimeline ? `<button id="btnEnterCivTimeline" type="button" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition cursor-pointer shadow-sm">
                 <span>🔭</span>
-                <span>${state.civFocusId === ev.id ? "← Ana Tarih Doğrusuna Dön" : `Medeniyet Doğrusuna Gir${civTimelineMetaText}`}</span>
+                <span>${state.civFocusId === ev.id ? `← ${t("backToWorld")}` : `${t("enterCivTimeline")}${civTimelineMetaText}`}</span>
+              </button>` : ""}
+              ${hasBelief ? `<button id="btnOpenBeliefModal" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-violet-600 text-white text-xs font-medium hover:bg-violet-700 transition cursor-pointer">
+                <span>⚡</span>
+                <span>${escapeHtml(t("beliefSchemaBtn"))}</span>
               </button>` : ""}
               ${hasTerritory ? `<button id="btnViewOnMap" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-medium hover:bg-emerald-700 transition cursor-pointer">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
-                <span>Haritada Gör</span>
+                <span>${escapeHtml(t("viewOnMap"))}</span>
               </button>` : ""}
               ${!state.civFocusId ? `<button id="btnIsolateSelected" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
                 isIsolated ? "bg-emerald-600 text-white border-transparent hover:bg-emerald-700"
                            : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
-              }">${isIsolated ? "🎯 Tekil Görünüm: Açık ✕" : "🎯 Sadece Bunu Göster"}</button>` : ""}
-              ${ev.wiki ? `<a href="${escapeHtml(ev.wiki)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 transition">Wikipedia (EN) ↗</a>` : ""}
+              }">${isIsolated ? `🎯 ${escapeHtml(t("isolatedOn"))} ✕` : `🎯 ${escapeHtml(t("isolateOnly"))}`}</button>` : ""}
+              ${wUrl ? `<a href="${escapeHtml(wUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 transition">${escapeHtml(t("wikiLinkLabel"))} ↗</a>` : ""}
             </div>
           </div>
-          ${ev.transition ? `<div class="p-3 rounded-xl bg-[var(--accent)] border border-[var(--border)] text-xs leading-relaxed"><div class="text-xs font-semibold text-[var(--primary)] mb-0.5">Tarihsel Geçiş / Dönüşüm</div><div>${escapeHtml(ev.transition)}</div></div>` : ""}
+          ${ev.transition ? `<div class="p-3 rounded-xl bg-[var(--accent)] border border-[var(--border)] text-xs leading-relaxed"><div class="text-xs font-semibold text-[var(--primary)] mb-0.5">${escapeHtml(t("transitionTitle"))}</div><div>${escapeHtml(ev.transition)}</div></div>` : ""}
           <div class="grid grid-cols-2 gap-2 text-xs">
-            <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">${(isWork || isUp || isRel || isPre || isMs) ? "Tarih Konumu" : "Kuruluş Konumu"}</div><div class="font-mono font-semibold mt-0.5">${formatCmLength(cmStart)}</div></div>
-            <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">${hasEnd ? "Ömür / Şerit Uzunluğu" : "Başlangıçtan Fark"}</div><div class="font-mono font-semibold mt-0.5">${hasEnd ? `${formatCmLength(spanCm)}<div class="text-[var(--muted-foreground)] font-normal">${formatDurationYears(spanYears)}</div>` : formatDurationYears(decStart - state.config.startYear)}</div></div>
+            <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">${(isWork || isUp || isRel || isPre || isMs) ? escapeHtml(t("datePosLabel")) : escapeHtml(t("foundingPosLabel"))}</div><div class="font-mono font-semibold mt-0.5">${formatCmLength(cmStart)}</div></div>
+            <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">${hasEnd ? escapeHtml(t("spanLenLabel")) : escapeHtml(t("fromStartLabel"))}</div><div class="font-mono font-semibold mt-0.5">${hasEnd ? `${formatCmLength(spanCm)}<div class="text-[var(--muted-foreground)] font-normal">${formatDurationYears(spanYears)}</div>` : formatDurationYears(decStart - state.config.startYear)}</div></div>
           </div>
-          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs leading-relaxed whitespace-pre-wrap min-h-20">${ev.note ? escapeHtml(ev.note) : '<span class="text-[var(--muted-foreground)] italic">Henüz not eklenmedi.</span>'}</div>
+          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs leading-relaxed whitespace-pre-wrap min-h-20">${ev.note ? escapeHtml(ev.note) : `<span class="text-[var(--muted-foreground)] italic">${escapeHtml(t("noNote"))}</span>`}</div>
           <div class="flex flex-wrap items-center gap-1.5">
-            <button id="btnFocusStart" type="button" class="flex-1 px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">${(isWar || isUp || isRel || isPre || isMs) ? "Başlangıca Git" : (isWork ? "Esere Git" : "Kuruluşa Git")}</button>
-            ${hasEnd ? `<button id="btnFocusEnd" type="button" class="flex-1 px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">${(isWar || isUp || isRel || isPre || isMs) ? "Bitişe Git" : "Yıkılışa Git"}</button>` : ""}
-            <button id="btnFocusDaySelected" type="button" class="px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">Gün</button>
-            ${isEditable ? `<button id="btnEditSelected" type="button" class="px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 cursor-pointer">Düzenle</button>` : ""}
+            <button id="btnFocusStart" type="button" class="flex-1 px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">${escapeHtml(t("goStart"))}</button>
+            ${hasEnd ? `<button id="btnFocusEnd" type="button" class="flex-1 px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">${escapeHtml(t("goEnd"))}</button>` : ""}
+            <button id="btnFocusDaySelected" type="button" class="px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">${escapeHtml(t("dayBtn"))}</button>
+            ${isEditable ? `<button id="btnEditSelected" type="button" class="px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 cursor-pointer">${escapeHtml(t("editBtn"))}</button>` : ""}
           </div>
           <div class="pt-3 border-t border-[var(--border)] flex items-center justify-between gap-2 text-xs">
-            <button id="btnPrevEv" type="button" ${!prevEv ? "disabled" : ""} class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] disabled:opacity-40 hover:bg-[var(--accent)] cursor-pointer truncate max-w-[48%]">← ${prevEv ? escapeHtml(prevEv.title) : "Önceki"}</button>
-            <button id="btnNextEv" type="button" ${!nextEv ? "disabled" : ""} class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] disabled:opacity-40 hover:bg-[var(--accent)] cursor-pointer truncate max-w-[48%]">${nextEv ? escapeHtml(nextEv.title) : "Sonraki"} →</button>
+            <button id="btnPrevEv" type="button" ${!prevEv ? "disabled" : ""} class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] disabled:opacity-40 hover:bg-[var(--accent)] cursor-pointer truncate max-w-[48%]">← ${prevEv ? escapeHtml(getLocalizedTitle(prevEv)) : escapeHtml(t("prevBtn"))}</button>
+            <button id="btnNextEv" type="button" ${!nextEv ? "disabled" : ""} class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] disabled:opacity-40 hover:bg-[var(--accent)] cursor-pointer truncate max-w-[48%]">${nextEv ? escapeHtml(getLocalizedTitle(nextEv)) : escapeHtml(t("nextBtn"))} →</button>
           </div>
         </div>`;
 
       if (hasVisual) {
         const visualBox = el.querySelector("#wikiVisualContainer");
         if (ev.image) {
-          // Gömülü doğrulanmış bayrak/görseli anında (0ms) çiz!
           renderWikiVisualInto(visualBox, ev, {
             url: normalizeWikimediaUrl(ev.image),
             fallbackUrl: null,
@@ -15845,6 +16458,9 @@
           else enterCivilizationTimeline(ev.id);
         });
       }
+
+      const beliefBtn = document.getElementById("btnOpenBeliefModal");
+      if (beliefBtn) beliefBtn.addEventListener("click", () => openBeliefModal(ev.id));
 
       const mapBtn = document.getElementById("btnViewOnMap");
       if (mapBtn) mapBtn.addEventListener("click", () => openHistoryMap(ev.id));
@@ -15876,6 +16492,8 @@
       tileLayer: null,
       otherLayerGroup: null,
       focusLayerGroup: null,
+      citiesLayerGroup: null,
+      eventsLayerGroup: null,
       focusCivId: null,
       currentYear: 0,
       rangeMode: "civ", // "civ" | "all"
@@ -15885,7 +16503,6 @@
 
     function resampleRing(ring, n = 44) {
       if (!ring || ring.length < 3) return ring || [];
-      // Alan yönünü normalize et ve en kuzeydeki noktadan başlayarak eşit aralıklı n nokta üret
       let area = 0;
       for (let i = 0; i < ring.length; i++) {
         const p1 = ring[i], p2 = ring[(i + 1) % ring.length];
@@ -15923,7 +16540,6 @@
       return out;
     }
 
-    // Ara yıl geçişlerinde de sınırların köşeli kalmaması için hafif kapalı Chaikin yumuşatma
     function smoothRingChaikin(ring) {
       if (!ring || ring.length < 4 || ring.length > 96) return ring;
       const out = [];
@@ -15945,7 +16561,6 @@
         const morphed = a.map((p, i) => [p[0] + (b[i][0] - p[0]) * t, p[1] + (b[i][1] - p[1]) * t]);
         return [smoothRingChaikin(morphed)];
       }
-      // Çok halkalı deniz imparatorlukları: ortak halkaları yumuşakça enterpole et, ek halkaları yarı yolda geçişle göster
       const common = Math.min(ringsA.length, ringsB.length);
       const res = [];
       for (let i = 0; i < common; i++) {
@@ -16018,6 +16633,8 @@
       updateMapBasemapTheme();
       mapState.otherLayerGroup = L.layerGroup().addTo(mapState.map);
       mapState.focusLayerGroup = L.layerGroup().addTo(mapState.map);
+      mapState.citiesLayerGroup = L.layerGroup().addTo(mapState.map);
+      mapState.eventsLayerGroup = L.layerGroup().addTo(mapState.map);
     }
 
     function stopMapAnimation() {
@@ -16084,19 +16701,22 @@
       const terrMap = window.CIVILIZATION_TERRITORIES;
       mapState.otherLayerGroup.clearLayers();
       mapState.focusLayerGroup.clearLayers();
+      if (mapState.citiesLayerGroup) mapState.citiesLayerGroup.clearLayers();
+      if (mapState.eventsLayerGroup) mapState.eventsLayerGroup.clearLayers();
 
       document.getElementById("mapYearBadge").textContent = formatYearLabel(Y);
 
       const focusEv = state.events.find(e => e.id === mapState.focusCivId);
       const focusTerr = focusEv ? terrMap[focusEv.id] : null;
       const focusCol = focusEv ? (theme.catColors[focusEv.category] || theme.primary) : theme.primary;
+      const focusTitle = focusEv ? getLocalizedTitle(focusEv) : t("mapTitle");
 
       // Üst başlık & bayrak
-      document.getElementById("mapModalTitle").textContent = focusEv ? focusEv.title : "Tarihsel Dünya Haritası";
+      document.getElementById("mapModalTitle").textContent = focusTitle;
       const flagEl = document.getElementById("mapFocusFlag");
       if (focusEv && focusEv.image) {
         flagEl.src = normalizeWikimediaUrl(focusEv.image);
-        flagEl.alt = focusEv.title;
+        flagEl.alt = focusTitle;
         flagEl.classList.remove("hidden");
       } else {
         flagEl.classList.add("hidden");
@@ -16121,7 +16741,8 @@
         const snap = getTerritoryAtYear(terrMap[ev.id], Y);
         if (!snap || !snap.rings || !snap.rings.length) continue;
         const col = theme.catColors[ev.category] || theme.muted;
-        otherActiveCivs.push({ ev, col, label: snap.label });
+        const locTitle = getLocalizedTitle(ev);
+        otherActiveCivs.push({ ev, col, label: snap.label, locTitle });
 
         for (const ring of snap.rings) {
           const poly = L.polygon(ring, {
@@ -16137,7 +16758,7 @@
             interactive: true
           });
           poly.bindTooltip(
-            `<div class="font-semibold">${escapeHtml(ev.title)}</div><div class="text-[11px] opacity-75">${escapeHtml(formatYearLabel(ev.year))}–${ev.status === "ongoing" ? "Günümüz" : escapeHtml(formatYearLabel(ev.endYear))} · Odaklanmak için tıklayın</div>`,
+            `<div class="font-semibold">${escapeHtml(locTitle)}</div><div class="text-[11px] opacity-75">${escapeHtml(formatYearLabel(ev.year))}–${ev.status === "ongoing" ? escapeHtml(t("present")) : escapeHtml(formatYearLabel(ev.endYear))} · ${escapeHtml(t("clickToFocus"))}</div>`,
             { sticky: true, className: "map-civ-tooltip" }
           );
           poly.on("click", () => focusCivOnMap(ev.id, Y, true));
@@ -16145,10 +16766,14 @@
         }
       }
 
-      // 2) Seçili (odak) medeniyeti belirgin & parlak şekilde çiz
+      // 2) Seçili (odak) medeniyeti belirgin & parlak şekilde çiz + önde gelen şehirler & verili yıldaki eser/olaylar
       const outsideNotice = document.getElementById("mapOutsideNotice");
       const outsideText = document.getElementById("mapOutsideText");
       const stageCap = document.getElementById("mapStageCaption");
+      const eventsOverlay = document.getElementById("mapYearEventsOverlay");
+
+      let focusCentroid = null;
+      let activeCities = [];
 
       if (focusEv && focusTerr) {
         const hasEnd = focusEv.endYear !== undefined && focusEv.endYear !== null && focusEv.endYear !== "";
@@ -16158,39 +16783,61 @@
 
         if (inLife && snap) {
           outsideNotice.classList.add("hidden");
-          stageCap.textContent = `${snap.label} (${formatYearLabel(focusEv.year)} – ${focusEv.status === "ongoing" ? "Günümüz" : formatYearLabel(focusEv.endYear)})`;
+          stageCap.textContent = `${snap.label} (${formatYearLabel(focusEv.year)} – ${focusEv.status === "ongoing" ? t("present") : formatYearLabel(focusEv.endYear)})`;
           for (const ring of snap.rings) {
             const poly = L.polygon(ring, {
               color: focusCol,
               weight: 2.6,
               opacity: 0.96,
               fillColor: focusCol,
-              fillOpacity: 0.42,
+              fillOpacity: 0.38,
               smoothFactor: 0.3,
               lineJoin: "round",
               lineCap: "round"
             });
             poly.bindTooltip(
-              `<div class="font-bold">${escapeHtml(focusEv.title)}</div><div class="text-[11px] opacity-80">${escapeHtml(snap.label)}</div>`,
+              `<div class="font-bold">${escapeHtml(focusTitle)}</div><div class="text-[11px] opacity-80">${escapeHtml(snap.label)}</div>`,
               { sticky: true, className: "map-civ-tooltip" }
             );
             poly.addTo(mapState.focusLayerGroup);
           }
-          // Ana halkanın merkezine okunaklı odak etiketi
-          const c = getRingCentroid(snap.rings[0]);
+          focusCentroid = getRingCentroid(snap.rings[0]);
           const lblIcon = L.divIcon({
             className: "map-focus-badge",
-            html: `<div style="transform:translate(-50%,-50%);white-space:nowrap;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;background:${focusCol};color:#ffffff;box-shadow:0 2px 8px rgba(0,0,0,0.35);border:1.5px solid rgba(255,255,255,0.85);">${escapeHtml(focusEv.title)}</div>`,
+            html: `<div style="transform:translate(-50%,-50%);white-space:nowrap;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;background:${focusCol};color:#ffffff;box-shadow:0 2px 8px rgba(0,0,0,0.35);border:1.5px solid rgba(255,255,255,0.85);">${escapeHtml(focusTitle)}</div>`,
             iconSize: [0, 0]
           });
-          L.marker(c, { icon: lblIcon, interactive: false }).addTo(mapState.focusLayerGroup);
+          L.marker(focusCentroid, { icon: lblIcon, interactive: false }).addTo(mapState.focusLayerGroup);
+
+          // 2b) Verili yılda aktif önde gelen şehirler & başkentler
+          const tlSpec = window.CIVILIZATION_TIMELINES && window.CIVILIZATION_TIMELINES[focusEv.id];
+          if (tlSpec && Array.isArray(tlSpec.cities) && mapState.citiesLayerGroup) {
+            activeCities = tlSpec.cities.filter(c => {
+              const sy = (c.startYear !== undefined && c.startYear !== null) ? c.startYear : focusEv.year;
+              const ey = (c.endYear !== undefined && c.endYear !== null) ? c.endYear : (focusEv.endYear || 2026);
+              return Y >= sy && Y <= ey;
+            });
+            for (const city of activeCities) {
+              const isCap = Boolean(city.capital);
+              const cityIcon = L.divIcon({
+                className: "map-focus-badge",
+                html: `<div style="transform:translate(-50%,-50%);display:flex;align-items:center;gap:3px;white-space:nowrap;padding:${isCap ? "2px 7px" : "1.5px 6px"};border-radius:999px;font-size:${isCap ? "11px" : "10px"};font-weight:${isCap ? "700" : "600"};background:${isCap ? "#111827" : "rgba(15,23,42,0.86)"};color:#ffffff;border:1.5px solid ${isCap ? "#fbbf24" : "rgba(255,255,255,0.75)"};box-shadow:0 2px 6px rgba(0,0,0,0.38);"><span>${isCap ? "★" : "•"}</span><span>${escapeHtml(city.name)}</span></div>`,
+                iconSize: [0, 0]
+              });
+              const m = L.marker([city.lat, city.lng], { icon: cityIcon, zIndexOffset: isCap ? 500 : 350 });
+              m.bindTooltip(
+                `<div class="font-bold">${isCap ? "★ " : ""}${escapeHtml(city.name)}</div><div class="text-[11px] opacity-80">${isCap ? escapeHtml(t("capitalCity")) : escapeHtml(t("majorCity"))} · ${escapeHtml(formatYearLabel(city.startYear ?? focusEv.year))}–${escapeHtml(formatYearLabel(city.endYear ?? (focusEv.endYear || 2026)))}</div>`,
+                { direction: "top", className: "map-civ-tooltip" }
+              );
+              m.addTo(mapState.citiesLayerGroup);
+            }
+          }
         } else if (snap) {
-          // Dönem dışıysa hayalet (silik kesikli) sınır göster + tek tıkla geri dön butonu sun
           outsideNotice.classList.remove("hidden");
           outsideText.textContent = Y < focusEv.year
-            ? `${focusEv.title} bu tarihte henüz kurulmadı (Kuruluş: ${formatYearLabel(focusEv.year)}).`
-            : `${focusEv.title} bu tarihte sona ermişti (Bitiş: ${formatYearLabel(focusEv.endYear)}).`;
-          stageCap.textContent = `${formatYearLabel(Y)} yılında aktif ${otherActiveCivs.length} medeniyet gösteriliyor.`;
+            ? `${focusTitle} — ${formatYearLabel(focusEv.year)}`
+            : `${focusTitle} — ${formatYearLabel(focusEv.endYear)}`;
+          stageCap.textContent = `${formatYearLabel(Y)} · ${otherActiveCivs.length} ${t("activeCivsShort")}`;
           for (const ring of snap.rings) {
             L.polygon(ring, {
               color: focusCol,
@@ -16206,15 +16853,94 @@
             }).addTo(mapState.focusLayerGroup);
           }
         }
+
+        // 2c) Verili yılda aktif yazılı eserler, savaşlar, isyanlar ve olaylar (süre zarfı geçince otomatik kaybolur!)
+        if (eventsOverlay) {
+          const focusData = (state.civFocusId === focusEv.id && state.civFocusData)
+            ? state.civFocusData
+            : buildCivFocusData(focusEv);
+          const civEndY = (focusEv.endYear !== undefined && focusEv.endYear !== null && focusEv.endYear !== "") ? focusEv.endYear : 2026;
+          const civDur = Math.max(20, civEndY - focusEv.year);
+          const winY = Math.max(4, Math.min(35, Math.round(civDur * 0.04)));
+
+          const activeTimedEvents = (focusData && focusData.events ? focusData.events : []).filter(ev => {
+            const hasEvEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
+            if (hasEvEnd) return Y >= ev.year && Y <= ev.endYear;
+            return Math.abs(Y - ev.year) <= winY;
+          }).sort((a, b) => Math.abs(a.year - Y) - Math.abs(b.year - Y));
+
+          if (inLife && activeTimedEvents.length > 0) {
+            const capCity = activeCities.find(c => c.capital) || activeCities[0];
+            const baseLat = capCity ? capCity.lat : (focusCentroid ? focusCentroid[0] : (focusTerr.center ? focusTerr.center[0] : 32));
+            const baseLng = capCity ? capCity.lng : (focusCentroid ? focusCentroid[1] : (focusTerr.center ? focusTerr.center[1] : 35));
+
+            // Harita üzerinde aktif eser/olay rozetleri (en fazla 6 adet, şehir etrafına yayılmış)
+            if (mapState.eventsLayerGroup) {
+              activeTimedEvents.slice(0, 6).forEach((ev, idx) => {
+                const isWar = isWarRecord(ev), isWork = isWorkRecord(ev), isUp = isUprisingRecord(ev), isRel = isReligionRecord(ev);
+                const iconChar = isWar ? "⚔" : (isWork ? getWorkGroupInfo(ev).icon : (isUp ? "✊" : (isRel ? getReligionSymbolChar(ev) : "⭐")));
+                const badgeBg = isWar ? "#dc2626" : (isWork ? getWorkGroupInfo(ev).main : (isUp ? "#c026d3" : (isRel ? "#0d9488" : "#ca8a04")));
+                const angle = (idx / Math.max(1, Math.min(6, activeTimedEvents.length))) * Math.PI * 2 + 0.5;
+                const spread = activeCities.length > 1 ? 1.4 : 2.1;
+                const lat = baseLat + Math.sin(angle) * spread * 0.72;
+                const lng = baseLng + Math.cos(angle) * spread * 1.05;
+                const locEvTitle = getLocalizedTitle(ev);
+                const evIcon = L.divIcon({
+                  className: "map-focus-badge",
+                  html: `<div style="transform:translate(-50%,-50%);display:flex;align-items:center;gap:3px;white-space:nowrap;padding:2px 7px;border-radius:8px;font-size:10.5px;font-weight:700;background:${badgeBg};color:#ffffff;border:1.5px solid rgba(255,255,255,0.9);box-shadow:0 3px 10px rgba(0,0,0,0.35);"><span>${iconChar}</span><span>${escapeHtml(locEvTitle.length > 22 ? locEvTitle.slice(0, 21) + "…" : locEvTitle)}</span></div>`,
+                  iconSize: [0, 0]
+                });
+                const mk = L.marker([lat, lng], { icon: evIcon, zIndexOffset: 650 });
+                const evUrl = getWikiUrl(ev);
+                mk.bindTooltip(
+                  `<div class="font-bold">${iconChar} ${escapeHtml(locEvTitle)}</div><div class="text-[11px] opacity-80">${escapeHtml(formatEventDate(ev))}${ev.endYear ? "–" + escapeHtml(formatEventDate(ev, true)) : ""}</div>${ev.note ? `<div class="text-[11px] mt-0.5 max-w-[240px] whitespace-normal">${escapeHtml(ev.note.slice(0, 120))}${ev.note.length > 120 ? "…" : ""}</div>` : ""}`,
+                  { direction: "top", className: "map-civ-tooltip" }
+                );
+                if (evUrl) {
+                  mk.on("click", () => window.open(evUrl, "_blank", "noopener,noreferrer"));
+                }
+                mk.addTo(mapState.eventsLayerGroup);
+              });
+            }
+
+            // Sol alt zaman pencereli olaylar & eserler kartı
+            eventsOverlay.innerHTML = `
+              <div class="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b border-[var(--border)]">
+                <span class="font-semibold text-[11px] text-[var(--foreground)]">✨ ${escapeHtml(formatYearLabel(Y))} · ${escapeHtml(t("mapYearEventsTitle"))} (${activeTimedEvents.length})</span>
+                <span class="text-[10px] font-mono text-[var(--muted-foreground)]">±${winY} ${escapeHtml(t("yearUnitShort"))}</span>
+              </div>
+              <div class="space-y-1 max-h-40 overflow-y-auto thin-scroll pr-0.5">
+                ${activeTimedEvents.slice(0, 10).map(ev => {
+                  const isWar = isWarRecord(ev), isWork = isWorkRecord(ev), isUp = isUprisingRecord(ev), isRel = isReligionRecord(ev);
+                  const ic = isWar ? "⚔" : (isWork ? getWorkGroupInfo(ev).icon : (isUp ? "✊" : (isRel ? getReligionSymbolChar(ev) : "⭐")));
+                  const locT = getLocalizedTitle(ev);
+                  const wUrl = getWikiUrl(ev);
+                  return `<div class="flex items-start justify-between gap-1.5 text-[11px] leading-snug py-0.5">
+                    <div class="min-w-0">
+                      <span class="mr-1">${ic}</span>
+                      <span class="font-semibold text-[var(--foreground)]">${escapeHtml(locT)}</span>
+                      <span class="ml-1 font-mono text-[10px] text-[var(--muted-foreground)]">(${escapeHtml(formatYearLabel(ev.year))}${ev.endYear ? "–" + escapeHtml(formatYearLabel(ev.endYear)) : ""})</span>
+                    </div>
+                    ${wUrl ? `<a href="${escapeHtml(wUrl)}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-1 py-0.2 rounded text-[10px] font-mono bg-[var(--accent)] text-[var(--primary)] hover:bg-[var(--primary)] hover:text-white">W↗</a>` : ""}
+                  </div>`;
+                }).join("")}
+              </div>`;
+            eventsOverlay.classList.remove("hidden");
+          } else {
+            eventsOverlay.classList.add("hidden");
+            eventsOverlay.innerHTML = "";
+          }
+        }
       } else {
         outsideNotice.classList.add("hidden");
-        stageCap.textContent = `${formatYearLabel(Y)} yılında dünyada aktif ${otherActiveCivs.length} medeniyet · Odaklanmak için haritadaki bir alana tıklayın.`;
+        if (eventsOverlay) { eventsOverlay.classList.add("hidden"); eventsOverlay.innerHTML = ""; }
+        stageCap.textContent = `${formatYearLabel(Y)} · ${otherActiveCivs.length} ${t("activeCivsShort")}`;
       }
 
       // 3) Alt çubuk: Dönem hızlı atlama chipleri
       const epochBox = document.getElementById("mapEpochChips");
       if (focusTerr && focusTerr.stages && focusTerr.stages.length > 1) {
-        epochBox.innerHTML = `<span class="text-[var(--muted-foreground)] shrink-0 font-medium">Dönemler:</span>` +
+        epochBox.innerHTML = `<span class="text-[var(--muted-foreground)] shrink-0 font-medium">${escapeHtml(t("periodsLabel"))}:</span>` +
           focusTerr.stages.map(st => {
             const near = Math.abs(st.year - Y) <= 8;
             return `<button type="button" data-ep-year="${st.year}" class="px-2 py-0.5 rounded-md border whitespace-nowrap cursor-pointer transition ${
@@ -16232,20 +16958,20 @@
         epochBox.innerHTML = "";
       }
 
-      // 4) Aynı yıldaki diğer aktif medeniyet chipleri (tıklayıp haritada odaklan!)
+      // 4) Aynı yıldaki diğer aktif medeniyet chipleri
       const otherBar = document.getElementById("mapOtherCivsBar");
       if (otherActiveCivs.length) {
-        otherBar.innerHTML = `<span class="text-[var(--muted-foreground)] shrink-0">Aynı yılda (${otherActiveCivs.length}):</span>` +
+        otherBar.innerHTML = `<span class="text-[var(--muted-foreground)] shrink-0">${escapeHtml(t("sameYearLabel"))} (${otherActiveCivs.length}):</span>` +
           otherActiveCivs.slice(0, 12).map(o =>
             `<button type="button" data-other-civ="${o.ev.id}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] whitespace-nowrap cursor-pointer transition">
-              <span class="w-2 h-2 rounded-full shrink-0" style="background:${o.col}"></span><span>${escapeHtml(o.ev.title.split("(")[0].trim())}</span>
+              <span class="w-2 h-2 rounded-full shrink-0" style="background:${o.col}"></span><span>${escapeHtml(o.locTitle.split("(")[0].trim())}</span>
             </button>`
           ).join("");
         otherBar.querySelectorAll("button[data-other-civ]").forEach(btn => {
           btn.addEventListener("click", () => focusCivOnMap(btn.dataset.otherCiv, Y, true));
         });
       } else {
-        otherBar.innerHTML = `<span class="text-[var(--muted-foreground)]">Bu yılda başka kayıtlı medeniyet yok.</span>`;
+        otherBar.innerHTML = `<span class="text-[var(--muted-foreground)]">${escapeHtml(t("noOtherCivs"))}</span>`;
       }
     }
 
@@ -16258,7 +16984,6 @@
         if (keepYear !== null) {
           mapState.currentYear = keepYear;
         } else if (terr && terr.stages && terr.stages.length > 1) {
-          // Zirve dönemini (veya orta dönemini) başlangıç yılı olarak aç
           const peakStage = terr.stages[Math.min(1, terr.stages.length - 1)];
           mapState.currentYear = peakStage.year;
         } else {
@@ -16298,6 +17023,84 @@
       stopMapAnimation();
       mapState.open = false;
       document.getElementById("mapModal").classList.add("hidden");
+    }
+
+    // =========================================================================
+    // 10d. İNANÇ SİSTEMİ / PANTEON / İDEOLOJİ ŞEMA MODALI
+    // =========================================================================
+    function openBeliefModal(civId) {
+      const belief = window.CIVILIZATION_BELIEFS && window.CIVILIZATION_BELIEFS[civId];
+      const civ = state.events.find(e => e.id === civId);
+      const modal = document.getElementById("beliefModal");
+      if (!belief || !modal) return;
+      state.beliefModalOpen = true;
+      const col = belief.color || (civ ? (theme.catColors[civ.category] || theme.primary) : theme.primary);
+      const typeLabels = {
+        pantheon: t("beliefTypePantheon"),
+        religion: t("beliefTypeReligion"),
+        philosophy: t("beliefTypePhilosophy"),
+        ideology: t("beliefTypeIdeology")
+      };
+      const typeBadge = typeLabels[belief.type] || belief.type;
+      const wikiUrl = getWikiUrl({ id: civId, wiki: belief.wiki || (civ && civ.wiki), title: civ ? civ.title : belief.title });
+
+      document.getElementById("beliefModalTitle").textContent = belief.title;
+      document.getElementById("beliefModalCivName").textContent = civ ? getLocalizedTitle(civ) : "";
+      const badgeEl = document.getElementById("beliefModalTypeBadge");
+      badgeEl.textContent = typeBadge;
+      badgeEl.style.background = col;
+
+      const body = document.getElementById("beliefModalBody");
+      const layers = Array.isArray(belief.layers) ? belief.layers : [];
+      body.innerHTML = `
+        <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs leading-relaxed text-[var(--foreground)]">
+          ${escapeHtml(belief.summary || "")}
+        </div>
+        <div class="space-y-2.5">
+          ${layers.map((layer, lIdx) => `
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--background)]/75 p-3">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="w-5 h-5 rounded-full text-[10px] font-bold flex items-center justify-center text-white shrink-0" style="background:${col}">${lIdx + 1}</span>
+                <span class="text-xs font-bold text-[var(--foreground)] uppercase tracking-wide">${escapeHtml(layer.label)}</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                ${(layer.nodes || []).map(nd => `
+                  <div class="p-2.5 rounded-xl border border-[var(--border)] bg-[var(--card)] flex items-start gap-2 shadow-xs">
+                    <span class="text-base leading-none shrink-0 mt-0.5">${escapeHtml(nd.icon || "✦")}</span>
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold text-[var(--foreground)] leading-snug">${escapeHtml(nd.name)}</div>
+                      <div class="text-[11px] text-[var(--muted-foreground)] leading-snug mt-0.5">${escapeHtml(nd.role || "")}</div>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+            ${lIdx < layers.length - 1 ? `<div class="flex justify-center text-[var(--muted-foreground)] text-sm font-bold leading-none select-none">↓</div>` : ""}
+          `).join("")}
+        </div>
+        ${wikiUrl ? `
+          <div class="pt-2 border-t border-[var(--border)] flex justify-end">
+            <a href="${escapeHtml(wikiUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 transition">
+              ${escapeHtml(t("wikiLinkLabel"))} ↗
+            </a>
+          </div>` : ""}
+      `;
+      modal.classList.remove("hidden");
+    }
+
+    function closeBeliefModal() {
+      state.beliefModalOpen = false;
+      const modal = document.getElementById("beliefModal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    const btnCloseBelief = document.getElementById("btnCloseBeliefModal");
+    if (btnCloseBelief) btnCloseBelief.addEventListener("click", closeBeliefModal);
+    const beliefModalEl = document.getElementById("beliefModal");
+    if (beliefModalEl) {
+      beliefModalEl.addEventListener("click", (e) => {
+        if (e.target.id === "beliefModal") closeBeliefModal();
+      });
     }
 
     document.getElementById("btnCloseMapModal").addEventListener("click", closeHistoryMap);
@@ -16577,60 +17380,219 @@
     document.getElementById("tabDetail").addEventListener("click", () => setDrawer(true, "detail"));
     document.getElementById("listSearchInput").addEventListener("input", (e) => { state.listSearch = e.target.value; renderEventList(); });
 
+    function parseDateQuery(raw) {
+      if (!raw) return null;
+      const dmy = raw.match(/^(\d{1,2})[./-](\d{1,2})[./-](-?\d{1,6})$/);
+      if (dmy) return { yearDec: dateToDecimalYear(Number(dmy[3]), Number(dmy[2]), Number(dmy[1])), isDay: true, label: raw };
+      const bcPrefix = raw.match(/^(?:mö|m\.ö\.?|bc|bce|до\s*н\.?\s*э\.?)\s*([\d.\s]+)$/i);
+      if (bcPrefix) {
+        const y = -Number(bcPrefix[1].replace(/[.\s]/g, ""));
+        if (Number.isFinite(y)) return { yearDec: y, isDay: false, label: formatYearLabel(y) };
+      }
+      const bcSuffix = raw.match(/^([\d.\s]+)\s*(?:mö|m\.ö\.?|bc|bce|до\s*н\.?\s*э\.?)$/i);
+      if (bcSuffix) {
+        const y = -Number(bcSuffix[1].replace(/[.\s]/g, ""));
+        if (Number.isFinite(y)) return { yearDec: y, isDay: false, label: formatYearLabel(y) };
+      }
+      if (/^-?[\d.]+$/.test(raw)) {
+        const y = Number(raw.replace(/\./g, ""));
+        if (Number.isFinite(y)) return { yearDec: y, isDay: false, label: formatYearLabel(y) };
+      }
+      return null;
+    }
+
+    function navigateToEvent(match) {
+      if (!match) return;
+      closeSearchDropdown();
+      const inFocus = state.civFocusId && state.civFocusData && state.civFocusData.events.some(e => e.id === match.id);
+      if (state.civFocusId && !inFocus) {
+        exitCivilizationTimeline(false);
+      }
+      if (!state.civFocusId) {
+        if (isCivilizationRecord(match)) {
+          if (!state.showCivs || !state.civCategoryFilters[match.category]) {
+            state.showCivs = true;
+            if (state.civCategoryFilters[match.category] !== undefined) state.civCategoryFilters[match.category] = true;
+            updateCivToggleButtons();
+            renderCivsDropdownMenu();
+          }
+        }
+        if (isWarRecord(match) && !state.showWars) { state.showWars = true; updateWarToggleButtons(); }
+        if (isWorkRecord(match)) {
+          const wgId = getWorkGroupId(match);
+          if (!state.showWorks || !state.workGroupFilters[wgId]) {
+            state.showWorks = true;
+            state.workGroupFilters[wgId] = true;
+            updateWorkToggleButtons();
+            renderWorksDropdownMenu();
+          }
+        }
+        if (isUprisingRecord(match) && !state.showUprisings) { state.showUprisings = true; updateUprisingToggleButtons(); }
+        if (isReligionRecord(match) && !state.showReligions) { state.showReligions = true; updateReligionToggleButtons(); }
+        if (isPrehistoryRecord(match) && !state.showPrehistory) { state.showPrehistory = true; updatePrehistoryToggleButtons(); }
+        state.isolatedEventId = null;
+        if (state.filterCategory !== "all" && state.filterCategory !== match.category) {
+          state.filterCategory = "all"; renderRegionBar(); renderCategoryFilters();
+        }
+      }
+      selectEvent(match.id, true);
+      const targetZoom = state.civFocusId
+        ? Math.max(state.cam.zoom, 0.16 / Math.max(0.25, state.config.cmPerYear))
+        : (isPrehistoryRecord(match)
+          ? Math.max(state.cam.zoom, 0.004 / Math.max(0.25, state.config.cmPerYear))
+          : Math.max(state.cam.zoom, 0.06 / Math.max(0.25, state.config.cmPerYear)));
+      flyToYear(dateToDecimalYear(match.year, match.month, match.day), targetZoom);
+    }
+
+    function matchesSearchQuery(ev, q) {
+      const i18n = (window.I18N_TITLES && window.I18N_TITLES[ev.id]) || null;
+      if ((ev.title || "").toLowerCase().includes(q)) return true;
+      if (i18n && ((i18n.en || "").toLowerCase().includes(q) || (i18n.ru || "").toLowerCase().includes(q))) return true;
+      if ((ev.genre || "").toLowerCase().includes(q)) return true;
+      if ((ev.transition || "").toLowerCase().includes(q)) return true;
+      if ((ev.note || "").toLowerCase().includes(q)) return true;
+      if (String(ev.year).includes(q)) return true;
+      return false;
+    }
+
+    function closeSearchDropdown() {
+      const dd = document.getElementById("searchResultsDropdown");
+      if (dd) dd.classList.add("hidden");
+    }
+
+    function positionSearchDropdown() {
+      const dd = document.getElementById("searchResultsDropdown");
+      const inp = document.getElementById("jumpInput");
+      if (!dd || !inp || !inp.getBoundingClientRect) return;
+      const r = inp.getBoundingClientRect();
+      const w = Math.min(420, Math.max(r.width, Math.min(340, window.innerWidth - 16)));
+      dd.style.width = `${Math.round(w)}px`;
+      let left = r.left;
+      if (left + w > window.innerWidth - 8) left = window.innerWidth - w - 8;
+      if (left < 8) left = 8;
+      dd.style.left = `${Math.round(left)}px`;
+      dd.style.top = `${Math.round(r.bottom + 5)}px`;
+    }
+
+    function renderSearchDropdown() {
+      const dd = document.getElementById("searchResultsDropdown");
+      const inp = document.getElementById("jumpInput");
+      if (!dd || !inp) return;
+      const raw = inp.value.trim();
+      if (!raw) { closeSearchDropdown(); return; }
+
+      const dateHit = parseDateQuery(raw);
+      const q = raw.toLowerCase();
+      const pool = state.civFocusId && state.civFocusData
+        ? [...state.civFocusData.events, ...state.events.filter(e => !state.civFocusData.events.some(x => x.id === e.id))]
+        : state.events;
+
+      // Başlık eşleşmelerini en üste koy
+      const scored = [];
+      for (const ev of pool) {
+        if (!matchesSearchQuery(ev, q)) continue;
+        const locTitle = getLocalizedTitle(ev).toLowerCase();
+        const score = locTitle.startsWith(q) ? 3 : (locTitle.includes(q) || (ev.title || "").toLowerCase().includes(q) ? 2 : 1);
+        scored.push({ ev, score });
+      }
+      scored.sort((a, b) => (b.score - a.score) || ((b.ev.priority || 5) - (a.ev.priority || 5)));
+      const top = scored.slice(0, 10).map(x => x.ev);
+
+      if (!dateHit && top.length === 0) {
+        dd.innerHTML = `<div class="px-3 py-2.5 text-xs text-[var(--muted-foreground)] text-center">${escapeHtml(t("noMatch"))}</div>`;
+        dd.classList.remove("hidden");
+        positionSearchDropdown();
+        return;
+      }
+
+      let html = "";
+      if (dateHit) {
+        html += `<button type="button" data-search-date="${dateHit.yearDec}" data-search-day="${dateHit.isDay ? "1" : "0"}" class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-left text-xs bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--foreground)] cursor-pointer mb-1">
+          <span class="font-semibold">📅 ${escapeHtml(t("jumpToDate"))}: <span class="font-mono text-[var(--primary)]">${escapeHtml(dateHit.label)}</span></span>
+          <span class="text-[10px] text-[var(--muted-foreground)]">Enter ↵</span>
+        </button>`;
+      }
+
+      html += top.map(ev => {
+        const isWar = isWarRecord(ev), isWork = isWorkRecord(ev), isUp = isUprisingRecord(ev), isRel = isReligionRecord(ev), isPre = isPrehistoryRecord(ev), isMs = isMilestoneRecord(ev);
+        const icon = isWar ? "⚔" : (isWork ? getWorkGroupInfo(ev).icon : (isUp ? "✊" : (isRel ? getReligionSymbolChar(ev) : (isPre ? getPrehistorySymbolChar(ev) : (isMs ? "⭐" : "🏛")))));
+        const col = isWar ? getWarColorInfo(ev).main : (isWork ? getWorkGroupInfo(ev).bright : (isUp ? UPRISING_COLOR.main : (isRel ? getReligionColor(ev) : (isPre ? getPrehistoryColor(ev) : (isMs ? MILESTONE_COLOR.bright : (theme.catColors[ev.category] || theme.primary))))));
+        const canEnter = isCivilizationRecord(ev) && ev.id.startsWith("civ-");
+        return `<div class="flex items-center gap-1 rounded-lg hover:bg-[var(--accent)] px-1.5 py-1 transition">
+          <button type="button" data-search-id="${ev.id}" class="flex-1 min-w-0 flex items-center gap-2 text-left cursor-pointer">
+            <span class="w-2 h-2 rounded-full shrink-0" style="background:${col}"></span>
+            <span class="shrink-0 text-xs">${icon}</span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-xs font-semibold text-[var(--foreground)] truncate">${escapeHtml(getLocalizedTitle(ev))}</span>
+              <span class="block text-[10px] font-mono text-[var(--muted-foreground)]">${escapeHtml(formatEventDate(ev))}${ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "" ? " – " + escapeHtml(formatEventDate(ev, true)) : ""}</span>
+            </span>
+          </button>
+          ${canEnter ? `<button type="button" data-search-enter="${ev.id}" class="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-medium bg-indigo-600/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 hover:bg-indigo-600 hover:text-white cursor-pointer" title="${escapeHtml(t("enterCivTimeline"))}">🔭</button>` : ""}
+        </div>`;
+      }).join("");
+
+      dd.innerHTML = html;
+      dd.classList.remove("hidden");
+      positionSearchDropdown();
+
+      const dateBtn = dd.querySelector("button[data-search-date]");
+      if (dateBtn) {
+        dateBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          closeSearchDropdown();
+          const yDec = Number(dateBtn.dataset.searchDate);
+          const isDay = dateBtn.dataset.searchDay === "1";
+          if (state.civFocusId && (yDec < state.config.startYear || yDec > state.config.endYear)) exitCivilizationTimeline(false);
+          flyToYear(yDec, isDay ? getDayViewZoom() : Math.max(state.cam.zoom, 0.05 / Math.max(0.25, state.config.cmPerYear)));
+        });
+      }
+      dd.querySelectorAll("button[data-search-id]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const ev = findEventById(btn.dataset.searchId) || state.events.find(x => x.id === btn.dataset.searchId);
+          if (ev) navigateToEvent(ev);
+        });
+      });
+      dd.querySelectorAll("button[data-search-enter]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          closeSearchDropdown();
+          enterCivilizationTimeline(btn.dataset.searchEnter);
+        });
+      });
+    }
+
+    document.getElementById("jumpInput").addEventListener("input", () => renderSearchDropdown());
+    document.getElementById("jumpInput").addEventListener("focus", () => {
+      if (document.getElementById("jumpInput").value.trim()) renderSearchDropdown();
+    });
+    document.addEventListener("click", (e) => {
+      const dd = document.getElementById("searchResultsDropdown");
+      const form = document.getElementById("jumpForm");
+      if (dd && dd.contains(e.target)) return;
+      if (form && form.contains(e.target)) return;
+      closeSearchDropdown();
+    });
+
     document.getElementById("jumpForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const raw = document.getElementById("jumpInput").value.trim();
       if (!raw) return;
-      const dmy = raw.match(/^(\d{1,2})[./-](\d{1,2})[./-](-?\d{1,6})$/);
-      if (dmy) { flyToYear(dateToDecimalYear(Number(dmy[3]), Number(dmy[2]), Number(dmy[1])), getDayViewZoom()); return; }
-      const moMatch = raw.match(/^(?:mö|m\.ö\.?)\s*([\d.]+)$/i);
-      if (moMatch) { flyToYear(-Number(moMatch[1].replace(/\./g, "")), Math.max(state.cam.zoom, 0.04 / Math.max(0.25, state.config.cmPerYear))); return; }
-      if (/^-?[\d.]+$/.test(raw)) { flyToYear(Number(raw.replace(/\./g, "")), Math.max(state.cam.zoom, 0.04 / Math.max(0.25, state.config.cmPerYear))); return; }
+      closeSearchDropdown();
+      const dateHit = parseDateQuery(raw);
+      if (dateHit) {
+        if (state.civFocusId && (dateHit.yearDec < state.config.startYear || dateHit.yearDec > state.config.endYear)) exitCivilizationTimeline(false);
+        flyToYear(dateHit.yearDec, dateHit.isDay ? getDayViewZoom() : Math.max(state.cam.zoom, 0.05 / Math.max(0.25, state.config.cmPerYear)));
+        return;
+      }
       const q = raw.toLowerCase();
       const searchPool = state.civFocusId && state.civFocusData ? state.civFocusData.events : state.events;
-      let match = searchPool.find(ev => ev.title.toLowerCase().includes(q) || (ev.transition || "").toLowerCase().includes(q) || (ev.note || "").toLowerCase().includes(q));
+      let match = searchPool.find(ev => matchesSearchQuery(ev, q));
       if (!match && state.civFocusId) {
-        const globalMatch = state.events.find(ev => ev.title.toLowerCase().includes(q) || (ev.transition || "").toLowerCase().includes(q) || (ev.note || "").toLowerCase().includes(q));
-        if (globalMatch) {
-          exitCivilizationTimeline(false);
-          match = globalMatch;
-        }
+        match = state.events.find(ev => matchesSearchQuery(ev, q));
       }
       if (match) {
-        if (!state.civFocusId) {
-          if (isCivilizationRecord(match)) {
-            if (!state.showCivs || !state.civCategoryFilters[match.category]) {
-              state.showCivs = true;
-              if (state.civCategoryFilters[match.category] !== undefined) state.civCategoryFilters[match.category] = true;
-              updateCivToggleButtons();
-              renderCivsDropdownMenu();
-            }
-          }
-          if (isWarRecord(match) && !state.showWars) { state.showWars = true; updateWarToggleButtons(); }
-          if (isWorkRecord(match)) {
-            const wgId = getWorkGroupId(match);
-            if (!state.showWorks || !state.workGroupFilters[wgId]) {
-              state.showWorks = true;
-              state.workGroupFilters[wgId] = true;
-              updateWorkToggleButtons();
-              renderWorksDropdownMenu();
-            }
-          }
-          if (isUprisingRecord(match) && !state.showUprisings) { state.showUprisings = true; updateUprisingToggleButtons(); }
-          if (isReligionRecord(match) && !state.showReligions) { state.showReligions = true; updateReligionToggleButtons(); }
-          if (isPrehistoryRecord(match) && !state.showPrehistory) { state.showPrehistory = true; updatePrehistoryToggleButtons(); }
-          state.isolatedEventId = null;
-          if (state.filterCategory !== "all" && state.filterCategory !== match.category) {
-            state.filterCategory = "all"; renderRegionBar(); renderCategoryFilters();
-          }
-        }
-        selectEvent(match.id, true);
-        const targetZoom = state.civFocusId
-          ? Math.max(state.cam.zoom, 0.16 / Math.max(0.25, state.config.cmPerYear))
-          : (isPrehistoryRecord(match)
-            ? Math.max(state.cam.zoom, 0.004 / Math.max(0.25, state.config.cmPerYear))
-            : Math.max(state.cam.zoom, 0.04 / Math.max(0.25, state.config.cmPerYear)));
-        flyToYear(dateToDecimalYear(match.year, match.month, match.day), targetZoom);
+        navigateToEvent(match);
       } else {
         state.listSearch = raw; document.getElementById("listSearchInput").value = raw; setDrawer(true, "list");
       }
@@ -16679,7 +17641,7 @@
 
     window.addEventListener("keydown", (e) => {
       if (e.target && ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) {
-        if (e.key === "Escape") { closeCivsDropdown(); closeWorksDropdown(); closeEventModal(); closeSettingsModal(); closeHistoryMap(); }
+        if (e.key === "Escape") { closeSearchDropdown(); closeBeliefModal(); closeCivsDropdown(); closeWorksDropdown(); closeEventModal(); closeSettingsModal(); closeHistoryMap(); }
         return;
       }
       if (e.key === "+" || e.key === "=") zoomAround(canvasW / 2, canvasH / 2, 2.0, true, true);
@@ -16696,6 +17658,7 @@
       else if (e.key === "d" || e.key === "D") toggleUprisingsVisibility();
       else if (e.key === "r" || e.key === "R") toggleReligionsVisibility();
       else if (e.key === "p" || e.key === "P") togglePrehistoryVisibility();
+      else if (e.key === "/") { e.preventDefault(); const inp = document.getElementById("jumpInput"); if (inp) inp.focus(); }
       else if (e.key === "h" || e.key === "H") {
         if (mapState.open) closeHistoryMap();
         else {
@@ -16704,9 +17667,10 @@
         }
       }
       else if (e.key === "Escape") {
+        if (state.beliefModalOpen) { closeBeliefModal(); return; }
         if (state.civsMenuOpen) { closeCivsDropdown(); return; }
         if (state.worksMenuOpen) { closeWorksDropdown(); return; }
-        closeEventModal(); closeSettingsModal();
+        closeSearchDropdown(); closeEventModal(); closeSettingsModal();
         if (mapState.open) closeHistoryMap();
         else if (state.measureMode) toggleMeasureMode(false);
         else if (state.zenMode) toggleFullscreen(false);
@@ -16727,6 +17691,7 @@
       resizeCanvas();
       if (state.civsMenuOpen) positionCivsDropdown();
       if (state.worksMenuOpen) positionWorksDropdown();
+      positionSearchDropdown();
     });
     new ResizeObserver(resizeCanvas).observe(container);
 
@@ -16757,17 +17722,12 @@
       applyThemeMode(next);
     });
 
+    document.querySelectorAll("#langSwitcher button[data-lang]").forEach(btn => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    });
+
     rebuildGeometry();
-    updateCivToggleButtons();
-    renderCivsDropdownMenu();
-    updateWarToggleButtons();
-    updateWorkToggleButtons();
-    renderWorksDropdownMenu();
-    updateUprisingToggleButtons();
-    updateReligionToggleButtons();
-    updatePrehistoryToggleButtons();
-    renderRegionBar();
-    renderCategoryFilters();
+    applyLanguageToUI();
     resizeCanvas();
     fitAll(false);
 
@@ -16785,12 +17745,7 @@
           if (remote.config) state.config = { ...state.config, ...remote.config };
           state.events = remote.events;
           rebuildGeometry();
-          updateCivToggleButtons();
-          renderCivsDropdownMenu();
-          updateWorkToggleButtons();
-          renderWorksDropdownMenu();
-          renderRegionBar();
-          if (state.drawerOpen) renderEventList();
+          applyLanguageToUI();
           fitAll(false);
         }
       })

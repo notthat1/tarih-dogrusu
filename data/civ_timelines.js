@@ -86,6 +86,40 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "event",
         "note": "Birliğin ilk üye ayrılığı ve 2050 iklim nötrlüğü hedefi."
       }
+    ],
+    "cities": [
+      {
+        "name": "Brüksel",
+        "lat": 50.85,
+        "lng": 4.351,
+        "startYear": 1957,
+        "endYear": 2026,
+        "capital": true
+      },
+      {
+        "name": "Strazburg",
+        "lat": 48.573,
+        "lng": 7.752,
+        "startYear": 1957,
+        "endYear": 2026,
+        "capital": false
+      },
+      {
+        "name": "Frankfurt (AMB)",
+        "lat": 50.11,
+        "lng": 8.682,
+        "startYear": 1998,
+        "endYear": 2026,
+        "capital": false
+      },
+      {
+        "name": "Roma",
+        "lat": 41.902,
+        "lng": 12.496,
+        "startYear": 1957,
+        "endYear": 2026,
+        "capital": false
+      }
     ]
   },
   "civ-abbasi": {
@@ -182,6 +216,48 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Hülagü Han'ın Bağdat'ı Yağmalaması",
         "kind": "war",
         "note": "Beytü'l-Hikme yok edildi; 508 yıllık Bağdat Abbâsî Halifeliği sona erdi."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Bağdat",
+        "lat": 33.315,
+        "lng": 44.366,
+        "startYear": 762,
+        "endYear": 1258,
+        "capital": true
+      },
+      {
+        "name": "Samarra",
+        "lat": 34.196,
+        "lng": 43.885,
+        "startYear": 836,
+        "endYear": 892,
+        "capital": true
+      },
+      {
+        "name": "Semerkant",
+        "lat": 39.654,
+        "lng": 66.959,
+        "startYear": 750,
+        "endYear": 1000,
+        "capital": false
+      },
+      {
+        "name": "Şam",
+        "lat": 33.513,
+        "lng": 36.276,
+        "startYear": 750,
+        "endYear": 1258,
+        "capital": false
+      },
+      {
+        "name": "Kahire (Fustat)",
+        "lat": 30.006,
+        "lng": 31.233,
+        "startYear": 750,
+        "endYear": 969,
+        "capital": false
       }
     ]
   },
@@ -302,6 +378,48 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "event",
         "note": "Neil Armstrong Ay'a ayak bastı; aynı yıl modern internetin atası kuruldu."
       }
+    ],
+    "cities": [
+      {
+        "name": "Washington, D.C.",
+        "lat": 38.907,
+        "lng": -77.036,
+        "startYear": 1800,
+        "endYear": 2026,
+        "capital": true
+      },
+      {
+        "name": "Philadelphia",
+        "lat": 39.952,
+        "lng": -75.165,
+        "startYear": 1776,
+        "endYear": 1800,
+        "capital": true
+      },
+      {
+        "name": "New York",
+        "lat": 40.712,
+        "lng": -74.006,
+        "startYear": 1776,
+        "endYear": 2026,
+        "capital": false
+      },
+      {
+        "name": "Chicago",
+        "lat": 41.878,
+        "lng": -87.629,
+        "startYear": 1837,
+        "endYear": 2026,
+        "capital": false
+      },
+      {
+        "name": "San Francisco",
+        "lat": 37.774,
+        "lng": -122.419,
+        "startYear": 1848,
+        "endYear": 2026,
+        "capital": false
+      }
     ]
   },
   "civ-ahamenis": {
@@ -393,6 +511,48 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "war",
         "note": "Büyük İskender'in fethiyle Ahameniş Hanedanı sona erdi."
       }
+    ],
+    "cities": [
+      {
+        "name": "Persepolis",
+        "lat": 29.935,
+        "lng": 52.891,
+        "startYear": -515,
+        "endYear": -330,
+        "capital": true
+      },
+      {
+        "name": "Pasargad",
+        "lat": 30.194,
+        "lng": 53.167,
+        "startYear": -550,
+        "endYear": -330,
+        "capital": true
+      },
+      {
+        "name": "Susa",
+        "lat": 32.189,
+        "lng": 48.243,
+        "startYear": -539,
+        "endYear": -330,
+        "capital": true
+      },
+      {
+        "name": "Babil",
+        "lat": 32.536,
+        "lng": 44.421,
+        "startYear": -539,
+        "endYear": -330,
+        "capital": false
+      },
+      {
+        "name": "Sardes",
+        "lat": 38.488,
+        "lng": 28.04,
+        "startYear": -546,
+        "endYear": -334,
+        "capital": false
+      }
     ]
   },
   "civ-akad": {
@@ -464,6 +624,43 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Guti İstilası ve Akad'ın Yıkılışı",
         "kind": "war",
         "note": "Zagros kökenli Gutilerin saldırılarıyla merkezi otorite çöktü."
+      }
+    ],
+    "relatedIds": [
+      "work-curse-of-akkad"
+    ],
+    "cities": [
+      {
+        "name": "Agade (Akad)",
+        "lat": 33.1,
+        "lng": 44.1,
+        "startYear": -2334,
+        "endYear": -2154,
+        "capital": true
+      },
+      {
+        "name": "Kiş",
+        "lat": 32.54,
+        "lng": 44.6,
+        "startYear": -2334,
+        "endYear": -2154,
+        "capital": false
+      },
+      {
+        "name": "Ur",
+        "lat": 30.96,
+        "lng": 46.1,
+        "startYear": -2334,
+        "endYear": -2154,
+        "capital": false
+      },
+      {
+        "name": "Nippur",
+        "lat": 32.13,
+        "lng": 45.23,
+        "startYear": -2334,
+        "endYear": -2154,
+        "capital": false
       }
     ]
   },
@@ -545,6 +742,32 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Kraliçe Gudit İsyanı ve Aksum'un Dönüşümü",
         "kind": "uprising",
         "note": "Aksum'un siyasi merkezi güneye kaydı; Etiyopya Zagwe dönemine geçti."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Aksum",
+        "lat": 14.121,
+        "lng": 38.723,
+        "startYear": 100,
+        "endYear": 940,
+        "capital": true
+      },
+      {
+        "name": "Adulis",
+        "lat": 15.263,
+        "lng": 39.661,
+        "startYear": 100,
+        "endYear": 750,
+        "capital": false
+      },
+      {
+        "name": "Matara",
+        "lat": 14.7,
+        "lng": 39.42,
+        "startYear": 150,
+        "endYear": 800,
+        "capital": false
       }
     ]
   },
@@ -638,6 +861,40 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Berlin'in Düşüşü ve Üçüncü Reich'ın Sonu (8 Mayıs)",
         "kind": "war",
         "note": "II. Dünya Savaşı Avrupa'da sona erdi; modern demokratik Almanya'ya giden yol açıldı."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Berlin",
+        "lat": 52.52,
+        "lng": 13.405,
+        "startYear": 1871,
+        "endYear": 1945,
+        "capital": true
+      },
+      {
+        "name": "Münih",
+        "lat": 48.135,
+        "lng": 11.582,
+        "startYear": 1871,
+        "endYear": 1945,
+        "capital": false
+      },
+      {
+        "name": "Hamburg",
+        "lat": 53.551,
+        "lng": 9.993,
+        "startYear": 1871,
+        "endYear": 1945,
+        "capital": false
+      },
+      {
+        "name": "Weimar",
+        "lat": 50.979,
+        "lng": 11.323,
+        "startYear": 1918,
+        "endYear": 1933,
+        "capital": false
       }
     ]
   },
@@ -749,6 +1006,72 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "war",
         "note": "II. Filip'in zaferiyle bağımsız polisler çağı bitip Makedonya birliği başladı."
       }
+    ],
+    "cities": [
+      {
+        "name": "Atina",
+        "lat": 37.971,
+        "lng": 23.726,
+        "startYear": -800,
+        "endYear": -338,
+        "capital": true
+      },
+      {
+        "name": "Sparta",
+        "lat": 37.082,
+        "lng": 22.429,
+        "startYear": -800,
+        "endYear": -338,
+        "capital": true
+      },
+      {
+        "name": "Milet",
+        "lat": 37.531,
+        "lng": 27.278,
+        "startYear": -800,
+        "endYear": -338,
+        "capital": false
+      },
+      {
+        "name": "Korint",
+        "lat": 37.906,
+        "lng": 22.88,
+        "startYear": -800,
+        "endYear": -338,
+        "capital": false
+      },
+      {
+        "name": "Thebai",
+        "lat": 38.32,
+        "lng": 23.318,
+        "startYear": -750,
+        "endYear": -338,
+        "capital": false
+      },
+      {
+        "name": "Siraküza",
+        "lat": 37.075,
+        "lng": 15.286,
+        "startYear": -733,
+        "endYear": -338,
+        "capital": false
+      },
+      {
+        "name": "Efes",
+        "lat": 37.941,
+        "lng": 27.341,
+        "startYear": -750,
+        "endYear": -338,
+        "capital": false
+      },
+      {
+        "name": "Akragas (Empedokles)",
+        "lat": 37.29,
+        "lng": 13.585,
+        "startYear": -580,
+        "endYear": -338,
+        "capital": false
+      }
     ]
   },
   "civ-asur": {
@@ -854,6 +1177,48 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "war",
         "note": "Başkentin düşmesiyle Asur İmparatorluğu hızla dağıldı (Harran 609)."
       }
+    ],
+    "cities": [
+      {
+        "name": "Aşur",
+        "lat": 35.456,
+        "lng": 43.261,
+        "startYear": -2025,
+        "endYear": -614,
+        "capital": true
+      },
+      {
+        "name": "Ninova",
+        "lat": 36.359,
+        "lng": 43.153,
+        "startYear": -900,
+        "endYear": -612,
+        "capital": true
+      },
+      {
+        "name": "Nimrud (Kalhu)",
+        "lat": 36.098,
+        "lng": 43.329,
+        "startYear": -879,
+        "endYear": -612,
+        "capital": true
+      },
+      {
+        "name": "Kaniş (Kültepe)",
+        "lat": 38.85,
+        "lng": 35.635,
+        "startYear": -1950,
+        "endYear": -1720,
+        "capital": false
+      },
+      {
+        "name": "Harran",
+        "lat": 36.865,
+        "lng": 39.031,
+        "startYear": -850,
+        "endYear": -609,
+        "capital": false
+      }
     ]
   },
   "civ-avrupa-hun": {
@@ -933,6 +1298,24 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "event",
         "note": "Oğulları arasındaki çekişme sonrası imparatorluk 469'da dağıldı."
       }
+    ],
+    "cities": [
+      {
+        "name": "Tisza Ovası (Attila Ordugâhı)",
+        "lat": 46.8,
+        "lng": 20.15,
+        "startYear": 420,
+        "endYear": 454,
+        "capital": true
+      },
+      {
+        "name": "Sirmium",
+        "lat": 44.976,
+        "lng": 19.612,
+        "startYear": 441,
+        "endYear": 454,
+        "capital": false
+      }
     ]
   },
   "civ-aztek": {
@@ -998,6 +1381,32 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Tenochtitlan Kuşatması ve Cuauhtémoc'un Direnişi",
         "kind": "war",
         "note": "80 günlük savunmanın ardından kent düştü; Yeni İspanya kuruldu."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Tenochtitlan",
+        "lat": 19.435,
+        "lng": -99.131,
+        "startYear": 1428,
+        "endYear": 1521,
+        "capital": true
+      },
+      {
+        "name": "Texcoco",
+        "lat": 19.512,
+        "lng": -98.882,
+        "startYear": 1428,
+        "endYear": 1521,
+        "capital": false
+      },
+      {
+        "name": "Tlacopan",
+        "lat": 19.458,
+        "lng": -99.188,
+        "startYear": 1428,
+        "endYear": 1521,
+        "capital": false
       }
     ]
   },
@@ -1097,6 +1506,47 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "war",
         "note": "Opis Muharebesi sonrası Babil, Ahameniş Pers İmparatorluğu'na bağlandı."
       }
+    ],
+    "relatedIds": [
+      "work-ea-nasir",
+      "work-plimpton-322",
+      "work-laws-of-eshnunna",
+      "work-atra-hasis",
+      "work-enuma-elish"
+    ],
+    "cities": [
+      {
+        "name": "Babil",
+        "lat": 32.536,
+        "lng": 44.421,
+        "startYear": -1894,
+        "endYear": -539,
+        "capital": true
+      },
+      {
+        "name": "Borsippa",
+        "lat": 32.392,
+        "lng": 44.341,
+        "startYear": -1800,
+        "endYear": -539,
+        "capital": false
+      },
+      {
+        "name": "Sippar",
+        "lat": 33.059,
+        "lng": 44.252,
+        "startYear": -1894,
+        "endYear": -539,
+        "capital": false
+      },
+      {
+        "name": "Ur",
+        "lat": 30.962,
+        "lng": 46.103,
+        "startYear": -1800,
+        "endYear": -539,
+        "capital": false
+      }
     ]
   },
   "civ-babur": {
@@ -1182,6 +1632,40 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Büyük Hindistan (Sipahi) Ayaklanması ve İmparatorluğun Sonu",
         "kind": "uprising",
         "note": "II. Bahadır Şah sürgüne gönderildi; Britanya Raj'ı kuruldu."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Agra (Tac Mahal)",
+        "lat": 27.176,
+        "lng": 78.008,
+        "startYear": 1526,
+        "endYear": 1648,
+        "capital": true
+      },
+      {
+        "name": "Delhi (Şahcihanabad)",
+        "lat": 28.656,
+        "lng": 77.241,
+        "startYear": 1648,
+        "endYear": 1857,
+        "capital": true
+      },
+      {
+        "name": "Lahor",
+        "lat": 31.52,
+        "lng": 74.358,
+        "startYear": 1526,
+        "endYear": 1758,
+        "capital": false
+      },
+      {
+        "name": "Fatehpur Sikri",
+        "lat": 27.094,
+        "lng": 77.667,
+        "startYear": 1571,
+        "endYear": 1585,
+        "capital": true
       }
     ]
   },
@@ -1303,6 +1787,64 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "war",
         "note": "XI. Konstantinos'un ölümüyle 1000 yıllık Bizans İmparatorluğu sona erdi."
       }
+    ],
+    "cities": [
+      {
+        "name": "Konstantinopolis",
+        "lat": 41.008,
+        "lng": 28.978,
+        "startYear": 395,
+        "endYear": 1453,
+        "capital": true
+      },
+      {
+        "name": "Selanik",
+        "lat": 40.64,
+        "lng": 22.944,
+        "startYear": 395,
+        "endYear": 1423,
+        "capital": false
+      },
+      {
+        "name": "İznik (Nikaia)",
+        "lat": 40.429,
+        "lng": 29.721,
+        "startYear": 395,
+        "endYear": 1331,
+        "capital": true
+      },
+      {
+        "name": "Trabzon",
+        "lat": 41.002,
+        "lng": 39.716,
+        "startYear": 395,
+        "endYear": 1204,
+        "capital": false
+      },
+      {
+        "name": "Antakya",
+        "lat": 36.202,
+        "lng": 36.16,
+        "startYear": 395,
+        "endYear": 637,
+        "capital": false
+      },
+      {
+        "name": "İskenderiye",
+        "lat": 31.2,
+        "lng": 29.918,
+        "startYear": 395,
+        "endYear": 642,
+        "capital": false
+      },
+      {
+        "name": "Ravenna",
+        "lat": 44.418,
+        "lng": 12.203,
+        "startYear": 540,
+        "endYear": 751,
+        "capital": false
+      }
     ]
   },
   "civ-britanya-imp": {
@@ -1419,6 +1961,64 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "event",
         "note": "Britanya İmparatorluğu döneminin simgesel kapanışı."
       }
+    ],
+    "cities": [
+      {
+        "name": "Londra",
+        "lat": 51.507,
+        "lng": -0.127,
+        "startYear": 1607,
+        "endYear": 1997,
+        "capital": true
+      },
+      {
+        "name": "Edinburgh",
+        "lat": 55.953,
+        "lng": -3.188,
+        "startYear": 1707,
+        "endYear": 1997,
+        "capital": false
+      },
+      {
+        "name": "Kalküta",
+        "lat": 22.572,
+        "lng": 88.363,
+        "startYear": 1690,
+        "endYear": 1947,
+        "capital": false
+      },
+      {
+        "name": "Yeni Delhi",
+        "lat": 28.613,
+        "lng": 77.209,
+        "startYear": 1911,
+        "endYear": 1947,
+        "capital": false
+      },
+      {
+        "name": "Sidney",
+        "lat": -33.868,
+        "lng": 151.209,
+        "startYear": 1788,
+        "endYear": 1931,
+        "capital": false
+      },
+      {
+        "name": "Hong Kong",
+        "lat": 22.319,
+        "lng": 114.169,
+        "startYear": 1842,
+        "endYear": 1997,
+        "capital": false
+      },
+      {
+        "name": "Kahire",
+        "lat": 30.044,
+        "lng": 31.235,
+        "startYear": 1882,
+        "endYear": 1922,
+        "capital": false
+      }
     ]
   },
   "civ-buyuk-hun": {
@@ -1499,6 +2099,24 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Güney Hun Siyasi Yapısının Sona Ermesi",
         "kind": "event",
         "note": "Bozkır mirası sonraki Türk ve Moğol devletlerine aktarıldı."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Ötüken (Orhun)",
+        "lat": 47.4,
+        "lng": 102.8,
+        "startYear": -209,
+        "endYear": 216,
+        "capital": true
+      },
+      {
+        "name": "Longcheng",
+        "lat": 47.2,
+        "lng": 103.5,
+        "startYear": -209,
+        "endYear": 93,
+        "capital": false
       }
     ]
   },
@@ -1582,6 +2200,40 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "event",
         "note": "Uzay araştırmaları ve yeşil teknolojide küresel öncülük."
       }
+    ],
+    "cities": [
+      {
+        "name": "Pekin",
+        "lat": 39.904,
+        "lng": 116.407,
+        "startYear": 1949,
+        "endYear": 2026,
+        "capital": true
+      },
+      {
+        "name": "Şanghay",
+        "lat": 31.23,
+        "lng": 121.473,
+        "startYear": 1949,
+        "endYear": 2026,
+        "capital": false
+      },
+      {
+        "name": "Shenzhen",
+        "lat": 22.543,
+        "lng": 114.057,
+        "startYear": 1980,
+        "endYear": 2026,
+        "capital": false
+      },
+      {
+        "name": "Hong Kong",
+        "lat": 22.319,
+        "lng": 114.169,
+        "startYear": 1997,
+        "endYear": 2026,
+        "capital": false
+      }
     ]
   },
   "civ-chola": {
@@ -1653,6 +2305,32 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Chola Hanedanı'nın Pandya Krallığı'na Katılması",
         "kind": "event",
         "note": "430 yıllık imparatorluk sona erdi; bronz Nataraja sanatı mirası yaşadı."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Thanjavur",
+        "lat": 10.787,
+        "lng": 79.137,
+        "startYear": 848,
+        "endYear": 1025,
+        "capital": true
+      },
+      {
+        "name": "Gangaikonda Cholapuram",
+        "lat": 11.206,
+        "lng": 79.449,
+        "startYear": 1025,
+        "endYear": 1279,
+        "capital": true
+      },
+      {
+        "name": "Nagapattinam",
+        "lat": 10.767,
+        "lng": 79.844,
+        "startYear": 850,
+        "endYear": 1279,
+        "capital": false
       }
     ]
   },
@@ -1727,6 +2405,32 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Birinci Panipat Muharebesi",
         "kind": "war",
         "note": "Babür Şah top ve tüfek üstünlüğüyle Delhi Sultanlığı'na son verdi."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Delhi",
+        "lat": 28.613,
+        "lng": 77.209,
+        "startYear": 1206,
+        "endYear": 1526,
+        "capital": true
+      },
+      {
+        "name": "Lahor",
+        "lat": 31.52,
+        "lng": 74.358,
+        "startYear": 1206,
+        "endYear": 1526,
+        "capital": false
+      },
+      {
+        "name": "Daulatabad",
+        "lat": 19.942,
+        "lng": 75.213,
+        "startYear": 1327,
+        "endYear": 1345,
+        "capital": true
       }
     ]
   },
@@ -1815,6 +2519,32 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "event",
         "note": "Susa, Pers İmparatorluğu'nun en önemli idari başkentlerinden biri oldu."
       }
+    ],
+    "cities": [
+      {
+        "name": "Susa",
+        "lat": 32.189,
+        "lng": 48.243,
+        "startYear": -3200,
+        "endYear": -539,
+        "capital": true
+      },
+      {
+        "name": "Anşan",
+        "lat": 30.011,
+        "lng": 52.408,
+        "startYear": -3000,
+        "endYear": -539,
+        "capital": true
+      },
+      {
+        "name": "Çoğa Zenbil",
+        "lat": 32.009,
+        "lng": 48.521,
+        "startYear": -1250,
+        "endYear": -647,
+        "capital": false
+      }
     ]
   },
   "civ-etrusk": {
@@ -1892,6 +2622,40 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Volsinii'nin Düşüşü ve Roma'ya Tam Katılım",
         "kind": "war",
         "note": "Son bağımsız Etrüsk kenti Roma Cumhuriyeti'ne katıldı."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Tarquinia",
+        "lat": 42.254,
+        "lng": 11.758,
+        "startYear": -900,
+        "endYear": -264,
+        "capital": true
+      },
+      {
+        "name": "Veii",
+        "lat": 42.024,
+        "lng": 12.401,
+        "startYear": -900,
+        "endYear": -396,
+        "capital": false
+      },
+      {
+        "name": "Cerveteri (Caere)",
+        "lat": 42.0,
+        "lng": 12.1,
+        "startYear": -850,
+        "endYear": -264,
+        "capital": false
+      },
+      {
+        "name": "Volsinii",
+        "lat": 42.718,
+        "lng": 12.111,
+        "startYear": -800,
+        "endYear": -264,
+        "capital": false
       }
     ]
   },
@@ -1974,6 +2738,40 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "war",
         "note": "7 aylık ünlü kuşatma sonrası Fenike kentleri Helenistik dünyaya katıldı."
       }
+    ],
+    "cities": [
+      {
+        "name": "Sur (Tyre)",
+        "lat": 33.271,
+        "lng": 35.196,
+        "startYear": -1500,
+        "endYear": -332,
+        "capital": true
+      },
+      {
+        "name": "Sayda (Sidon)",
+        "lat": 33.561,
+        "lng": 35.371,
+        "startYear": -1500,
+        "endYear": -332,
+        "capital": true
+      },
+      {
+        "name": "Biblos",
+        "lat": 34.121,
+        "lng": 35.648,
+        "startYear": -1500,
+        "endYear": -332,
+        "capital": false
+      },
+      {
+        "name": "Gadir (Cádiz)",
+        "lat": 36.529,
+        "lng": -6.292,
+        "startYear": -1100,
+        "endYear": -332,
+        "capital": false
+      }
     ]
   },
   "civ-frank-karolenj": {
@@ -2041,6 +2839,40 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Verdun Antlaşması",
         "kind": "event",
         "note": "İmparatorluk üçe bölündü; modern Fransa ve Almanya'nın temeli atıldı."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Aachen",
+        "lat": 50.775,
+        "lng": 6.083,
+        "startYear": 768,
+        "endYear": 843,
+        "capital": true
+      },
+      {
+        "name": "Paris",
+        "lat": 48.856,
+        "lng": 2.352,
+        "startYear": 508,
+        "endYear": 843,
+        "capital": true
+      },
+      {
+        "name": "Reims",
+        "lat": 49.258,
+        "lng": 4.031,
+        "startYear": 481,
+        "endYear": 843,
+        "capital": false
+      },
+      {
+        "name": "Tours",
+        "lat": 47.394,
+        "lng": 0.684,
+        "startYear": 507,
+        "endYear": 843,
+        "capital": false
       }
     ]
   },
@@ -2179,6 +3011,56 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "event",
         "note": "Günümüz Fransa siyasi sisteminin kuruluşu."
       }
+    ],
+    "cities": [
+      {
+        "name": "Paris",
+        "lat": 48.856,
+        "lng": 2.352,
+        "startYear": 843,
+        "endYear": 2026,
+        "capital": true
+      },
+      {
+        "name": "Versay",
+        "lat": 48.804,
+        "lng": 2.12,
+        "startYear": 1682,
+        "endYear": 1789,
+        "capital": true
+      },
+      {
+        "name": "Lyon",
+        "lat": 45.764,
+        "lng": 4.835,
+        "startYear": 843,
+        "endYear": 2026,
+        "capital": false
+      },
+      {
+        "name": "Marsilya",
+        "lat": 43.296,
+        "lng": 5.369,
+        "startYear": 1481,
+        "endYear": 2026,
+        "capital": false
+      },
+      {
+        "name": "Orléans",
+        "lat": 47.902,
+        "lng": 1.909,
+        "startYear": 843,
+        "endYear": 2026,
+        "capital": false
+      },
+      {
+        "name": "Bordeaux",
+        "lat": 44.837,
+        "lng": -0.579,
+        "startYear": 1453,
+        "endYear": 2026,
+        "capital": false
+      }
     ]
   },
   "civ-frig-lidya": {
@@ -2254,6 +3136,32 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "war",
         "note": "Kroisos yenildi; Batı Anadolu Ahameniş İmparatorluğu'na bağlandı."
       }
+    ],
+    "cities": [
+      {
+        "name": "Gordion",
+        "lat": 39.655,
+        "lng": 31.994,
+        "startYear": -1200,
+        "endYear": -695,
+        "capital": true
+      },
+      {
+        "name": "Sardes",
+        "lat": 38.488,
+        "lng": 28.04,
+        "startYear": -680,
+        "endYear": -546,
+        "capital": true
+      },
+      {
+        "name": "Midas Kenti (Yazılıkaya)",
+        "lat": 39.201,
+        "lng": 30.713,
+        "startYear": -850,
+        "endYear": -650,
+        "capital": false
+      }
     ]
   },
   "civ-gana": {
@@ -2324,6 +3232,24 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Kirina Muharebesi ve Mali'ye Dönüşüm",
         "kind": "war",
         "note": "Sundiata Keita'nın zaferiyle Gana toprakları Mali İmparatorluğu'na katıldı."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Kumbi Saleh",
+        "lat": 15.765,
+        "lng": -7.97,
+        "startYear": 300,
+        "endYear": 1235,
+        "capital": true
+      },
+      {
+        "name": "Aoudaghost",
+        "lat": 17.417,
+        "lng": -10.417,
+        "startYear": 700,
+        "endYear": 1076,
+        "capital": false
       }
     ]
   },
@@ -2409,6 +3335,32 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "event",
         "note": "Ötüken hâkimiyeti Uygurlara devroldu."
       }
+    ],
+    "cities": [
+      {
+        "name": "Ötüken",
+        "lat": 47.55,
+        "lng": 102.84,
+        "startYear": 552,
+        "endYear": 744,
+        "capital": true
+      },
+      {
+        "name": "Suyab (Batı Göktürk)",
+        "lat": 42.805,
+        "lng": 75.164,
+        "startYear": 582,
+        "endYear": 740,
+        "capital": true
+      },
+      {
+        "name": "Orhun Vadisi",
+        "lat": 47.56,
+        "lng": 102.85,
+        "startYear": 682,
+        "endYear": 744,
+        "capital": false
+      }
     ]
   },
   "civ-gupta": {
@@ -2483,6 +3435,32 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Ak Hun Baskısı ve İmparatorluğun Sonu",
         "kind": "war",
         "note": "Gupta mirası Harşa ve Güney Hint krallıklarında yaşamaya devam etti."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Pataliputra",
+        "lat": 25.594,
+        "lng": 85.137,
+        "startYear": 320,
+        "endYear": 550,
+        "capital": true
+      },
+      {
+        "name": "Ujjain",
+        "lat": 23.176,
+        "lng": 75.788,
+        "startYear": 375,
+        "endYear": 550,
+        "capital": true
+      },
+      {
+        "name": "Nalanda",
+        "lat": 25.136,
+        "lng": 85.443,
+        "startYear": 427,
+        "endYear": 550,
+        "capital": false
       }
     ]
   },
@@ -2577,6 +3555,40 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "war",
         "note": "Çin, Wei-Shu-Wu (Üç Krallık) dönemine girdi."
       }
+    ],
+    "cities": [
+      {
+        "name": "Chang'an (Xi'an)",
+        "lat": 34.265,
+        "lng": 108.954,
+        "startYear": -202,
+        "endYear": 9,
+        "capital": true
+      },
+      {
+        "name": "Luoyang",
+        "lat": 34.619,
+        "lng": 112.454,
+        "startYear": 25,
+        "endYear": 220,
+        "capital": true
+      },
+      {
+        "name": "Dunhuang",
+        "lat": 40.142,
+        "lng": 94.662,
+        "startYear": -111,
+        "endYear": 220,
+        "capital": false
+      },
+      {
+        "name": "Chengdu",
+        "lat": 30.572,
+        "lng": 104.066,
+        "startYear": -202,
+        "endYear": 220,
+        "capital": false
+      }
     ]
   },
   "civ-hitit": {
@@ -2665,6 +3677,40 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "event",
         "note": "İmparatorluk dağıldı; Karkamış ve Malatya'da Geç Hitit kültürü sürdü."
       }
+    ],
+    "cities": [
+      {
+        "name": "Hattuşa (Boğazköy)",
+        "lat": 40.019,
+        "lng": 34.615,
+        "startYear": -1650,
+        "endYear": -1178,
+        "capital": true
+      },
+      {
+        "name": "Neşa (Kaniş)",
+        "lat": 38.85,
+        "lng": 35.635,
+        "startYear": -1650,
+        "endYear": -1400,
+        "capital": false
+      },
+      {
+        "name": "Tarhuntaşşa",
+        "lat": 37.4,
+        "lng": 33.1,
+        "startYear": -1290,
+        "endYear": -1200,
+        "capital": false
+      },
+      {
+        "name": "Karkamış",
+        "lat": 36.829,
+        "lng": 38.015,
+        "startYear": -1340,
+        "endYear": -1178,
+        "capital": false
+      }
     ]
   },
   "civ-indus": {
@@ -2728,6 +3774,40 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Kuraklık ve Kentlerin Kademeli Terk Edilmesi",
         "kind": "event",
         "note": "İklim değişikliğiyle nüfus Ganj ovasındaki küçük tarım yerleşimlerine dağıldı."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Mohenjo-daro",
+        "lat": 27.329,
+        "lng": 68.138,
+        "startYear": -2600,
+        "endYear": -1900,
+        "capital": true
+      },
+      {
+        "name": "Harappa",
+        "lat": 30.629,
+        "lng": 72.864,
+        "startYear": -3300,
+        "endYear": -1300,
+        "capital": true
+      },
+      {
+        "name": "Lothal",
+        "lat": 22.521,
+        "lng": 72.249,
+        "startYear": -2400,
+        "endYear": -1900,
+        "capital": false
+      },
+      {
+        "name": "Dholavira",
+        "lat": 23.888,
+        "lng": 70.213,
+        "startYear": -2650,
+        "endYear": -1450,
+        "capital": false
       }
     ]
   },
@@ -2806,6 +3886,40 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "war",
         "note": "Francisco Pizarro imparator Atahualpa'yı esir aldı; 1572'ye dek Neo-İnka direnişi sürdü."
       }
+    ],
+    "cities": [
+      {
+        "name": "Cusco",
+        "lat": -13.531,
+        "lng": -71.967,
+        "startYear": 1438,
+        "endYear": 1533,
+        "capital": true
+      },
+      {
+        "name": "Machu Picchu",
+        "lat": -13.163,
+        "lng": -72.545,
+        "startYear": 1450,
+        "endYear": 1533,
+        "capital": false
+      },
+      {
+        "name": "Quito",
+        "lat": -0.18,
+        "lng": -78.467,
+        "startYear": 1480,
+        "endYear": 1533,
+        "capital": false
+      },
+      {
+        "name": "Cajamarca",
+        "lat": -7.161,
+        "lng": -78.512,
+        "startYear": 1465,
+        "endYear": 1533,
+        "capital": false
+      }
     ]
   },
   "civ-iskit": {
@@ -2877,6 +3991,32 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Kral Ateas ve Tuna İskit Krallığı",
         "kind": "war",
         "note": "Makedonya Kralı II. Filip ile Tuna boyundaki büyük çarpışma."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Neapolis (Kırım)",
+        "lat": 44.941,
+        "lng": 34.117,
+        "startYear": -300,
+        "endYear": -200,
+        "capital": true
+      },
+      {
+        "name": "Olbia",
+        "lat": 46.693,
+        "lng": 31.903,
+        "startYear": -600,
+        "endYear": -200,
+        "capital": false
+      },
+      {
+        "name": "Pazırık",
+        "lat": 50.74,
+        "lng": 88.06,
+        "startYear": -500,
+        "endYear": -250,
+        "capital": false
       }
     ]
   },
@@ -2974,6 +4114,56 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "war",
         "note": "Küba, Porto Riko ve Filipinler'in kaybıyla sömürge imparatorluğu kapandı."
       }
+    ],
+    "cities": [
+      {
+        "name": "Madrid",
+        "lat": 40.416,
+        "lng": -3.703,
+        "startYear": 1561,
+        "endYear": 1898,
+        "capital": true
+      },
+      {
+        "name": "Toledo",
+        "lat": 39.862,
+        "lng": -4.027,
+        "startYear": 1492,
+        "endYear": 1561,
+        "capital": true
+      },
+      {
+        "name": "Sevilla",
+        "lat": 37.389,
+        "lng": -5.984,
+        "startYear": 1492,
+        "endYear": 1898,
+        "capital": false
+      },
+      {
+        "name": "Meksiko (Yeni İspanya)",
+        "lat": 19.432,
+        "lng": -99.133,
+        "startYear": 1521,
+        "endYear": 1821,
+        "capital": false
+      },
+      {
+        "name": "Lima (Peru)",
+        "lat": -12.046,
+        "lng": -77.042,
+        "startYear": 1535,
+        "endYear": 1821,
+        "capital": false
+      },
+      {
+        "name": "Manila",
+        "lat": 14.599,
+        "lng": 120.984,
+        "startYear": 1571,
+        "endYear": 1898,
+        "capital": false
+      }
     ]
   },
   "civ-israil-yahuda": {
@@ -3056,6 +4246,40 @@ window.CIVILIZATION_TIMELINES = {
         "title": "II. Nebukadnezar'ın Kudüs'ü Yıkması ve Sürgün",
         "kind": "war",
         "note": "İlk Tapınak yıkıldı; Babil Sürgünü döneminde Tanah metinleri sistemleşti."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Kudüs",
+        "lat": 31.778,
+        "lng": 35.235,
+        "startYear": -1000,
+        "endYear": -586,
+        "capital": true
+      },
+      {
+        "name": "Samiriye",
+        "lat": 32.276,
+        "lng": 35.195,
+        "startYear": -880,
+        "endYear": -722,
+        "capital": true
+      },
+      {
+        "name": "Hebron",
+        "lat": 31.529,
+        "lng": 35.11,
+        "startYear": -1050,
+        "endYear": -586,
+        "capital": false
+      },
+      {
+        "name": "Megiddo",
+        "lat": 32.585,
+        "lng": 35.184,
+        "startYear": -1000,
+        "endYear": -609,
+        "capital": false
       }
     ]
   },
@@ -3178,6 +4402,48 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "war",
         "note": "İmparatorluk dönemi bitti; modern demokratik Japonya doğdu."
       }
+    ],
+    "cities": [
+      {
+        "name": "Nara",
+        "lat": 34.685,
+        "lng": 135.805,
+        "startYear": 710,
+        "endYear": 794,
+        "capital": true
+      },
+      {
+        "name": "Kyoto (Heian-kyo)",
+        "lat": 35.011,
+        "lng": 135.768,
+        "startYear": 794,
+        "endYear": 1868,
+        "capital": true
+      },
+      {
+        "name": "Kamakura",
+        "lat": 35.319,
+        "lng": 139.546,
+        "startYear": 1185,
+        "endYear": 1333,
+        "capital": true
+      },
+      {
+        "name": "Edo / Tokyo",
+        "lat": 35.676,
+        "lng": 139.65,
+        "startYear": 1603,
+        "endYear": 1945,
+        "capital": true
+      },
+      {
+        "name": "Osaka",
+        "lat": 34.693,
+        "lng": 135.502,
+        "startYear": 1583,
+        "endYear": 1945,
+        "capital": false
+      }
     ]
   },
   "civ-karahanli-gazneli": {
@@ -3262,6 +4528,40 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Kaşgarlı Mahmud — Divânu Lügati't-Türk",
         "kind": "work",
         "note": "İlk kapsamlı Türkçe sözlük ve Türk dünyası haritası."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Balasagun",
+        "lat": 42.746,
+        "lng": 75.25,
+        "startYear": 840,
+        "endYear": 1134,
+        "capital": true
+      },
+      {
+        "name": "Kaşgar",
+        "lat": 39.467,
+        "lng": 75.989,
+        "startYear": 840,
+        "endYear": 1212,
+        "capital": true
+      },
+      {
+        "name": "Gazne",
+        "lat": 33.545,
+        "lng": 68.417,
+        "startYear": 963,
+        "endYear": 1186,
+        "capital": true
+      },
+      {
+        "name": "Semerkant",
+        "lat": 39.654,
+        "lng": 66.959,
+        "startYear": 999,
+        "endYear": 1212,
+        "capital": false
       }
     ]
   },
@@ -3360,6 +4660,40 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "war",
         "note": "Roma ordusu kenti tamamen yıktı ve Afrika eyaletini kurdu."
       }
+    ],
+    "cities": [
+      {
+        "name": "Kartaca",
+        "lat": 36.853,
+        "lng": 10.323,
+        "startYear": -814,
+        "endYear": -146,
+        "capital": true
+      },
+      {
+        "name": "Utika",
+        "lat": 37.057,
+        "lng": 10.062,
+        "startYear": -814,
+        "endYear": -146,
+        "capital": false
+      },
+      {
+        "name": "Yeni Kartaca (Cartagena)",
+        "lat": 37.605,
+        "lng": -0.986,
+        "startYear": -227,
+        "endYear": -209,
+        "capital": false
+      },
+      {
+        "name": "Leptis Magna",
+        "lat": 32.639,
+        "lng": 14.291,
+        "startYear": -650,
+        "endYear": -146,
+        "capital": false
+      }
     ]
   },
   "civ-khmer": {
@@ -3430,6 +4764,24 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Ayutthaya (Siam) Seferi ve Angkor'un Terki",
         "kind": "war",
         "note": "Kraliyet başkenti güneye (Phnom Penh bölgesine) taşındı."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Angkor (Yaşodharapura)",
+        "lat": 13.412,
+        "lng": 103.867,
+        "startYear": 889,
+        "endYear": 1431,
+        "capital": true
+      },
+      {
+        "name": "Hariharalaya",
+        "lat": 13.32,
+        "lng": 103.975,
+        "startYear": 802,
+        "endYear": 889,
+        "capital": true
       }
     ]
   },
@@ -3503,6 +4855,40 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Moğolların (Batu Han) Kiev'i Fethi",
         "kind": "war",
         "note": "Kiev Knezliği dağıldı; siyasi ağırlık Moskova ve Litvanya'ya kaydı."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Kiev",
+        "lat": 50.45,
+        "lng": 30.523,
+        "startYear": 882,
+        "endYear": 1240,
+        "capital": true
+      },
+      {
+        "name": "Novgorod",
+        "lat": 58.522,
+        "lng": 31.275,
+        "startYear": 882,
+        "endYear": 1240,
+        "capital": false
+      },
+      {
+        "name": "Smolensk",
+        "lat": 54.782,
+        "lng": 32.045,
+        "startYear": 882,
+        "endYear": 1240,
+        "capital": false
+      },
+      {
+        "name": "Vladimir",
+        "lat": 56.129,
+        "lng": 40.406,
+        "startYear": 1108,
+        "endYear": 1240,
+        "capital": false
       }
     ]
   },
@@ -3589,6 +4975,40 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "uprising",
         "note": "Reform ve dış müdahaleye karşı halk hareketi; 1910'da Japon ilhakıyla Joseon bitti."
       }
+    ],
+    "cities": [
+      {
+        "name": "Gyeongju (Silla)",
+        "lat": 35.856,
+        "lng": 129.224,
+        "startYear": -57,
+        "endYear": 935,
+        "capital": true
+      },
+      {
+        "name": "Gaegyeong (Goryeo)",
+        "lat": 37.97,
+        "lng": 126.554,
+        "startYear": 918,
+        "endYear": 1392,
+        "capital": true
+      },
+      {
+        "name": "Hanseong (Seul)",
+        "lat": 37.566,
+        "lng": 126.978,
+        "startYear": 1394,
+        "endYear": 1910,
+        "capital": true
+      },
+      {
+        "name": "Pyongyang",
+        "lat": 39.039,
+        "lng": 125.762,
+        "startYear": 427,
+        "endYear": 1910,
+        "capital": false
+      }
     ]
   },
   "civ-kus": {
@@ -3670,6 +5090,32 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "war",
         "note": "Meroe'nin düşüşüyle Kuş Krallığı sona erdi."
       }
+    ],
+    "cities": [
+      {
+        "name": "Napata",
+        "lat": 18.536,
+        "lng": 31.829,
+        "startYear": -1070,
+        "endYear": -590,
+        "capital": true
+      },
+      {
+        "name": "Meroe",
+        "lat": 16.938,
+        "lng": 33.749,
+        "startYear": -590,
+        "endYear": 350,
+        "capital": true
+      },
+      {
+        "name": "Kerma",
+        "lat": 19.601,
+        "lng": 30.41,
+        "startYear": -1070,
+        "endYear": 200,
+        "capital": false
+      }
     ]
   },
   "civ-kusan": {
@@ -3742,6 +5188,32 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Kuşan Yönetiminin Sona Ermesi",
         "kind": "event",
         "note": "Kuzey Hindistan'da Gupta İmparatorluğu hâkimiyet kurdu."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Peşaver (Puruşapura)",
+        "lat": 34.015,
+        "lng": 71.524,
+        "startYear": 127,
+        "endYear": 375,
+        "capital": true
+      },
+      {
+        "name": "Bagram (Kapişa)",
+        "lat": 34.967,
+        "lng": 69.283,
+        "startYear": 30,
+        "endYear": 375,
+        "capital": true
+      },
+      {
+        "name": "Mathura",
+        "lat": 27.492,
+        "lng": 77.673,
+        "startYear": 100,
+        "endYear": 350,
+        "capital": false
       }
     ]
   },
@@ -3849,6 +5321,48 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "event",
         "note": "Napolyon Savaşları sırasında 844 yıllık imparatorluk resmen feshedildi."
       }
+    ],
+    "cities": [
+      {
+        "name": "Viyana",
+        "lat": 48.208,
+        "lng": 16.373,
+        "startYear": 1438,
+        "endYear": 1806,
+        "capital": true
+      },
+      {
+        "name": "Prag",
+        "lat": 50.075,
+        "lng": 14.437,
+        "startYear": 962,
+        "endYear": 1806,
+        "capital": true
+      },
+      {
+        "name": "Frankfurt",
+        "lat": 50.11,
+        "lng": 8.682,
+        "startYear": 962,
+        "endYear": 1806,
+        "capital": false
+      },
+      {
+        "name": "Mainz",
+        "lat": 49.992,
+        "lng": 8.247,
+        "startYear": 962,
+        "endYear": 1806,
+        "capital": false
+      },
+      {
+        "name": "Nürnberg",
+        "lat": 49.452,
+        "lng": 11.076,
+        "startYear": 1050,
+        "endYear": 1806,
+        "capital": false
+      }
     ]
   },
   "civ-makedonya-helenistik": {
@@ -3944,6 +5458,48 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "event",
         "note": "Helenistik siyasi dönem sona erdi; kültürel etkisi Roma'da yaşadı."
       }
+    ],
+    "cities": [
+      {
+        "name": "Pella",
+        "lat": 40.76,
+        "lng": 22.525,
+        "startYear": -336,
+        "endYear": -168,
+        "capital": true
+      },
+      {
+        "name": "İskenderiye",
+        "lat": 31.2,
+        "lng": 29.918,
+        "startYear": -331,
+        "endYear": -30,
+        "capital": true
+      },
+      {
+        "name": "Antakya (Antiochia)",
+        "lat": 36.202,
+        "lng": 36.16,
+        "startYear": -300,
+        "endYear": -64,
+        "capital": true
+      },
+      {
+        "name": "Bergama (Pergamon)",
+        "lat": 39.132,
+        "lng": 27.184,
+        "startYear": -281,
+        "endYear": -133,
+        "capital": false
+      },
+      {
+        "name": "Babil",
+        "lat": 32.536,
+        "lng": 44.421,
+        "startYear": -331,
+        "endYear": -141,
+        "capital": false
+      }
     ]
   },
   "civ-mali": {
@@ -4024,6 +5580,40 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "war",
         "note": "Sonni Ali'nin yükselişiyle Mali çekirdek topraklarına çekildi."
       }
+    ],
+    "cities": [
+      {
+        "name": "Niani",
+        "lat": 11.383,
+        "lng": -8.367,
+        "startYear": 1235,
+        "endYear": 1600,
+        "capital": true
+      },
+      {
+        "name": "Timbuktu",
+        "lat": 16.766,
+        "lng": -3.002,
+        "startYear": 1312,
+        "endYear": 1468,
+        "capital": false
+      },
+      {
+        "name": "Cenne (Djenné)",
+        "lat": 13.906,
+        "lng": -4.555,
+        "startYear": 1250,
+        "endYear": 1473,
+        "capital": false
+      },
+      {
+        "name": "Gao",
+        "lat": 16.266,
+        "lng": -0.044,
+        "startYear": 1325,
+        "endYear": 1464,
+        "capital": false
+      }
     ]
   },
   "civ-maurya": {
@@ -4097,6 +5687,32 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Son Maurya Hükümdarının Devrilmesi",
         "kind": "event",
         "note": "Kuzey Hindistan'da Şunga ve bölgesel krallıklar dönemi başladı."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Pataliputra (Patna)",
+        "lat": 25.594,
+        "lng": 85.137,
+        "startYear": -322,
+        "endYear": -185,
+        "capital": true
+      },
+      {
+        "name": "Taksila",
+        "lat": 33.745,
+        "lng": 72.787,
+        "startYear": -322,
+        "endYear": -185,
+        "capital": false
+      },
+      {
+        "name": "Ujjain",
+        "lat": 23.176,
+        "lng": 75.788,
+        "startYear": -322,
+        "endYear": -185,
+        "capital": false
       }
     ]
   },
@@ -4185,6 +5801,48 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "war",
         "note": "İspanyol fethine 170 yıl direnen son Maya devleti sona erdi."
       }
+    ],
+    "cities": [
+      {
+        "name": "El Mirador",
+        "lat": 17.755,
+        "lng": -89.92,
+        "startYear": -600,
+        "endYear": 150,
+        "capital": true
+      },
+      {
+        "name": "Tikal",
+        "lat": 17.222,
+        "lng": -89.623,
+        "startYear": 200,
+        "endYear": 900,
+        "capital": true
+      },
+      {
+        "name": "Palenque",
+        "lat": 17.484,
+        "lng": -92.046,
+        "startYear": 250,
+        "endYear": 800,
+        "capital": false
+      },
+      {
+        "name": "Chichén Itzá",
+        "lat": 20.684,
+        "lng": -88.567,
+        "startYear": 800,
+        "endYear": 1200,
+        "capital": true
+      },
+      {
+        "name": "Nojpetén",
+        "lat": 16.93,
+        "lng": -89.892,
+        "startYear": 1250,
+        "endYear": 1697,
+        "capital": true
+      }
     ]
   },
   "civ-med": {
@@ -4242,6 +5900,24 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Büyük Kiros'un İsyanı ve Ahameniş Dönüşümü",
         "kind": "war",
         "note": "Astyages yenildi; Med ve Pers soyluları yeni süper güçte birleşti."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Ekbatan (Hemedan)",
+        "lat": 34.8,
+        "lng": 48.516,
+        "startYear": -678,
+        "endYear": -550,
+        "capital": true
+      },
+      {
+        "name": "Rey (Rhages)",
+        "lat": 35.593,
+        "lng": 51.434,
+        "startYear": -678,
+        "endYear": -550,
+        "capital": false
       }
     ]
   },
@@ -4309,6 +5985,40 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Mercidabık ve Ridaniye (1517) Muharebeleri",
         "kind": "war",
         "note": "Yavuz Sultan Selim zaferiyle Mısır, Suriye ve Hicaz Osmanlı'ya geçti."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Kahire",
+        "lat": 30.044,
+        "lng": 31.235,
+        "startYear": 1250,
+        "endYear": 1517,
+        "capital": true
+      },
+      {
+        "name": "Şam",
+        "lat": 33.513,
+        "lng": 36.276,
+        "startYear": 1260,
+        "endYear": 1516,
+        "capital": false
+      },
+      {
+        "name": "Halep",
+        "lat": 36.202,
+        "lng": 37.134,
+        "startYear": 1260,
+        "endYear": 1516,
+        "capital": false
+      },
+      {
+        "name": "Kudüs",
+        "lat": 31.778,
+        "lng": 35.235,
+        "startYear": 1260,
+        "endYear": 1516,
+        "capital": false
       }
     ]
   },
@@ -4383,6 +6093,40 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Geç Tunç Çağı Çöküşü ve Sarayların Yıkımı",
         "kind": "event",
         "note": "Miken, Pylos ve Tiryns sarayları tahrip oldu; Linear B unutuldu."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Miken",
+        "lat": 37.731,
+        "lng": 22.756,
+        "startYear": -1750,
+        "endYear": -1100,
+        "capital": true
+      },
+      {
+        "name": "Pylos",
+        "lat": 37.028,
+        "lng": 21.695,
+        "startYear": -1500,
+        "endYear": -1180,
+        "capital": false
+      },
+      {
+        "name": "Tiryns",
+        "lat": 37.599,
+        "lng": 22.799,
+        "startYear": -1600,
+        "endYear": -1150,
+        "capital": false
+      },
+      {
+        "name": "Atina",
+        "lat": 37.971,
+        "lng": 23.726,
+        "startYear": -1500,
+        "endYear": -1100,
+        "capital": false
       }
     ]
   },
@@ -4467,6 +6211,32 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "uprising",
         "note": "Pekin düştü; Qing Hanedanı Çin'in yeni yöneticisi oldu."
       }
+    ],
+    "cities": [
+      {
+        "name": "Nanjing",
+        "lat": 32.06,
+        "lng": 118.796,
+        "startYear": 1368,
+        "endYear": 1421,
+        "capital": true
+      },
+      {
+        "name": "Pekin (Yasak Şehir)",
+        "lat": 39.904,
+        "lng": 116.407,
+        "startYear": 1421,
+        "endYear": 1644,
+        "capital": true
+      },
+      {
+        "name": "Suzhou",
+        "lat": 31.298,
+        "lng": 120.585,
+        "startYear": 1368,
+        "endYear": 1644,
+        "capital": false
+      }
     ]
   },
   "civ-minos": {
@@ -4525,6 +6295,40 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Mikenlerin Girit'i Ele Geçirmesi",
         "kind": "war",
         "note": "Knossos dışındaki saraylar yandı; Linear B (Yunanca) dönemi başladı."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Knossos",
+        "lat": 35.298,
+        "lng": 25.163,
+        "startYear": -2700,
+        "endYear": -1450,
+        "capital": true
+      },
+      {
+        "name": "Phaistos",
+        "lat": 35.051,
+        "lng": 24.814,
+        "startYear": -2000,
+        "endYear": -1450,
+        "capital": false
+      },
+      {
+        "name": "Malia",
+        "lat": 35.293,
+        "lng": 25.493,
+        "startYear": -1900,
+        "endYear": -1450,
+        "capital": false
+      },
+      {
+        "name": "Akrotiri (Thera)",
+        "lat": 36.351,
+        "lng": 25.403,
+        "startYear": -2000,
+        "endYear": -1620,
+        "capital": false
       }
     ]
   },
@@ -4644,6 +6448,56 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "event",
         "note": "Pers hâkimiyeti bitti; Akdeniz'in bilim merkezi İskenderiye kuruldu."
       }
+    ],
+    "cities": [
+      {
+        "name": "Memfis",
+        "lat": 29.845,
+        "lng": 31.251,
+        "startYear": -3100,
+        "endYear": -332,
+        "capital": true
+      },
+      {
+        "name": "Teb (Luksor)",
+        "lat": 25.687,
+        "lng": 32.639,
+        "startYear": -2055,
+        "endYear": -332,
+        "capital": true
+      },
+      {
+        "name": "Giza",
+        "lat": 29.979,
+        "lng": 31.134,
+        "startYear": -2600,
+        "endYear": -332,
+        "capital": false
+      },
+      {
+        "name": "Heliopolis",
+        "lat": 30.129,
+        "lng": 31.307,
+        "startYear": -2700,
+        "endYear": -332,
+        "capital": false
+      },
+      {
+        "name": "Amarna (Akhetaten)",
+        "lat": 27.646,
+        "lng": 30.897,
+        "startYear": -1346,
+        "endYear": -1332,
+        "capital": true
+      },
+      {
+        "name": "Pi-Ramses",
+        "lat": 30.799,
+        "lng": 31.832,
+        "startYear": -1279,
+        "endYear": -1069,
+        "capital": true
+      }
     ]
   },
   "civ-mogol": {
@@ -4737,6 +6591,40 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "uprising",
         "note": "Çin'de Ming Hanedanı kuruldu; bozkırda Kuzey Yuan sürdü."
       }
+    ],
+    "cities": [
+      {
+        "name": "Karakurum",
+        "lat": 47.197,
+        "lng": 102.848,
+        "startYear": 1220,
+        "endYear": 1264,
+        "capital": true
+      },
+      {
+        "name": "Hanbalık (Pekin)",
+        "lat": 39.904,
+        "lng": 116.407,
+        "startYear": 1264,
+        "endYear": 1368,
+        "capital": true
+      },
+      {
+        "name": "Tebriz (İlhanlı)",
+        "lat": 38.096,
+        "lng": 46.273,
+        "startYear": 1265,
+        "endYear": 1335,
+        "capital": false
+      },
+      {
+        "name": "Saray (Altın Orda)",
+        "lat": 47.18,
+        "lng": 47.42,
+        "startYear": 1242,
+        "endYear": 1368,
+        "capital": false
+      }
     ]
   },
   "civ-olmek": {
@@ -4792,6 +6680,32 @@ window.CIVILIZATION_TIMELINES = {
         "title": "La Venta'nın Terki ve Kültürel Mirasın Aktarımı",
         "kind": "event",
         "note": "Olmek mirası Zapotek, Teotihuacan ve Maya uygarlıklarında yaşadı."
+      }
+    ],
+    "cities": [
+      {
+        "name": "San Lorenzo",
+        "lat": 17.752,
+        "lng": -94.759,
+        "startYear": -1500,
+        "endYear": -900,
+        "capital": true
+      },
+      {
+        "name": "La Venta",
+        "lat": 18.103,
+        "lng": -94.04,
+        "startYear": -900,
+        "endYear": -400,
+        "capital": true
+      },
+      {
+        "name": "Tres Zapotes",
+        "lat": 18.467,
+        "lng": -95.444,
+        "startYear": -900,
+        "endYear": -400,
+        "capital": false
       }
     ]
   },
@@ -4990,6 +6904,80 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "event",
         "note": "623 yıllık Osmanlı İmparatorluğu yerini Türkiye Cumhuriyeti'ne bıraktı."
       }
+    ],
+    "cities": [
+      {
+        "name": "Söğüt",
+        "lat": 40.018,
+        "lng": 30.181,
+        "startYear": 1299,
+        "endYear": 1326,
+        "capital": true
+      },
+      {
+        "name": "Bursa",
+        "lat": 40.188,
+        "lng": 29.061,
+        "startYear": 1326,
+        "endYear": 1922,
+        "capital": true
+      },
+      {
+        "name": "Edirne",
+        "lat": 41.677,
+        "lng": 26.555,
+        "startYear": 1363,
+        "endYear": 1922,
+        "capital": true
+      },
+      {
+        "name": "İstanbul (Kostantiniyye)",
+        "lat": 41.008,
+        "lng": 28.978,
+        "startYear": 1453,
+        "endYear": 1922,
+        "capital": true
+      },
+      {
+        "name": "Selanik",
+        "lat": 40.64,
+        "lng": 22.944,
+        "startYear": 1430,
+        "endYear": 1912,
+        "capital": false
+      },
+      {
+        "name": "Kahire",
+        "lat": 30.044,
+        "lng": 31.235,
+        "startYear": 1517,
+        "endYear": 1882,
+        "capital": false
+      },
+      {
+        "name": "Bağdat",
+        "lat": 33.315,
+        "lng": 44.366,
+        "startYear": 1534,
+        "endYear": 1917,
+        "capital": false
+      },
+      {
+        "name": "Budin (Budapeşte)",
+        "lat": 47.497,
+        "lng": 19.04,
+        "startYear": 1541,
+        "endYear": 1686,
+        "capital": false
+      },
+      {
+        "name": "İzmir",
+        "lat": 38.423,
+        "lng": 27.142,
+        "startYear": 1425,
+        "endYear": 1922,
+        "capital": false
+      }
     ]
   },
   "civ-part": {
@@ -5062,6 +7050,32 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Hormozdgan Muharebesi ve Sasani'ye Geçiş",
         "kind": "war",
         "note": "I. Ardeşir Part yönetimine son vererek Sasani İmparatorluğu'nu kurdu."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Ktesifon",
+        "lat": 33.093,
+        "lng": 44.58,
+        "startYear": -141,
+        "endYear": 224,
+        "capital": true
+      },
+      {
+        "name": "Nisa",
+        "lat": 37.967,
+        "lng": 58.195,
+        "startYear": -247,
+        "endYear": 224,
+        "capital": true
+      },
+      {
+        "name": "Hekatompylos",
+        "lat": 35.95,
+        "lng": 54.05,
+        "startYear": -200,
+        "endYear": 224,
+        "capital": false
       }
     ]
   },
@@ -5154,6 +7168,40 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "war",
         "note": "Octavianus'un zaferiyle Mısır Roma İmparatorluğu'na bağlandı."
       }
+    ],
+    "cities": [
+      {
+        "name": "İskenderiye",
+        "lat": 31.2,
+        "lng": 29.918,
+        "startYear": -305,
+        "endYear": -30,
+        "capital": true
+      },
+      {
+        "name": "Memfis",
+        "lat": 29.845,
+        "lng": 31.251,
+        "startYear": -305,
+        "endYear": -30,
+        "capital": false
+      },
+      {
+        "name": "Teb",
+        "lat": 25.687,
+        "lng": 32.639,
+        "startYear": -305,
+        "endYear": -30,
+        "capital": false
+      },
+      {
+        "name": "Ptolemais",
+        "lat": 26.479,
+        "lng": 31.803,
+        "startYear": -300,
+        "endYear": -30,
+        "capital": false
+      }
     ]
   },
   "civ-qin": {
@@ -5218,6 +7266,24 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Başkent Xianyang'ın Düşüşü ve Han'a Geçiş",
         "kind": "war",
         "note": "Liu Bang'ın zaferiyle 400 yıllık Han Hanedanı başladı."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Xianyang",
+        "lat": 34.329,
+        "lng": 108.709,
+        "startYear": -221,
+        "endYear": -206,
+        "capital": true
+      },
+      {
+        "name": "Lintong (Terrakotta)",
+        "lat": 34.384,
+        "lng": 109.278,
+        "startYear": -221,
+        "endYear": -206,
+        "capital": false
       }
     ]
   },
@@ -5313,6 +7379,40 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "uprising",
         "note": "Sun Yat-sen önderliğinde Çin Cumhuriyeti ilan edildi."
       }
+    ],
+    "cities": [
+      {
+        "name": "Pekin",
+        "lat": 39.904,
+        "lng": 116.407,
+        "startYear": 1644,
+        "endYear": 1912,
+        "capital": true
+      },
+      {
+        "name": "Mukden (Shenyang)",
+        "lat": 41.805,
+        "lng": 123.431,
+        "startYear": 1644,
+        "endYear": 1912,
+        "capital": false
+      },
+      {
+        "name": "Şanghay",
+        "lat": 31.23,
+        "lng": 121.473,
+        "startYear": 1842,
+        "endYear": 1912,
+        "capital": false
+      },
+      {
+        "name": "Guangzhou (Kanton)",
+        "lat": 23.129,
+        "lng": 113.264,
+        "startYear": 1644,
+        "endYear": 1912,
+        "capital": false
+      }
     ]
   },
   "civ-rasidun-emevi": {
@@ -5407,6 +7507,48 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Büyük Zap Muharebesi ve Abbâsî İhtilali",
         "kind": "uprising",
         "note": "Emevî yönetimi yıkıldı; Endülüs'te Kurtuba Emevîleri devam etti."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Medine",
+        "lat": 24.467,
+        "lng": 39.611,
+        "startYear": 632,
+        "endYear": 661,
+        "capital": true
+      },
+      {
+        "name": "Şam",
+        "lat": 33.513,
+        "lng": 36.276,
+        "startYear": 661,
+        "endYear": 750,
+        "capital": true
+      },
+      {
+        "name": "Kûfe",
+        "lat": 32.03,
+        "lng": 44.403,
+        "startYear": 656,
+        "endYear": 750,
+        "capital": false
+      },
+      {
+        "name": "Kudüs",
+        "lat": 31.778,
+        "lng": 35.235,
+        "startYear": 637,
+        "endYear": 750,
+        "capital": false
+      },
+      {
+        "name": "Kurtuba",
+        "lat": 37.888,
+        "lng": -4.779,
+        "startYear": 711,
+        "endYear": 750,
+        "capital": false
       }
     ]
   },
@@ -5506,6 +7648,48 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Octavianus'un 'Augustus' Unvanını Alması",
         "kind": "event",
         "note": "Roma Cumhuriyeti resmen Roma İmparatorluğu'na dönüştü."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Roma",
+        "lat": 41.89,
+        "lng": 12.492,
+        "startYear": -509,
+        "endYear": -27,
+        "capital": true
+      },
+      {
+        "name": "Capua",
+        "lat": 41.106,
+        "lng": 14.212,
+        "startYear": -338,
+        "endYear": -27,
+        "capital": false
+      },
+      {
+        "name": "Siraküza",
+        "lat": 37.075,
+        "lng": 15.286,
+        "startYear": -212,
+        "endYear": -27,
+        "capital": false
+      },
+      {
+        "name": "Kartaca (Roma Eyaleti)",
+        "lat": 36.853,
+        "lng": 10.323,
+        "startYear": -146,
+        "endYear": -27,
+        "capital": false
+      },
+      {
+        "name": "Atina",
+        "lat": 37.971,
+        "lng": 23.726,
+        "startYear": -146,
+        "endYear": -27,
+        "capital": false
       }
     ]
   },
@@ -5641,6 +7825,72 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Romulus Augustulus'un Tahttan İndirilmesi",
         "kind": "event",
         "note": "Odoacer'in hamlesiyle Batı Roma İmparatorluğu sona erdi."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Roma",
+        "lat": 41.89,
+        "lng": 12.492,
+        "startYear": -27,
+        "endYear": 476,
+        "capital": true
+      },
+      {
+        "name": "Ravenna",
+        "lat": 44.418,
+        "lng": 12.203,
+        "startYear": 402,
+        "endYear": 476,
+        "capital": true
+      },
+      {
+        "name": "Konstantinopolis",
+        "lat": 41.008,
+        "lng": 28.978,
+        "startYear": 330,
+        "endYear": 395,
+        "capital": true
+      },
+      {
+        "name": "İskenderiye",
+        "lat": 31.2,
+        "lng": 29.918,
+        "startYear": -27,
+        "endYear": 395,
+        "capital": false
+      },
+      {
+        "name": "Antakya",
+        "lat": 36.202,
+        "lng": 36.16,
+        "startYear": -27,
+        "endYear": 395,
+        "capital": false
+      },
+      {
+        "name": "Londinium (Londra)",
+        "lat": 51.507,
+        "lng": -0.127,
+        "startYear": 43,
+        "endYear": 410,
+        "capital": false
+      },
+      {
+        "name": "Lugdunum (Lyon)",
+        "lat": 45.764,
+        "lng": 4.835,
+        "startYear": -27,
+        "endYear": 461,
+        "capital": false
+      },
+      {
+        "name": "Kartaca",
+        "lat": 36.853,
+        "lng": 10.323,
+        "startYear": -27,
+        "endYear": 439,
+        "capital": false
       }
     ]
   },
@@ -5778,6 +8028,64 @@ window.CIVILIZATION_TIMELINES = {
       "work-tsiolkovsky-rocket-equation",
       "work-chekhov-cherry-orchard",
       "work-gorky-mother"
+    ],
+    "cities": [
+      {
+        "name": "Moskova",
+        "lat": 55.755,
+        "lng": 37.617,
+        "startYear": 1547,
+        "endYear": 1917,
+        "capital": true
+      },
+      {
+        "name": "St. Petersburg",
+        "lat": 59.934,
+        "lng": 30.335,
+        "startYear": 1712,
+        "endYear": 1917,
+        "capital": true
+      },
+      {
+        "name": "Novgorod",
+        "lat": 58.522,
+        "lng": 31.275,
+        "startYear": 1547,
+        "endYear": 1917,
+        "capital": false
+      },
+      {
+        "name": "Kazan",
+        "lat": 55.796,
+        "lng": 49.106,
+        "startYear": 1552,
+        "endYear": 1917,
+        "capital": false
+      },
+      {
+        "name": "Kiev",
+        "lat": 50.45,
+        "lng": 30.523,
+        "startYear": 1667,
+        "endYear": 1917,
+        "capital": false
+      },
+      {
+        "name": "Odessa",
+        "lat": 46.482,
+        "lng": 30.723,
+        "startYear": 1794,
+        "endYear": 1917,
+        "capital": false
+      },
+      {
+        "name": "Vladivostok",
+        "lat": 43.115,
+        "lng": 131.885,
+        "startYear": 1860,
+        "endYear": 1917,
+        "capital": false
+      }
     ]
   },
   "civ-safevi": {
@@ -5861,6 +8169,40 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Nadir Şah'ın Afşar Hanedanını Kurması",
         "kind": "event",
         "note": "Safevi yönetimi sona erdi."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Tebriz",
+        "lat": 38.096,
+        "lng": 46.273,
+        "startYear": 1501,
+        "endYear": 1555,
+        "capital": true
+      },
+      {
+        "name": "Kazvin",
+        "lat": 36.268,
+        "lng": 50.004,
+        "startYear": 1555,
+        "endYear": 1598,
+        "capital": true
+      },
+      {
+        "name": "İsfahan",
+        "lat": 32.654,
+        "lng": 51.668,
+        "startYear": 1598,
+        "endYear": 1736,
+        "capital": true
+      },
+      {
+        "name": "Şiraz",
+        "lat": 29.591,
+        "lng": 52.583,
+        "startYear": 1503,
+        "endYear": 1736,
+        "capital": false
       }
     ]
   },
@@ -5946,6 +8288,32 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Qin Devleti'nin Son Çou Hükümdarını İndirmesi",
         "kind": "war",
         "note": "Savaşan Devletler dönemi ilk birleşik Çin İmparatorluğu'na evrildi."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Anyang (Yin)",
+        "lat": 36.12,
+        "lng": 114.32,
+        "startYear": -1300,
+        "endYear": -1046,
+        "capital": true
+      },
+      {
+        "name": "Haojing (Xi'an)",
+        "lat": 34.265,
+        "lng": 108.954,
+        "startYear": -1046,
+        "endYear": -771,
+        "capital": true
+      },
+      {
+        "name": "Luoyang",
+        "lat": 34.619,
+        "lng": 112.454,
+        "startYear": -770,
+        "endYear": -256,
+        "capital": true
       }
     ]
   },
@@ -6040,6 +8408,40 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Kadisiye ve Nihavend (642) — İmparatorluğun Sonu (651)",
         "kind": "war",
         "note": "Raşidun fetihleriyle Sasani Devleti yıkıldı; kültürel mirası İslam uygarlığına geçti."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Ktesifon",
+        "lat": 33.093,
+        "lng": 44.58,
+        "startYear": 224,
+        "endYear": 637,
+        "capital": true
+      },
+      {
+        "name": "İstahr",
+        "lat": 29.981,
+        "lng": 52.909,
+        "startYear": 224,
+        "endYear": 651,
+        "capital": false
+      },
+      {
+        "name": "Cündişapur",
+        "lat": 32.283,
+        "lng": 48.517,
+        "startYear": 271,
+        "endYear": 651,
+        "capital": false
+      },
+      {
+        "name": "Merv",
+        "lat": 37.661,
+        "lng": 62.192,
+        "startYear": 224,
+        "endYear": 651,
+        "capital": false
       }
     ]
   },
@@ -6146,6 +8548,56 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "war",
         "note": "Moğol yenilgisi sonrası Anadolu'da yeni Türk beylikleri (Osmanlı dâhil) doğdu."
       }
+    ],
+    "cities": [
+      {
+        "name": "İsfahan",
+        "lat": 32.654,
+        "lng": 51.668,
+        "startYear": 1051,
+        "endYear": 1118,
+        "capital": true
+      },
+      {
+        "name": "Merv",
+        "lat": 37.661,
+        "lng": 62.192,
+        "startYear": 1040,
+        "endYear": 1157,
+        "capital": true
+      },
+      {
+        "name": "Konya",
+        "lat": 37.874,
+        "lng": 32.493,
+        "startYear": 1097,
+        "endYear": 1308,
+        "capital": true
+      },
+      {
+        "name": "İznik",
+        "lat": 40.429,
+        "lng": 29.721,
+        "startYear": 1077,
+        "endYear": 1097,
+        "capital": true
+      },
+      {
+        "name": "Bağdat",
+        "lat": 33.315,
+        "lng": 44.366,
+        "startYear": 1055,
+        "endYear": 1157,
+        "capital": false
+      },
+      {
+        "name": "Alanya",
+        "lat": 36.543,
+        "lng": 31.999,
+        "startYear": 1221,
+        "endYear": 1308,
+        "capital": false
+      }
     ]
   },
   "civ-song": {
@@ -6222,6 +8674,32 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "war",
         "note": "Kubilay Han'ın Yuan güçleri karşısında Song Hanedanı sona erdi."
       }
+    ],
+    "cities": [
+      {
+        "name": "Kaifeng (Bianjing)",
+        "lat": 34.797,
+        "lng": 114.307,
+        "startYear": 960,
+        "endYear": 1127,
+        "capital": true
+      },
+      {
+        "name": "Hangzhou (Lin'an)",
+        "lat": 30.274,
+        "lng": 120.155,
+        "startYear": 1127,
+        "endYear": 1279,
+        "capital": true
+      },
+      {
+        "name": "Quanzhou",
+        "lat": 24.874,
+        "lng": 118.675,
+        "startYear": 960,
+        "endYear": 1279,
+        "capital": false
+      }
     ]
   },
   "civ-songhay": {
@@ -6294,6 +8772,32 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Tondibi Muharebesi ve Songhay'ın Yıkılışı",
         "kind": "war",
         "note": "Fas Saadi ordusunun tüfek ve topları karşısında Songhay ordusu yenildi."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Gao",
+        "lat": 16.266,
+        "lng": -0.044,
+        "startYear": 1464,
+        "endYear": 1591,
+        "capital": true
+      },
+      {
+        "name": "Timbuktu",
+        "lat": 16.766,
+        "lng": -3.002,
+        "startYear": 1468,
+        "endYear": 1591,
+        "capital": false
+      },
+      {
+        "name": "Cenne",
+        "lat": 13.906,
+        "lng": -4.555,
+        "startYear": 1473,
+        "endYear": 1591,
+        "capital": false
       }
     ]
   },
@@ -6423,6 +8927,64 @@ window.CIVILIZATION_TIMELINES = {
       "work-aitmatov-day-lasts",
       "work-alexievich-unwomanly-face",
       "work-gorbachev-perestroika"
+    ],
+    "cities": [
+      {
+        "name": "Moskova",
+        "lat": 55.755,
+        "lng": 37.617,
+        "startYear": 1922,
+        "endYear": 1991,
+        "capital": true
+      },
+      {
+        "name": "Leningrad (St. Petersburg)",
+        "lat": 59.934,
+        "lng": 30.335,
+        "startYear": 1922,
+        "endYear": 1991,
+        "capital": false
+      },
+      {
+        "name": "Kiev",
+        "lat": 50.45,
+        "lng": 30.523,
+        "startYear": 1922,
+        "endYear": 1991,
+        "capital": false
+      },
+      {
+        "name": "Stalingrad (Volgograd)",
+        "lat": 48.708,
+        "lng": 44.513,
+        "startYear": 1925,
+        "endYear": 1991,
+        "capital": false
+      },
+      {
+        "name": "Taşkent",
+        "lat": 41.299,
+        "lng": 69.24,
+        "startYear": 1924,
+        "endYear": 1991,
+        "capital": false
+      },
+      {
+        "name": "Baykonur Uzay Üssü",
+        "lat": 45.965,
+        "lng": 63.305,
+        "startYear": 1955,
+        "endYear": 1991,
+        "capital": false
+      },
+      {
+        "name": "Novosibirsk",
+        "lat": 55.008,
+        "lng": 82.935,
+        "startYear": 1922,
+        "endYear": 1991,
+        "capital": false
+      }
     ]
   },
   "civ-sui-tang": {
@@ -6517,41 +9079,83 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "event",
         "note": "Kısa Beş Hanedan döneminin ardından Song Rönesansı başladı."
       }
+    ],
+    "cities": [
+      {
+        "name": "Chang'an (Xi'an)",
+        "lat": 34.265,
+        "lng": 108.954,
+        "startYear": 581,
+        "endYear": 907,
+        "capital": true
+      },
+      {
+        "name": "Luoyang",
+        "lat": 34.619,
+        "lng": 112.454,
+        "startYear": 581,
+        "endYear": 907,
+        "capital": true
+      },
+      {
+        "name": "Guangzhou",
+        "lat": 23.129,
+        "lng": 113.264,
+        "startYear": 618,
+        "endYear": 907,
+        "capital": false
+      },
+      {
+        "name": "Yangzhou",
+        "lat": 32.394,
+        "lng": 119.412,
+        "startYear": 605,
+        "endYear": 907,
+        "capital": false
+      }
     ]
   },
   "civ-sumer": {
     "periods": [
       {
         "id": "civ-sumer-p1",
-        "title": "Obeyd & Uruk Dönemi (İlk Kentler ve Yazı)",
+        "title": "Obeyd Dönemi (İlk Sulama & Tapınak Köyleri)",
         "startYear": -4500,
-        "endYear": -2900,
-        "color": "#3b82f6",
-        "summary": "İlk sulama tarımı, Uruk kenti, tekerlek ve çivi yazısının doğuşu."
+        "endYear": -4000,
+        "color": "#06b6d4",
+        "summary": "Eridu ve Güney Mezopotamya'da ilk sulama kanalları, kerpiç tapınaklar ve kentleşme temelleri."
       },
       {
         "id": "civ-sumer-p2",
-        "title": "Erken Hanedanlar Dönemi (Kent Devletleri)",
-        "startYear": -2900,
-        "endYear": -2334,
-        "color": "#f59e0b",
-        "summary": "Ur, Uruk, Lagaş, Kiş ve Nippur arasında siyasi rekabet; ilk yazılı yasalar."
+        "title": "Uruk Dönemi (İlk Kentler & Çivi Yazısı)",
+        "startYear": -4000,
+        "endYear": -3100,
+        "color": "#3b82f6",
+        "summary": "Uruk'un dünyanın ilk büyük kenti oluşu, tekerlek, mühür ve proto-çivi yazısının icadı."
       },
       {
         "id": "civ-sumer-p3",
+        "title": "Cemdet Nasr & Erken Hanedanlar (Kent Devletleri)",
+        "startYear": -3100,
+        "endYear": -2334,
+        "color": "#f59e0b",
+        "summary": "Ur, Uruk, Lagaş, Kiş ve Nippur arasında siyasi rekabet; Keş & Enlil İlahileri, Urukagina reformları."
+      },
+      {
+        "id": "civ-sumer-p4",
         "title": "Akad Hâkimiyeti & Guti Ara Dönemi",
         "startYear": -2334,
         "endYear": -2112,
         "color": "#8b5cf6",
-        "summary": "Sümer kentlerinin Akad İmparatorluğu altında birleşmesi ve yerel isyanlar."
+        "summary": "Sargon'un Sümer kentlerini birleştirmesi, Enheduanna ilahileri ve Gudea'nın Lagaş rönesansı."
       },
       {
-        "id": "civ-sumer-p4",
+        "id": "civ-sumer-p5",
         "title": "III. Ur Hanedanı (Sümer Rönesansı)",
         "startYear": -2112,
         "endYear": -2004,
         "color": "#10b981",
-        "summary": "Ur-Nammu yasaları, Büyük Ur Zigguratı ve Sümer edebiyatının zirvesi."
+        "summary": "Ur-Nammu yasaları, Büyük Ur Zigguratı, Sümer Krallar Listesi ve Ur Ağıtı."
       }
     ],
     "keywords": [
@@ -6620,6 +9224,77 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "war",
         "note": "İbbi-Sin döneminde Elam istilasıyla III. Ur Hanedanı yıkıldı; Sümer dili edebiyatta yaşadı."
       }
+    ],
+    "relatedIds": [
+      "work-kish-tablet",
+      "work-kushim-tablet",
+      "work-shuruppak",
+      "work-hymn-to-enlil",
+      "work-gudea-cylinders",
+      "work-gilgamesh",
+      "work-sumerian-king-list",
+      "work-debate-bird-fish",
+      "work-lament-for-ur",
+      "work-code-of-lipit-ishtar",
+      "work-descent-of-inanna"
+    ],
+    "cities": [
+      {
+        "name": "Eridu",
+        "lat": 30.816,
+        "lng": 45.996,
+        "startYear": -4500,
+        "endYear": -2004,
+        "capital": true
+      },
+      {
+        "name": "Uruk",
+        "lat": 31.322,
+        "lng": 45.636,
+        "startYear": -4000,
+        "endYear": -2004,
+        "capital": true
+      },
+      {
+        "name": "Ur",
+        "lat": 30.962,
+        "lng": 46.103,
+        "startYear": -3800,
+        "endYear": -2004,
+        "capital": true
+      },
+      {
+        "name": "Nippur (Ekur)",
+        "lat": 32.126,
+        "lng": 45.231,
+        "startYear": -3500,
+        "endYear": -2004,
+        "capital": false
+      },
+      {
+        "name": "Lagaş",
+        "lat": 31.411,
+        "lng": 46.407,
+        "startYear": -3000,
+        "endYear": -2004,
+        "capital": false
+      },
+      {
+        "name": "Kiş",
+        "lat": 32.54,
+        "lng": 44.605,
+        "startYear": -3100,
+        "endYear": -2004,
+        "capital": false
+      },
+      {
+        "name": "Şuruppak",
+        "lat": 31.778,
+        "lng": 45.51,
+        "startYear": -3000,
+        "endYear": -2004,
+        "capital": false
+      }
     ]
   },
   "civ-teotihuacan-toltek": {
@@ -6683,6 +9358,24 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Tula'nın Düşüşü ve Meksika Vadisi'nde Yeni Dönem",
         "kind": "event",
         "note": "Toltek kültürel mirası doğrudan Aztek İmparatorluğu'na aktarıldı."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Teotihuacan",
+        "lat": 19.692,
+        "lng": -98.843,
+        "startYear": -100,
+        "endYear": 650,
+        "capital": true
+      },
+      {
+        "name": "Tula (Tollan)",
+        "lat": 20.064,
+        "lng": -99.34,
+        "startYear": 900,
+        "endYear": 1150,
+        "capital": true
       }
     ]
   },
@@ -6750,6 +9443,32 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Şeybanîlerin Herat'ı Alması ve Babür'ün Hindistan'a Yönelişi",
         "kind": "event",
         "note": "Timurlu mirası Hindistan'da Babür İmparatorluğu olarak devam etti."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Semerkant",
+        "lat": 39.654,
+        "lng": 66.959,
+        "startYear": 1370,
+        "endYear": 1500,
+        "capital": true
+      },
+      {
+        "name": "Herat",
+        "lat": 34.352,
+        "lng": 62.204,
+        "startYear": 1405,
+        "endYear": 1507,
+        "capital": true
+      },
+      {
+        "name": "Buhara",
+        "lat": 39.774,
+        "lng": 64.428,
+        "startYear": 1370,
+        "endYear": 1500,
+        "capital": false
       }
     ]
   },
@@ -6845,6 +9564,40 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "work",
         "note": "Türkiye'nin bilim ve edebiyatta uluslararası Nobel başarıları."
       }
+    ],
+    "cities": [
+      {
+        "name": "Ankara",
+        "lat": 39.933,
+        "lng": 32.859,
+        "startYear": 1923,
+        "endYear": 2026,
+        "capital": true
+      },
+      {
+        "name": "İstanbul",
+        "lat": 41.008,
+        "lng": 28.978,
+        "startYear": 1923,
+        "endYear": 2026,
+        "capital": false
+      },
+      {
+        "name": "İzmir",
+        "lat": 38.423,
+        "lng": 27.142,
+        "startYear": 1923,
+        "endYear": 2026,
+        "capital": false
+      },
+      {
+        "name": "Bursa",
+        "lat": 40.188,
+        "lng": 29.061,
+        "startYear": 1923,
+        "endYear": 2026,
+        "capital": false
+      }
     ]
   },
   "civ-urartu": {
@@ -6924,6 +9677,32 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "war",
         "note": "Tuşpa düştü; bölge Med ve ardından Pers hâkimiyetine geçti."
       }
+    ],
+    "cities": [
+      {
+        "name": "Tuşpa (Van)",
+        "lat": 38.503,
+        "lng": 43.339,
+        "startYear": -860,
+        "endYear": -590,
+        "capital": true
+      },
+      {
+        "name": "Erebuni (Erivan)",
+        "lat": 40.141,
+        "lng": 44.538,
+        "startYear": -782,
+        "endYear": -590,
+        "capital": false
+      },
+      {
+        "name": "Ayanis (Rusahinili)",
+        "lat": 38.708,
+        "lng": 43.211,
+        "startYear": -670,
+        "endYear": -590,
+        "capital": false
+      }
     ]
   },
   "civ-uygur": {
@@ -6988,6 +9767,24 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Kırgız Seferi ve Tarım Havzası (Koço/Turfan) Dönüşümü",
         "kind": "war",
         "note": "Ötüken'den Turfan'a göçen Uygurlar zengin vaha uygarlığını yüzyıllarca sürdürdü."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Ordu-Balık (Karabalgasun)",
+        "lat": 47.431,
+        "lng": 102.66,
+        "startYear": 744,
+        "endYear": 840,
+        "capital": true
+      },
+      {
+        "name": "Turfan / Koço",
+        "lat": 42.853,
+        "lng": 89.527,
+        "startYear": 760,
+        "endYear": 840,
+        "capital": false
       }
     ]
   },
@@ -7071,6 +9868,32 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "work",
         "note": "Modern bilgisayar dillerinin öncüsü sayılan 4.000 kurallı formel gramer."
       }
+    ],
+    "cities": [
+      {
+        "name": "Hastinapura",
+        "lat": 29.16,
+        "lng": 78.0,
+        "startYear": -1200,
+        "endYear": -500,
+        "capital": true
+      },
+      {
+        "name": "Varanasi (Kashi)",
+        "lat": 25.317,
+        "lng": 82.973,
+        "startYear": -1000,
+        "endYear": -500,
+        "capital": false
+      },
+      {
+        "name": "Rajagriha",
+        "lat": 25.025,
+        "lng": 85.42,
+        "startYear": -600,
+        "endYear": -500,
+        "capital": true
+      }
     ]
   },
   "civ-venedik": {
@@ -7151,6 +9974,40 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Napolyon'un Venedik'e Girişi ve Cumhuriyetin Sonu",
         "kind": "war",
         "note": "1100 yıllık 'En Huzurlu Cumhuriyet' (La Serenissima) tarihe karıştı."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Venedik",
+        "lat": 45.44,
+        "lng": 12.315,
+        "startYear": 697,
+        "endYear": 1797,
+        "capital": true
+      },
+      {
+        "name": "Zadar",
+        "lat": 44.119,
+        "lng": 15.231,
+        "startYear": 1202,
+        "endYear": 1797,
+        "capital": false
+      },
+      {
+        "name": "Kandiye (Girit)",
+        "lat": 35.338,
+        "lng": 25.144,
+        "startYear": 1205,
+        "endYear": 1669,
+        "capital": false
+      },
+      {
+        "name": "Lefkoşa (Kıbrıs)",
+        "lat": 35.185,
+        "lng": 33.382,
+        "startYear": 1489,
+        "endYear": 1571,
+        "capital": false
       }
     ]
   },
@@ -7234,6 +10091,48 @@ window.CIVILIZATION_TIMELINES = {
         "kind": "war",
         "note": "Harald Hardrada'nın ölümüyle klasik Viking seferleri dönemi kapandı."
       }
+    ],
+    "cities": [
+      {
+        "name": "Hedeby",
+        "lat": 54.491,
+        "lng": 9.565,
+        "startYear": 793,
+        "endYear": 1066,
+        "capital": true
+      },
+      {
+        "name": "Birka",
+        "lat": 59.336,
+        "lng": 17.545,
+        "startYear": 793,
+        "endYear": 975,
+        "capital": false
+      },
+      {
+        "name": "Reykjavik",
+        "lat": 64.146,
+        "lng": -21.942,
+        "startYear": 874,
+        "endYear": 1066,
+        "capital": false
+      },
+      {
+        "name": "Jorvik (York)",
+        "lat": 53.959,
+        "lng": -1.081,
+        "startYear": 866,
+        "endYear": 954,
+        "capital": false
+      },
+      {
+        "name": "Dublin",
+        "lat": 53.349,
+        "lng": -6.26,
+        "startYear": 841,
+        "endYear": 1066,
+        "capital": false
+      }
     ]
   },
   "civ-zimbabve": {
@@ -7297,6 +10196,24 @@ window.CIVILIZATION_TIMELINES = {
         "title": "Mutapa ve Torwa Devletlerine Siyasi Geçiş",
         "kind": "event",
         "note": "Nüfus ve ticaret ağı kuzeydeki Mutapa Krallığı'na kaydı."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Büyük Zimbabve",
+        "lat": -20.267,
+        "lng": 30.933,
+        "startYear": 1100,
+        "endYear": 1450,
+        "capital": true
+      },
+      {
+        "name": "Sofala (Ticaret Limanı)",
+        "lat": -20.15,
+        "lng": 34.72,
+        "startYear": 1150,
+        "endYear": 1450,
+        "capital": false
       }
     ]
   }
