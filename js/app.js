@@ -251,7 +251,7 @@ document.getElementById("btnZoomIn").addEventListener("click", () => zoomAround(
 document.getElementById("btnZoomOut").addEventListener("click", () => zoomAround(canvasW / 2, canvasH / 2, 1 / 2.2, true, false));
 document.getElementById("btnFocusPrehistory").addEventListener("click", () => {
   if (state.civFocusId) exitCivilizationTimeline(false);
-  flyToYear(-70000, 0.0022 / Math.max(0.25, state.config.cmPerYear));
+  flyToYear(-2400000, 0.00012 / Math.max(0.25, state.config.cmPerYear));
 });
 document.getElementById("btnFocusSumer").addEventListener("click", () => {
   if (state.civFocusId) exitCivilizationTimeline(false);

@@ -1,27 +1,16 @@
-# Tarih Doğrusu — Sümerlerden Günümüze Dünya Medeniyetleri
+# Tarih Doğrusu
 
-Tarım Devrimi'nden (`MÖ 10.000`) günümüze kadar uzanan, **birebir yay uzunluğu orantılı (`2 cm = 1 yıl`)**, S-kıvrımlı, yakınlaştıkça gün numaralarına (`1–31`) kadar inen etkileşimli dünya medeniyetleri tarih doğrusu.
+İlk homininlerin ortaya çıkışından (`MÖ 7.000.000`) günümüze kadar uzanan, **birebir yay uzunluğu orantılı (`1 cm = 1 yıl`)**, S-kıvrımlı, gün numaralarına (`1–31`) kadar yakınlaştırılabilir etkileşimli tarih platformu.
 
-**Canlı Web Sitesi:** https://notthat1.github.io/tarih-dogrusu/
+## Canlı Site
 
-## Özellikler
-- **Birebir Orantılı S-Kıvrımı:** Hem düz satırlarda hem yarım çember S-kıvrımlarında her yıl tam sabit fiziksel uzunlukta çizilir (`2 cm = 1 yıl`, ayarlardan değiştirilebilir).
-- **6 Dünya Bölgesinde 83 Kayıt:** Mezopotamya & Yakın Doğu, Mısır & Afrika, Anadolu/Akdeniz/Avrupa, İran/Orta Asya/Türk-İslam, Hindistan & Doğu Asya ve Amerika Kıtası medeniyetlerinin kuruluş, yıkılış ve **"A yıkıldı → B kuruldu"** dönüşüm tarihleri.
-- **Yakınlaştıkça Gün Numaraları:** Binyıl → Yüzyıl → On Yıl → Yıl → Ay → Gün (`1–31`) ayrıntısına kesintisiz yakınlaştırma.
-- **Kolay Fare & Klavye Kontrolü:**
-  - Fare tekerleği (doğruya mıknatıslı yakınlaştırma) veya sağ alttaki sürgü
-  - Çift tıklama: `4×` yakınlaşma
-  - Sağ tıklama: Tıklanan tarihe yeni not ekleme
-  - Kısayollar: `+` / `-` (yakınlaştır/uzaklaştır), `0` (tümünü sığdır), `1` (1:1 gerçek ölçek), `G` (gün görünümü), `F` (tam ekran), `M` (mesafe ölçümü), `N` (not ekle)
+- https://notthat1.github.io/tarih-dogrusu/
 
-## Bilgisayarınızda Klasör Olarak Kullanma
-Bu depoyu bilgisayarınıza çekip doğrudan açabilir veya Antigravity Masaüstü'nde proje klasörü olarak kullanabilirsiniz:
+## Temel Özellikler
 
-```bash
-git clone https://github.com/notthat1/tarih-dogrusu.git
-cd tarih-dogrusu
-```
-
-- `index.html` dosyasını tarayıcınızda doğrudan açabilirsiniz.
-- Tüm medeniyet ve tarih verileri `data/medeniyetler.json` dosyasında düzenli JSON olarak tutulur.
-- Bu depoya yeni tarihler eklendikçe `git pull` ile bilgisayarınızdaki klasörü güncelleyebilir; canlı web sitesi ise GitHub Pages üzerinden otomatik güncellenir.
+- **Birebir Orantılı Ölçek (`1 cm = 1 yıl`)**: 7 milyon yıllık evrimsel süreçten çağdaş tarihe kadar sabit oranlı cetvel.
+- **Homininler ve Tarih Öncesi**: *Sahelanthropus*, *Orrorin*, *Ardipithecus*, *Australopithecus*, *Homo habilis*, *Paranthropus*, *Homo erectus*, *Homo heidelbergensis*, *Homo sapiens*, Neandertaller, Denisovalılar, mağara sanatı ve erken eşitlikçi yerleşimler.
+- **83 Medeniyet, Savaşlar, Yazılı Eserler, İsyanlar ve Dinler**: Her biri kendi katmanından açılıp kapanabilir, arama çubuğu ve çağ mini-haritasıyla anında ulaşılabilir.
+- **Tarihsel Dünya Haritası**: Natural Earth kıyı şeritleriyle kırpılmış sınırlar, 1.100+ gerçek olay koordinatı ve canlı hız ayarlı (`0.25×`–`8×`) zaman akışı.
+- **Etkileşimli SVG İnanç / Panteon / İdeoloji Şemaları**: 83 medeniyetin tamamı için Türkçe, İngilizce ve Rusça ilişkisel şemalar.
+- **Çoklu Dil & Taşınabilir Kişisel Notlar**: TR / EN / RU dil desteği ve ücretsiz URL/JSON kişisel not senkronizasyonu.

@@ -1,7 +1,7 @@
 // =========================================================================
 // 1. KANONİK VERİ: TARIM DEVRİMİ + SÜMERLERDEN GÜNÜMÜZE TÜM MEDENİYETLER
 // =========================================================================
-const DATA_REVISION = "rev-2026-12-28-v16-sumer-eserleri-i18n-sehirler-panteon";
+const DATA_REVISION = "rev-2026-12-28-v18-hominins-7ma-qarmatians-subaltern";
 
 const CATEGORIES = [
   { id: "mezopotamya", label: "Mezopotamya & Yakın Doğu",     short: "Mezopotamya",      cssVar: "--chart-1", fallback: "#3b82f6", lane: -2.5 },
@@ -13,11 +13,11 @@ const CATEGORIES = [
 ];
 
 const CANONICAL_CONFIG = {
-  startYear: -315000,  // İlk Homo sapiens fosilleri — Jebel Irhoud (MÖ ~315.000)
-  endYear: 2030,       // Günümüz + yakın gelecek
-  cmPerYear: 1.0,      // Birebir sabit orantılı ölçek: 1 cm = 1 yıl (toplam 3,17 km)
-  rowLengthCm: 24000,  // Düz satır uzunluğu 24.000 cm (son düz satır MÖ 18.451 – MS 2030 kesintisiz!)
-  bendRadiusCm: 1800,  // Doğrular arası ferah mesafe (satır aralığı 3.600 cm)
+  startYear: -7000000,  // İlk homininler — Sahelanthropus tchadensis (MÖ ~7.000.000)
+  endYear: 2030,        // Günümüz + yakın gelecek
+  cmPerYear: 1.0,       // Birebir sabit orantılı ölçek: 1 cm = 1 yıl (toplam 70,02 km)
+  rowLengthCm: 420000,  // Düz satır 420.000 cm (son düz satır MÖ 328.319 – MS 2030 kesintisiz soldan sağa!)
+  bendRadiusCm: 18000,  // Doğrular arası ferah mesafe (satır aralığı 36.000 cm)
   customBendYears: []
 };
 
@@ -67,7 +67,7 @@ const I18N = {
     sameYearLabel: "Aynı yılda", noOtherCivs: "Bu yılda başka kayıtlı medeniyet yok.",
     statusTransformed: "Dönüştü (A → B)", statusCollapsed: "Yıkıldı / Sona Erdi", statusOngoing: "Devam Ediyor", statusMilestone: "Dönüm Noktası",
     beliefViewGraph: "🕸 İlişkisel Şema (SVG)", beliefViewCards: "▦ Katmanlı Kartlar", beliefSelectNodeHint: "Detayını ve bağlantılarını görmek için bir düğüme tıklayın veya üzerine gelin.",
-    eraMinimapLabel: "Çağlar", eraPaleolithic: "Paleolitik", eraNeolithic: "Neolitik", eraBronze: "Tunç & Sümer", eraClassical: "Antik Çağ", eraMedieval: "Orta Çağ", eraEarlyMod: "Erken Modern", eraModern: "Modern",
+    eraMinimapLabel: "Çağlar", eraHominins: "Homininler", eraPaleolithic: "Paleolitik", eraNeolithic: "Neolitik", eraBronze: "Tunç & Sümer", eraClassical: "Antik Çağ", eraMedieval: "Orta Çağ", eraEarlyMod: "Erken Modern", eraModern: "Modern",
     notesSyncTitle: "Kişisel Notlar (Cihazlar Arası Taşınabilir)", shareNotesLinkBtn: "🔗 Notlarla Paylaşım Linki", exportMyNotesBtn: "💾 Yalnızca Notlarım (JSON)", importMyNotesBtn: "📂 Not Yükle", syncLocalFileBtn: "📁 Yerel Dosya Senkronu",
     shareLinkCopied: "Kişisel notlarınızı içeren paylaşım bağlantısı panoya kopyalandı! Bu linki herhangi bir cihazda açtığınızda notlarınız otomatik yüklenir.",
     noCustomNotesYet: "Henüz özel eklenmiş veya düzenlenmiş kişisel notunuz yok.",
@@ -114,7 +114,7 @@ const I18N = {
     sameYearLabel: "Same year", noOtherCivs: "No other recorded civilizations in this year.",
     statusTransformed: "Transformed (A → B)", statusCollapsed: "Collapsed / Ended", statusOngoing: "Ongoing", statusMilestone: "Milestone",
     beliefViewGraph: "🕸 Relational Graph (SVG)", beliefViewCards: "▦ Layered Cards", beliefSelectNodeHint: "Click or hover any node to inspect its role and connections.",
-    eraMinimapLabel: "Eras", eraPaleolithic: "Paleolithic", eraNeolithic: "Neolithic", eraBronze: "Bronze & Sumer", eraClassical: "Classical", eraMedieval: "Medieval", eraEarlyMod: "Early Modern", eraModern: "Modern",
+    eraMinimapLabel: "Eras", eraHominins: "Hominins", eraPaleolithic: "Paleolithic", eraNeolithic: "Neolithic", eraBronze: "Bronze & Sumer", eraClassical: "Classical", eraMedieval: "Medieval", eraEarlyMod: "Early Modern", eraModern: "Modern",
     notesSyncTitle: "Personal Notes (Portable Cross-Device Sync)", shareNotesLinkBtn: "🔗 Share Link with Notes", exportMyNotesBtn: "💾 Export My Notes", importMyNotesBtn: "📂 Import Notes", syncLocalFileBtn: "📁 Sync Local File",
     shareLinkCopied: "Shareable URL containing your personal notes was copied to clipboard! Open it on any device to restore your notes.",
     noCustomNotesYet: "You have no custom added or edited notes yet.",
@@ -161,7 +161,7 @@ const I18N = {
     sameYearLabel: "В тот же год", noOtherCivs: "Других записанных цивилизаций в этом году нет.",
     statusTransformed: "Преобразована (A → B)", statusCollapsed: "Пала / Завершилась", statusOngoing: "Продолжается", statusMilestone: "Веха",
     beliefViewGraph: "🕸 Граф связей (SVG)", beliefViewCards: "▦ Карточки", beliefSelectNodeHint: "Нажмите или наведите на узел, чтобы увидеть его роль и связи.",
-    eraMinimapLabel: "Эпохи", eraPaleolithic: "Палеолит", eraNeolithic: "Неолит", eraBronze: "Бронза и Шумер", eraClassical: "Античность", eraMedieval: "Средневековье", eraEarlyMod: "Новое время", eraModern: "Современность",
+    eraMinimapLabel: "Эпохи", eraHominins: "Гоминины", eraPaleolithic: "Палеолит", eraNeolithic: "Неолит", eraBronze: "Бронза и Шумер", eraClassical: "Античность", eraMedieval: "Средневековье", eraEarlyMod: "Новое время", eraModern: "Современность",
     notesSyncTitle: "Личные заметки (синхронизация между устройствами)", shareNotesLinkBtn: "🔗 Ссылка с заметками", exportMyNotesBtn: "💾 Экспорт заметок", importMyNotesBtn: "📂 Импорт заметок", syncLocalFileBtn: "📁 Синхр. с файлом",
     shareLinkCopied: "Ссылка с вашими личными заметками скопирована! Откройте её на любом устройстве для восстановления.",
     noCustomNotesYet: "У вас пока нет добавленных или изменённых личных заметок.",

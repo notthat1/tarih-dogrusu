@@ -747,7 +747,7 @@ function getMilestoneLaneOffsetPx(ev) {
 }
 
 function getZoomBounds() {
-  const minZoom = 0.00004;
+  const minZoom = 0.000006;
   const maxZoom = Math.max(400, (64 * 365.25) / (Math.max(0.05, state.config.cmPerYear) * PX_PER_CM));
   return { minZoom, maxZoom };
 }

@@ -138,7 +138,9 @@ function getLodInfo() {
   if (pxPerYear >= 2.5)    return { label: "On yıl ölçeği", pxPerYear, pxPerMonth, pxPerDay };
   if (pxPerYear >= 0.35)   return { label: "Yüzyıl ölçeği", pxPerYear, pxPerMonth, pxPerDay };
   if (pxPerYear >= 0.04)   return { label: "Binyıl ölçeği", pxPerYear, pxPerMonth, pxPerDay };
-  return                          { label: "Onbinyıl ölçeği", pxPerYear, pxPerMonth, pxPerDay };
+  if (pxPerYear >= 0.008)  return { label: "Onbinyıl ölçeği", pxPerYear, pxPerMonth, pxPerDay };
+  if (pxPerYear >= 0.0012) return { label: "Yüzbinyıl ölçeği", pxPerYear, pxPerMonth, pxPerDay };
+  return                          { label: "Milyon yıl ölçeği", pxPerYear, pxPerMonth, pxPerDay };
 }
 
 function drawTicks(visibleIntervals) {
@@ -152,7 +154,11 @@ function drawTicks(visibleIntervals) {
   })).filter(w => w.y1 > w.y0);
 
   let majorStep = 1000, minorStep = 200;
-  if (pxPerYear < 0.006) { majorStep = 25000; minorStep = 5000; }
+  if (pxPerYear < 0.00022) { majorStep = 500000; minorStep = 100000; }
+  else if (pxPerYear < 0.00055) { majorStep = 250000; minorStep = 50000; }
+  else if (pxPerYear < 0.0014) { majorStep = 100000; minorStep = 20000; }
+  else if (pxPerYear < 0.003) { majorStep = 50000; minorStep = 10000; }
+  else if (pxPerYear < 0.006) { majorStep = 25000; minorStep = 5000; }
   else if (pxPerYear < 0.018) { majorStep = 10000; minorStep = 2000; }
   else if (pxPerYear < 0.045) { majorStep = 5000; minorStep = 1000; }
   else if (pxPerYear < 0.10) { majorStep = 2000; minorStep = 500; }
@@ -2099,7 +2105,7 @@ function syncZoomSlider() {
 
 function updateRulerHUD() {
   const pxPerCm = PX_PER_CM * state.cam.zoom;
-  const niceCms = [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000];
+  const niceCms = [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000, 1000000, 2000000, 5000000];
   let chosenCm = 1;
   for (const cm of niceCms) {
     const w = cm * pxPerCm;

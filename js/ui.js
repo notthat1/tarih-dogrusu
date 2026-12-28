@@ -2600,13 +2600,14 @@ async function syncNotesWithLocalFile() {
 // 11c. ETKİLEŞİMLİ ÇAĞ ÇUBUĞU & CANLI KONUM MİNİMAPİ (1 CM = 1 YIL KORUNUR!)
 // =========================================================================
 const ERA_PRESETS = [
-  { id: "paleo",     key: "eraPaleolithic", icon: "🦴", start: -315000, end: -10000, focusY: -70000, zoom: 0.0022, color: "#c2410c" },
-  { id: "neo",       key: "eraNeolithic",   icon: "🌾", start: -10000,  end: -4500,  focusY: -7500,  zoom: 0.0085, color: "#15803d" },
-  { id: "bronze",    key: "eraBronze",      icon: "🏺", start: -4500,   end: -1200,  focusY: -2600,  zoom: 0.015,  color: "#d97706" },
-  { id: "classical", key: "eraClassical",   icon: "🏛", start: -1200,   end: 500,    focusY: -300,   zoom: 0.022,  color: "#2563eb" },
-  { id: "medieval",  key: "eraMedieval",    icon: "⚔",  start: 500,     end: 1500,   focusY: 1100,   zoom: 0.028,  color: "#7c3aed" },
-  { id: "earlymod",  key: "eraEarlyMod",    icon: "🧭", start: 1500,    end: 1800,   focusY: 1680,   zoom: 0.055,  color: "#0891b2" },
-  { id: "modern",    key: "eraModern",      icon: "🚀", start: 1800,    end: 2030,   focusY: 1945,   zoom: 0.075,  color: "#dc2626" }
+  { id: "hominins",  key: "eraHominins",    icon: "👣", start: -7000000, end: -315000, focusY: -2200000, zoom: 0.00012, color: "#9a3412" },
+  { id: "paleo",     key: "eraPaleolithic", icon: "🦴", start: -315000,  end: -10000,  focusY: -70000,   zoom: 0.0022,  color: "#c2410c" },
+  { id: "neo",       key: "eraNeolithic",   icon: "🌾", start: -10000,   end: -4500,   focusY: -7500,    zoom: 0.0085,  color: "#15803d" },
+  { id: "bronze",    key: "eraBronze",      icon: "🏺", start: -4500,    end: -1200,   focusY: -2600,    zoom: 0.015,   color: "#d97706" },
+  { id: "classical", key: "eraClassical",   icon: "🏛", start: -1200,    end: 500,     focusY: -300,     zoom: 0.022,   color: "#2563eb" },
+  { id: "medieval",  key: "eraMedieval",    icon: "⚔",  start: 500,      end: 1500,    focusY: 1100,     zoom: 0.028,   color: "#7c3aed" },
+  { id: "earlymod",  key: "eraEarlyMod",    icon: "🧭", start: 1500,     end: 1800,    focusY: 1680,     zoom: 0.055,   color: "#0891b2" },
+  { id: "modern",    key: "eraModern",      icon: "🚀", start: 1800,     end: 2030,    focusY: 1945,     zoom: 0.075,   color: "#dc2626" }
 ];
 
 function renderEraMinimapBar() {
