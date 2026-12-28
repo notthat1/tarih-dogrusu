@@ -230,6 +230,17 @@
       </button>
 
       <button
+        id="btnTogglePrehistoryHeader"
+        type="button"
+        aria-pressed="true"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer bg-orange-500/15 text-orange-700 dark:text-orange-400 border-orange-500/40 hover:bg-orange-500/25"
+        title="Tarih Öncesi (İlk Fosiller, Mağara Sanatı, Neandertal/Denisova, Büyük Göçler) göster veya gizle (P)"
+      >
+        <span class="text-sm leading-none" aria-hidden="true">🦴</span>
+        <span id="btnTogglePrehistoryLabel" class="whitespace-nowrap">Tarih Öncesi: Açık</span>
+      </button>
+
+      <button
         id="btnOpenMapHeader"
         type="button"
         class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] hover:bg-[var(--accent)] transition cursor-pointer"
@@ -332,6 +343,9 @@
         <button id="btnZenReligions" type="button" class="px-2.5 py-1 rounded-lg border border-teal-500/40 bg-teal-500/15 text-teal-600 dark:text-teal-400 font-medium hover:bg-teal-500/25 cursor-pointer" title="Dinler, Peygamberler ve Dinsel Hareketleri göster/gizle (R)">
           ☯ Din &amp; İnanç: Açık
         </button>
+        <button id="btnZenPrehistory" type="button" class="px-2.5 py-1 rounded-lg border border-orange-500/40 bg-orange-500/15 text-orange-700 dark:text-orange-400 font-medium hover:bg-orange-500/25 cursor-pointer" title="Tarih Öncesi (Fosiller, Mağara Sanatı, Büyük Göçler) göster/gizle (P)">
+          🦴 Tarih Öncesi: Açık
+        </button>
         <button id="btnZenRegions" type="button" class="px-2.5 py-1 rounded-lg hover:bg-[var(--accent)] text-[var(--foreground)] cursor-pointer">
           Medeniyetler
         </button>
@@ -419,10 +433,13 @@
             </button>
           </div>
           <div class="flex items-center justify-between gap-1 text-xs">
-            <button id="btnFitAll" type="button" class="px-2 py-1 rounded-md hover:bg-[var(--accent)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer" title="Tüm doğruyu sığdır (0)">
+            <button id="btnFitAll" type="button" class="px-2 py-1 rounded-md hover:bg-[var(--accent)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer" title="Tüm doğruyu sığdır (MÖ 315.000 – MS 2030) (0)">
               Tümü
             </button>
-            <button id="btnFocusSumer" type="button" class="px-2 py-1 rounded-md hover:bg-[var(--accent)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer" title="Sümerler (MÖ 4500) ve medeniyetler çağına odaklan">
+            <button id="btnFocusPrehistory" type="button" class="px-2 py-1 rounded-md hover:bg-[var(--accent)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer" title="Tarih Öncesi çağa (MÖ 70.000 — Büyük Göçler, Mağara Sanatı, Fosiller) odaklan">
+              🦴 70B
+            </button>
+            <button id="btnFocusSumer" type="button" class="px-2 py-1 rounded-md hover:bg-[var(--accent)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer" title="Sümerler ve Medeniyetler Çağına (MÖ 4500 – Günümüz) odaklan">
               Sümer→
             </button>
             <button id="btnZoomReal" type="button" class="px-2 py-1 rounded-md hover:bg-[var(--accent)] font-mono text-[var(--foreground)] border border-[var(--border)] cursor-pointer" title="Gerçek 1:1 ölçek (1)">
@@ -567,6 +584,7 @@
               <option value="work">📜 Yazılı Eser (Work)</option>
               <option value="uprising">✊ İsyan / Devrim / Halk Mücadelesi</option>
               <option value="religion">☯ Din / Peygamber / Dinsel Hareket</option>
+              <option value="prehistory">🦴 Tarih Öncesi (Fosil / Göç / Mağara Sanatı)</option>
             </select>
           </div>
           <div>
@@ -630,18 +648,18 @@
             <span class="text-[var(--muted-foreground)] font-mono">cm / yıl</span>
           </div>
           <p class="text-xs text-[var(--muted-foreground)] mt-1">
-            Tarihler arasını açmak için artırabilirsiniz (varsayılan 5,35 cm/yıl); tutarlılık hem düz hem S-kıvrımlı hatlarda birebir korunur.
+            Tarihler arasını açmak için artırabilirsiniz (varsayılan 1,0 cm/yıl); tutarlılık hem düz hem S-kıvrımlı hatlarda birebir korunur.
           </p>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label for="cfgRowLengthCm" class="block font-medium mb-1">Düz Satır Uzunluğu (cm)</label>
-            <input id="cfgRowLengthCm" type="number" step="50" min="10" max="50000" required class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
+            <input id="cfgRowLengthCm" type="number" step="100" min="10" max="200000" required class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
           </div>
           <div>
             <label for="cfgBendRadiusCm" class="block font-medium mb-1">Satır Arası Kıvrım Yarıçapı (cm)</label>
-            <input id="cfgBendRadiusCm" type="number" step="10" min="4" max="2000" required class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
+            <input id="cfgBendRadiusCm" type="number" step="50" min="4" max="10000" required class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
           </div>
         </div>
 
@@ -749,7 +767,7 @@
     // =========================================================================
     // 1. KANONİK VERİ: TARIM DEVRİMİ + SÜMERLERDEN GÜNÜMÜZE TÜM MEDENİYETLER
     // =========================================================================
-    const DATA_REVISION = "rev-2026-12-28-v12-eser2026-dinler-peygamberler";
+    const DATA_REVISION = "rev-2026-12-28-v13-homo-sapiens-315k-katolik-ortodoks-alevilik";
 
     const CATEGORIES = [
       { id: "mezopotamya", label: "Mezopotamya & Yakın Doğu",     short: "Mezopotamya",      cssVar: "--chart-1", fallback: "#3b82f6", lane: -2.5 },
@@ -761,15 +779,599 @@
     ];
 
     const CANONICAL_CONFIG = {
-      startYear: -10000,   // Tarım Devrimi (MÖ 10.000)
+      startYear: -315000,  // İlk Homo sapiens fosilleri — Jebel Irhoud (MÖ ~315.000)
       endYear: 2030,       // Günümüz + yakın gelecek
-      cmPerYear: 8.0,      // Ferah genişletilmiş varsayılan ölçek: 8 cm = 1 yıl
-      rowLengthCm: 9600,   // Uzatılmış düz satır uzunluğu 9600 cm
-      bendRadiusCm: 900,   // Doğrular arası genişletilmiş mesafe (satır aralığı 1800 cm)
+      cmPerYear: 1.0,      // Birebir sabit orantılı ölçek: 1 cm = 1 yıl (toplam 3,17 km)
+      rowLengthCm: 24000,  // Düz satır uzunluğu 24.000 cm (son düz satır MÖ 18.451 – MS 2030 kesintisiz!)
+      bendRadiusCm: 1800,  // Doğrular arası ferah mesafe (satır aralığı 3.600 cm)
       customBendYears: []
     };
 
     const CANONICAL_EVENTS = [
+      {
+        "id": "pre-jebel-irhoud",
+        "title": "Jebel Irhoud Fosilleri (Bilinen En Eski Homo sapiens — Fas)",
+        "year": -315000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "fossil",
+        "prehistoryColor": "#92400e",
+        "genre": "Fosil · Homo sapiens'in Doğuşu (Fas)",
+        "priority": 10,
+        "note": "Fas'taki Jebel Irhoud'da bulunan ve 2017'de ~315.000 yıl öncesine tarihlenen kafatasları ile taş aletler; türümüz Homo sapiens'in bilinen en eski fosilleridir ve insanlığın tek bir bölgeden değil tüm Afrika kıtasına yayılan popülasyonlardan doğduğunu gösterdi.",
+        "wiki": "https://en.wikipedia.org/wiki/Jebel_Irhoud",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Jean-Jacques_Hublin_at_Jebel_Irhoud.jpg/330px-Jean-Jacques_Hublin_at_Jebel_Irhoud.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-florisbad",
+        "title": "Florisbad Kafatası (Erken Homo sapiens — Güney Afrika)",
+        "year": -259000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "fossil",
+        "prehistoryColor": "#92400e",
+        "genre": "Fosil · Orta Taş Çağı (Güney Afrika)",
+        "priority": 8,
+        "note": "Güney Afrika'da bulunan ~259.000 yıllık kısmi kafatası; Jebel Irhoud ile birlikte Afrika'nın farklı uçlarında erken Homo sapiens özelliklerinin eşzamanlı evrimleştiğini kanıtlar.",
+        "wiki": "https://en.wikipedia.org/wiki/Florisbad_Skull",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Florisbad_NMNH.jpg/330px-Florisbad_NMNH.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-omo-kibish",
+        "title": "Omo I & II (Omo Kibish — Doğu Afrika'nın En Eski Homo sapiens Fosili)",
+        "year": -233000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "fossil",
+        "prehistoryColor": "#92400e",
+        "genre": "Fosil · Etiyopya (2022 Nature Tarihlemesi)",
+        "priority": 10,
+        "note": "Etiyopya'daki Omo Nehri havzasında bulunan Omo I kafatası, 2022'de volkanik kül tabakalarının yeniden tarihlenmesiyle en az ~233.000 yıl öncesine tarihlendi; anatomik olarak tamamen modern insan özelliklerini taşır.",
+        "wiki": "https://en.wikipedia.org/wiki/Omo_remains",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Omo_Kibish_-_MCN_4152_%28cropped%29.jpg/330px-Omo_Kibish_-_MCN_4152_%28cropped%29.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-apidima",
+        "title": "Apidima Mağarası Fosili (Afrika Dışındaki En Eski Homo sapiens — Yunanistan)",
+        "year": -210000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "fossil",
+        "prehistoryColor": "#92400e",
+        "genre": "Fosil · Erken Avrupa Teması (Yunanistan)",
+        "priority": 9,
+        "note": "Mora Yarımadası'ndaki Apidima Mağarası'nda bulunan ve ~210.000 yıl öncesine tarihlenen 'Apidima 1' kafatası parçası, Homo sapiens'in Afrika dışına beklenenden çok daha erken öncü göçler yaptığını gösterdi.",
+        "wiki": "https://en.wikipedia.org/wiki/Apidima_Cave"
+      },
+      {
+        "id": "pre-misliya",
+        "title": "Misliya Mağarası Çene Kemiği (Levant'ta Erken Homo sapiens)",
+        "year": -185000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "fossil",
+        "prehistoryColor": "#92400e",
+        "genre": "Fosil · İsrail / Levant Koridoru",
+        "priority": 8,
+        "note": "Karmel Dağı'ndaki Misliya Mağarası'nda keşfedilen ~185.000 yıllık üst çene fosili, modern insanların Afrika'dan Levant koridoruna erken geçiş dalgalarının somut kanıtıdır.",
+        "wiki": "https://en.wikipedia.org/wiki/Misliya_Cave",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Misliya_cave_in_Megadim_Cliff%2C_Mount_Carmel.jpg/330px-Misliya_cave_in_Megadim_Cliff%2C_Mount_Carmel.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-herto",
+        "title": "Herto İnsanı (Homo sapiens idaltu — Etiyopya)",
+        "year": -160000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "fossil",
+        "prehistoryColor": "#92400e",
+        "genre": "Fosil · Etiyopya (Afar Bölgesi)",
+        "priority": 9,
+        "note": "Etiyopya'da bulunan ~160.000 yıllık üç kafatası; ölülerin kafataslarının törensel biçimde işlenip taşındığına dair en eski olası ritüel izlerini de barındırır.",
+        "wiki": "https://en.wikipedia.org/wiki/Herto_Man",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Homo_Sapiens_Idaltu.JPG/330px-Homo_Sapiens_Idaltu.JPG",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-xiahe-mandible",
+        "title": "Xiahe Çene Kemiği (Tibet Platosu'nda Denisovalı Fosili)",
+        "year": -160000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "fossil",
+        "prehistoryColor": "#6d28d9",
+        "genre": "Fosil · Denisova İnsanı (Tibet, 3.280 m)",
+        "priority": 9,
+        "note": "Tibet Platosu'ndaki Baishiya Karst Mağarası'nda bulunan ~160.000 yıllık çene kemiği, Denisovalıların yüksek rakıma genetik uyum sağladığını (EPAS1 geni) ve Sibirya dışında da yaşadığını kanıtladı.",
+        "wiki": "https://en.wikipedia.org/wiki/Xiahe_mandible",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Xiahe_mandible.jpg/330px-Xiahe_mandible.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-krapina",
+        "title": "Krapina Neandertal Alanı (Hırvatistan)",
+        "year": -130000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "fossil",
+        "prehistoryColor": "#6d28d9",
+        "genre": "Fosil · En Zengin Neandertal Koleksiyonu",
+        "priority": 8,
+        "note": "Hırvatistan'da 900'e yakın kemik parçası ve kartal pençesi takılarıyla keşfedilen ~130.000 yıllık alan; Neandertallerin sembolik süslenme davranışına sahip olduğunu gösterdi.",
+        "wiki": "https://en.wikipedia.org/wiki/Krapina_Neanderthal_site",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Krapina-Neanderthal-1.JPG/330px-Krapina-Neanderthal-1.JPG",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-skhul-qafzeh",
+        "title": "Skhul ve Qafzeh Mağaraları (İlk Bilinen Mezarlar & Boncuklar)",
+        "year": -120000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "fossil",
+        "prehistoryColor": "#92400e",
+        "genre": "Fosil & Gömü · Levant (MÖ ~120.000–90.000)",
+        "priority": 9,
+        "note": "Levant'taki Skhul ve Qafzeh mağaralarında kırmızı aşı boyası ve delinmiş deniz kabuğu boncuklarla birlikte gömülmüş Homo sapiens iskeletleri; sembolik cenaze törenlerinin en eski kanıtlarındandır.",
+        "wiki": "https://en.wikipedia.org/wiki/Skhul_and_Qafzeh_hominins",
+        "endYear": -90000,
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Skhul_5_cast%2C_norma_frontalis.jpg/330px-Skhul_5_cast%2C_norma_frontalis.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-shanidar",
+        "title": "Şanidar Mağarası Neandertalleri (Kuzey Irak — Bakım & Gömü)",
+        "year": -70000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "fossil",
+        "prehistoryColor": "#6d28d9",
+        "genre": "Fosil · Neandertal Empati & Gömü Kanıtları",
+        "priority": 9,
+        "note": "Zağros Dağları'ndaki Şanidar Mağarası'nda bulunan ağır yaralı ve tek gözü kör 'Şanidar 1' bireyinin yıllarca grubun bakımıyla yaşadığı anlaşıldı; 2020'lerde 'Şanidar Z' iskeleti de ortaya çıkarıldı.",
+        "wiki": "https://en.wikipedia.org/wiki/Shanidar_Cave",
+        "endYear": -50000,
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/3._Shanidar_cave%2C_a_paleolithic_cave_in_Bradost_Mountain%2C_Erbil_Governorate%2C_Iraqi_Kurdistan._April_4%2C_2014.jpg/330px-3._Shanidar_cave%2C_a_paleolithic_cave_in_Bradost_Mountain%2C_Erbil_Governorate%2C_Iraqi_Kurdistan._April_4%2C_2014.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-denisova-fossil",
+        "title": "Denisova Mağarası Parmak Kemiği (Sibirya — Denisova İnsanı)",
+        "year": -50000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "fossil",
+        "prehistoryColor": "#6d28d9",
+        "genre": "Fosil & Antik DNA · Altay Dağları",
+        "priority": 10,
+        "note": "Sibirya'daki Denisova Mağarası'nda bulunan küçük bir kız çocuğuna ait parmak kemiğinin 2010'da DNA'sının dizilenmesiyle, Neandertallerin kardeş türü olan gizemli 'Denisova İnsanı' keşfedildi.",
+        "wiki": "https://en.wikipedia.org/wiki/Denisovan",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Homo_longi_holotype.jpg/330px-Homo_longi_holotype.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-homo-floresiensis",
+        "title": "Homo floresiensis ('Hobbit' — Flores Adası, Endonezya)",
+        "year": -50000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "fossil",
+        "prehistoryColor": "#92400e",
+        "genre": "Fosil · Ada Cüceleşmesi & Yok Oluş",
+        "priority": 8,
+        "note": "Endonezya'nın Flores Adası'ndaki Liang Bua Mağarası'nda ~1 metre boyunda yaşayan, taş alet kullanan küçük insan türü Homo floresiensis yaklaşık 50.000 yıl önce yok oldu.",
+        "wiki": "https://en.wikipedia.org/wiki/Homo_floresiensis",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Homo_Florensiensis-MGL_95216-P5030051-white.jpg/330px-Homo_Florensiensis-MGL_95216-P5030051-white.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-ust-ishim",
+        "title": "Ust'-Ishim İnsanı (Sibirya — En Eski Tam Modern İnsan Genomu)",
+        "year": -45000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "fossil",
+        "prehistoryColor": "#92400e",
+        "genre": "Fosil & Antik DNA · Batı Sibirya",
+        "priority": 9,
+        "note": "Batı Sibirya'da bulunan ~45.000 yıllık uyluk kemiğinden elde edilen tam genom, Homo sapiens–Neandertal ana melezleşme döneminin ~55.000–50.000 yıl önce gerçekleştiğini hassasça tarihledi.",
+        "wiki": "https://en.wikipedia.org/wiki/Ust'-Ishim_man",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Femur_ust-ishim_2.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-oase-1",
+        "title": "Peștera cu Oase Fosili (Romanya — Yakın Neandertal Atası)",
+        "year": -40000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "fossil",
+        "prehistoryColor": "#6d28d9",
+        "genre": "Fosil & Antik DNA · Romanya",
+        "priority": 9,
+        "note": "Romanya'daki Oase Mağarası'nda bulunan ~40.000 yıllık modern insan çene kemiğinin DNA'sının %6–9'u Neandertal kökenli çıktı; yani sadece 4–6 kuşak önce bir Neandertal atası vardı.",
+        "wiki": "https://en.wikipedia.org/wiki/Pe%C8%99tera_cu_Oase",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Oase_2-Homo_Sapiens.jpg/330px-Oase_2-Homo_Sapiens.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-cro-magnon",
+        "title": "Cro-Magnon Fosilleri (Fransa — Erken Avrupa Modern İnsanları)",
+        "year": -28000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "fossil",
+        "prehistoryColor": "#92400e",
+        "genre": "Fosil · Üst Paleolitik Avrupa (Dordogne)",
+        "priority": 9,
+        "note": "1868'de Fransa'nın Les Eyzies kasabasında keşfedilen ~28.000 yıllık iskeletler, Buzul Çağı Avrupa'sında yaşayan erken modern Homo sapiens topluluklarının simgesi haline geldi.",
+        "wiki": "https://en.wikipedia.org/wiki/Cro-Magnon",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Map_of_human_fossils_with_an_age_of_at_least_~40%2C000_years_that_yielded_genome-wide_data_and_location_of_the_Zlat%C3%BD_k%C5%AF%C5%88_fossil.webp/330px-Map_of_human_fossils_with_an_age_of_at_least_~40%2C000_years_that_yielded_genome-wide_data_and_location_of_the_Zlat%C3%BD_k%C5%AF%C5%88_fossil.webp",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-denny-hybrid",
+        "title": "Denny / Denisova 11 (Neandertal Anne & Denisovalı Baba Melezi)",
+        "year": -90000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "encounter",
+        "prehistoryColor": "#6d28d9",
+        "genre": "Türler Arası Karşılaşma · İlk Kuşak Melez Fosil",
+        "priority": 10,
+        "note": "Denisova Mağarası'nda bulunan ~90.000 yıllık kemik parçasının DNA analizi (2018), ~13 yaşındaki bu kızın annesinin Neandertal, babasının ise Denisovalı olduğunu ortaya çıkardı; iki arkaik insan türünün doğrudan melezleştiğinin ilk kanıtıdır.",
+        "wiki": "https://en.wikipedia.org/wiki/Denny_(hybrid_hominin)",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Denisova-11.jpg/330px-Denisova-11.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-neanderthal-interbreeding",
+        "title": "Homo sapiens – Neandertal Karşılaşmaları & Melezleşme",
+        "year": -55000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "encounter",
+        "prehistoryColor": "#6d28d9",
+        "genre": "Karşılaşma & Genetik Miras · Avrasya (~%2 DNA)",
+        "priority": 10,
+        "note": "Afrika'dan çıkan Homo sapiens grupları Levant ve Avrasya'da Neandertallerle karşılaşıp binlerce yıl birlikte yaşadı ve melezleşti; bugün Afrika dışındaki tüm insanların DNA'sının yaklaşık %1,5–2'si Neandertal kökenlidir.",
+        "wiki": "https://en.wikipedia.org/wiki/Interbreeding_between_archaic_and_modern_humans",
+        "endYear": -45000,
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Map_of_western_Eurasia_showing_areas_and_estimated_dates_of_possible_Neandertal%E2%80%93modern_human_hybridization_%28in_red%29_based_on_fossil_samples_from_indicated_sites.jpg/330px-thumbnail.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-denisovan-interbreeding",
+        "title": "Homo sapiens – Denisovalı Karşılaşmaları (Asya & Okyanusya)",
+        "year": -48000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "encounter",
+        "prehistoryColor": "#6d28d9",
+        "genre": "Karşılaşma & Genetik Miras · Asya & Melanezya",
+        "priority": 9,
+        "note": "Doğu ve Güneydoğu Asya'ya yayılan modern insanlar birden fazla dalgada Denisovalılarla karşılaşıp melezleşti; Papua Yeni Gine, Avustralya Aborjinleri ve Filipinler'deki topluluklar %3–5'e varan Denisovalı DNA'sı taşır.",
+        "wiki": "https://en.wikipedia.org/wiki/Denisova_Cave",
+        "endYear": -40000,
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/%D0%98%D0%B7%D0%B2%D0%B5%D1%81%D1%82%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B0_%D0%B2%D0%B5%D1%81%D1%8C_%D0%9C%D0%B8%D1%80_%D0%94%D0%B5%D0%BD%D0%B8%D1%81%D0%BE%D0%B2%D0%B0_%D0%BF%D0%B5%D1%89%D0%B5%D1%80%D0%B0._01.jpg/330px-%D0%98%D0%B7%D0%B2%D0%B5%D1%81%D1%82%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B0_%D0%B2%D0%B5%D1%81%D1%8C_%D0%9C%D0%B8%D1%80_%D0%94%D0%B5%D0%BD%D0%B8%D1%81%D0%BE%D0%B2%D0%B0_%D0%BF%D0%B5%D1%89%D0%B5%D1%80%D0%B0._01.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-neanderthal-extinction",
+        "title": "Neandertallerin Tükenişi (Son Avrupa Sığınakları)",
+        "year": -40000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "encounter",
+        "prehistoryColor": "#6d28d9",
+        "genre": "Türün Sona Ermesi · İberya & Avrupa",
+        "priority": 10,
+        "note": "Avrasya'da ~350.000 yıl hüküm süren Neandertaller, yaklaşık MÖ 40.000 civarında iklim dalgalanmaları, düşük nüfus yoğunluğu, Homo sapiens ile rekabet ve kısmi genetik asimilasyon sonucu tarih sahnesinden çekildi.",
+        "wiki": "https://en.wikipedia.org/wiki/Neanderthal_extinction",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Neanderthal_distribution.jpg/330px-Neanderthal_distribution.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-toba-eruption",
+        "title": "Toba Süper Yanardağ Patlaması (Sumatra, Endonezya)",
+        "year": -74000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "migration",
+        "prehistoryColor": "#0369a1",
+        "genre": "Küresel İklim Olayı · Süper Patlama",
+        "priority": 8,
+        "note": "Son 2 milyon yılın bilinen en büyük volkanik patlamalarından biri; Güney Asya'yı kalın kül tabakasıyla kapladı, ancak modern arkeoloji Homo sapiens topluluklarının Hindistan ve Afrika'da bu olayı başarıyla atlattığını gösterdi.",
+        "wiki": "https://en.wikipedia.org/wiki/Youngest_Toba_eruption",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Tobaeruption.png/330px-Tobaeruption.png",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-out-of-africa",
+        "title": "Büyük Afrika'dan Çıkış Göçü (Out of Africa)",
+        "year": -70000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "migration",
+        "prehistoryColor": "#0369a1",
+        "genre": "Büyük Göç · Tüm Afrika Dışı İnsanlığın Ortak Kökeni",
+        "priority": 10,
+        "note": "Yaklaşık 70.000–50.000 yıl önce Doğu Afrika'dan Arap Yarımadası ve Levant üzerinden çıkan ana Homo sapiens göç dalgası, hızla Asya, Okyanusya ve Avrupa'ya yayılarak günümüz Afrika dışı nüfusunun temelini oluşturdu.",
+        "wiki": "https://en.wikipedia.org/wiki/Recent_African_origin_of_modern_humans",
+        "endYear": -50000,
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Spreading_homo_sapiens_la.svg/330px-Spreading_homo_sapiens_la.svg.png",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-sahul-australia",
+        "title": "Avustralya / Sahul'a İlk Ulaşım (Madjedbebe — İlk Büyük Deniz Geçişi)",
+        "year": -65000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "migration",
+        "prehistoryColor": "#0369a1",
+        "genre": "Büyük Göç · Okyanusya & Denizcilik Başlangıcı",
+        "priority": 10,
+        "note": "Kuzey Avustralya'daki Madjedbebe kaya sığınağındaki ~65.000 yıllık taş baltalar ve aşı boyaları; modern insanların açık denizleri sal veya teknelerle geçerek Sahul kıtasına ulaştığını kanıtlar.",
+        "wiki": "https://en.wikipedia.org/wiki/Madjedbebe"
+      },
+      {
+        "id": "pre-europe-bacho-kiro",
+        "title": "Modern İnsanların Avrupa'ya Girişi (Bacho Kiro Mağarası — Bulgaristan)",
+        "year": -45000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "migration",
+        "prehistoryColor": "#0369a1",
+        "genre": "Büyük Göç · Erken Üst Paleolitik Avrupa",
+        "priority": 9,
+        "note": "Bulgaristan'daki Bacho Kiro Mağarası'nda bulunan ~45.000 yıllık fosiller ve ayı dişi kolyeler, Homo sapiens'in Avrupa'ya yayılıp Neandertallerle aynı coğrafyayı paylaştığı ilk dalgayı belgeler.",
+        "wiki": "https://en.wikipedia.org/wiki/Bacho_Kiro_Cave",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Bacho_Kiro_Cave.jpg/330px-Bacho_Kiro_Cave.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-siberia-yana",
+        "title": "Arktik Sibirya'ya Göç (Yana Nehri Alanı — Kuzey Kutup Dairesi)",
+        "year": -32000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "migration",
+        "prehistoryColor": "#0369a1",
+        "genre": "Büyük Göç · Buzul Çağı Kuzey Asya",
+        "priority": 8,
+        "note": "Kuzey Kutup Dairesi'nin üzerinde, mamut ve gergedan fildişinden aletlerle yaşayan ~32.000 yıllık 'Antik Kuzey Sibiryalılar'; Beringia ve Amerika göçlerinin genetik öncülleridir.",
+        "wiki": "https://en.wikipedia.org/wiki/Yana_Rhinoceros_Horn_Site"
+      },
+      {
+        "id": "pre-lgm",
+        "title": "Son Buzul Maksimumu (Last Glacial Maximum)",
+        "year": -24000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "migration",
+        "prehistoryColor": "#0369a1",
+        "genre": "İklim Dönemi · Buzul Çağı Zirvesi",
+        "priority": 9,
+        "note": "Buz tabakalarının Kuzey Avrupa ve Kuzey Amerika'yı kapladığı, küresel deniz seviyesinin ~120 metre düşerek Beringia kara köprüsünü ve Sunda/Sahul düzlüklerini açığa çıkardığı soğuk zirve.",
+        "wiki": "https://en.wikipedia.org/wiki/Last_Glacial_Maximum",
+        "endYear": -19000,
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/CLIMAP.jpg/330px-CLIMAP.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-white-sands",
+        "title": "White Sands İnsan Ayak İzleri (New Mexico — Amerika'da Erken İnsan)",
+        "year": -23000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "migration",
+        "prehistoryColor": "#0369a1",
+        "genre": "Büyük Göç · Amerika Kıtası (2021/2023 Science)",
+        "priority": 9,
+        "note": "New Mexico'daki kurumuş göl yatağında bulunan ve ~23.000–21.000 yıl öncesine tarihlenen fosilleşmiş insan ayak izleri, insanların Amerika kıtasına Son Buzul Maksimumu sırasında ulaşmış olabileceğini gösterdi.",
+        "wiki": "https://en.wikipedia.org/wiki/White_Sands_National_Park",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/White_Sands_National_Park_visitor_center_and_native_plant_garden%2C_New_Mexico%2C_United_States.jpg/330px-White_Sands_National_Park_visitor_center_and_native_plant_garden%2C_New_Mexico%2C_United_States.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-peopling-americas",
+        "title": "Beringia & Pasifik Kıyısı Üzerinden Amerika'nın İskânı",
+        "year": -16000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "migration",
+        "prehistoryColor": "#0369a1",
+        "genre": "Büyük Göç · Kuzey ve Güney Amerika'ya Yayılım",
+        "priority": 10,
+        "note": "Beringia kara köprüsünden geçip buzullar arası koridor ve Pasifik kıyı hattı boyunca ilerleyen topluluklar, birkaç bin yıl içinde Patagonya'ya (Monte Verde ~MÖ 14.500) kadar tüm Amerika kıtasına yayıldı.",
+        "wiki": "https://en.wikipedia.org/wiki/Peopling_of_the_Americas",
+        "endYear": -12000,
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Early_migrations_mercator.svg/330px-Early_migrations_mercator.svg.png",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-dog-domestication",
+        "title": "Köpeğin Evcilleştirilmesi (Avcı-Toplayıcıların İlk Dostu)",
+        "year": -15000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "migration",
+        "prehistoryColor": "#0369a1",
+        "genre": "Kültürel Dönüm Noktası · İlk Evcilleştirme",
+        "priority": 9,
+        "note": "Tarımdan binlerce yıl önce, Buzul Çağı avcı-toplayıcılarıyla kurtlar arasında kurulan ortaklık (MÖ ~30.000–15.000 arası süreç, Bonn-Oberkassel mezarı ~MÖ 14.200) köpeğin evcilleştirilmesini sağladı.",
+        "wiki": "https://en.wikipedia.org/wiki/Domestication_of_the_dog",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Canis_lupus_howling_on_glacial_erratic.jpg/330px-Canis_lupus_howling_on_glacial_erratic.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-blombos-cave",
+        "title": "Blombos Mağarası Aşı Boyalı Çizimi (Güney Afrika — En Eski Soyut Çizim)",
+        "year": -73000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "art",
+        "prehistoryColor": "#c2410c",
+        "genre": "Erken Sanat · Güney Afrika (# Motifi & Boncuklar)",
+        "priority": 10,
+        "note": "Güney Afrika'daki Blombos Mağarası'nda keşfedilen ~73.000 yıllık silikrit taş üzerindeki kırmızı aşı boyalı çapraz tarama ('#' deseni), insan eliyle yapılmış bilinen en eski çizimdir (aynı mağarada ~100.000 yıllık boya atölyesi de bulundu).",
+        "wiki": "https://en.wikipedia.org/wiki/Blombos_Cave",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Blombos.jpg/330px-Blombos.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-botswana-python-cave",
+        "title": "Rhino Mağarası Piton Kayası & Ritüel Alanı (Tsodilo Tepeleri, Botswana)",
+        "year": -70000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "art",
+        "prehistoryColor": "#c2410c",
+        "genre": "Erken Ritüel & Kaya Oluşumu · Botswana (Kalahari)",
+        "priority": 10,
+        "note": "Botswana'nın Tsodilo Tepeleri'ndeki Rhino Mağarası'nda ~6 metre uzunluğunda piton yılanı başını andıran çukurlu kuvarsit kaya ve önünde yakılıp kasten kırılmış ~70.000 yıllık Orta Taş Çağı mızrak uçları bulundu (Coulson vd. 2011). Kaya çukurlarının doğal mı yoksa insan eliyle mi işlendiği tartışılsa da mağara, Afrika'nın en eski toplu ritüel alanlarından biri olarak anılır.",
+        "wiki": "https://en.wikipedia.org/wiki/Tsodilo",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Tsodilo_rock_paintings_1.jpg/330px-Tsodilo_rock_paintings_1.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-spanish-neanderthal-art",
+        "title": "İspanya Neandertal Mağara Sanatı (La Pasiega, Maltravieso & Ardales)",
+        "year": -64000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "art",
+        "prehistoryColor": "#c2410c",
+        "genre": "Mağara Sanatı · Neandertal Sembolizmi (İspanya)",
+        "priority": 9,
+        "note": "İspanya'daki üç mağarada (La Pasiega, Maltravieso, Ardales) uranyum-toryum yöntemiyle ~64.000 yıl öncesine tarihlenen kırmızı el şablonları ve merdiven motifleri, Homo sapiens Avrupa'ya gelmeden önce Neandertallerin de mağara duvarlarını boyadığını gösterdi.",
+        "wiki": "https://en.wikipedia.org/wiki/Cave_of_La_Pasiega",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Cueva_de_la_Pasiega%2CPuente_Viesgo..jpg/330px-Cueva_de_la_Pasiega%2CPuente_Viesgo..jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-leang-karampuang",
+        "title": "Leang Karampuang Mağara Resmi (Sulawesi — En Eski Öyküsel Mağara Resmi)",
+        "year": -51200,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "art",
+        "prehistoryColor": "#c2410c",
+        "genre": "Mağara Resmi · Endonezya (2024 Nature Keşfi)",
+        "priority": 10,
+        "note": "Endonezya'nın Sulawesi Adası'ndaki Leang Karampuang Mağarası'nda 2024'te lazer-uranyum yöntemiyle en az ~51.200 yıl öncesine tarihlenen, yaban domuzuyla etkileşen insanımsı figürlerin sahnesi; dünyanın bilinen en eski figüratif öyküsel mağara resmidir.",
+        "wiki": "https://en.wikipedia.org/wiki/Karampuang_cave",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Karampuang%2C_a_cave_which_has_world%27s_oldest_cave_painting.jpg/330px-Karampuang%2C_a_cave_which_has_world%27s_oldest_cave_painting.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-lowenmensch",
+        "title": "Löwenmensch (Aslan-İnsan Heykeli) & Hohle Fels Venüsü / Kemik Flüt",
+        "year": -40000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "art",
+        "prehistoryColor": "#c2410c",
+        "genre": "Heykel & Müzik · Svabya Alpleri (Almanya)",
+        "priority": 10,
+        "note": "Almanya'daki mağaralarda bulunan ~40.000 yıllık mamut fildişinden oyulmuş Aslan-İnsan heykeli (mitolojik hayal gücünün en eski kanıtı), Hohle Fels Venüsü ve akbaba kemiğinden yapılmış dünyanın en eski müzik aletleri (flütler).",
+        "wiki": "https://en.wikipedia.org/wiki/Lion_man"
+      },
+      {
+        "id": "pre-lubang-jeriji",
+        "title": "Lubang Jeriji Saléh & El Castillo Mağara Resimleri (Borneo & İspanya)",
+        "year": -40000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "art",
+        "prehistoryColor": "#c2410c",
+        "genre": "Mağara Resmi · Borneo & İberya",
+        "priority": 8,
+        "note": "Endonezya'nın Borneo Adası'ndaki ~40.000 yıllık yaban sığırı (banteng) resmi ve İspanya El Castillo Mağarası'ndaki ~40.800 yıllık kırmızı disk/el şablonları, figüratif mağara sanatının kıtalar arası yükselişini gösterir.",
+        "wiki": "https://en.wikipedia.org/wiki/Lubang_Jeriji_Sal%C3%A9h",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Lubang_Jeriji_Sal%C3%A9h_cave_painting_of_Bull.jpg/330px-Lubang_Jeriji_Sal%C3%A9h_cave_painting_of_Bull.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-chauvet-cave",
+        "title": "Chauvet Mağarası Resimleri (Fransa — Aslanlar, Atlar & Gergedanlar)",
+        "year": -32000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "art",
+        "prehistoryColor": "#c2410c",
+        "genre": "Mağara Resmi · Üst Paleolitik Başyapıt (Fransa)",
+        "priority": 10,
+        "note": "Güney Fransa'daki Chauvet-Pont-d'Arc Mağarası'nda ~32.000 yıl önce kömür ve aşı boyasıyla çizilmiş yüzlerce dinamik mağara aslanı, yünlü gergedan, mamut ve at resmi; perspektif ve gölgeleme ustalığıyla benzersizdir.",
+        "wiki": "https://en.wikipedia.org/wiki/Chauvet_Cave",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Paintings_from_the_Chauvet_cave_%28museum_replica%29.jpg/330px-Paintings_from_the_Chauvet_cave_%28museum_replica%29.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-venus-willendorf",
+        "title": "Willendorf Venüsü (Avusturya — Paleolitik Heykelcik)",
+        "year": -25000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "art",
+        "prehistoryColor": "#c2410c",
+        "genre": "Heykel · Gravettian Kültürü (Avusturya)",
+        "priority": 9,
+        "note": "Tuna kıyısında bulunan ~25.000 yıllık, 11 cm boyunda kırmızı aşı boyalı kireçtaşı kadın heykelciği; Buzul Çağı Avrupa'sında bereket ve yaşamın simgesi olan Venüs heykelciklerinin en ünlüsüdür.",
+        "wiki": "https://en.wikipedia.org/wiki/Venus_of_Willendorf",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Venus_von_Willendorf_01.jpg/330px-Venus_von_Willendorf_01.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-lascaux-cave",
+        "title": "Lascaux Mağarası Resimleri (Fransa — 'Tarih Öncesinin Sistina Şapeli')",
+        "year": -17000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "art",
+        "prehistoryColor": "#c2410c",
+        "genre": "Mağara Resmi · Magdalenian Sanatı (Fransa)",
+        "priority": 10,
+        "note": "Fransa'nın Dordogne bölgesinde ~17.000 yıl önce yapılmış 600'den fazla yaban öküzü, at ve geyik duvar resmiyle 'Boğalar Salonu'; tarih öncesi insan sanatının en görkemli zirvelerinden biridir.",
+        "wiki": "https://en.wikipedia.org/wiki/Lascaux",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Lascaux_painting.jpg/330px-Lascaux_painting.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-altamira-cave",
+        "title": "Altamira Mağarası Çok Renkli Bizon Resimleri (İspanya)",
+        "year": -15000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "art",
+        "prehistoryColor": "#c2410c",
+        "genre": "Mağara Resmi · Çok Renkli Polikrom Sanat (İspanya)",
+        "priority": 9,
+        "note": "Kuzey İspanya'da 1879'da keşfedilen ve ~15.000 yıl öncesine tarihlenen çok renkli tavan bizonları; mağara kayalarının doğal kabartmalarını üç boyutlu etki vermek için kullanan ilk keşfedilen Paleolitik başyapıttır.",
+        "wiki": "https://en.wikipedia.org/wiki/Cave_of_Altamira",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/9_Bisonte_Magdaleniense_pol%C3%ADcromo.jpg/330px-9_Bisonte_Magdaleniense_pol%C3%ADcromo.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "pre-bhimbetka-manos",
+        "title": "Bhimbetka Kaya Sığınakları (Hindistan) & Cueva de las Manos (Arjantin)",
+        "year": -12000,
+        "recordType": "prehistory",
+        "category": "tarih_oncesi",
+        "prehistoryType": "art",
+        "prehistoryColor": "#c2410c",
+        "genre": "Kaya Sanatı · Güney Asya & Güney Amerika",
+        "priority": 8,
+        "note": "Hindistan'da Paleolitik'ten Mezolitik'e uzanan av ve dans sahneleriyle Bhimbetka (UNESCO) ile Patagonya'da yüzlerce negatif el iziyle ünlü Cueva de las Manos (~MÖ 11.000–7.300), sanatın tüm kıtalardaki evrenselliğini gösterir.",
+        "wiki": "https://en.wikipedia.org/wiki/Bhimbetka_rock_shelters",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Rock_Shelter_8%2C_Bhimbetka_02.jpg/330px-Rock_Shelter_8%2C_Bhimbetka_02.jpg",
+        "imageKind": "image"
+      },
       {
         "id": "ev-tarim-devrimi",
         "year": -10000,
@@ -778,7 +1380,7 @@
         "status": "milestone",
         "priority": 10,
         "transition": "Avcı-toplayıcılık sona erdi → Yerleşik tarım ve ilk köyler başladı",
-        "note": "Bereketli Hilal'de tarımın ve evcilleştirmenin başlamasıyla insanlık yerleşik yaşama geçti. Tarih doğrumuzun 0,00 cm başlangıç noktasıdır.",
+        "note": "Bereketli Hilal'de tarımın ve evcilleştirmenin başlamasıyla insanlık yerleşik yaşama geçti. Paleolitik çağdan Neolitik çağa ve ilk uygarlıklara geçişin büyük kırılma noktasıdır.",
         "recordType": "civilization",
         "wiki": "https://en.wikipedia.org/wiki/Neolithic_Revolution",
         "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Fertile_crescent_Neolithic_B_circa_7500_BC.svg/500px-Fertile_crescent_Neolithic_B_circa_7500_BC.svg.png",
@@ -8348,6 +8950,51 @@
         "endYear": 1965,
         "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Vatican_II_photo.jpg/330px-Vatican_II_photo.jpg",
         "imageKind": "image"
+      },
+      {
+        "id": "rel-catholicism",
+        "title": "Katoliklik (Roma Katolik Kilisesi'nin Ortaya Çıkışı & Papalık)",
+        "year": 380,
+        "recordType": "religion",
+        "category": "din",
+        "religionSymbol": "cross",
+        "religionColor": "#2563eb",
+        "genre": "Hristiyan Mezhebi · Roma Piskoposluğu & Papalık Geleneği",
+        "priority": 10,
+        "note": "Selanik Fermanı (380) ile Roma İmparatorluğu'nun resmî dini haline gelen Batı Hristiyanlığı, Roma Piskoposluğu (Papalık) ve Latin ayin geleneği etrafında kurumsallaşarak Katolik Kilisesi'ni oluşturdu.",
+        "wiki": "https://en.wikipedia.org/wiki/Catholic_Church",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Saint_Peter%27s_Basilica_facade%2C_Rome%2C_Italy.jpg/330px-Saint_Peter%27s_Basilica_facade%2C_Rome%2C_Italy.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "rel-eastern-orthodoxy",
+        "title": "Ortodoksluk (Doğu Ortodoks Kilisesi'nin Ortaya Çıkışı)",
+        "year": 381,
+        "recordType": "religion",
+        "category": "din",
+        "religionSymbol": "cross",
+        "religionColor": "#1d4ed8",
+        "genre": "Hristiyan Mezhebi · Konstantinopolis Patrikhanesi & Bizans Geleneği",
+        "priority": 10,
+        "note": "Birinci Konstantinopolis Konsili (381) ve Doğu Roma (Bizans) kilise geleneğiyle şekillenen; yedi ekümenik konsili, ikona sanatını ve eş-yetkili otosefal patrikhaneleri temel alan Doğu Ortodoks Kilisesi.",
+        "wiki": "https://en.wikipedia.org/wiki/Eastern_Orthodox_Church",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/St._George%27s_Cathedral_2022_%286%29.jpg/330px-St._George%27s_Cathedral_2022_%286%29.jpg",
+        "imageKind": "image"
+      },
+      {
+        "id": "rel-alevism",
+        "title": "Alevîlik (Anadolu Alevîliği — Cem, Semah & Dört Kapı Kırk Makam)",
+        "year": 1270,
+        "recordType": "religion",
+        "category": "din",
+        "religionSymbol": "crescent",
+        "religionColor": "#047857",
+        "genre": "İnanç & Tasavvuf Geleneği · Anadolu & Balkanlar",
+        "priority": 10,
+        "note": "Hz. Ali ve Ehl-i Beyt sevgisi, Hacı Bektaş-ı Velî'nin 'Dört Kapı Kırk Makam' öğretisi, cem ibadeti, semah, deyişler ve 'eline, beline, diline sahip ol' ahlak ilkesiyle Anadolu'da şekillenen özgün inanç yolu.",
+        "wiki": "https://en.wikipedia.org/wiki/Alevism",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Semah_and_saz.jpg/330px-Semah_and_saz.jpg",
+        "imageKind": "image"
       }
     ];
 
@@ -8425,6 +9072,9 @@
     }
 
     function formatCmLength(cm) {
+      if (cm >= 100000) {
+        return `${(cm / 100000).toLocaleString("tr-TR", { maximumFractionDigits: 2 })} km (${cm.toLocaleString("tr-TR", { maximumFractionDigits: 0 })} cm)`;
+      }
       if (cm >= 100) {
         return `${cm.toLocaleString("tr-TR", { maximumFractionDigits: 1 })} cm (${(cm / 100).toLocaleString("tr-TR", { maximumFractionDigits: 2 })} m)`;
       }
@@ -8623,6 +9273,7 @@
       workLaneMeta: {}, // Ana iskelet üzerindeki yazılı eserlerin çakışmasız konumu
       uprisingLaneMeta: {}, // Ana iskelet üzerindeki isyan/devrim/halk mücadelelerinin konumu
       religionLaneMeta: {}, // Ana iskelet üzerindeki din, peygamber ve dinsel hareketlerin konumu
+      prehistoryLaneMeta: {}, // Ana iskelet üzerindeki tarih öncesi (fosil, göç, mağara sanatı) konumu
       cam: { zoom: 0.02, panX: 80, panY: 80 },
       targetCam: null,
       targetCamSpeed: 0.22,
@@ -8636,11 +9287,12 @@
       measureB: null,
       drawerOpen: false,
       drawerTab: "list",
-      filterCategory: "all", // "all" | region id | "savas" | "eser" | "isyan" | "din"
+      filterCategory: "all", // "all" | region id | "savas" | "eser" | "isyan" | "din" | "tarih_oncesi"
       showWars: true,        // Ana iskelet üzerinde savaş/muharebe görünürlüğü
       showWorks: true,       // Ana iskelet üzerinde yazılı eserler görünürlüğü
       showUprisings: true,   // Ana iskelet üzerinde isyan, devrim ve halk mücadeleleri görünürlüğü
       showReligions: true,   // Ana iskelet üzerinde dinler, peygamberler ve dinsel hareketler görünürlüğü
+      showPrehistory: true,  // Ana iskelet üzerinde tarih öncesi fosil, göç ve mağara sanatı görünürlüğü
       listSearch: "",
       zenMode: false,
       hitTargets: [],
@@ -8656,12 +9308,27 @@
     function isOngoingUprising(ev) { return isUprisingRecord(ev) && ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== ""; }
     function isReligionRecord(ev) { return ev && (ev.recordType === "religion" || ev.category === "din"); }
     function isOngoingReligion(ev) { return isReligionRecord(ev) && ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== ""; }
+    function isPrehistoryRecord(ev) { return ev && (ev.recordType === "prehistory" || ev.category === "tarih_oncesi"); }
+    function isOngoingPrehistory(ev) { return isPrehistoryRecord(ev) && ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== ""; }
     function isRegionFilterActive() {
-      return state.filterCategory !== "all" && state.filterCategory !== "savas" && state.filterCategory !== "eser" && state.filterCategory !== "isyan" && state.filterCategory !== "din";
+      return state.filterCategory !== "all" && state.filterCategory !== "savas" && state.filterCategory !== "eser" && state.filterCategory !== "isyan" && state.filterCategory !== "din" && state.filterCategory !== "tarih_oncesi";
     }
     const WORK_COLOR = { main: "#b45309", bright: "#d97706", light: "#fef3c7", dark: "#78350f" };
     const UPRISING_COLOR = { main: "#c026d3", bright: "#d946ef", light: "#fae8ff", dark: "#86198f" };
     const RELIGION_DEFAULT_COLOR = "#0d9488";
+    const PREHISTORY_DEFAULT_COLOR = "#c2410c";
+    const PREHISTORY_SYMBOL_CHARS = {
+      fossil: "🦴",
+      art: "🖐",
+      migration: "🧭",
+      encounter: "🧬"
+    };
+    function getPrehistorySymbolChar(ev) {
+      return (ev && ev.prehistoryType && PREHISTORY_SYMBOL_CHARS[ev.prehistoryType]) || "🦴";
+    }
+    function getPrehistoryColor(ev) {
+      return (ev && ev.prehistoryColor) || PREHISTORY_DEFAULT_COLOR;
+    }
     const RELIGION_SYMBOL_CHARS = {
       crescent: "☪",
       cross: "✝",
@@ -8723,7 +9390,7 @@
         for (let gi = 0; gi < indices.length; gi++) {
           const cat = CATEGORIES[indices[gi]];
           const spans = state.events
-            .filter(ev => !isWarRecord(ev) && !isWorkRecord(ev) && !isUprisingRecord(ev) && !isReligionRecord(ev) && ev.category === cat.id && ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "")
+            .filter(ev => !isWarRecord(ev) && !isWorkRecord(ev) && !isUprisingRecord(ev) && !isReligionRecord(ev) && !isPrehistoryRecord(ev) && ev.category === cat.id && ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "")
             .sort((a, b) => a.year - b.year);
 
           const laneEndYears = [];
@@ -8904,6 +9571,33 @@
         relMeta[r.id] = { slot };
       }
       state.religionLaneMeta = relMeta;
+
+      // Tarih öncesi (fosil, mağara sanatı, göç, karşılaşma) kayıtlarını çakışmasız şeritlere diz
+      const preMeta = {};
+      const pres = state.events
+        .filter(ev => isPrehistoryRecord(ev))
+        .sort((a, b) => dateToDecimalYear(a.year, a.month, a.day) - dateToDecimalYear(b.year, b.month, b.day));
+      const preEnds = [];
+      const prePattern = [0, 1, -1, 2, -2];
+      for (const p of pres) {
+        const y0 = dateToDecimalYear(p.year, p.month, p.day);
+        const y1 = isOngoingPrehistory(p) ? dateToDecimalYear(p.endYear, p.endMonth, p.endDay) : y0;
+        let assigned = -1;
+        for (let i = 0; i < preEnds.length; i++) {
+          if (y0 >= preEnds[i] + 1500) {
+            assigned = i;
+            preEnds[i] = y1;
+            break;
+          }
+        }
+        if (assigned === -1) {
+          assigned = preEnds.length;
+          preEnds.push(y1);
+        }
+        const slot = assigned < prePattern.length ? prePattern[assigned] : ((assigned % 2 === 0 ? 1 : -1) * Math.ceil(assigned / 2));
+        preMeta[p.id] = { slot };
+      }
+      state.prehistoryLaneMeta = preMeta;
     }
 
     function getWarLaneOffsetPx(ev) {
@@ -8936,8 +9630,15 @@
       return m.slot * step;
     }
 
+    function getPrehistoryLaneOffsetPx(ev) {
+      const m = state.prehistoryLaneMeta[ev.id];
+      if (!m) return 0;
+      const step = Math.max(14, Math.min(30, getLaneStepPx() * 0.80));
+      return m.slot * step;
+    }
+
     function getZoomBounds() {
-      const minZoom = 0.0002;
+      const minZoom = 0.00004;
       const maxZoom = Math.max(400, (64 * 365.25) / (Math.max(0.05, state.config.cmPerYear) * PX_PER_CM));
       return { minZoom, maxZoom };
     }
@@ -9245,7 +9946,8 @@
       if (pxPerYear >= 20)     return { label: "Yıl ölçeği", pxPerYear, pxPerMonth, pxPerDay };
       if (pxPerYear >= 2.5)    return { label: "On yıl ölçeği", pxPerYear, pxPerMonth, pxPerDay };
       if (pxPerYear >= 0.35)   return { label: "Yüzyıl ölçeği", pxPerYear, pxPerMonth, pxPerDay };
-      return                          { label: "Binyıl ölçeği", pxPerYear, pxPerMonth, pxPerDay };
+      if (pxPerYear >= 0.04)   return { label: "Binyıl ölçeği", pxPerYear, pxPerMonth, pxPerDay };
+      return                          { label: "Onbinyıl ölçeği", pxPerYear, pxPerMonth, pxPerDay };
     }
 
     function drawTicks(visibleIntervals) {
@@ -9259,7 +9961,11 @@
       })).filter(w => w.y1 > w.y0);
 
       let majorStep = 1000, minorStep = 200;
-      if (pxPerYear < 0.17) { majorStep = 1000; minorStep = 200; }
+      if (pxPerYear < 0.006) { majorStep = 25000; minorStep = 5000; }
+      else if (pxPerYear < 0.018) { majorStep = 10000; minorStep = 2000; }
+      else if (pxPerYear < 0.045) { majorStep = 5000; minorStep = 1000; }
+      else if (pxPerYear < 0.10) { majorStep = 2000; minorStep = 500; }
+      else if (pxPerYear < 0.17) { majorStep = 1000; minorStep = 200; }
       else if (pxPerYear < 0.42) { majorStep = 500; minorStep = 100; }
       else if (pxPerYear < 0.85) { majorStep = 200; minorStep = 50; }
       else if (pxPerYear < 1.7) { majorStep = 100; minorStep = 20; }
@@ -9408,15 +10114,19 @@
       if (state.filterCategory === "din") {
         return state.events.filter(ev => isReligionRecord(ev));
       }
+      if (state.filterCategory === "tarih_oncesi") {
+        return state.events.filter(ev => isPrehistoryRecord(ev));
+      }
       if (isRegionFilterActive()) {
         // Yukarıdan bir medeniyet bölgesi seçildiğinde SADECE o bölge görünsün
-        return state.events.filter(ev => !isWarRecord(ev) && !isWorkRecord(ev) && !isUprisingRecord(ev) && !isReligionRecord(ev) && ev.category === state.filterCategory);
+        return state.events.filter(ev => !isWarRecord(ev) && !isWorkRecord(ev) && !isUprisingRecord(ev) && !isReligionRecord(ev) && !isPrehistoryRecord(ev) && ev.category === state.filterCategory);
       }
       return state.events.filter(ev => {
         if (isWarRecord(ev)) return state.showWars;
         if (isWorkRecord(ev)) return state.showWorks;
         if (isUprisingRecord(ev)) return state.showUprisings;
         if (isReligionRecord(ev)) return state.showReligions;
+        if (isPrehistoryRecord(ev)) return state.showPrehistory;
         return true;
       });
     }
@@ -9482,7 +10192,7 @@
         if (!iso || !isUprisingRecord(iso)) return;
       } else {
         if (isRegionFilterActive()) return;
-        if (state.filterCategory === "savas" || state.filterCategory === "eser" || state.filterCategory === "din") return;
+        if (state.filterCategory === "savas" || state.filterCategory === "eser" || state.filterCategory === "din" || state.filterCategory === "tarih_oncesi") return;
         if (!state.showUprisings && state.filterCategory !== "isyan") return;
       }
 
@@ -9822,7 +10532,7 @@
         if (!iso || !isReligionRecord(iso)) return;
       } else {
         if (isRegionFilterActive()) return;
-        if (state.filterCategory === "savas" || state.filterCategory === "eser" || state.filterCategory === "isyan") return;
+        if (state.filterCategory === "savas" || state.filterCategory === "eser" || state.filterCategory === "isyan" || state.filterCategory === "tarih_oncesi") return;
         if (!state.showReligions && state.filterCategory !== "din") return;
       }
 
@@ -9944,6 +10654,226 @@
       }
     }
 
+    // Tarih öncesi (Fosil, Mağara Sanatı, Büyük Göç, Neandertal/Denisova Karşılaşması) vektörel sembolleri
+    function drawPrehistoryEmblem(x, y, r, pType, colHex, isFocus) {
+      const col = colHex || PREHISTORY_DEFAULT_COLOR;
+      ctx.save();
+      ctx.translate(x, y);
+
+      if (isFocus) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 1.56, 0, Math.PI * 2);
+        ctx.fillStyle = col;
+        ctx.globalAlpha = 0.24;
+        ctx.fill();
+        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = col;
+        ctx.globalAlpha = 0.70;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Yuvarlatılmış kaya/madalyon zemini
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 1.08, 0, Math.PI * 2);
+      ctx.fillStyle = theme.card;
+      ctx.fill();
+      ctx.lineWidth = isFocus ? 2.3 : 1.7;
+      ctx.strokeStyle = col;
+      ctx.stroke();
+
+      ctx.fillStyle = col;
+      ctx.strokeStyle = col;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      const s = r * 0.72;
+
+      if (pType === "fossil") {
+        // Kafatası / fosil silüeti
+        ctx.beginPath();
+        ctx.arc(0, -s * 0.14, s * 0.62, Math.PI * 0.85, Math.PI * 2.15, false);
+        ctx.lineTo(s * 0.34, s * 0.66);
+        ctx.lineTo(-s * 0.34, s * 0.66);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = theme.card;
+        ctx.beginPath(); ctx.arc(-s * 0.24, -s * 0.06, s * 0.16, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(s * 0.24, -s * 0.06, s * 0.16, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(0, s * 0.24, s * 0.09, 0, Math.PI * 2); ctx.fill();
+      } else if (pType === "art") {
+        // Aşı boyalı mağara el izi / kaya sanatı motifi
+        ctx.lineWidth = Math.max(1.3, r * 0.16);
+        ctx.beginPath();
+        ctx.arc(0, s * 0.26, s * 0.38, 0, Math.PI * 2);
+        ctx.fill();
+        // 5 parmak ışını
+        const fingers = [
+          [-0.62, -0.02, -0.32, 0.20],
+          [-0.44, -0.68, -0.22, 0.04],
+          [-0.10, -0.86, -0.05, -0.04],
+          [0.26, -0.78, 0.14, -0.02],
+          [0.56, -0.46, 0.30, 0.12]
+        ];
+        for (const [x1, y1, x2, y2] of fingers) {
+          ctx.beginPath();
+          ctx.moveTo(x1 * s, y1 * s);
+          ctx.lineTo(x2 * s, y2 * s);
+          ctx.stroke();
+        }
+      } else if (pType === "migration") {
+        // Büyük göç dalga-ok pusula motifi
+        ctx.lineWidth = Math.max(1.5, r * 0.18);
+        ctx.beginPath();
+        ctx.moveTo(-s * 0.72, s * 0.36);
+        ctx.quadraticCurveTo(-s * 0.10, -s * 0.20, s * 0.68, -s * 0.36);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(s * 0.22, -s * 0.60);
+        ctx.lineTo(s * 0.74, -s * 0.38);
+        ctx.lineTo(s * 0.38, s * 0.06);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(-s * 0.54, s * 0.36, s * 0.16, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // encounter: İki insan türünün (Neandertal / Denisova / Sapiens) kesişen DNA halkaları
+        ctx.lineWidth = Math.max(1.5, r * 0.17);
+        ctx.beginPath(); ctx.arc(-s * 0.30, 0, s * 0.48, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(s * 0.30, 0, s * 0.48, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, 0, s * 0.16, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // Tarih öncesi (ilk Homo sapiens fosilleri, mağara sanatı, Neandertal/Denisova karşılaşmaları, büyük göçler)
+    function drawPrehistory(visibleIntervals) {
+      if (state.isolatedEventId) {
+        const iso = state.events.find(e => e.id === state.isolatedEventId);
+        if (!iso || !isPrehistoryRecord(iso)) return;
+      } else {
+        if (isRegionFilterActive()) return;
+        if (state.filterCategory === "savas" || state.filterCategory === "eser" || state.filterCategory === "isyan" || state.filterCategory === "din") return;
+        if (!state.showPrehistory && state.filterCategory !== "tarih_oncesi") return;
+      }
+
+      const k = PX_PER_CM * state.cam.zoom;
+      const visMinS = visibleIntervals.length ? Math.min(...visibleIntervals.map(v => v.s0)) : 0;
+      const visMaxS = visibleIntervals.length ? Math.max(...visibleIntervals.map(v => v.s1)) : state.geom.totalCm;
+
+      const pres = state.isolatedEventId
+        ? state.events.filter(ev => ev.id === state.isolatedEventId)
+        : state.events.filter(ev => isPrehistoryRecord(ev));
+
+      const ordered = [...pres].sort((a, b) => {
+        const aHi = (a.id === state.selectedEventId || a.id === state.hoveredEventId) ? 1 : 0;
+        const bHi = (b.id === state.selectedEventId || b.id === state.hoveredEventId) ? 1 : 0;
+        if (aHi !== bHi) return aHi - bHi;
+        return (isOngoingPrehistory(a) ? 0 : 1) - (isOngoingPrehistory(b) ? 0 : 1);
+      });
+
+      for (const ev of ordered) {
+        const isFocus = ev.id === state.selectedEventId || ev.id === state.hoveredEventId;
+        const col = getPrehistoryColor(ev);
+        const symChar = getPrehistorySymbolChar(ev);
+        const s0 = yearToArcCm(dateToDecimalYear(ev.year, ev.month, ev.day));
+        const offsetPx = getPrehistoryLaneOffsetPx(ev);
+
+        if (isOngoingPrehistory(ev)) {
+          const s1 = yearToArcCm(dateToDecimalYear(ev.endYear, ev.endMonth, ev.endDay));
+          if (s1 < visMinS - 10 || s0 > visMaxS + 10) continue;
+
+          ctx.save();
+          ctx.beginPath();
+          drawRibbonSubpath(Math.max(s0, visMinS - 30), Math.min(s1, visMaxS + 30), offsetPx, 8);
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+
+          ctx.lineWidth = isFocus ? 10 : 6.5;
+          ctx.strokeStyle = col;
+          ctx.globalAlpha = isFocus ? 0.30 : 0.18;
+          ctx.stroke();
+
+          ctx.setLineDash([8, 4]);
+          ctx.lineWidth = isFocus ? 3.8 : 2.6;
+          ctx.strokeStyle = col;
+          ctx.globalAlpha = isFocus ? 1 : 0.90;
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          for (const sCap of [s0, s1]) {
+            const ptCap = evalCurveAtCm(state.geom, sCap);
+            const spCap = worldToScreen(ptCap.x + ptCap.ty * (offsetPx / k), ptCap.y - ptCap.tx * (offsetPx / k));
+            if (spCap.x >= -20 && spCap.x <= canvasW + 20 && spCap.y >= -20 && spCap.y <= canvasH + 20) {
+              ctx.beginPath();
+              ctx.arc(spCap.x, spCap.y, isFocus ? 4.2 : 3.0, 0, Math.PI * 2);
+              ctx.fillStyle = theme.card;
+              ctx.globalAlpha = 1;
+              ctx.fill();
+              ctx.lineWidth = 1.8;
+              ctx.strokeStyle = col;
+              ctx.stroke();
+            }
+          }
+
+          const sMid = getSpanCenterArc(s0, s1, visMinS, visMaxS);
+          const midPt = evalCurveAtCm(state.geom, sMid);
+          const spMid = worldToScreen(midPt.x + midPt.ty * (offsetPx / k), midPt.y - midPt.tx * (offsetPx / k));
+          if (spMid.x >= -28 && spMid.x <= canvasW + 28 && spMid.y >= -28 && spMid.y <= canvasH + 28) {
+            const rad = isFocus ? 13 : (state.cam.zoom < 0.002 ? 7.5 : 10.2);
+            ctx.globalAlpha = 1;
+            drawPrehistoryEmblem(spMid.x, spMid.y, rad, ev.prehistoryType, col, isFocus);
+            state.hitTargets.push({ id: ev.id, box: null, dotX: spMid.x, dotY: spMid.y, dotR: rad + 5 });
+          }
+
+          const visS0 = Math.max(s0, visMinS), visS1 = Math.min(s1, visMaxS);
+          const visLenPx = (visS1 - visS0) * k;
+          if (visLenPx >= 115 && midPt.kind === "straight") {
+            if (spMid.x >= 50 && spMid.x <= canvasW - 50 && spMid.y >= 38 && spMid.y <= canvasH - 24) {
+              const label = `${symChar} ${ev.title} (${formatYearLabel(ev.year)}–${formatYearLabel(ev.endYear)})`;
+              ctx.font = isFocus ? "700 12px system-ui, -apple-system, sans-serif" : "600 12px system-ui, -apple-system, sans-serif";
+              const maxChars = Math.max(10, Math.floor((visLenPx - 54) / 7));
+              const shortLbl = label.length > maxChars ? label.slice(0, maxChars - 1) + "…" : label;
+              const tw = ctx.measureText(shortLbl).width;
+              const totalW = tw + (ev.wiki ? 38 : 0);
+              const leftX = spMid.x - totalW / 2;
+              ctx.fillStyle = theme.card;
+              ctx.globalAlpha = 0.90;
+              ctx.fillRect(leftX - 5, spMid.y - 32.5, totalW + 10, 17);
+              ctx.textAlign = "left";
+              ctx.textBaseline = "middle";
+              ctx.fillStyle = isFocus ? col : theme.fg;
+              ctx.globalAlpha = 1;
+              ctx.fillText(shortLbl, leftX, spMid.y - 24);
+              if (ev.wiki) drawWikiPill(leftX + tw + 5, spMid.y - 32, ev);
+            }
+          }
+          ctx.restore();
+        } else {
+          if (s0 < visMinS - 8 || s0 > visMaxS + 8) continue;
+          const pt = evalCurveAtCm(state.geom, s0);
+          const spSpine = worldToScreen(pt.x, pt.y);
+          const sp = worldToScreen(pt.x + pt.ty * (offsetPx / k), pt.y - pt.tx * (offsetPx / k));
+          if (sp.x < -28 || sp.x > canvasW + 28 || sp.y < -28 || sp.y > canvasH + 28) continue;
+
+          if (Math.abs(offsetPx) > 1.5) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(spSpine.x, spSpine.y);
+            ctx.lineTo(sp.x, sp.y);
+            ctx.strokeStyle = col;
+            ctx.lineWidth = isFocus ? 1.8 : 1.0;
+            ctx.globalAlpha = isFocus ? 0.9 : 0.45;
+            ctx.stroke();
+            ctx.restore();
+          }
+          const rad = isFocus ? 13 : (state.cam.zoom < 0.002 ? 7.5 : 10.2);
+          drawPrehistoryEmblem(sp.x, sp.y, rad, ev.prehistoryType, col, isFocus);
+          state.hitTargets.push({ id: ev.id, box: null, dotX: sp.x, dotY: sp.y, dotR: rad + 5 });
+        }
+      }
+    }
+
     // Vektörel kil tablet / parşömen rulosu yazılı eser sembolü (📜)
     function drawWorkEmblem(x, y, r, isFocus) {
       const w = r * 1.48;
@@ -10001,7 +10931,7 @@
         if (!iso || !isWorkRecord(iso)) return;
       } else {
         if (isRegionFilterActive()) return;
-        if (state.filterCategory === "savas" || state.filterCategory === "isyan" || state.filterCategory === "din") return;
+        if (state.filterCategory === "savas" || state.filterCategory === "isyan" || state.filterCategory === "din" || state.filterCategory === "tarih_oncesi") return;
         if (!state.showWorks && state.filterCategory !== "eser") return;
       }
       const k = PX_PER_CM * state.cam.zoom;
@@ -10191,7 +11121,7 @@
         if (!iso || !isWarRecord(iso)) return;
       } else {
         if (isRegionFilterActive()) return;
-        if (state.filterCategory === "eser" || state.filterCategory === "isyan" || state.filterCategory === "din") return;
+        if (state.filterCategory === "eser" || state.filterCategory === "isyan" || state.filterCategory === "din" || state.filterCategory === "tarih_oncesi") return;
         if (!state.showWars && state.filterCategory !== "savas") return;
       }
       const k = PX_PER_CM * state.cam.zoom;
@@ -10315,7 +11245,7 @@
       });
 
       for (const ev of ordered) {
-        if (isWarRecord(ev) || isWorkRecord(ev) || isUprisingRecord(ev) || isReligionRecord(ev)) continue;
+        if (isWarRecord(ev) || isWorkRecord(ev) || isUprisingRecord(ev) || isReligionRecord(ev) || isPrehistoryRecord(ev)) continue;
         const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
         if (!hasEnd) continue;
 
@@ -10489,20 +11419,22 @@
         const isWork = isWorkRecord(ev);
         const isUp = isUprisingRecord(ev);
         const isRel = isReligionRecord(ev);
+        const isPre = isPrehistoryRecord(ev);
         const relSym = isRel ? getReligionSymbolChar(ev) : "";
+        const preSym = isPre ? getPrehistorySymbolChar(ev) : "";
         // Kaydırmada kutuların gezinmemesi için sabit gerçek merkez noktası
         const sAnchor = hasEnd
-          ? ((isWar || isUp || isRel) ? getSpanCenterArc(sStart, sEnd, visMinS, visMaxS) : (sStart + sEnd) / 2)
+          ? ((isWar || isUp || isRel || isPre) ? getSpanCenterArc(sStart, sEnd, visMinS, visMaxS) : (sStart + sEnd) / 2)
           : sStart;
         const pt = evalCurveAtCm(state.geom, sAnchor);
-        const offsetPx = isWar ? getWarLaneOffsetPx(ev) : (isWork ? getWorkLaneOffsetPx(ev) : (isUp ? getUprisingLaneOffsetPx(ev) : (isRel ? getReligionLaneOffsetPx(ev) : (hasEnd ? getEventLaneOffsetPx(ev) : 0))));
+        const offsetPx = isWar ? getWarLaneOffsetPx(ev) : (isWork ? getWorkLaneOffsetPx(ev) : (isUp ? getUprisingLaneOffsetPx(ev) : (isRel ? getReligionLaneOffsetPx(ev) : (isPre ? getPrehistoryLaneOffsetPx(ev) : (hasEnd ? getEventLaneOffsetPx(ev) : 0)))));
         const sp = worldToScreen(pt.x + pt.ty * (offsetPx / k), pt.y - pt.tx * (offsetPx / k));
         const wc = isWar ? getWarColorInfo(ev) : null;
-        const col = isWar ? wc.main : (isWork ? WORK_COLOR.bright : (isUp ? UPRISING_COLOR.main : (isRel ? getReligionColor(ev) : (theme.catColors[ev.category] || theme.primary))));
-        const badge = isWar ? { symbol: "⚔" } : (isWork ? { symbol: "📜" } : (isUp ? { symbol: "✊" } : (isRel ? { symbol: relSym } : statusBadgeInfo(ev.status))));
-        const prefix = isWar ? "⚔ " : (isWork ? "📜 " : (isUp ? "✊ " : (isRel ? relSym + " " : "")));
+        const col = isWar ? wc.main : (isWork ? WORK_COLOR.bright : (isUp ? UPRISING_COLOR.main : (isRel ? getReligionColor(ev) : (isPre ? getPrehistoryColor(ev) : (theme.catColors[ev.category] || theme.primary)))));
+        const badge = isWar ? { symbol: "⚔" } : (isWork ? { symbol: "📜" } : (isUp ? { symbol: "✊" } : (isRel ? { symbol: relSym } : (isPre ? { symbol: preSym } : statusBadgeInfo(ev.status)))));
+        const prefix = isWar ? "⚔ " : (isWork ? "📜 " : (isUp ? "✊ " : (isRel ? relSym + " " : (isPre ? preSym + " " : ""))));
         const dateStr = hasEnd
-          ? `${prefix}${formatYearLabel(ev.year)}–${ev.status === "ongoing" ? "Günümüz" : formatYearLabel(ev.endYear)} ${isWar || isWork || isUp || isRel ? "" : badge.symbol}`.trim()
+          ? `${prefix}${formatYearLabel(ev.year)}–${ev.status === "ongoing" ? "Günümüz" : formatYearLabel(ev.endYear)} ${isWar || isWork || isUp || isRel || isPre ? "" : badge.symbol}`.trim()
           : `${prefix}${formatEventDate(ev)}`;
         const titleStr = ev.title.length > 24 ? ev.title.slice(0, 23) + "…" : ev.title;
 
@@ -10513,11 +11445,11 @@
 
         const cardW = Math.max(114, Math.min(218, Math.max(titleW + 20, dateW + 24)));
         const cardH = 34;
-        return { ev, hasEnd, sStart, sEnd, sAnchor, pt, sp, wc, col, isWar, isWork, isUp, isRel, dateStr, titleStr, cardW, cardH };
+        return { ev, hasEnd, sStart, sEnd, sAnchor, pt, sp, wc, col, isWar, isWork, isUp, isRel, isPre, dateStr, titleStr, cardW, cardH };
       }
 
       function paintCardItem(item, box, isSelected, isHovered) {
-        const { ev, sp, col, wc, isWar, isWork, isUp, isRel, dateStr, titleStr } = item;
+        const { ev, sp, col, wc, isWar, isWork, isUp, isRel, isPre, dateStr, titleStr } = item;
         const isFocus = isSelected || isHovered;
         ctx.save();
         ctx.beginPath();
@@ -10540,6 +11472,9 @@
         } else if (isRel) {
           ctx.globalAlpha = 1;
           drawReligionEmblem(sp.x, sp.y, isFocus ? 13 : (state.cam.zoom < 0.01 ? 8 : 10.5), ev.religionSymbol, col, isFocus);
+        } else if (isPre) {
+          ctx.globalAlpha = 1;
+          drawPrehistoryEmblem(sp.x, sp.y, isFocus ? 13 : (state.cam.zoom < 0.002 ? 7.5 : 10.2), ev.prehistoryType, col, isFocus);
         } else {
           ctx.beginPath(); ctx.arc(sp.x, sp.y, isFocus ? 5.5 : 4, 0, Math.PI * 2);
           ctx.fillStyle = col; ctx.globalAlpha = 1; ctx.fill();
@@ -10584,7 +11519,7 @@
         if (sEnd < visMinS - 10 || sStart > visMaxS + 10) continue;
 
         const item = buildCardVisualData(ev);
-        const { sp, pt, col, isWar, isWork, isUp, isRel, cardW, cardH } = item;
+        const { sp, pt, col, isWar, isWork, isUp, isRel, isPre, cardW, cardH } = item;
         if (sp.x < -240 || sp.x > canvasW + 240 || sp.y < -180 || sp.y > canvasH + 180) continue;
 
         if (ev.id === state.selectedEventId || ev.id === state.hoveredEventId) {
@@ -10594,8 +11529,8 @@
         // Çizgi üstünde zaten adı okunan şeritler için ekstra yüzen kutu kalabalığı yapma
         const visSpanPx = (Math.min(sEnd, visMaxS) - Math.max(sStart, visMinS)) * k;
         const hasInlineRibbonLabel = hasEnd && (
-          ((isWar || isUp || isRel) && visSpanPx >= 110) ||
-          (!isWar && !isUp && !isRel && getLaneStepPx() >= 11 && visSpanPx >= 85)
+          ((isWar || isUp || isRel || isPre) && visSpanPx >= 110) ||
+          (!isWar && !isUp && !isRel && !isPre && getLaneStepPx() >= 11 && visSpanPx >= 85)
         );
 
         let chosenBox = null;
@@ -10632,13 +11567,13 @@
           staticCards.push(entry);
           staticCardMap.set(ev.id, entry);
         } else {
-          if (!hasEnd && !isWar && !isWork && !isUp && !isRel) {
+          if (!hasEnd && !isWar && !isWork && !isUp && !isRel && !isPre) {
             ctx.save();
             ctx.beginPath(); ctx.arc(sp.x, sp.y, 4.5, 0, Math.PI * 2);
             ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = theme.card; ctx.stroke();
             ctx.restore();
           }
-          if (!isWar && !isWork && !isUp && !isRel) {
+          if (!isWar && !isWork && !isUp && !isRel && !isPre) {
             state.hitTargets.push({ id: ev.id, box: null, dotX: sp.x, dotY: sp.y, dotR: 13 });
           }
         }
@@ -10719,7 +11654,7 @@
 
     function updateRulerHUD() {
       const pxPerCm = PX_PER_CM * state.cam.zoom;
-      const niceCms = [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000];
+      const niceCms = [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000];
       let chosenCm = 1;
       for (const cm of niceCms) {
         const w = cm * pxPerCm;
@@ -10730,7 +11665,8 @@
       const yearsEq = chosenCm / state.config.cmPerYear;
 
       let physLabel;
-      if (chosenCm >= 100) physLabel = `${+(chosenCm / 100).toFixed(2)} m`;
+      if (chosenCm >= 100000) physLabel = `${+(chosenCm / 100000).toFixed(2)} km`;
+      else if (chosenCm >= 100) physLabel = `${+(chosenCm / 100).toFixed(2)} m`;
       else if (chosenCm >= 1) physLabel = `${chosenCm} cm`;
       else physLabel = `${+(chosenCm * 10).toFixed(2)} mm`;
 
@@ -10749,7 +11685,7 @@
       const pct = state.cam.zoom * 100;
       document.getElementById("zoomPercentLabel").textContent = pct >= 10
         ? `${Math.round(pct).toLocaleString("tr-TR")}%`
-        : `${pct.toFixed(1)}%`;
+        : `${pct.toFixed(2)}%`;
       document.getElementById("lodLevelLabel").textContent = getLodInfo().label;
       syncZoomSlider();
     }
@@ -10807,6 +11743,7 @@
       drawWrittenWorks(visibleIntervals);
       drawUprisings(visibleIntervals);
       drawReligions(visibleIntervals);
+      drawPrehistory(visibleIntervals);
       drawMeasurement();
       drawEvents(visibleIntervals);
       drawHoverIndicator();
@@ -10859,7 +11796,7 @@
           const s0 = yearToArcCm(dateToDecimalYear(ev.year, ev.month, ev.day));
           const s1 = yearToArcCm(dateToDecimalYear(ev.endYear, ev.endMonth, ev.endDay));
           if (s < s0 - (8 / k) || s > s1 + (8 / k)) continue;
-          const lanePx = isWarRecord(ev) ? getWarLaneOffsetPx(ev) : (isUprisingRecord(ev) ? getUprisingLaneOffsetPx(ev) : (isReligionRecord(ev) ? getReligionLaneOffsetPx(ev) : getEventLaneOffsetPx(ev)));
+          const lanePx = isWarRecord(ev) ? getWarLaneOffsetPx(ev) : (isUprisingRecord(ev) ? getUprisingLaneOffsetPx(ev) : (isReligionRecord(ev) ? getReligionLaneOffsetPx(ev) : (isPrehistoryRecord(ev) ? getPrehistoryLaneOffsetPx(ev) : getEventLaneOffsetPx(ev))));
           const d = Math.abs(normalPx - lanePx);
           if (d < bestDist) { bestDist = d; bestId = ev.id; }
         }
@@ -10878,16 +11815,18 @@
       const isWork = isWorkRecord(ev);
       const isUp = isUprisingRecord(ev);
       const isRel = isReligionRecord(ev);
+      const isPre = isPrehistoryRecord(ev);
       const relSym = isRel ? getReligionSymbolChar(ev) : "";
-      const col = isWar ? getWarColorInfo(ev).main : (isWork ? WORK_COLOR.bright : (isUp ? UPRISING_COLOR.main : (isRel ? getReligionColor(ev) : (theme.catColors[ev.category] || theme.primary))));
+      const preSym = isPre ? getPrehistorySymbolChar(ev) : "";
+      const col = isWar ? getWarColorInfo(ev).main : (isWork ? WORK_COLOR.bright : (isUp ? UPRISING_COLOR.main : (isRel ? getReligionColor(ev) : (isPre ? getPrehistoryColor(ev) : (theme.catColors[ev.category] || theme.primary)))));
       const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
       const durYears = hasEnd ? Math.abs(dateToDecimalYear(ev.endYear, ev.endMonth, ev.endDay) - dateToDecimalYear(ev.year, ev.month, ev.day)) : 0;
 
       document.getElementById("htDot").style.background = col;
-      document.getElementById("htTitle").textContent = (isWar ? "⚔ " : (isWork ? "📜 " : (isUp ? "✊ " : (isRel ? relSym + " " : "")))) + ev.title;
+      document.getElementById("htTitle").textContent = (isWar ? "⚔ " : (isWork ? "📜 " : (isUp ? "✊ " : (isRel ? relSym + " " : (isPre ? preSym + " " : ""))))) + ev.title;
       document.getElementById("htDates").textContent = hasEnd
-        ? `${(isUp || isRel) && ev.genre ? ev.genre + " · " : ""}${formatEventDate(ev)} – ${formatEventDate(ev, true)} · ${formatCmLength(durYears * state.config.cmPerYear)}`
-        : `${isSingleBattle(ev) ? "Tekil Muharebe · " : ((isWork || isUp || isRel) ? ((ev.genre || (isUp ? "İsyan / Devrim" : (isRel ? "Din & İnanç" : "Yazılı Eser"))) + " · ") : "")}${formatEventDate(ev)}`;
+        ? `${(isUp || isRel || isPre) && ev.genre ? ev.genre + " · " : ""}${formatEventDate(ev)} – ${formatEventDate(ev, true)} · ${formatCmLength(durYears * state.config.cmPerYear)}`
+        : `${isSingleBattle(ev) ? "Tekil Muharebe · " : ((isWork || isUp || isRel || isPre) ? ((ev.genre || (isUp ? "İsyan / Devrim" : (isRel ? "Din & İnanç" : (isPre ? "Tarih Öncesi" : "Yazılı Eser")))) + " · ") : "")}${formatEventDate(ev)}`;
       document.getElementById("htTransition").textContent = ev.transition || (ev.note ? ev.note.slice(0, 125) + (ev.note.length > 125 ? "…" : "") : "");
       const wikiHint = document.getElementById("htWikiHint");
       if (ev.wiki) {
@@ -11267,8 +12206,47 @@
 
     document.getElementById("btnToggleReligionsHeader").addEventListener("click", () => toggleReligionsVisibility());
     document.getElementById("btnZenReligions").addEventListener("click", () => toggleReligionsVisibility());
+
+    function updatePrehistoryToggleButtons() {
+      const on = state.showPrehistory;
+      const hdrBtn = document.getElementById("btnTogglePrehistoryHeader");
+      const hdrLbl = document.getElementById("btnTogglePrehistoryLabel");
+      if (hdrBtn && hdrLbl) {
+        hdrBtn.setAttribute("aria-pressed", String(on));
+        hdrLbl.textContent = on ? "Tarih Öncesi: Açık" : "Tarih Öncesi: Kapalı";
+        hdrBtn.className = `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
+          on
+            ? "bg-orange-500/15 text-orange-700 dark:text-orange-400 border-orange-500/40 hover:bg-orange-500/25"
+            : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:bg-[var(--accent)] opacity-85"
+        }`;
+      }
+      const zenBtn = document.getElementById("btnZenPrehistory");
+      if (zenBtn) {
+        zenBtn.textContent = on ? "🦴 Tarih Öncesi: Açık" : "🦴 Tarih Öncesi: Kapalı";
+        zenBtn.className = `px-2.5 py-1 rounded-lg border transition cursor-pointer ${
+          on
+            ? "border-orange-500/40 bg-orange-500/15 text-orange-700 dark:text-orange-400 font-medium hover:bg-orange-500/25"
+            : "border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:bg-[var(--accent)]"
+        }`;
+      }
+    }
+
+    function togglePrehistoryVisibility(force = null) {
+      state.showPrehistory = force !== null ? Boolean(force) : !state.showPrehistory;
+      if (!state.showPrehistory && state.filterCategory === "tarih_oncesi") {
+        state.filterCategory = "all";
+      }
+      updatePrehistoryToggleButtons();
+      renderRegionBar();
+      renderCategoryFilters();
+      if (state.drawerOpen) renderEventList();
+      requestRender();
+    }
+
+    document.getElementById("btnTogglePrehistoryHeader").addEventListener("click", () => togglePrehistoryVisibility());
+    document.getElementById("btnZenPrehistory").addEventListener("click", () => togglePrehistoryVisibility());
     document.getElementById("btnOpenMapHeader").addEventListener("click", () => {
-      const sel = state.events.find(e => e.id === state.selectedEventId && !isWarRecord(e) && !isWorkRecord(e) && !isUprisingRecord(e) && !isReligionRecord(e));
+      const sel = state.events.find(e => e.id === state.selectedEventId && !isWarRecord(e) && !isWorkRecord(e) && !isUprisingRecord(e) && !isReligionRecord(e) && !isPrehistoryRecord(e));
       openHistoryMap(sel ? sel.id : null);
     });
 
@@ -11277,16 +12255,18 @@
     // =========================================================================
     function renderRegionBar() {
       const bar = document.getElementById("regionBar");
-      const civCount = state.events.filter(e => !isWarRecord(e) && !isWorkRecord(e) && !isUprisingRecord(e) && !isReligionRecord(e)).length;
+      const civCount = state.events.filter(e => !isWarRecord(e) && !isWorkRecord(e) && !isUprisingRecord(e) && !isReligionRecord(e) && !isPrehistoryRecord(e)).length;
       const warCount = state.events.filter(e => isWarRecord(e)).length;
       const workCount = state.events.filter(e => isWorkRecord(e)).length;
       const upCount = state.events.filter(e => isUprisingRecord(e)).length;
       const relCount = state.events.filter(e => isReligionRecord(e)).length;
+      const preCount = state.events.filter(e => isPrehistoryRecord(e)).length;
       const items = [
         { id: "all", label: `Tüm Bölgeler (${civCount})`, color: null },
+        { id: "tarih_oncesi", label: `🦴 Tarih Öncesi & İnsanlık (${preCount})`, color: PREHISTORY_DEFAULT_COLOR },
         ...CATEGORIES.map(c => ({
           id: c.id,
-          label: `${c.short} (${state.events.filter(e => !isWarRecord(e) && !isWorkRecord(e) && !isUprisingRecord(e) && !isReligionRecord(e) && e.category === c.id).length})`,
+          label: `${c.short} (${state.events.filter(e => !isWarRecord(e) && !isWorkRecord(e) && !isUprisingRecord(e) && !isReligionRecord(e) && !isPrehistoryRecord(e) && e.category === c.id).length})`,
           color: theme.catColors[c.id] || c.fallback
         })),
         { id: "savas", label: `⚔ Sadece Savaşlar (${warCount})`, color: "#ef4444" },
@@ -11309,7 +12289,7 @@
         return `<button type="button" data-region="${item.id}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs whitespace-nowrap border transition cursor-pointer ${
           active ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent font-medium"
                  : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
-        }" title="${canToggleOff ? "Kapatıp tümünü göstermek için tekrar tıklayın" : (item.id === "all" ? "Tüm bölgeleri göster" : "Sadece bunu görmek için tıklayın")}">${item.color && item.id !== "savas" && item.id !== "eser" && item.id !== "isyan" && item.id !== "din" ? `<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${item.color}"></span>` : ""}<span>${item.label}</span>${canToggleOff ? `<span class="ml-0.5 opacity-85 font-bold">✕</span>` : ""}</button>`;
+        }" title="${canToggleOff ? "Kapatıp tümünü göstermek için tekrar tıklayın" : (item.id === "all" ? "Tüm bölgeleri göster" : "Sadece bunu görmek için tıklayın")}">${item.color && item.id !== "savas" && item.id !== "eser" && item.id !== "isyan" && item.id !== "din" && item.id !== "tarih_oncesi" ? `<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${item.color}"></span>` : ""}<span>${item.label}</span>${canToggleOff ? `<span class="ml-0.5 opacity-85 font-bold">✕</span>` : ""}</button>`;
       }).join("");
 
       const clearIsoBtn = document.getElementById("btnClearIsolatedCiv");
@@ -11335,11 +12315,13 @@
             if (state.filterCategory === "eser") state.showWorks = true;
             if (state.filterCategory === "isyan") state.showUprisings = true;
             if (state.filterCategory === "din") state.showReligions = true;
+            if (state.filterCategory === "tarih_oncesi") state.showPrehistory = true;
           }
           updateWarToggleButtons();
           updateWorkToggleButtons();
           updateUprisingToggleButtons();
           updateReligionToggleButtons();
+          updatePrehistoryToggleButtons();
           renderRegionBar(); renderCategoryFilters();
           if (state.drawerOpen) { renderEventList(); renderDetailView(); }
           requestRender();
@@ -11398,6 +12380,7 @@
       const wrap = document.getElementById("categoryFilters");
       const items = [
         { id: "all", label: "Tümü" },
+        { id: "tarih_oncesi", label: "🦴 Tarih Öncesi" },
         { id: "savas", label: "⚔ Savaşlar" },
         { id: "eser", label: "📜 Eserler" },
         { id: "isyan", label: "✊ İsyan & Devrim" },
@@ -11420,7 +12403,8 @@
           if (state.filterCategory === "eser") state.showWorks = true;
           if (state.filterCategory === "isyan") state.showUprisings = true;
           if (state.filterCategory === "din") state.showReligions = true;
-          updateWarToggleButtons(); updateWorkToggleButtons(); updateUprisingToggleButtons(); updateReligionToggleButtons();
+          if (state.filterCategory === "tarih_oncesi") state.showPrehistory = true;
+          updateWarToggleButtons(); updateWorkToggleButtons(); updateUprisingToggleButtons(); updateReligionToggleButtons(); updatePrehistoryToggleButtons();
           renderRegionBar(); renderCategoryFilters(); renderEventList(); requestRender();
         });
       });
@@ -11436,8 +12420,9 @@
           if (state.filterCategory === "eser") return isWorkRecord(ev);
           if (state.filterCategory === "isyan") return isUprisingRecord(ev);
           if (state.filterCategory === "din") return isReligionRecord(ev);
+          if (state.filterCategory === "tarih_oncesi") return isPrehistoryRecord(ev);
           if (state.filterCategory === "all") return true;
-          return !isWarRecord(ev) && !isWorkRecord(ev) && !isUprisingRecord(ev) && !isReligionRecord(ev) && ev.category === state.filterCategory;
+          return !isWarRecord(ev) && !isWorkRecord(ev) && !isUprisingRecord(ev) && !isReligionRecord(ev) && !isPrehistoryRecord(ev) && ev.category === state.filterCategory;
         })
         .filter(ev => !q || ev.title.toLowerCase().includes(q) || (ev.note || "").toLowerCase().includes(q) || (ev.genre || "").toLowerCase().includes(q) || (ev.transition || "").toLowerCase().includes(q) || String(ev.year).includes(q) || formatEventDate(ev).toLowerCase().includes(q))
         .sort((a, b) => dateToDecimalYear(a.year, a.month, a.day) - dateToDecimalYear(b.year, b.month, b.day));
@@ -11452,13 +12437,15 @@
         const isWork = isWorkRecord(ev);
         const isUp = isUprisingRecord(ev);
         const isRel = isReligionRecord(ev);
+        const isPre = isPrehistoryRecord(ev);
         const relSym = isRel ? getReligionSymbolChar(ev) : "";
-        const col = isWar ? getWarColorInfo(ev).main : (isWork ? WORK_COLOR.bright : (isUp ? UPRISING_COLOR.main : (isRel ? getReligionColor(ev) : (theme.catColors[ev.category] || theme.primary))));
+        const preSym = isPre ? getPrehistorySymbolChar(ev) : "";
+        const col = isWar ? getWarColorInfo(ev).main : (isWork ? WORK_COLOR.bright : (isUp ? UPRISING_COLOR.main : (isRel ? getReligionColor(ev) : (isPre ? getPrehistoryColor(ev) : (theme.catColors[ev.category] || theme.primary)))));
         const active = ev.id === state.selectedEventId;
         const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
         const dateText = hasEnd ? `${formatEventDate(ev)} – ${formatEventDate(ev, true)}` : formatEventDate(ev);
-        const badgeSym = isSingleBattle(ev) ? "⚔" : (isOngoingWar(ev) ? "⚔━━" : (isWork ? "📜" : (isUp ? (hasEnd ? "✊━━" : "✊") : (isRel ? (hasEnd ? `${relSym}━━` : relSym) : statusBadgeInfo(ev.status).symbol))));
-        const genreColClass = isUp ? "text-fuchsia-600 dark:text-fuchsia-400" : (isRel ? "text-teal-600 dark:text-teal-400" : "text-amber-600 dark:text-amber-400");
+        const badgeSym = isSingleBattle(ev) ? "⚔" : (isOngoingWar(ev) ? "⚔━━" : (isWork ? "📜" : (isUp ? (hasEnd ? "✊━━" : "✊") : (isRel ? (hasEnd ? `${relSym}━━` : relSym) : (isPre ? (hasEnd ? `${preSym}━━` : preSym) : statusBadgeInfo(ev.status).symbol)))));
+        const genreColClass = isUp ? "text-fuchsia-600 dark:text-fuchsia-400" : (isRel ? "text-teal-600 dark:text-teal-400" : (isPre ? "text-orange-700 dark:text-orange-400" : "text-amber-600 dark:text-amber-400"));
         return `
           <div class="p-2.5 rounded-xl border transition ${active ? "bg-[var(--accent)] border-[var(--primary)]" : "bg-[var(--background)] border-[var(--border)] hover:bg-[var(--accent)]"}">
             <div class="flex items-center justify-between gap-2 mb-0.5">
@@ -11472,7 +12459,7 @@
               </div>
             </div>
             <button type="button" data-id="${ev.id}" class="w-full text-left cursor-pointer">
-              <div class="text-xs font-semibold text-[var(--foreground)]">${isWar ? "⚔ " : (isWork ? "📜 " : (isUp ? "✊ " : (isRel ? relSym + " " : "")))}${escapeHtml(ev.title)}</div>
+              <div class="text-xs font-semibold text-[var(--foreground)]">${isWar ? "⚔ " : (isWork ? "📜 " : (isUp ? "✊ " : (isRel ? relSym + " " : (isPre ? preSym + " " : ""))))}${escapeHtml(ev.title)}</div>
               ${ev.genre ? `<div class="text-[11px] ${genreColClass} mt-0.5 font-medium">${escapeHtml(ev.genre)}</div>` : ""}
               ${ev.transition ? `<p class="text-xs text-[var(--muted-foreground)] mt-1 line-clamp-2">${escapeHtml(ev.transition)}</p>` : (ev.note ? `<p class="text-xs text-[var(--muted-foreground)] mt-1 line-clamp-2">${escapeHtml(ev.note)}</p>` : "")}
             </button>
@@ -11596,7 +12583,7 @@
       if (!ev.wiki) return null;
       const title = getWikiTitleFromUrl(ev.wiki);
       if (!title) return null;
-      const preferFlag = !isWarRecord(ev) && !isWorkRecord(ev) && !isUprisingRecord(ev) && !isReligionRecord(ev);
+      const preferFlag = !isWarRecord(ev) && !isWorkRecord(ev) && !isUprisingRecord(ev) && !isReligionRecord(ev) && !isPrehistoryRecord(ev);
       const cacheKey = `${preferFlag ? "civ" : "other"}:${title}`;
 
       if (state.wikiMediaCache[cacheKey]) return state.wikiMediaCache[cacheKey];
@@ -11725,21 +12712,23 @@
       const isWork = isWorkRecord(ev);
       const isUp = isUprisingRecord(ev);
       const isRel = isReligionRecord(ev);
+      const isPre = isPrehistoryRecord(ev);
       const relSym = isRel ? getReligionSymbolChar(ev) : "";
+      const preSym = isPre ? getPrehistorySymbolChar(ev) : "";
       const cat = isWar
         ? { label: isSingleBattle(ev) ? "Tekil Muharebe (Battle)" : "Süregelen Savaş (War)" }
-        : (isWork ? { label: ev.genre || "Yazılı Eser" } : (isUp ? { label: ev.genre || "İsyan / Devrim / Halk Mücadelesi" } : (isRel ? { label: ev.genre || "Din / Peygamber / Dinsel Hareket" } : (CATEGORY_MAP[ev.category] || CATEGORIES[0]))));
-      const col = isWar ? getWarColorInfo(ev).main : (isWork ? WORK_COLOR.bright : (isUp ? UPRISING_COLOR.main : (isRel ? getReligionColor(ev) : (theme.catColors[ev.category] || theme.primary))));
+        : (isWork ? { label: ev.genre || "Yazılı Eser" } : (isUp ? { label: ev.genre || "İsyan / Devrim / Halk Mücadelesi" } : (isRel ? { label: ev.genre || "Din / Peygamber / Dinsel Hareket" } : (isPre ? { label: ev.genre || "Tarih Öncesi / İnsanlık" } : (CATEGORY_MAP[ev.category] || CATEGORIES[0])))));
+      const col = isWar ? getWarColorInfo(ev).main : (isWork ? WORK_COLOR.bright : (isUp ? UPRISING_COLOR.main : (isRel ? getReligionColor(ev) : (isPre ? getPrehistoryColor(ev) : (theme.catColors[ev.category] || theme.primary)))));
       const badge = isWar
         ? (isSingleBattle(ev) ? { symbol: "⚔", text: "Muharebe" } : { symbol: "⚔━━", text: "Savaş Dönemi" })
-        : (isWork ? { symbol: "📜", text: "Yazılı Eser" } : (isUp ? { symbol: "✊", text: "İsyan & Devrim" } : (isRel ? { symbol: relSym, text: "Din & İnanç" } : statusBadgeInfo(ev.status))));
+        : (isWork ? { symbol: "📜", text: "Yazılı Eser" } : (isUp ? { symbol: "✊", text: "İsyan & Devrim" } : (isRel ? { symbol: relSym, text: "Din & İnanç" } : (isPre ? { symbol: preSym, text: "Tarih Öncesi" } : statusBadgeInfo(ev.status)))));
       const decStart = dateToDecimalYear(ev.year, ev.month, ev.day);
       const cmStart = yearToArcCm(decStart);
       const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
       const decEnd = hasEnd ? dateToDecimalYear(ev.endYear, ev.endMonth, ev.endDay) : null;
       const spanYears = hasEnd ? Math.abs(decEnd - decStart) : null;
       const spanCm = hasEnd ? spanYears * state.config.cmPerYear : null;
-      const hasTerritory = !isWar && !isWork && !isUp && !isRel && window.CIVILIZATION_TERRITORIES && Boolean(window.CIVILIZATION_TERRITORIES[ev.id]);
+      const hasTerritory = !isWar && !isWork && !isUp && !isRel && !isPre && window.CIVILIZATION_TERRITORIES && Boolean(window.CIVILIZATION_TERRITORIES[ev.id]);
       const isIsolated = state.isolatedEventId === ev.id;
 
       const sorted = [...getActiveEvents()].sort((a, b) => dateToDecimalYear(a.year, a.month, a.day) - dateToDecimalYear(b.year, b.month, b.day));
@@ -11758,7 +12747,7 @@
               </span>
               <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs bg-[var(--accent)] text-[var(--foreground)]">${badge.symbol} ${escapeHtml(badge.text)}</span>
             </div>
-            <h3 class="text-base font-semibold leading-snug">${isWar ? "⚔ " : (isWork ? "📜 " : (isUp ? "✊ " : (isRel ? relSym + " " : "")))}${escapeHtml(ev.title)}</h3>
+            <h3 class="text-base font-semibold leading-snug">${isWar ? "⚔ " : (isWork ? "📜 " : (isUp ? "✊ " : (isRel ? relSym + " " : (isPre ? preSym + " " : ""))))}${escapeHtml(ev.title)}</h3>
             <p class="text-xs font-mono text-[var(--muted-foreground)] mt-1">${escapeHtml(formatEventDate(ev))}${hasEnd ? " – " + escapeHtml(formatEventDate(ev, true)) : ""}</p>
             ${hasVisual ? `<div id="wikiVisualContainer" class="mt-2.5"><div class="h-28 rounded-xl border border-[var(--border)] bg-[var(--accent)]/60 animate-pulse flex items-center justify-center text-xs text-[var(--muted-foreground)]">Görsel yükleniyor...</div></div>` : ""}
             <div class="mt-2.5 flex flex-wrap items-center gap-1.5">
@@ -11775,13 +12764,13 @@
           </div>
           ${ev.transition ? `<div class="p-3 rounded-xl bg-[var(--accent)] border border-[var(--border)] text-xs leading-relaxed"><div class="text-xs font-semibold text-[var(--primary)] mb-0.5">Tarihsel Geçiş / Dönüşüm</div><div>${escapeHtml(ev.transition)}</div></div>` : ""}
           <div class="grid grid-cols-2 gap-2 text-xs">
-            <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">${(isWork || isUp || isRel) ? "Tarih Konumu" : "Kuruluş Konumu"}</div><div class="font-mono font-semibold mt-0.5">${formatCmLength(cmStart)}</div></div>
+            <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">${(isWork || isUp || isRel || isPre) ? "Tarih Konumu" : "Kuruluş Konumu"}</div><div class="font-mono font-semibold mt-0.5">${formatCmLength(cmStart)}</div></div>
             <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">${hasEnd ? "Ömür / Şerit Uzunluğu" : "Başlangıçtan Fark"}</div><div class="font-mono font-semibold mt-0.5">${hasEnd ? `${formatCmLength(spanCm)}<div class="text-[var(--muted-foreground)] font-normal">${formatDurationYears(spanYears)}</div>` : formatDurationYears(decStart - state.config.startYear)}</div></div>
           </div>
           <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs leading-relaxed whitespace-pre-wrap min-h-20">${ev.note ? escapeHtml(ev.note) : '<span class="text-[var(--muted-foreground)] italic">Henüz not eklenmedi.</span>'}</div>
           <div class="flex flex-wrap items-center gap-1.5">
-            <button id="btnFocusStart" type="button" class="flex-1 px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">${(isWar || isUp || isRel) ? "Başlangıca Git" : (isWork ? "Esere Git" : "Kuruluşa Git")}</button>
-            ${hasEnd ? `<button id="btnFocusEnd" type="button" class="flex-1 px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">${(isWar || isUp || isRel) ? "Bitişe Git" : "Yıkılışa Git"}</button>` : ""}
+            <button id="btnFocusStart" type="button" class="flex-1 px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">${(isWar || isUp || isRel || isPre) ? "Başlangıca Git" : (isWork ? "Esere Git" : "Kuruluşa Git")}</button>
+            ${hasEnd ? `<button id="btnFocusEnd" type="button" class="flex-1 px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">${(isWar || isUp || isRel || isPre) ? "Bitişe Git" : "Yıkılışa Git"}</button>` : ""}
             <button id="btnFocusDaySelected" type="button" class="px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">Gün</button>
             <button id="btnEditSelected" type="button" class="px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 cursor-pointer">Düzenle</button>
           </div>
@@ -12072,7 +13061,7 @@
 
       // 1) Aynı tarihte (Y) yaşayan DİĞER medeniyetleri daha silik şekilde çiz
       const otherActiveCivs = [];
-      const civEvents = state.events.filter(e => !isWarRecord(e) && !isWorkRecord(e) && !isUprisingRecord(e) && !isReligionRecord(e) && terrMap[e.id]);
+      const civEvents = state.events.filter(e => !isWarRecord(e) && !isWorkRecord(e) && !isUprisingRecord(e) && !isReligionRecord(e) && !isPrehistoryRecord(e) && terrMap[e.id]);
 
       for (const ev of civEvents) {
         if (ev.id === mapState.focusCivId) continue;
@@ -12320,7 +13309,7 @@
         document.getElementById("evYear").value = ev.year;
         document.getElementById("evMonth").value = ev.month || "";
         document.getElementById("evDay").value = ev.day || "";
-        document.getElementById("evCategory").value = (isWarRecord(ev) || isWorkRecord(ev) || isUprisingRecord(ev) || isReligionRecord(ev)) ? "mezopotamya" : (ev.category || "mezopotamya");
+        document.getElementById("evCategory").value = (isWarRecord(ev) || isWorkRecord(ev) || isUprisingRecord(ev) || isReligionRecord(ev) || isPrehistoryRecord(ev)) ? "mezopotamya" : (ev.category || "mezopotamya");
         document.getElementById("evRecordType").value = ev.recordType || "civilization";
         document.getElementById("evWiki").value = ev.wiki || "";
         document.getElementById("evStatus").value = ev.status || "transformed";
@@ -12341,7 +13330,7 @@
         document.getElementById("evMonth").value = prefillDate ? prefillDate.month : "";
         document.getElementById("evDay").value = prefillDate ? prefillDate.day : "";
         document.getElementById("evCategory").value = isRegionFilterActive() ? state.filterCategory : "mezopotamya";
-        document.getElementById("evRecordType").value = state.filterCategory === "savas" ? "battle" : (state.filterCategory === "eser" ? "work" : (state.filterCategory === "isyan" ? "uprising" : (state.filterCategory === "din" ? "religion" : "civilization")));
+        document.getElementById("evRecordType").value = state.filterCategory === "savas" ? "battle" : (state.filterCategory === "eser" ? "work" : (state.filterCategory === "isyan" ? "uprising" : (state.filterCategory === "din" ? "religion" : (state.filterCategory === "tarih_oncesi" ? "prehistory" : "civilization"))));
         document.getElementById("evWiki").value = "";
         document.getElementById("evStatus").value = "transformed";
         document.getElementById("evTransition").value = "";
@@ -12377,7 +13366,7 @@
         id, title: document.getElementById("evTitle").value.trim(),
         year, month, day,
         recordType: recType,
-        category: (recType === "war" || recType === "battle") ? "savas" : (recType === "work" ? "eser" : (recType === "uprising" ? "isyan" : (recType === "religion" ? "din" : document.getElementById("evCategory").value))),
+        category: (recType === "war" || recType === "battle") ? "savas" : (recType === "work" ? "eser" : (recType === "uprising" ? "isyan" : (recType === "religion" ? "din" : (recType === "prehistory" ? "tarih_oncesi" : document.getElementById("evCategory").value)))),
         wiki: document.getElementById("evWiki").value.trim() || undefined,
         status: document.getElementById("evStatus").value,
         transition: document.getElementById("evTransition").value.trim(),
@@ -12391,6 +13380,8 @@
       if (existingEv && existingEv.genre) evObj.genre = existingEv.genre;
       if (existingEv && existingEv.religionSymbol) evObj.religionSymbol = existingEv.religionSymbol;
       if (existingEv && existingEv.religionColor) evObj.religionColor = existingEv.religionColor;
+      if (existingEv && existingEv.prehistoryType) evObj.prehistoryType = existingEv.prehistoryType;
+      if (existingEv && existingEv.prehistoryColor) evObj.prehistoryColor = existingEv.prehistoryColor;
       if (isSpan && endYearVal !== "") {
         evObj.endYear = Number(endYearVal);
         evObj.endMonth = document.getElementById("evEndMonth").value ? Number(document.getElementById("evEndMonth").value) : null;
@@ -12443,9 +13434,9 @@
       const customBendYears = bendsRaw ? bendsRaw.split(",").map(x => Number(x.trim())).filter(Number.isFinite) : [];
       state.config = {
         startYear: sY, endYear: eY,
-        cmPerYear: Math.max(0.05, Number(document.getElementById("cfgCmPerYear").value) || 8.0),
-        rowLengthCm: Math.max(10, Number(document.getElementById("cfgRowLengthCm").value) || 9600),
-        bendRadiusCm: Math.max(4, Number(document.getElementById("cfgBendRadiusCm").value) || 900),
+        cmPerYear: Math.max(0.05, Number(document.getElementById("cfgCmPerYear").value) || 1.0),
+        rowLengthCm: Math.max(10, Number(document.getElementById("cfgRowLengthCm").value) || 24000),
+        bendRadiusCm: Math.max(4, Number(document.getElementById("cfgBendRadiusCm").value) || 1800),
         customBendYears
       };
       rebuildGeometry(); saveState(); closeSettingsModal(); fitAll(true);
@@ -12541,11 +13532,11 @@
       e.preventDefault();
       const raw = document.getElementById("jumpInput").value.trim();
       if (!raw) return;
-      const dmy = raw.match(/^(\d{1,2})[./-](\d{1,2})[./-](-?\d{1,5})$/);
+      const dmy = raw.match(/^(\d{1,2})[./-](\d{1,2})[./-](-?\d{1,6})$/);
       if (dmy) { flyToYear(dateToDecimalYear(Number(dmy[3]), Number(dmy[2]), Number(dmy[1])), getDayViewZoom()); return; }
       const moMatch = raw.match(/^(?:mö|m\.ö\.?)\s*([\d.]+)$/i);
-      if (moMatch) { flyToYear(-Number(moMatch[1].replace(/\./g, "")), Math.max(state.cam.zoom, 0.25 / Math.max(0.5, state.config.cmPerYear))); return; }
-      if (/^-?[\d.]+$/.test(raw)) { flyToYear(Number(raw.replace(/\./g, "")), Math.max(state.cam.zoom, 0.25 / Math.max(0.5, state.config.cmPerYear))); return; }
+      if (moMatch) { flyToYear(-Number(moMatch[1].replace(/\./g, "")), Math.max(state.cam.zoom, 0.04 / Math.max(0.25, state.config.cmPerYear))); return; }
+      if (/^-?[\d.]+$/.test(raw)) { flyToYear(Number(raw.replace(/\./g, "")), Math.max(state.cam.zoom, 0.04 / Math.max(0.25, state.config.cmPerYear))); return; }
       const q = raw.toLowerCase();
       const match = state.events.find(ev => ev.title.toLowerCase().includes(q) || (ev.transition || "").toLowerCase().includes(q) || (ev.note || "").toLowerCase().includes(q));
       if (match) {
@@ -12553,12 +13544,16 @@
         if (isWorkRecord(match) && !state.showWorks) { state.showWorks = true; updateWorkToggleButtons(); }
         if (isUprisingRecord(match) && !state.showUprisings) { state.showUprisings = true; updateUprisingToggleButtons(); }
         if (isReligionRecord(match) && !state.showReligions) { state.showReligions = true; updateReligionToggleButtons(); }
+        if (isPrehistoryRecord(match) && !state.showPrehistory) { state.showPrehistory = true; updatePrehistoryToggleButtons(); }
         state.isolatedEventId = null;
         if (state.filterCategory !== "all" && state.filterCategory !== match.category) {
           state.filterCategory = "all"; renderRegionBar(); renderCategoryFilters();
         }
         selectEvent(match.id, true);
-        flyToYear(dateToDecimalYear(match.year, match.month, match.day), Math.max(state.cam.zoom, 0.25 / Math.max(0.5, state.config.cmPerYear)));
+        const targetZoom = isPrehistoryRecord(match)
+          ? Math.max(state.cam.zoom, 0.004 / Math.max(0.25, state.config.cmPerYear))
+          : Math.max(state.cam.zoom, 0.04 / Math.max(0.25, state.config.cmPerYear));
+        flyToYear(dateToDecimalYear(match.year, match.month, match.day), targetZoom);
       } else {
         state.listSearch = raw; document.getElementById("listSearchInput").value = raw; setDrawer(true, "list");
       }
@@ -12581,7 +13576,8 @@
 
     document.getElementById("btnZoomIn").addEventListener("click", () => zoomAround(canvasW / 2, canvasH / 2, 2.2, true, true));
     document.getElementById("btnZoomOut").addEventListener("click", () => zoomAround(canvasW / 2, canvasH / 2, 1 / 2.2, true, false));
-    document.getElementById("btnFocusSumer").addEventListener("click", () => flyToYear(-4500, 0.22 / Math.max(0.5, state.config.cmPerYear)));
+    document.getElementById("btnFocusPrehistory").addEventListener("click", () => flyToYear(-70000, 0.0022 / Math.max(0.25, state.config.cmPerYear)));
+    document.getElementById("btnFocusSumer").addEventListener("click", () => flyToYear(-2000, 0.012 / Math.max(0.25, state.config.cmPerYear)));
     document.getElementById("btnZoomDay").addEventListener("click", () => {
       const selEv = state.events.find(e => e.id === state.selectedEventId);
       if (selEv) flyToYear(dateToDecimalYear(selEv.year, selEv.month, selEv.day), getDayViewZoom());
@@ -12615,10 +13611,11 @@
       else if (e.key === "y" || e.key === "Y") toggleWorksVisibility();
       else if (e.key === "d" || e.key === "D") toggleUprisingsVisibility();
       else if (e.key === "r" || e.key === "R") toggleReligionsVisibility();
+      else if (e.key === "p" || e.key === "P") togglePrehistoryVisibility();
       else if (e.key === "h" || e.key === "H") {
         if (mapState.open) closeHistoryMap();
         else {
-          const sel = state.events.find(ev => ev.id === state.selectedEventId && !isWarRecord(ev) && !isWorkRecord(ev) && !isUprisingRecord(ev) && !isReligionRecord(ev));
+          const sel = state.events.find(ev => ev.id === state.selectedEventId && !isWarRecord(ev) && !isWorkRecord(ev) && !isUprisingRecord(ev) && !isReligionRecord(ev) && !isPrehistoryRecord(ev));
           openHistoryMap(sel ? sel.id : null);
         }
       }
@@ -12672,6 +13669,7 @@
     updateWorkToggleButtons();
     updateUprisingToggleButtons();
     updateReligionToggleButtons();
+    updatePrehistoryToggleButtons();
     renderRegionBar();
     renderCategoryFilters();
     resizeCanvas();
