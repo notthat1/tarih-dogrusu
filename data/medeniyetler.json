@@ -799,19 +799,19 @@
       "imageKind": "image"
     },
     {
-      "id": "rel-gobekli-tepe",
-      "title": "Göbekli Tepe & Neolitik Tapınak İnançları",
+      "id": "pre-gobekli-tepe",
+      "title": "Göbekli Tepe & Taş Tepeler (Şanlıurfa, Anadolu)",
       "year": -9600,
-      "recordType": "religion",
-      "category": "din",
-      "religionSymbol": "ankh",
-      "religionColor": "#b45309",
-      "genre": "Neolitik İnanç · İlk Anıtsal Tapınaklar",
-      "priority": 9,
-      "note": "Şanlıurfa'daki Göbekli Tepe, yerleşik tarımdan dahi önce avcı-toplayıcı toplulukların ortak ritüeller ve anıtsal tapınaklar etrafında örgütlendiğini gösterdi.",
+      "endYear": -8000,
+      "category": "tarih_oncesi",
+      "recordType": "prehistory",
+      "prehistoryType": "art",
+      "priority": 10,
+      "color": "#b45309",
       "wiki": "https://en.wikipedia.org/wiki/G%C3%B6bekli_Tepe",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/G%C3%B6bekli_Tepe%2C_Urfa.jpg/330px-G%C3%B6bekli_Tepe%2C_Urfa.jpg",
-      "imageKind": "image"
+      "imageKind": "image",
+      "note": "Şanlıurfa'da Çanak Çömleksiz Neolitik çağda (MÖ ~9600–8000) inşa edilen ve bilinen en eski anıtsal taş mimari topluluklarından biri (UNESCO Dünya Mirası). 10–20 tonluk T biçimli kireçtaşı dikilitaşlar üzerine tilki, yaban domuzu, turna, yılan ve akbaba kabartmaları işlenmiştir. Karahan Tepe ve diğer Taş Tepeler kazılarıyla birlikte, yerleşik tarım tam gelişmeden önce dahi avcı-toplayıcı toplulukların büyük ortak şölenler, ritüeller ve kalıcı taş yapılar etrafında örgütlenebildiğini kanıtlayarak eski 'önce tarım, sonra anıtsal yapı' kuramını kökten değiştirmiştir."
     },
     {
       "id": "pre-catalhoyuk",
