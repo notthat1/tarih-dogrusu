@@ -1,7 +1,7 @@
 // =========================================================================
 // 1. KANONİK VERİ: TARIM DEVRİMİ + SÜMERLERDEN GÜNÜMÜZE TÜM MEDENİYETLER
 // =========================================================================
-const DATA_REVISION = "rev-2026-12-28-v19-hominin-map-uprising-groups-evidence-mobile";
+const DATA_REVISION = "rev-2026-12-28-v20.2-catalhoyuk";
 
 const CATEGORIES = [
   { id: "mezopotamya", label: "Mezopotamya & Yakın Doğu",     short: "Mezopotamya",      cssVar: "--chart-1", fallback: "#3b82f6", lane: -2.5 },

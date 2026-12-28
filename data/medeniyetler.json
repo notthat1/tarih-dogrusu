@@ -814,6 +814,19 @@
       "imageKind": "image"
     },
     {
+      "id": "pre-catalhoyuk",
+      "title": "Çatalhöyük Neolitik Proto-Kenti (Konya, Anadolu)",
+      "year": -7500,
+      "endYear": -5700,
+      "category": "tarih_oncesi",
+      "recordType": "prehistory",
+      "prehistoryType": "art",
+      "priority": 10,
+      "color": "#059669",
+      "wiki": "https://en.wikipedia.org/wiki/%C3%87atalh%C3%B6y%C3%BCk",
+      "note": "Konya Çumra Ovası'nda 1.400 yılı aşkın süre kesintisiz iskân edilen, zirvesinde 5.000–8.000 kişilik nüfusa ulaşan dünyanın en ünlü Neolitik proto-kentlerinden biri (UNESCO Dünya Mirası). Birbirine bitişik, çatıdan girilen kerpiç evleri, duvar resimleri (boğa başları, av sahneleri ve ünlü Hasan Dağı / kent planı duvar resmi), obsidyen aynaları ve oturan kadın heykelcikleriyle tanınır. Ian Hodder yönetimindeki 25 yıllık modern kazılar, burada saray, kraliyet mezarı, merkezi tapınak veya keskin sınıf hiyerarşisi bulunmadığını; binlerce insanın ev içi ritüeller ve yatay mahalle dayanışmasıyla eşitlikçi bir düzen sürdürdüğünü ortaya koymuştur."
+    },
+    {
       "id": "civ-sumer",
       "year": -4500,
       "endYear": -2004,
