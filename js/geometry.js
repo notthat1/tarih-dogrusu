@@ -448,8 +448,8 @@ for (const chains of Object.values(SUCCESSION_CHAINS)) {
 // Medeniyetleri ana iskeletin üstüne (3 bölge) ve altına (3 bölge) ayırıp ardışık medeniyetleri aynı şeritte yan yana paketler
 function computeSubLanes() {
   const meta = {};
-  const REGION_GAP_SLOTS = 2.2;
-  const SPINE_HALF_CLEARANCE = 1.9;
+  const REGION_GAP_SLOTS = 1.3;
+  const SPINE_HALF_CLEARANCE = 1.4;
 
   function packGroup(indices, sign) {
     let cursor = SPINE_HALF_CLEARANCE;
@@ -847,15 +847,21 @@ function getViewportWorldBounds(padPx = 280) {
   return { minX: Math.min(tl.x, br.x), maxX: Math.max(tl.x, br.x), minY: Math.min(tl.y, br.y), maxY: Math.max(tl.y, br.y) };
 }
 
-// Her medeniyet çizgisine ferah, geniş ve yakınlaştırmayla rahatça açılan şerit aralığı verir
+// Tüm medeniyet şeritlerinin ekrana sığarak kronolojik sıralamayı net göstermesi için ekran yüksekliği bütçeli şerit aralığı
 function getLaneStepPx() {
   const rowSpacingPx = state.geom.R * 2 * PX_PER_CM * state.cam.zoom;
+  const usableH = Math.max(320, canvasH - 96);
   if (state.filterCategory !== "all") {
-    return Math.max(22, Math.min(72, rowSpacingPx * 0.18));
+    return Math.max(14, Math.min(34, (usableH * 0.72) / 10, rowSpacingPx * 0.16));
   }
-  const totalSlots = Math.max(10, state.totalGlobalSlots || 38);
-  // Genişletilmiş satır aralığının %86'sını tüm medeniyet şeritlerine ferahça dağıt, yakınlaşınca 62 px'e kadar aç!
-  return Math.max(4.5, Math.min(62, (rowSpacingPx * 0.86) / totalSlots));
+  const totalSlots = Math.max(10, state.totalGlobalSlots || 36);
+  const fitStep = (usableH * 0.90) / totalSlots;
+  const zoomBoost = state.cam.zoom > 0.025
+    ? Math.min(1, Math.log10(state.cam.zoom / 0.025) / 1.4)
+    : 0;
+  const viewportCap = Math.min(28, fitStep * (1 + zoomBoost * 0.45));
+  const rowCap = (rowSpacingPx * 0.84) / totalSlots;
+  return Math.max(0.8, Math.min(viewportCap, rowCap));
 }
 
 function getEventLaneOffsetPx(ev) {

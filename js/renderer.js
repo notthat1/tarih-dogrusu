@@ -1715,28 +1715,38 @@ function drawSpans(visibleIntervals) {
     const visS0 = Math.max(s0, visMinS);
     const visS1 = Math.min(s1, visMaxS);
     const visLenPx = (visS1 - visS0) * k;
-    if (laneStep >= 11 && visLenPx >= 85) {
+    if (laneStep >= 10.5 && visLenPx >= 80) {
       const midPt = evalCurveAtCm(state.geom, (visS0 + visS1) / 2);
       if (midPt.kind === "straight") {
         const spMid = worldToScreen(midPt.x + midPt.ty * (offsetPx / k), midPt.y - midPt.tx * (offsetPx / k));
-        if (spMid.x >= 40 && spMid.x <= canvasW - 40 && spMid.y >= 20 && spMid.y <= canvasH - 20) {
+        if (spMid.x >= 40 && spMid.x <= canvasW - 40 && spMid.y >= 16 && spMid.y <= canvasH - 16) {
+          const compact = laneStep < 19;
+          const fontPx = compact ? 10.5 : 12;
+          const pillH = compact ? Math.min(13, Math.max(10.5, laneStep - 1.5)) : 16;
+          const pillTop = compact ? spMid.y - pillH / 2 : spMid.y - 18.5;
           const label = `${getLocalizedTitle(ev)} (${formatYearLabel(ev.year)}–${ev.status === "ongoing" ? t("present") : formatYearLabel(ev.endYear)})`;
-          ctx.font = isFocus ? "700 12px system-ui, -apple-system, sans-serif" : "600 12px system-ui, -apple-system, sans-serif";
-          const wikiReserve = ev.wiki ? 40 : 0;
-          const maxChars = Math.max(8, Math.floor((visLenPx - 18 - wikiReserve) / 7));
+          ctx.font = `${isFocus ? 700 : 600} ${fontPx}px system-ui, -apple-system, sans-serif`;
+          const wikiReserve = ev.wiki ? 38 : 0;
+          const charW = compact ? 6.1 : 7;
+          const maxChars = Math.max(8, Math.floor((visLenPx - 14 - wikiReserve) / charW));
           const shortLbl = label.length > maxChars ? label.slice(0, maxChars - 1) + "…" : label;
           const tw = ctx.measureText(shortLbl).width;
-          const totalW = tw + (ev.wiki ? 38 : 0);
+          const totalW = tw + (ev.wiki ? 36 : 0);
           const leftX = spMid.x - totalW / 2;
           ctx.fillStyle = theme.card;
-          ctx.globalAlpha = 0.88;
-          ctx.fillRect(leftX - 5, spMid.y - 20, totalW + 10, 17);
+          ctx.globalAlpha = compact ? 0.94 : 0.88;
+          ctx.fillRect(leftX - 4, pillTop, totalW + 8, pillH);
+          if (compact) {
+            ctx.fillStyle = col;
+            ctx.globalAlpha = isFocus ? 1 : 0.85;
+            ctx.fillRect(leftX - 4, pillTop, 2.5, pillH);
+          }
           ctx.textAlign = "left";
           ctx.textBaseline = "middle";
           ctx.fillStyle = isFocus ? col : theme.fg;
-          ctx.globalAlpha = isFocus ? 1 : 0.92;
-          ctx.fillText(shortLbl, leftX, spMid.y - 11.5);
-          if (ev.wiki) drawWikiPill(leftX + tw + 5, spMid.y - 19.5, ev);
+          ctx.globalAlpha = isFocus ? 1 : 0.94;
+          ctx.fillText(shortLbl, leftX + (compact ? 1.5 : 0), pillTop + pillH / 2 + 0.5);
+          if (ev.wiki) drawWikiPill(leftX + tw + (compact ? 5.5 : 4), pillTop + (pillH - 16) / 2, ev);
         }
       }
     }
@@ -1987,7 +1997,7 @@ function drawEvents(visibleIntervals) {
     const visSpanPx = (Math.min(sEnd, visMaxS) - Math.max(sStart, visMinS)) * k;
     const hasInlineRibbonLabel = hasEnd && (
       ((isWar || isUp || isRel || isPre) && visSpanPx >= 110) ||
-      (!isWar && !isUp && !isRel && !isPre && getLaneStepPx() >= 11 && visSpanPx >= 85)
+      (!isWar && !isUp && !isRel && !isPre && getLaneStepPx() >= 10.5 && visSpanPx >= 80)
     );
 
     let chosenBox = null;
