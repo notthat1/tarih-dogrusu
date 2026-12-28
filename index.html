@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="./data/territories.js"></script>
+  <script src="./data/civ_timelines.js"></script>
   <style>
     :root {
       --background: #f8fafc;
@@ -170,6 +171,22 @@
       </button>
 
       <button
+        id="btnToggleCivsHeader"
+        type="button"
+        aria-pressed="true"
+        aria-haspopup="true"
+        aria-expanded="false"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border-indigo-500/40 hover:bg-indigo-500/25"
+        title="Medeniyet kategorilerini seç, tekil medeniyet odakla veya medeniyetin kendi doğrusuna gir (Kısayol: C)"
+      >
+        <span class="text-sm leading-none" aria-hidden="true">🏛</span>
+        <span id="btnToggleCivsLabel" class="whitespace-nowrap">Medeniyetler: Açık</span>
+        <svg class="w-3 h-3 shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+
+      <button
         id="btnToggleWarsHeader"
         type="button"
         aria-pressed="true"
@@ -325,11 +342,17 @@
     </div>
   </header>
 
+  <!-- Medeniyetler & Kategoriler Menüsü (Çoklu Kategori + Tekil Medeniyet Seçici) -->
+  <div id="civsDropdownMenu" role="menu" aria-label="Medeniyetler ve Kategoriler" class="hidden fixed z-50 w-96 max-w-[calc(100vw-16px)] max-h-[calc(100vh-88px)] overflow-y-auto thin-scroll rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-2xl p-2.5 text-xs"></div>
+
   <!-- Yazılı Eserler Grup Menüsü (Edebi, Felsefi, Bilimsel, Dinsel, Kayıt, Tarih) -->
   <div id="worksDropdownMenu" role="menu" aria-label="Yazılı Eser Grupları" class="hidden fixed z-50 w-80 max-w-[calc(100vw-16px)] max-h-[calc(100vh-88px)] overflow-y-auto thin-scroll rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-2xl p-2.5 text-xs"></div>
 
   <!-- Bölge Filtresi Şeridi -->
   <div id="regionBar" class="shrink-0 z-10 bg-[var(--card)]/95 border-b border-[var(--border)] px-3 py-1.5 flex items-center gap-1.5 overflow-x-auto thin-scroll"></div>
+
+  <!-- Medeniyet İç Doğrusu (Deep-Dive) Üst Şeridi -->
+  <div id="civFocusBanner" class="hidden shrink-0 z-10 bg-indigo-500/10 border-b border-indigo-500/35 px-3 py-1.5 flex items-center gap-2 overflow-x-auto thin-scroll"></div>
 
   <!-- Ana Çalışma Alanı -->
   <main class="relative flex-1 min-h-0 flex overflow-hidden">
@@ -339,6 +362,12 @@
 
       <!-- Tam Ekran / Tam Tuval Modu Minimal Yüzen Bar -->
       <div id="zenFloatingBar" class="hidden absolute top-3 right-3 z-20 items-center gap-1.5 bg-[var(--card)]/95 backdrop-blur border border-[var(--border)] shadow-lg rounded-xl p-1.5 text-xs">
+        <button id="btnZenExitCivFocus" type="button" class="hidden px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700 cursor-pointer" title="Ana dünya tarih doğrusuna dön (Esc)">
+          ← Ana Doğru
+        </button>
+        <button id="btnZenCivs" type="button" class="px-2.5 py-1 rounded-lg border border-indigo-500/40 bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 font-medium hover:bg-indigo-500/25 cursor-pointer" title="Medeniyet kategorilerini veya tek bir medeniyeti seç (Kısayol: C)">
+          🏛 Medeniyetler: Açık ▾
+        </button>
         <button id="btnZenWars" type="button" class="px-2.5 py-1 rounded-lg border border-red-500/40 bg-red-600/15 text-red-500 font-medium hover:bg-red-600/25 cursor-pointer" title="Savaşları göster/gizle (S)">
           ⚔ Savaşlar: Açık
         </button>
@@ -10288,6 +10317,7 @@
       uprisingLaneMeta: {}, // Ana iskelet üzerindeki isyan/devrim/halk mücadelelerinin konumu
       religionLaneMeta: {}, // Ana iskelet üzerindeki din, peygamber ve dinsel hareketlerin konumu
       prehistoryLaneMeta: {}, // Ana iskelet üzerindeki tarih öncesi (fosil, göç, mağara sanatı) konumu
+      milestoneLaneMeta: {}, // Medeniyet iç doğrusundaki önemli olayların konumu
       cam: { zoom: 0.02, panX: 80, panY: 80 },
       targetCam: null,
       targetCamSpeed: 0.22,
@@ -10301,7 +10331,23 @@
       measureB: null,
       drawerOpen: false,
       drawerTab: "list",
-      filterCategory: "all", // "all" | region id | "savas" | "eser" | "isyan" | "din" | "tarih_oncesi"
+      filterCategory: "all", // "all" | region id | "medeniyetler" | "savas" | "eser" | "isyan" | "din" | "tarih_oncesi"
+      showCivs: true,        // Medeniyet şeritlerinin görünürlüğü
+      civCategoryFilters: {  // 6 medeniyet bölgesinin bağımsız çoklu seçim durumu
+        mezopotamya: true,
+        afrika: true,
+        avrupa: true,
+        asya_bati: true,
+        asya_dogu: true,
+        amerika: true
+      },
+      civsMenuOpen: false,
+      civsMenuAnchorId: "btnToggleCivsHeader",
+      civPickerSearch: "",
+      civFocusId: null,      // Bir medeniyetin kendi tarih doğrusunun içindeysek o medeniyetin ID'si
+      civFocusData: null,    // { civ, periods, events }
+      civFocusLayers: { periods: true, milestones: true, wars: true, works: true, uprisings: true, religions: true },
+      savedWorldState: null, // Medeniyet iç doğrusundan çıkarken ana dünya doğrusuna dönmek için yedek
       showWars: true,        // Ana iskelet üzerinde savaş/muharebe görünürlüğü
       showWorks: true,       // Ana iskelet üzerinde yazılı eserler görünürlüğü
       workGroupFilters: {    // 6 yazılı eser grubunun bağımsız aç/kapa durumu
@@ -10334,9 +10380,31 @@
     function isOngoingReligion(ev) { return isReligionRecord(ev) && ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== ""; }
     function isPrehistoryRecord(ev) { return ev && (ev.recordType === "prehistory" || ev.category === "tarih_oncesi"); }
     function isOngoingPrehistory(ev) { return isPrehistoryRecord(ev) && ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== ""; }
-    function isRegionFilterActive() {
-      return state.filterCategory !== "all" && state.filterCategory !== "savas" && state.filterCategory !== "eser" && state.filterCategory !== "isyan" && state.filterCategory !== "din" && state.filterCategory !== "tarih_oncesi";
+    function isMilestoneRecord(ev) { return ev && (ev.recordType === "milestone" || ev.category === "olay"); }
+    function isCivilizationRecord(ev) {
+      return ev && !isWarRecord(ev) && !isWorkRecord(ev) && !isUprisingRecord(ev) && !isReligionRecord(ev) && !isPrehistoryRecord(ev) && !isMilestoneRecord(ev);
     }
+    function isCivCategoryEnabled(ev) {
+      return Boolean(ev && state.civCategoryFilters && state.civCategoryFilters[ev.category]);
+    }
+    function getEnabledCivCategories() {
+      return CATEGORIES.filter(c => state.civCategoryFilters && state.civCategoryFilters[c.id]);
+    }
+    function getSourceEvents() {
+      return (state.civFocusId && state.civFocusData) ? state.civFocusData.events : state.events;
+    }
+    function findEventById(id) {
+      if (!id) return null;
+      if (state.civFocusId && state.civFocusData) {
+        const hit = state.civFocusData.events.find(e => e.id === id);
+        if (hit) return hit;
+      }
+      return state.events.find(e => e.id === id) || null;
+    }
+    function isRegionFilterActive() {
+      return state.filterCategory !== "all" && state.filterCategory !== "medeniyetler" && state.filterCategory !== "savas" && state.filterCategory !== "eser" && state.filterCategory !== "isyan" && state.filterCategory !== "din" && state.filterCategory !== "tarih_oncesi";
+    }
+    const MILESTONE_COLOR = { main: "#ca8a04", bright: "#eab308", light: "#fef9c3", dark: "#854d0e" };
     const WORK_COLOR = { main: "#b45309", bright: "#d97706", light: "#fef3c7", dark: "#78350f" };
     const WORK_GROUPS = [
       { id: "edebi",    label: "Edebi",    icon: "📖", desc: "Destan, şiir, roman, tiyatro",          main: "#d97706", bright: "#f59e0b", light: "#fef3c7" },
@@ -10468,9 +10536,12 @@
       state.subLaneMeta = meta;
       state.totalGlobalSlots = Math.max(topReach, bottomReach) * 2;
 
+      const srcEvents = getSourceEvents();
+      const spanScale = Math.max(10, (state.config.endYear - state.config.startYear));
+
       // Ana iskelet üzerindeki süregelen savaşları (war) çakışmasız kompakt şeritlere yerleştir (0, +1, -1, +2, -2...)
       const warMeta = {};
-      const ongoingWars = state.events
+      const ongoingWars = srcEvents
         .filter(ev => isOngoingWar(ev))
         .sort((a, b) => dateToDecimalYear(a.year, a.month, a.day) - dateToDecimalYear(b.year, b.month, b.day));
       const warLaneEnds = [];
@@ -10497,7 +10568,7 @@
 
       // Eşzamanlı savaş/muharebelere grafik boyama ile farklı renkler ver; tek başına olanlar kırmızı kalır
       const warColorMeta = {};
-      const allWars = state.events
+      const allWars = srcEvents
         .filter(ev => isWarRecord(ev))
         .map(ev => {
           const iv = getWarInterval(ev);
@@ -10541,16 +10612,17 @@
 
       // Yakın tarihli yazılı eserleri ana iskelet koridorunda (alt/üst kompakt kademelerle) üst üste binmeden diz
       const workMeta = {};
-      const works = state.events
+      const works = srcEvents
         .filter(ev => isWorkRecord(ev))
         .sort((a, b) => dateToDecimalYear(a.year, a.month, a.day) - dateToDecimalYear(b.year, b.month, b.day));
       const workSlotLastYear = [];
       const workSlotPattern = [0, -1, 1, -2, 2];
+      const workGapY = state.civFocusId ? Math.max(3, Math.min(35, spanScale * 0.03)) : 35;
       for (const wk of works) {
         const y = dateToDecimalYear(wk.year, wk.month, wk.day);
         let assigned = -1;
         for (let i = 0; i < workSlotLastYear.length; i++) {
-          if (y >= workSlotLastYear[i] + 35) {
+          if (y >= workSlotLastYear[i] + workGapY) {
             assigned = i;
             workSlotLastYear[i] = y;
             break;
@@ -10567,17 +10639,18 @@
 
       // İsyan, devrim ve halk mücadelelerini ana iskelet koridorunda kompakt ve çakışmasız şeritlere diz
       const upMeta = {};
-      const uprisings = state.events
+      const uprisings = srcEvents
         .filter(ev => isUprisingRecord(ev))
         .sort((a, b) => dateToDecimalYear(a.year, a.month, a.day) - dateToDecimalYear(b.year, b.month, b.day));
       const upEnds = [];
       const upPattern = [1, -1, 2, -2, 0];
+      const upGapY = state.civFocusId ? Math.max(2, Math.min(10, spanScale * 0.015)) : 6;
       for (const u of uprisings) {
         const y0 = dateToDecimalYear(u.year, u.month, u.day);
         const y1 = isOngoingUprising(u) ? dateToDecimalYear(u.endYear, u.endMonth, u.endDay) : y0;
         let assigned = -1;
         for (let i = 0; i < upEnds.length; i++) {
-          if (y0 >= upEnds[i] + 6) {
+          if (y0 >= upEnds[i] + upGapY) {
             assigned = i;
             upEnds[i] = y1;
             break;
@@ -10594,17 +10667,18 @@
 
       // Dinler, peygamberler ve dinsel hareketleri ana iskelet koridorunda çakışmasız şeritlere diz
       const relMeta = {};
-      const rels = state.events
+      const rels = srcEvents
         .filter(ev => isReligionRecord(ev))
         .sort((a, b) => dateToDecimalYear(a.year, a.month, a.day) - dateToDecimalYear(b.year, b.month, b.day));
       const relEnds = [];
       const relPattern = [-1, 1, -2, 2, 0];
+      const relGapY = state.civFocusId ? Math.max(3, Math.min(18, spanScale * 0.02)) : 18;
       for (const r of rels) {
         const y0 = dateToDecimalYear(r.year, r.month, r.day);
         const y1 = isOngoingReligion(r) ? dateToDecimalYear(r.endYear, r.endMonth, r.endDay) : y0;
         let assigned = -1;
         for (let i = 0; i < relEnds.length; i++) {
-          if (y0 >= relEnds[i] + 18) {
+          if (y0 >= relEnds[i] + relGapY) {
             assigned = i;
             relEnds[i] = y1;
             break;
@@ -10621,7 +10695,7 @@
 
       // Tarih öncesi (fosil, mağara sanatı, göç, karşılaşma) kayıtlarını çakışmasız şeritlere diz
       const preMeta = {};
-      const pres = state.events
+      const pres = srcEvents
         .filter(ev => isPrehistoryRecord(ev))
         .sort((a, b) => dateToDecimalYear(a.year, a.month, a.day) - dateToDecimalYear(b.year, b.month, b.day));
       const preEnds = [];
@@ -10645,6 +10719,33 @@
         preMeta[p.id] = { slot };
       }
       state.prehistoryLaneMeta = preMeta;
+
+      // Medeniyet iç doğrusundaki önemli olayları (⭐) çakışmasız şeritlere diz
+      const msMeta = {};
+      const milestones = srcEvents
+        .filter(ev => isMilestoneRecord(ev))
+        .sort((a, b) => dateToDecimalYear(a.year, a.month, a.day) - dateToDecimalYear(b.year, b.month, b.day));
+      const msEnds = [];
+      const msPattern = [0, 1, -1, 2, -2];
+      const msGapY = Math.max(3, Math.min(24, spanScale * 0.025));
+      for (const m of milestones) {
+        const y0 = dateToDecimalYear(m.year, m.month, m.day);
+        let assigned = -1;
+        for (let i = 0; i < msEnds.length; i++) {
+          if (y0 >= msEnds[i] + msGapY) {
+            assigned = i;
+            msEnds[i] = y0;
+            break;
+          }
+        }
+        if (assigned === -1) {
+          assigned = msEnds.length;
+          msEnds.push(y0);
+        }
+        const slot = assigned < msPattern.length ? msPattern[assigned] : ((assigned % 2 === 0 ? 1 : -1) * Math.ceil(assigned / 2));
+        msMeta[m.id] = { slot };
+      }
+      state.milestoneLaneMeta = msMeta;
     }
 
     function getWarLaneOffsetPx(ev) {
@@ -10684,6 +10785,13 @@
       return m.slot * step;
     }
 
+    function getMilestoneLaneOffsetPx(ev) {
+      const m = state.milestoneLaneMeta[ev.id];
+      if (!m) return 0;
+      const step = Math.max(12, Math.min(24, getLaneStepPx() * 0.66));
+      return m.slot * step;
+    }
+
     function getZoomBounds() {
       const minZoom = 0.00004;
       const maxZoom = Math.max(400, (64 * 365.25) / (Math.max(0.05, state.config.cmPerYear) * PX_PER_CM));
@@ -10694,7 +10802,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           revision: DATA_REVISION,
-          config: state.config,
+          config: state.savedWorldState ? state.savedWorldState.config : state.config,
           events: state.events
         }));
       } catch (_) {}
@@ -11146,8 +11254,21 @@
     }
 
     function getActiveEvents() {
+      if (state.civFocusId && state.civFocusData) {
+        return state.civFocusData.events.filter(ev => {
+          if (isMilestoneRecord(ev)) return state.civFocusLayers.milestones;
+          if (isWarRecord(ev)) return state.civFocusLayers.wars;
+          if (isWorkRecord(ev)) return state.civFocusLayers.works && isWorkGroupEnabled(ev);
+          if (isUprisingRecord(ev)) return state.civFocusLayers.uprisings;
+          if (isReligionRecord(ev)) return state.civFocusLayers.religions;
+          return true;
+        });
+      }
       if (state.isolatedEventId) {
         return state.events.filter(ev => ev.id === state.isolatedEventId);
+      }
+      if (state.filterCategory === "medeniyetler") {
+        return state.events.filter(ev => isCivilizationRecord(ev) && isCivCategoryEnabled(ev));
       }
       if (state.filterCategory === "savas") {
         return state.events.filter(ev => isWarRecord(ev));
@@ -11166,7 +11287,7 @@
       }
       if (isRegionFilterActive()) {
         // Yukarıdan bir medeniyet bölgesi seçildiğinde SADECE o bölge görünsün
-        return state.events.filter(ev => !isWarRecord(ev) && !isWorkRecord(ev) && !isUprisingRecord(ev) && !isReligionRecord(ev) && !isPrehistoryRecord(ev) && ev.category === state.filterCategory);
+        return state.events.filter(ev => isCivilizationRecord(ev) && ev.category === state.filterCategory);
       }
       return state.events.filter(ev => {
         if (isWarRecord(ev)) return state.showWars;
@@ -11174,8 +11295,172 @@
         if (isUprisingRecord(ev)) return state.showUprisings;
         if (isReligionRecord(ev)) return state.showReligions;
         if (isPrehistoryRecord(ev)) return state.showPrehistory;
-        return true;
+        return state.showCivs && isCivCategoryEnabled(ev);
       });
+    }
+
+    // Medeniyet iç doğrusunda gelişim dönemlerini renkli şeritler ve etiketlerle çizer
+    function drawCivFocusPeriods(visibleIntervals) {
+      if (!state.civFocusId || !state.civFocusData || !state.civFocusLayers.periods) return;
+      const periods = state.civFocusData.periods || [];
+      if (!periods.length) return;
+      const k = PX_PER_CM * state.cam.zoom;
+      const visMinS = visibleIntervals.length ? Math.min(...visibleIntervals.map(v => v.s0)) : 0;
+      const visMaxS = visibleIntervals.length ? Math.max(...visibleIntervals.map(v => v.s1)) : state.geom.totalCm;
+
+      for (const p of periods) {
+        const s0 = Math.max(0, yearToArcCm(p.startYear));
+        const s1 = Math.min(state.geom.totalCm, yearToArcCm(p.endYear));
+        if (s1 <= s0 || s1 < visMinS - 10 || s0 > visMaxS + 10) continue;
+        const col = p.color || theme.primary;
+        const cs0 = Math.max(s0, visMinS - 20);
+        const cs1 = Math.min(s1, visMaxS + 20);
+
+        ctx.save();
+        // Geniş saydam dönem bandı
+        ctx.beginPath();
+        drawRibbonSubpath(cs0, cs1, 0, 8);
+        ctx.lineCap = "butt";
+        ctx.lineJoin = "round";
+        ctx.lineWidth = 34;
+        ctx.strokeStyle = col;
+        ctx.globalAlpha = theme.isLight ? 0.14 : 0.20;
+        ctx.stroke();
+
+        // Üst renkli kılavuz çizgisi
+        ctx.beginPath();
+        drawRibbonSubpath(cs0, cs1, -17, 8);
+        ctx.lineWidth = 3.2;
+        ctx.strokeStyle = col;
+        ctx.globalAlpha = 0.85;
+        ctx.stroke();
+
+        // Dönem başlangıç/bitiş sınır çizgisi
+        for (const sEdge of [s0, s1]) {
+          if (sEdge < visMinS - 5 || sEdge > visMaxS + 5) continue;
+          const pe = evalCurveAtCm(state.geom, sEdge);
+          const spA = worldToScreen(pe.x + pe.ty * (-22 / k), pe.y - pe.tx * (-22 / k));
+          const spB = worldToScreen(pe.x + pe.ty * (22 / k), pe.y - pe.tx * (22 / k));
+          ctx.beginPath();
+          ctx.moveTo(spA.x, spA.y);
+          ctx.lineTo(spB.x, spB.y);
+          ctx.lineWidth = 1.6;
+          ctx.strokeStyle = col;
+          ctx.globalAlpha = 0.65;
+          ctx.stroke();
+        }
+
+        // Düz şerit ortasında dönem başlığı etiketi
+        const visS0 = Math.max(s0, visMinS);
+        const visS1 = Math.min(s1, visMaxS);
+        const visLenPx = (visS1 - visS0) * k;
+        if (visLenPx >= 64) {
+          const sMid = getSpanCenterArc(s0, s1, visMinS, visMaxS);
+          const midPt = evalCurveAtCm(state.geom, sMid);
+          if (midPt.kind === "straight") {
+            const spLbl = worldToScreen(midPt.x + midPt.ty * (-30 / k), midPt.y - midPt.tx * (-30 / k));
+            if (spLbl.x >= 40 && spLbl.x <= canvasW - 40 && spLbl.y >= 18 && spLbl.y <= canvasH - 18) {
+              const fullLbl = `${p.title} (${formatYearLabel(p.startYear)}–${formatYearLabel(p.endYear)})`;
+              ctx.font = "700 11.5px system-ui, -apple-system, sans-serif";
+              const maxChars = Math.max(10, Math.floor((visLenPx - 14) / 6.8));
+              const shortLbl = fullLbl.length > maxChars ? fullLbl.slice(0, maxChars - 1) + "…" : fullLbl;
+              const tw = ctx.measureText(shortLbl).width;
+              const bw = tw + 16, bh = 20;
+              roundRect(ctx, spLbl.x - bw / 2, spLbl.y - bh / 2, bw, bh, 6);
+              ctx.fillStyle = theme.card;
+              ctx.globalAlpha = 0.94;
+              ctx.fill();
+              ctx.lineWidth = 1.4;
+              ctx.strokeStyle = col;
+              ctx.globalAlpha = 0.9;
+              ctx.stroke();
+              ctx.fillStyle = col;
+              ctx.textAlign = "center";
+              ctx.textBaseline = "middle";
+              ctx.globalAlpha = 1;
+              ctx.fillText(shortLbl, spLbl.x, spLbl.y + 0.5);
+            }
+          }
+        }
+        ctx.restore();
+      }
+    }
+
+    // Vektörel altın yıldız önemli olay sembolü (⭐)
+    function drawMilestoneEmblem(x, y, r, isFocus) {
+      ctx.save();
+      ctx.translate(x, y);
+      if (isFocus) {
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 1.55, 0, Math.PI * 2);
+        ctx.fillStyle = MILESTONE_COLOR.bright;
+        ctx.globalAlpha = 0.25;
+        ctx.fill();
+        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = MILESTONE_COLOR.bright;
+        ctx.globalAlpha = 0.7;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.fillStyle = isFocus ? MILESTONE_COLOR.bright : MILESTONE_COLOR.main;
+      ctx.fill();
+      ctx.lineWidth = isFocus ? 2.1 : 1.5;
+      ctx.strokeStyle = theme.card;
+      ctx.stroke();
+
+      // 5 köşeli yıldız
+      const outerR = r * 0.62, innerR = r * 0.28;
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const ang = -Math.PI / 2 + (i * Math.PI) / 5;
+        const rad = i % 2 === 0 ? outerR : innerR;
+        const px = Math.cos(ang) * rad, py = Math.sin(ang) * rad;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = "#fffbeb";
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Medeniyet iç doğrusundaki önemli olayları (⭐) çizer
+    function drawMilestones(visibleIntervals) {
+      if (!state.civFocusId || !state.civFocusData || !state.civFocusLayers.milestones) return;
+      const k = PX_PER_CM * state.cam.zoom;
+      const visMinS = visibleIntervals.length ? Math.min(...visibleIntervals.map(v => v.s0)) : 0;
+      const visMaxS = visibleIntervals.length ? Math.max(...visibleIntervals.map(v => v.s1)) : state.geom.totalCm;
+      const items = state.civFocusData.events.filter(ev => isMilestoneRecord(ev));
+      const ordered = [...items].sort((a, b) => {
+        const aHi = (a.id === state.selectedEventId || a.id === state.hoveredEventId) ? 1 : 0;
+        const bHi = (b.id === state.selectedEventId || b.id === state.hoveredEventId) ? 1 : 0;
+        return aHi - bHi;
+      });
+      for (const ev of ordered) {
+        const s0 = yearToArcCm(dateToDecimalYear(ev.year, ev.month, ev.day));
+        if (s0 < visMinS - 8 || s0 > visMaxS + 8) continue;
+        const pt = evalCurveAtCm(state.geom, s0);
+        const offsetPx = getMilestoneLaneOffsetPx(ev);
+        const spSpine = worldToScreen(pt.x, pt.y);
+        const sp = worldToScreen(pt.x + pt.ty * (offsetPx / k), pt.y - pt.tx * (offsetPx / k));
+        if (sp.x < -28 || sp.x > canvasW + 28 || sp.y < -28 || sp.y > canvasH + 28) continue;
+        const isFocus = ev.id === state.selectedEventId || ev.id === state.hoveredEventId;
+        if (Math.abs(offsetPx) > 1.5) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(spSpine.x, spSpine.y);
+          ctx.lineTo(sp.x, sp.y);
+          ctx.strokeStyle = MILESTONE_COLOR.bright;
+          ctx.lineWidth = isFocus ? 1.8 : 1.1;
+          ctx.globalAlpha = isFocus ? 0.9 : 0.5;
+          ctx.stroke();
+          ctx.restore();
+        }
+        const rad = isFocus ? 11.5 : 8.8;
+        drawMilestoneEmblem(sp.x, sp.y, rad, isFocus);
+        state.hitTargets.push({ id: ev.id, box: null, dotX: sp.x, dotY: sp.y, dotR: rad + 5 });
+      }
     }
 
     // Vektörel devrim / halk mücadelesi meşale-yıldız sembolü (✊)
@@ -11234,22 +11519,24 @@
 
     // İsyan, devrim ve halk mücadelelerini tarih doğrusu üzerinde çizer
     function drawUprisings(visibleIntervals) {
-      if (state.isolatedEventId) {
+      let ups;
+      if (state.civFocusId) {
+        if (!state.civFocusData || !state.civFocusLayers.uprisings) return;
+        ups = state.civFocusData.events.filter(ev => isUprisingRecord(ev));
+      } else if (state.isolatedEventId) {
         const iso = state.events.find(e => e.id === state.isolatedEventId);
         if (!iso || !isUprisingRecord(iso)) return;
+        ups = [iso];
       } else {
-        if (isRegionFilterActive()) return;
+        if (isRegionFilterActive() || state.filterCategory === "medeniyetler") return;
         if (state.filterCategory === "savas" || state.filterCategory === "eser" || state.filterCategory === "din" || state.filterCategory === "tarih_oncesi") return;
         if (!state.showUprisings && state.filterCategory !== "isyan") return;
+        ups = state.events.filter(ev => isUprisingRecord(ev));
       }
 
       const k = PX_PER_CM * state.cam.zoom;
       const visMinS = visibleIntervals.length ? Math.min(...visibleIntervals.map(v => v.s0)) : 0;
       const visMaxS = visibleIntervals.length ? Math.max(...visibleIntervals.map(v => v.s1)) : state.geom.totalCm;
-
-      const ups = state.isolatedEventId
-        ? state.events.filter(ev => ev.id === state.isolatedEventId)
-        : state.events.filter(ev => isUprisingRecord(ev));
 
       const ordered = [...ups].sort((a, b) => {
         const aHi = (a.id === state.selectedEventId || a.id === state.hoveredEventId) ? 1 : 0;
@@ -11574,22 +11861,24 @@
 
     // Dinler, peygamberler ve dinsel hareketleri kendi geleneksel sembolleriyle tarih doğrusu üzerinde çizer
     function drawReligions(visibleIntervals) {
-      if (state.isolatedEventId) {
+      let rels;
+      if (state.civFocusId) {
+        if (!state.civFocusData || !state.civFocusLayers.religions) return;
+        rels = state.civFocusData.events.filter(ev => isReligionRecord(ev));
+      } else if (state.isolatedEventId) {
         const iso = state.events.find(e => e.id === state.isolatedEventId);
         if (!iso || !isReligionRecord(iso)) return;
+        rels = [iso];
       } else {
-        if (isRegionFilterActive()) return;
+        if (isRegionFilterActive() || state.filterCategory === "medeniyetler") return;
         if (state.filterCategory === "savas" || state.filterCategory === "eser" || state.filterCategory === "isyan" || state.filterCategory === "tarih_oncesi") return;
         if (!state.showReligions && state.filterCategory !== "din") return;
+        rels = state.events.filter(ev => isReligionRecord(ev));
       }
 
       const k = PX_PER_CM * state.cam.zoom;
       const visMinS = visibleIntervals.length ? Math.min(...visibleIntervals.map(v => v.s0)) : 0;
       const visMaxS = visibleIntervals.length ? Math.max(...visibleIntervals.map(v => v.s1)) : state.geom.totalCm;
-
-      const rels = state.isolatedEventId
-        ? state.events.filter(ev => ev.id === state.isolatedEventId)
-        : state.events.filter(ev => isReligionRecord(ev));
 
       const ordered = [...rels].sort((a, b) => {
         const aHi = (a.id === state.selectedEventId || a.id === state.hoveredEventId) ? 1 : 0;
@@ -11795,11 +12084,12 @@
 
     // Tarih öncesi (ilk Homo sapiens fosilleri, mağara sanatı, Neandertal/Denisova karşılaşmaları, büyük göçler)
     function drawPrehistory(visibleIntervals) {
+      if (state.civFocusId) return;
       if (state.isolatedEventId) {
         const iso = state.events.find(e => e.id === state.isolatedEventId);
         if (!iso || !isPrehistoryRecord(iso)) return;
       } else {
-        if (isRegionFilterActive()) return;
+        if (isRegionFilterActive() || state.filterCategory === "medeniyetler") return;
         if (state.filterCategory === "savas" || state.filterCategory === "eser" || state.filterCategory === "isyan" || state.filterCategory === "din") return;
         if (!state.showPrehistory && state.filterCategory !== "tarih_oncesi") return;
       }
@@ -11974,21 +12264,23 @@
 
     // Tarih doğrusu üzerinde yazılı eserleri (kil tabletler, papirüsler, klasikler) çizer
     function drawWrittenWorks(visibleIntervals) {
-      if (state.isolatedEventId) {
+      let works;
+      if (state.civFocusId) {
+        if (!state.civFocusData || !state.civFocusLayers.works) return;
+        works = state.civFocusData.events.filter(ev => isWorkRecord(ev) && isWorkGroupEnabled(ev));
+      } else if (state.isolatedEventId) {
         const iso = state.events.find(e => e.id === state.isolatedEventId);
         if (!iso || !isWorkRecord(iso)) return;
+        works = [iso];
       } else {
-        if (isRegionFilterActive()) return;
+        if (isRegionFilterActive() || state.filterCategory === "medeniyetler") return;
         if (state.filterCategory === "savas" || state.filterCategory === "isyan" || state.filterCategory === "din" || state.filterCategory === "tarih_oncesi") return;
         if (!state.showWorks && state.filterCategory !== "eser") return;
+        works = state.events.filter(ev => isWorkRecord(ev) && isWorkGroupEnabled(ev));
       }
       const k = PX_PER_CM * state.cam.zoom;
       const visMinS = visibleIntervals.length ? Math.min(...visibleIntervals.map(v => v.s0)) : 0;
       const visMaxS = visibleIntervals.length ? Math.max(...visibleIntervals.map(v => v.s1)) : state.geom.totalCm;
-
-      const works = state.isolatedEventId
-        ? state.events.filter(ev => ev.id === state.isolatedEventId)
-        : state.events.filter(ev => isWorkRecord(ev) && isWorkGroupEnabled(ev));
       const ordered = [...works].sort((a, b) => {
         const aHi = (a.id === state.selectedEventId || a.id === state.hoveredEventId) ? 1 : 0;
         const bHi = (b.id === state.selectedEventId || b.id === state.hoveredEventId) ? 1 : 0;
@@ -12165,21 +12457,23 @@
 
     // Ana iskelet üzerinde süregelen savaş çizgileri (⚔━━) ve tekil muharebe sembolleri (⚔)
     function drawWarsAndBattles(visibleIntervals) {
-      if (state.isolatedEventId) {
+      let wars;
+      if (state.civFocusId) {
+        if (!state.civFocusData || !state.civFocusLayers.wars) return;
+        wars = state.civFocusData.events.filter(ev => isWarRecord(ev));
+      } else if (state.isolatedEventId) {
         const iso = state.events.find(e => e.id === state.isolatedEventId);
         if (!iso || !isWarRecord(iso)) return;
+        wars = [iso];
       } else {
-        if (isRegionFilterActive()) return;
+        if (isRegionFilterActive() || state.filterCategory === "medeniyetler") return;
         if (state.filterCategory === "eser" || state.filterCategory === "isyan" || state.filterCategory === "din" || state.filterCategory === "tarih_oncesi") return;
         if (!state.showWars && state.filterCategory !== "savas") return;
+        wars = state.events.filter(ev => isWarRecord(ev));
       }
       const k = PX_PER_CM * state.cam.zoom;
       const visMinS = visibleIntervals.length ? Math.min(...visibleIntervals.map(v => v.s0)) : 0;
       const visMaxS = visibleIntervals.length ? Math.max(...visibleIntervals.map(v => v.s1)) : state.geom.totalCm;
-
-      const wars = state.isolatedEventId
-        ? state.events.filter(ev => ev.id === state.isolatedEventId)
-        : state.events.filter(ev => isWarRecord(ev));
       const ordered = [...wars].sort((a, b) => {
         const aHi = (a.id === state.selectedEventId || a.id === state.hoveredEventId) ? 1 : 0;
         const bHi = (b.id === state.selectedEventId || b.id === state.hoveredEventId) ? 1 : 0;
@@ -12282,6 +12576,7 @@
     }
 
     function drawSpans(visibleIntervals) {
+      if (state.civFocusId) return;
       const k = PX_PER_CM * state.cam.zoom;
       const activeEvents = getActiveEvents();
       const visMinS = visibleIntervals.length ? Math.min(...visibleIntervals.map(v => v.s0)) : 0;
@@ -12294,7 +12589,7 @@
       });
 
       for (const ev of ordered) {
-        if (isWarRecord(ev) || isWorkRecord(ev) || isUprisingRecord(ev) || isReligionRecord(ev) || isPrehistoryRecord(ev)) continue;
+        if (!isCivilizationRecord(ev)) continue;
         const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
         if (!hasEnd) continue;
 
@@ -12457,7 +12752,7 @@
       const focusCandidates = new Map();
       const rowSpacingPx = state.geom.R * 2 * k;
       const maxStemPx = Math.max(24, Math.min(76, rowSpacingPx * 0.28));
-      const maxStaticCards = state.isolatedEventId ? 1 : (k > 2.2 ? 16 : 11);
+      const maxStaticCards = state.isolatedEventId ? 1 : (state.civFocusId ? 24 : (k > 2.2 ? 16 : 11));
 
       function buildCardVisualData(ev) {
         const decStart = dateToDecimalYear(ev.year, ev.month, ev.day);
@@ -12469,22 +12764,23 @@
         const isUp = isUprisingRecord(ev);
         const isRel = isReligionRecord(ev);
         const isPre = isPrehistoryRecord(ev);
+        const isMs = isMilestoneRecord(ev);
         const wg = isWork ? getWorkGroupInfo(ev) : null;
         const relSym = isRel ? getReligionSymbolChar(ev) : "";
         const preSym = isPre ? getPrehistorySymbolChar(ev) : "";
         // Kaydırmada kutuların gezinmemesi için sabit gerçek merkez noktası
         const sAnchor = hasEnd
-          ? ((isWar || isUp || isRel || isPre) ? getSpanCenterArc(sStart, sEnd, visMinS, visMaxS) : (sStart + sEnd) / 2)
+          ? ((isWar || isUp || isRel || isPre || isMs) ? getSpanCenterArc(sStart, sEnd, visMinS, visMaxS) : (sStart + sEnd) / 2)
           : sStart;
         const pt = evalCurveAtCm(state.geom, sAnchor);
-        const offsetPx = isWar ? getWarLaneOffsetPx(ev) : (isWork ? getWorkLaneOffsetPx(ev) : (isUp ? getUprisingLaneOffsetPx(ev) : (isRel ? getReligionLaneOffsetPx(ev) : (isPre ? getPrehistoryLaneOffsetPx(ev) : (hasEnd ? getEventLaneOffsetPx(ev) : 0)))));
+        const offsetPx = isWar ? getWarLaneOffsetPx(ev) : (isWork ? getWorkLaneOffsetPx(ev) : (isUp ? getUprisingLaneOffsetPx(ev) : (isRel ? getReligionLaneOffsetPx(ev) : (isPre ? getPrehistoryLaneOffsetPx(ev) : (isMs ? getMilestoneLaneOffsetPx(ev) : (hasEnd ? getEventLaneOffsetPx(ev) : 0))))));
         const sp = worldToScreen(pt.x + pt.ty * (offsetPx / k), pt.y - pt.tx * (offsetPx / k));
         const wc = isWar ? getWarColorInfo(ev) : null;
-        const col = isWar ? wc.main : (isWork ? wg.bright : (isUp ? UPRISING_COLOR.main : (isRel ? getReligionColor(ev) : (isPre ? getPrehistoryColor(ev) : (theme.catColors[ev.category] || theme.primary)))));
-        const badge = isWar ? { symbol: "⚔" } : (isWork ? { symbol: wg.icon } : (isUp ? { symbol: "✊" } : (isRel ? { symbol: relSym } : (isPre ? { symbol: preSym } : statusBadgeInfo(ev.status)))));
-        const prefix = isWar ? "⚔ " : (isWork ? wg.icon + " " : (isUp ? "✊ " : (isRel ? relSym + " " : (isPre ? preSym + " " : ""))));
+        const col = isWar ? wc.main : (isWork ? wg.bright : (isUp ? UPRISING_COLOR.main : (isRel ? getReligionColor(ev) : (isPre ? getPrehistoryColor(ev) : (isMs ? MILESTONE_COLOR.bright : (theme.catColors[ev.category] || theme.primary))))));
+        const badge = isWar ? { symbol: "⚔" } : (isWork ? { symbol: wg.icon } : (isUp ? { symbol: "✊" } : (isRel ? { symbol: relSym } : (isPre ? { symbol: preSym } : (isMs ? { symbol: "⭐" } : statusBadgeInfo(ev.status))))));
+        const prefix = isWar ? "⚔ " : (isWork ? wg.icon + " " : (isUp ? "✊ " : (isRel ? relSym + " " : (isPre ? preSym + " " : (isMs ? "⭐ " : "")))));
         const dateStr = hasEnd
-          ? `${prefix}${formatYearLabel(ev.year)}–${ev.status === "ongoing" ? "Günümüz" : formatYearLabel(ev.endYear)} ${isWar || isWork || isUp || isRel || isPre ? "" : badge.symbol}`.trim()
+          ? `${prefix}${formatYearLabel(ev.year)}–${ev.status === "ongoing" ? "Günümüz" : formatYearLabel(ev.endYear)} ${isWar || isWork || isUp || isRel || isPre || isMs ? "" : badge.symbol}`.trim()
           : `${prefix}${formatEventDate(ev)}`;
         const titleStr = ev.title.length > 24 ? ev.title.slice(0, 23) + "…" : ev.title;
 
@@ -12495,11 +12791,11 @@
 
         const cardW = Math.max(114, Math.min(218, Math.max(titleW + 20, dateW + 24)));
         const cardH = 34;
-        return { ev, hasEnd, sStart, sEnd, sAnchor, pt, sp, wc, col, isWar, isWork, isUp, isRel, isPre, dateStr, titleStr, cardW, cardH };
+        return { ev, hasEnd, sStart, sEnd, sAnchor, pt, sp, wc, col, isWar, isWork, isUp, isRel, isPre, isMs, dateStr, titleStr, cardW, cardH };
       }
 
       function paintCardItem(item, box, isSelected, isHovered) {
-        const { ev, sp, col, wc, isWar, isWork, isUp, isRel, isPre, dateStr, titleStr } = item;
+        const { ev, sp, col, wc, isWar, isWork, isUp, isRel, isPre, isMs, dateStr, titleStr } = item;
         const isFocus = isSelected || isHovered;
         ctx.save();
         ctx.beginPath();
@@ -12525,6 +12821,9 @@
         } else if (isPre) {
           ctx.globalAlpha = 1;
           drawPrehistoryEmblem(sp.x, sp.y, isFocus ? 13 : (state.cam.zoom < 0.002 ? 7.5 : 10.2), ev.prehistoryType, col, isFocus);
+        } else if (isMs) {
+          ctx.globalAlpha = 1;
+          drawMilestoneEmblem(sp.x, sp.y, isFocus ? 11.5 : 8.8, isFocus);
         } else {
           ctx.beginPath(); ctx.arc(sp.x, sp.y, isFocus ? 5.5 : 4, 0, Math.PI * 2);
           ctx.fillStyle = col; ctx.globalAlpha = 1; ctx.fill();
@@ -12787,6 +13086,7 @@
       state.hitTargets = [];
       state.wikiHitTargets = [];
       drawFullTrack(visibleIntervals);
+      drawCivFocusPeriods(visibleIntervals);
       drawSpans(visibleIntervals);
       drawTicks(visibleIntervals);
       drawWarsAndBattles(visibleIntervals);
@@ -12794,6 +13094,7 @@
       drawUprisings(visibleIntervals);
       drawReligions(visibleIntervals);
       drawPrehistory(visibleIntervals);
+      drawMilestones(visibleIntervals);
       drawMeasurement();
       drawEvents(visibleIntervals);
       drawHoverIndicator();
@@ -12846,7 +13147,7 @@
           const s0 = yearToArcCm(dateToDecimalYear(ev.year, ev.month, ev.day));
           const s1 = yearToArcCm(dateToDecimalYear(ev.endYear, ev.endMonth, ev.endDay));
           if (s < s0 - (8 / k) || s > s1 + (8 / k)) continue;
-          const lanePx = isWarRecord(ev) ? getWarLaneOffsetPx(ev) : (isUprisingRecord(ev) ? getUprisingLaneOffsetPx(ev) : (isReligionRecord(ev) ? getReligionLaneOffsetPx(ev) : (isPrehistoryRecord(ev) ? getPrehistoryLaneOffsetPx(ev) : getEventLaneOffsetPx(ev))));
+          const lanePx = isWarRecord(ev) ? getWarLaneOffsetPx(ev) : (isUprisingRecord(ev) ? getUprisingLaneOffsetPx(ev) : (isReligionRecord(ev) ? getReligionLaneOffsetPx(ev) : (isPrehistoryRecord(ev) ? getPrehistoryLaneOffsetPx(ev) : (isMilestoneRecord(ev) ? getMilestoneLaneOffsetPx(ev) : getEventLaneOffsetPx(ev)))));
           const d = Math.abs(normalPx - lanePx);
           if (d < bestDist) { bestDist = d; bestId = ev.id; }
         }
@@ -12858,7 +13159,7 @@
     function updateHoverTooltip(eventId) {
       const tip = document.getElementById("hoverTooltip");
       if (!eventId) { tip.classList.add("hidden"); return; }
-      const ev = state.events.find(e => e.id === eventId);
+      const ev = findEventById(eventId);
       if (!ev) { tip.classList.add("hidden"); return; }
 
       const isWar = isWarRecord(ev);
@@ -12866,18 +13167,19 @@
       const isUp = isUprisingRecord(ev);
       const isRel = isReligionRecord(ev);
       const isPre = isPrehistoryRecord(ev);
+      const isMs = isMilestoneRecord(ev);
       const wg = isWork ? getWorkGroupInfo(ev) : null;
       const relSym = isRel ? getReligionSymbolChar(ev) : "";
       const preSym = isPre ? getPrehistorySymbolChar(ev) : "";
-      const col = isWar ? getWarColorInfo(ev).main : (isWork ? wg.bright : (isUp ? UPRISING_COLOR.main : (isRel ? getReligionColor(ev) : (isPre ? getPrehistoryColor(ev) : (theme.catColors[ev.category] || theme.primary)))));
+      const col = isWar ? getWarColorInfo(ev).main : (isWork ? wg.bright : (isUp ? UPRISING_COLOR.main : (isRel ? getReligionColor(ev) : (isPre ? getPrehistoryColor(ev) : (isMs ? MILESTONE_COLOR.bright : (theme.catColors[ev.category] || theme.primary))))));
       const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
       const durYears = hasEnd ? Math.abs(dateToDecimalYear(ev.endYear, ev.endMonth, ev.endDay) - dateToDecimalYear(ev.year, ev.month, ev.day)) : 0;
 
       document.getElementById("htDot").style.background = col;
-      document.getElementById("htTitle").textContent = (isWar ? "⚔ " : (isWork ? wg.icon + " " : (isUp ? "✊ " : (isRel ? relSym + " " : (isPre ? preSym + " " : ""))))) + ev.title;
+      document.getElementById("htTitle").textContent = (isWar ? "⚔ " : (isWork ? wg.icon + " " : (isUp ? "✊ " : (isRel ? relSym + " " : (isPre ? preSym + " " : (isMs ? "⭐ " : "")))))) + ev.title;
       document.getElementById("htDates").textContent = hasEnd
-        ? `${(isUp || isRel || isPre) && ev.genre ? ev.genre + " · " : ""}${formatEventDate(ev)} – ${formatEventDate(ev, true)} · ${formatCmLength(durYears * state.config.cmPerYear)}`
-        : `${isSingleBattle(ev) ? "Tekil Muharebe · " : (isWork ? `${wg.label}${ev.genre ? " · " + ev.genre : ""} · ` : ((isUp || isRel || isPre) ? ((ev.genre || (isUp ? "İsyan / Devrim" : (isRel ? "Din & İnanç" : "Tarih Öncesi"))) + " · ") : ""))}${formatEventDate(ev)}`;
+        ? `${(isUp || isRel || isPre || isMs) && ev.genre ? ev.genre + " · " : ""}${formatEventDate(ev)} – ${formatEventDate(ev, true)} · ${formatCmLength(durYears * state.config.cmPerYear)}`
+        : `${isSingleBattle(ev) ? "Tekil Muharebe · " : (isWork ? `${wg.label}${ev.genre ? " · " + ev.genre : ""} · ` : ((isUp || isRel || isPre || isMs) ? ((ev.genre || (isUp ? "İsyan / Devrim" : (isRel ? "Din & İnanç" : (isMs ? "Önemli Olay" : "Tarih Öncesi")))) + " · ") : ""))}${formatEventDate(ev)}`;
       document.getElementById("htTransition").textContent = ev.transition || (ev.note ? ev.note.slice(0, 125) + (ev.note.length > 125 ? "…" : "") : "");
       const wikiHint = document.getElementById("htWikiHint");
       if (ev.wiki) {
@@ -13102,6 +13404,680 @@
     document.getElementById("btnZenRegions").addEventListener("click", () => setDrawer(!state.drawerOpen, "list"));
     document.getElementById("btnZenAdd").addEventListener("click", () => openEventModal());
 
+    // =========================================================================
+    // 9a. MEDENİYETLER AÇILIR MENÜSÜ (KATEGORİ & TEKİL MEDENİYET SEÇİCİ)
+    // =========================================================================
+    function getCivsButtonLabelText() {
+      if (state.civFocusId && state.civFocusData) {
+        const shortT = state.civFocusData.civ.title.split("(")[0].trim();
+        return `Doğru: ${shortT.length > 14 ? shortT.slice(0, 13) + "…" : shortT}`;
+      }
+      if (state.isolatedEventId) {
+        const iso = state.events.find(e => e.id === state.isolatedEventId);
+        if (iso && isCivilizationRecord(iso)) {
+          const shortT = iso.title.split("(")[0].trim();
+          return `Medeniyet: ${shortT.length > 13 ? shortT.slice(0, 12) + "…" : shortT}`;
+        }
+      }
+      const enabled = getEnabledCivCategories();
+      if (!state.showCivs || enabled.length === 0) return "Medeniyetler: Kapalı";
+      if (enabled.length === CATEGORIES.length) return "Medeniyetler: Açık";
+      if (enabled.length === 1) return `Medeniyetler: ${enabled[0].short}`;
+      return `Medeniyetler: ${enabled.length}/${CATEGORIES.length}`;
+    }
+
+    function updateCivToggleButtons() {
+      const enabled = getEnabledCivCategories();
+      const inFocus = Boolean(state.civFocusId);
+      const on = inFocus || (state.showCivs && enabled.length > 0);
+      const labelTxt = getCivsButtonLabelText();
+      const hdrBtn = document.getElementById("btnToggleCivsHeader");
+      const hdrLbl = document.getElementById("btnToggleCivsLabel");
+      if (hdrBtn && hdrLbl) {
+        hdrBtn.setAttribute("aria-pressed", String(on));
+        hdrBtn.setAttribute("aria-expanded", String(Boolean(state.civsMenuOpen)));
+        hdrLbl.textContent = labelTxt;
+        hdrBtn.className = `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
+          inFocus
+            ? "bg-indigo-600 text-white border-transparent hover:bg-indigo-700"
+            : (on
+              ? "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border-indigo-500/40 hover:bg-indigo-500/25"
+              : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:bg-[var(--accent)] opacity-85")
+        }`;
+      }
+      const zenBtn = document.getElementById("btnZenCivs");
+      if (zenBtn) {
+        zenBtn.textContent = `🏛 ${labelTxt} ▾`;
+        zenBtn.className = `px-2.5 py-1 rounded-lg border transition cursor-pointer ${
+          inFocus
+            ? "border-transparent bg-indigo-600 text-white font-medium hover:bg-indigo-700"
+            : (on
+              ? "border-indigo-500/40 bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 font-medium hover:bg-indigo-500/25"
+              : "border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:bg-[var(--accent)]")
+        }`;
+      }
+      const zenExitBtn = document.getElementById("btnZenExitCivFocus");
+      if (zenExitBtn) zenExitBtn.classList.toggle("hidden", !inFocus);
+    }
+
+    function applyCivFilterChange() {
+      updateCivToggleButtons();
+      renderCivsDropdownMenu();
+      renderRegionBar();
+      renderCategoryFilters();
+      if (state.drawerOpen) { renderEventList(); renderDetailView(); }
+      requestRender();
+    }
+
+    function toggleCivsVisibility(force = null) {
+      if (state.civFocusId) { exitCivilizationTimeline(); return; }
+      const next = force !== null ? Boolean(force) : !state.showCivs;
+      state.showCivs = next;
+      state.isolatedEventId = null;
+      if (state.showCivs && getEnabledCivCategories().length === 0) {
+        for (const c of CATEGORIES) state.civCategoryFilters[c.id] = true;
+      }
+      if (!state.showCivs && (state.filterCategory === "medeniyetler" || isRegionFilterActive())) {
+        state.filterCategory = "all";
+      }
+      applyCivFilterChange();
+    }
+
+    function setAllCivCategories(enableAll = true) {
+      if (state.civFocusId) exitCivilizationTimeline(false);
+      state.isolatedEventId = null;
+      for (const c of CATEGORIES) state.civCategoryFilters[c.id] = Boolean(enableAll);
+      state.showCivs = Boolean(enableAll);
+      if (isRegionFilterActive()) state.filterCategory = "all";
+      if (!state.showCivs && state.filterCategory === "medeniyetler") state.filterCategory = "all";
+      applyCivFilterChange();
+    }
+
+    function toggleCivCategory(catId) {
+      if (!CATEGORY_MAP[catId]) return;
+      if (state.civFocusId) exitCivilizationTimeline(false);
+      state.isolatedEventId = null;
+      if (isRegionFilterActive()) state.filterCategory = "all";
+      if (!state.showCivs) {
+        state.showCivs = true;
+        state.civCategoryFilters[catId] = true;
+      } else {
+        state.civCategoryFilters[catId] = !state.civCategoryFilters[catId];
+        if (getEnabledCivCategories().length === 0) {
+          state.showCivs = false;
+          if (state.filterCategory === "medeniyetler") state.filterCategory = "all";
+        }
+      }
+      applyCivFilterChange();
+    }
+
+    function isolateCivCategory(catId) {
+      if (!CATEGORY_MAP[catId]) return;
+      if (state.civFocusId) exitCivilizationTimeline(false);
+      state.isolatedEventId = null;
+      if (isRegionFilterActive()) state.filterCategory = "all";
+      const enabled = getEnabledCivCategories();
+      const alreadySole = state.showCivs && enabled.length === 1 && enabled[0].id === catId;
+      if (alreadySole) {
+        for (const c of CATEGORIES) state.civCategoryFilters[c.id] = true;
+        state.showCivs = true;
+      } else {
+        for (const c of CATEGORIES) state.civCategoryFilters[c.id] = (c.id === catId);
+        state.showCivs = true;
+      }
+      applyCivFilterChange();
+    }
+
+    function selectSingleCivilization(civId) {
+      const civ = state.events.find(e => e.id === civId);
+      if (!civ) return;
+      if (state.civFocusId) exitCivilizationTimeline(false);
+      if (state.isolatedEventId === civId) {
+        state.isolatedEventId = null;
+        applyCivFilterChange();
+        return;
+      }
+      state.showCivs = true;
+      if (state.civCategoryFilters[civ.category] !== undefined) state.civCategoryFilters[civ.category] = true;
+      state.filterCategory = "all";
+      state.isolatedEventId = civId;
+      state.selectedEventId = civId;
+      closeCivsDropdown();
+      applyCivFilterChange();
+      setDrawer(true, "detail");
+      const midY = civ.endYear !== undefined && civ.endYear !== null && civ.endYear !== ""
+        ? (civ.year + civ.endYear) / 2
+        : civ.year;
+      const spanY = Math.max(40, Math.abs((civ.endYear || civ.year) - civ.year));
+      const targetZoom = Math.max(0.015, Math.min(0.35, (canvasW * 0.55) / (spanY * state.config.cmPerYear * PX_PER_CM)));
+      flyToYear(midY, targetZoom);
+    }
+
+    function positionCivsDropdown() {
+      const menu = document.getElementById("civsDropdownMenu");
+      if (!menu) return;
+      const anchor = document.getElementById(state.civsMenuAnchorId || "btnToggleCivsHeader") || document.getElementById("btnToggleCivsHeader");
+      if (!anchor || !anchor.getBoundingClientRect) return;
+      const rect = anchor.getBoundingClientRect();
+      const menuW = Math.min(368, Math.max(280, window.innerWidth - 16));
+      menu.style.width = `${menuW}px`;
+      let left = rect.left;
+      if (left + menuW > window.innerWidth - 8) left = window.innerWidth - menuW - 8;
+      if (left < 8) left = 8;
+      const top = Math.min(window.innerHeight - 80, rect.bottom + 6);
+      menu.style.left = `${Math.round(left)}px`;
+      menu.style.top = `${Math.round(top)}px`;
+    }
+
+    function openCivsDropdown(anchorId = "btnToggleCivsHeader") {
+      closeWorksDropdown();
+      state.civsMenuOpen = true;
+      state.civsMenuAnchorId = anchorId;
+      renderCivsDropdownMenu();
+      const menu = document.getElementById("civsDropdownMenu");
+      if (menu) {
+        menu.classList.remove("hidden");
+        positionCivsDropdown();
+      }
+      updateCivToggleButtons();
+    }
+
+    function closeCivsDropdown() {
+      if (!state.civsMenuOpen) return;
+      state.civsMenuOpen = false;
+      const menu = document.getElementById("civsDropdownMenu");
+      if (menu) menu.classList.add("hidden");
+      updateCivToggleButtons();
+    }
+
+    function toggleCivsDropdown(anchorId = "btnToggleCivsHeader") {
+      if (state.civsMenuOpen && state.civsMenuAnchorId === anchorId) closeCivsDropdown();
+      else openCivsDropdown(anchorId);
+    }
+
+    function renderCivPickerList() {
+      const listEl = document.getElementById("civPickerList");
+      if (!listEl) return;
+      const q = (state.civPickerSearch || "").trim().toLowerCase();
+      const allCivs = state.events
+        .filter(e => isCivilizationRecord(e) && e.id && e.id.startsWith("civ-"))
+        .sort((a, b) => a.year - b.year);
+      const filtered = q
+        ? allCivs.filter(c => c.title.toLowerCase().includes(q) || (CATEGORY_MAP[c.category]?.label || "").toLowerCase().includes(q) || String(c.year).includes(q))
+        : allCivs.filter(c => !state.showCivs || isCivCategoryEnabled(c));
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="py-3 text-center text-[11px] text-[var(--muted-foreground)]">Eşleşen medeniyet bulunamadı.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(c => {
+        const col = theme.catColors[c.category] || (CATEGORY_MAP[c.category]?.fallback || "#6366f1");
+        const isIso = state.isolatedEventId === c.id;
+        const isFoc = state.civFocusId === c.id;
+        const yrs = `${formatYearLabel(c.year)}–${c.status === "ongoing" ? "Günümüz" : formatYearLabel(c.endYear)}`;
+        return `
+          <div class="flex items-center gap-1 rounded-lg px-1.5 py-1 border transition ${
+            isFoc ? "bg-indigo-600/15 border-indigo-500/50" : (isIso ? "bg-emerald-600/15 border-emerald-500/50" : "border-transparent hover:bg-[var(--accent)]")
+          }">
+            <button type="button" data-civ-pick="${c.id}" class="flex-1 min-w-0 flex items-center gap-1.5 text-left cursor-pointer" title="Doğru üzerinde yalnızca bu medeniyeti göster ve odaklan">
+              <span class="w-2 h-2 rounded-full shrink-0" style="background:${col}"></span>
+              <span class="truncate text-[11px] font-medium text-[var(--foreground)]">${escapeHtml(c.title)}</span>
+              <span class="shrink-0 text-[10px] font-mono text-[var(--muted-foreground)]">${escapeHtml(yrs)}</span>
+            </button>
+            <button type="button" data-civ-enter="${c.id}" class="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-medium bg-indigo-600/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 hover:bg-indigo-600 hover:text-white transition cursor-pointer" title="Bu medeniyetin kendi tarih doğrusuna gir (dönemler, olaylar, savaşlar, eserler)">🔭 Doğrusu</button>
+          </div>`;
+      }).join("");
+
+      listEl.querySelectorAll("button[data-civ-pick]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          selectSingleCivilization(btn.dataset.civPick);
+        });
+      });
+      listEl.querySelectorAll("button[data-civ-enter]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          closeCivsDropdown();
+          enterCivilizationTimeline(btn.dataset.civEnter);
+        });
+      });
+    }
+
+    function renderCivsDropdownMenu() {
+      const menu = document.getElementById("civsDropdownMenu");
+      if (!menu) return;
+      const allCivs = state.events.filter(e => isCivilizationRecord(e));
+      const counts = {};
+      for (const c of CATEGORIES) counts[c.id] = 0;
+      for (const civ of allCivs) {
+        if (counts[civ.category] !== undefined) counts[civ.category]++;
+      }
+      const enabled = getEnabledCivCategories();
+      const activeTotal = state.showCivs ? allCivs.filter(e => isCivCategoryEnabled(e)).length : 0;
+      const allOn = !state.isolatedEventId && !state.civFocusId && state.showCivs && enabled.length === CATEGORIES.length;
+      const onlyCivsMode = !state.isolatedEventId && !state.civFocusId && state.filterCategory === "medeniyetler";
+
+      menu.innerHTML = `
+        <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-[var(--border)]">
+          <div class="font-semibold text-xs text-[var(--foreground)] flex items-center gap-1.5">
+            <span>🏛</span>
+            <span>Medeniyetler &amp; Kategoriler</span>
+          </div>
+          <span class="px-1.5 py-0.5 rounded-md font-mono text-[11px] bg-[var(--accent)] text-[var(--foreground)]">${state.civFocusId ? "İç Doğru" : (state.isolatedEventId ? "Tekil" : (state.showCivs ? `${activeTotal}/${allCivs.length}` : "Kapalı"))}</span>
+        </div>
+        ${state.civFocusId && state.civFocusData ? `
+          <button type="button" data-cm-action="exit-focus" class="w-full mb-2 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition cursor-pointer flex items-center justify-center gap-1.5">
+            <span>←</span>
+            <span>Ana Dünya Doğrusuna Dön</span>
+          </button>` : ""}
+        <div class="grid grid-cols-3 gap-1.5 mb-2">
+          <button type="button" data-cm-action="all" class="px-2 py-1.5 rounded-lg text-[11px] font-medium border transition cursor-pointer ${
+            allOn ? "bg-indigo-600 text-white border-transparent" : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
+          }">✓ Hepsi</button>
+          <button type="button" data-cm-action="hide" class="px-2 py-1.5 rounded-lg text-[11px] font-medium border transition cursor-pointer ${
+            !state.showCivs && !state.civFocusId ? "bg-slate-700 text-white border-transparent" : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
+          }">✕ Gizle</button>
+          <button type="button" data-cm-action="only-layer" class="px-2 py-1.5 rounded-lg text-[11px] font-medium border transition cursor-pointer ${
+            onlyCivsMode ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent" : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
+          }" title="Doğru üzerinde yalnızca seçili medeniyetleri göster">🎯 Sadece Medeniyet</button>
+        </div>
+        <div class="space-y-1 mb-2.5">
+          ${CATEGORIES.map(c => {
+            const col = theme.catColors[c.id] || c.fallback;
+            const checked = !state.isolatedEventId && state.showCivs && Boolean(state.civCategoryFilters[c.id]);
+            const isSole = checked && enabled.length === 1;
+            const cnt = counts[c.id] || 0;
+            return `
+              <div class="flex items-center gap-1.5 rounded-xl border px-2 py-1.5 transition ${
+                checked ? "bg-[var(--accent)]/70 border-[var(--border)]" : "bg-[var(--background)] border-[var(--border)]/70 opacity-75 hover:opacity-100"
+              }">
+                <button type="button" data-cc-toggle="${c.id}" class="flex-1 min-w-0 flex items-center gap-2 text-left cursor-pointer">
+                  <span class="w-4 h-4 rounded flex items-center justify-center text-[10px] font-bold shrink-0 border transition" style="${
+                    checked ? `background:${col};border-color:${col};color:#fff;` : "border-color:var(--border);color:transparent;"
+                  }">✓</span>
+                  <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${col}"></span>
+                  <span class="min-w-0 flex-1">
+                    <span class="flex items-center gap-1 text-xs font-semibold text-[var(--foreground)] truncate">
+                      <span class="truncate">${c.label}</span>
+                      <span class="font-mono text-[11px] font-normal text-[var(--muted-foreground)] shrink-0">(${cnt})</span>
+                    </span>
+                  </span>
+                </button>
+                <button type="button" data-cc-only="${c.id}" class="shrink-0 px-2 py-1 rounded-md text-[10px] font-medium border transition cursor-pointer ${
+                  isSole
+                    ? "text-white border-transparent"
+                    : "bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] hover:border-transparent"
+                }" style="${isSole ? `background:${col};` : ""}" title="${isSole ? "Tüm bölgeleri tekrar aç" : `Yalnızca ${c.label} medeniyetlerini göster`}">${isSole ? "Tümü" : "Sadece"}</button>
+              </div>`;
+          }).join("")}
+        </div>
+        <div class="pt-2 border-t border-[var(--border)]">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-[11px] font-semibold text-[var(--foreground)]">🎯 Tekil Medeniyet Seç veya Doğrusuna Gir</span>
+            ${state.isolatedEventId ? `<button type="button" data-cm-action="clear-iso" class="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold hover:underline cursor-pointer">Tekili Kapat ✕</button>` : ""}
+          </div>
+          <input id="civPickerSearch" type="text" value="${escapeHtml(state.civPickerSearch || "")}" placeholder="Medeniyet ara (ör. Osmanlı, Roma, Sümer, Fransa)..." class="w-full px-2.5 py-1.5 mb-1.5 text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <div id="civPickerList" class="max-h-48 overflow-y-auto thin-scroll space-y-0.5 pr-0.5"></div>
+        </div>
+        <div class="mt-2 pt-1.5 border-t border-[var(--border)] text-[10px] text-[var(--muted-foreground)] flex items-center justify-between gap-2">
+          <span>Medeniyet adına tıkla: tekil seç · <strong>🔭 Doğrusu</strong>: kendi doğrusuna gir</span>
+          <span class="font-mono shrink-0">Kısayol: C</span>
+        </div>
+      `;
+
+      renderCivPickerList();
+
+      const searchInput = menu.querySelector("#civPickerSearch");
+      if (searchInput) {
+        searchInput.addEventListener("click", (e) => e.stopPropagation());
+        searchInput.addEventListener("input", (e) => {
+          state.civPickerSearch = e.target.value;
+          renderCivPickerList();
+        });
+      }
+
+      menu.querySelectorAll("button[data-cm-action]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const act = btn.dataset.cmAction;
+          if (act === "exit-focus") { closeCivsDropdown(); exitCivilizationTimeline(); }
+          else if (act === "all") setAllCivCategories(true);
+          else if (act === "hide") toggleCivsVisibility(false);
+          else if (act === "clear-iso") {
+            state.isolatedEventId = null;
+            applyCivFilterChange();
+          } else if (act === "only-layer") {
+            if (state.civFocusId) exitCivilizationTimeline(false);
+            state.isolatedEventId = null;
+            if (state.filterCategory === "medeniyetler") {
+              state.filterCategory = "all";
+            } else {
+              state.filterCategory = "medeniyetler";
+              state.showCivs = true;
+              if (getEnabledCivCategories().length === 0) {
+                for (const c of CATEGORIES) state.civCategoryFilters[c.id] = true;
+              }
+            }
+            applyCivFilterChange();
+          }
+        });
+      });
+
+      menu.querySelectorAll("button[data-cc-toggle]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleCivCategory(btn.dataset.ccToggle);
+        });
+      });
+
+      menu.querySelectorAll("button[data-cc-only]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          isolateCivCategory(btn.dataset.ccOnly);
+        });
+      });
+    }
+
+    document.getElementById("btnToggleCivsHeader").addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleCivsDropdown("btnToggleCivsHeader");
+    });
+    document.getElementById("btnZenCivs").addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleCivsDropdown("btnZenCivs");
+    });
+    document.getElementById("btnZenExitCivFocus").addEventListener("click", () => exitCivilizationTimeline());
+    document.addEventListener("click", (e) => {
+      if (!state.civsMenuOpen) return;
+      const menu = document.getElementById("civsDropdownMenu");
+      const hdrBtn = document.getElementById("btnToggleCivsHeader");
+      const zenBtn = document.getElementById("btnZenCivs");
+      if (menu && menu.contains(e.target)) return;
+      if (hdrBtn && hdrBtn.contains(e.target)) return;
+      if (zenBtn && zenBtn.contains(e.target)) return;
+      closeCivsDropdown();
+    });
+
+    // =========================================================================
+    // 9b. MEDENİYETİN KENDİ TARİH DOĞRUSUNA GİRME MODU (DEEP-DIVE TIMELINE)
+    // =========================================================================
+    function escapeRegexStr(s) {
+      return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function inferMilestoneWorkGroup(ms) {
+      const txt = `${ms.title || ""} ${ms.note || ""}`.toLowerCase();
+      if (/(kanun|anayasa|ferman|tablet|kayıt|sözleşme|alfabe|yazı|kipu|matbaa|vergi|şart|bildirge|antlaşma)/.test(txt)) return "kayit";
+      if (/(felsef|okul|düşün|siyaset|ahlak|bilgelik|hikmet|konfüçyüs|upanişad)/.test(txt)) return "felsefi";
+      if (/(tıp|matemat|astronom|rasathane|harita|sismograf|pusula|optik|cebir|sıfır|bilim|kuantum|gramer)/.test(txt)) return "bilimsel";
+      if (/(kur'an|tevrat|incil|rigveda|sutra|ilah|kutsal|din|budist|tapınak)/.test(txt)) return "dinsel";
+      if (/(tarih|vakayiname|kronik|seyahatname|shiji|babürname|nutuk|gözlem)/.test(txt)) return "tarih";
+      return "edebi";
+    }
+
+    function buildCivFocusData(civ) {
+      const spec = (window.CIVILIZATION_TIMELINES && window.CIVILIZATION_TIMELINES[civ.id]) || null;
+      const civStart = civ.year;
+      const civEnd = (civ.endYear !== undefined && civ.endYear !== null && civ.endYear !== "") ? civ.endYear : 2026;
+      const periods = spec && Array.isArray(spec.periods) && spec.periods.length
+        ? spec.periods
+        : [{
+            id: `${civ.id}-p1`,
+            title: `${civ.title} Dönemi`,
+            startYear: civStart,
+            endYear: civEnd,
+            color: theme.catColors[civ.category] || theme.primary,
+            summary: civ.note || ""
+          }];
+
+      const keywords = (spec && Array.isArray(spec.keywords) && spec.keywords.length)
+        ? spec.keywords
+        : [civ.title.split("(")[0].trim().toLowerCase()];
+
+      const regexes = keywords.filter(Boolean).map(kw => new RegExp(`(?:^|[^a-zçğıöşü0-9])${escapeRegexStr(kw)}`, "i"));
+
+      // 1) Global veritabanından bu medeniyete ait savaş, yazılı eser, isyan ve din kayıtlarını eşleştir
+      const matchedGlobals = [];
+      for (const ev of state.events) {
+        if (!isWarRecord(ev) && !isWorkRecord(ev) && !isUprisingRecord(ev) && !isReligionRecord(ev)) continue;
+        const evEnd = (ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "") ? ev.endYear : ev.year;
+        if (evEnd < civStart - 15 || ev.year > civEnd + 15) continue;
+        const blob = `${ev.title || ""} ${ev.note || ""} ${ev.genre || ""} ${ev.transition || ""}`;
+        if (regexes.some(re => re.test(blob))) {
+          matchedGlobals.push(ev);
+        }
+      }
+
+      // 2) Medeniyete özel küratörlü olayları (milestones) ekle; halihazırda global eşleşmede olanları tekilleştir
+      const normTokens = (str) => String(str || "").toLowerCase().replace(/[^a-zçğıöşü0-9\s]/g, " ").split(/\s+/).filter(w => w.length >= 4);
+      const curatedEvents = [];
+      const rawMilestones = (spec && Array.isArray(spec.milestones)) ? spec.milestones : [];
+
+      for (const ms of rawMilestones) {
+        const msTokens = normTokens(ms.title);
+        const dup = matchedGlobals.some(g => {
+          if (Math.abs(g.year - ms.year) > 3) return false;
+          const gTokens = new Set(normTokens(g.title));
+          return msTokens.some(t => gTokens.has(t));
+        });
+        if (dup) continue;
+
+        const kind = ms.kind || "event";
+        let recordType = "milestone";
+        let category = "olay";
+        let genre = `Önemli Olay · ${civ.title}`;
+        let extra = {};
+        if (kind === "war") {
+          recordType = (ms.endYear !== undefined && ms.endYear !== null) ? "war" : "battle";
+          category = "savas";
+          genre = `Savaş / Muharebe · ${civ.title}`;
+        } else if (kind === "work") {
+          recordType = "work";
+          category = "eser";
+          extra.workGroup = inferMilestoneWorkGroup(ms);
+          genre = `${WORK_GROUP_MAP[extra.workGroup]?.label || "Yazılı"} Eser · ${civ.title}`;
+        } else if (kind === "uprising") {
+          recordType = "uprising";
+          category = "isyan";
+          genre = `İsyan / Devrim · ${civ.title}`;
+        } else if (kind === "religion") {
+          recordType = "religion";
+          category = "din";
+          extra.religionSymbol = "yinyang";
+          extra.religionColor = RELIGION_DEFAULT_COLOR;
+          genre = `Din & İnanç · ${civ.title}`;
+        }
+
+        curatedEvents.push({
+          id: ms.id,
+          title: ms.title,
+          year: ms.year,
+          endYear: ms.endYear,
+          recordType,
+          category,
+          genre,
+          note: ms.note || "",
+          wiki: ms.wiki || civ.wiki,
+          priority: kind === "event" ? 9 : 8,
+          isCivMilestone: true,
+          ...extra
+        });
+      }
+
+      const events = [...matchedGlobals, ...curatedEvents]
+        .sort((a, b) => dateToDecimalYear(a.year, a.month, a.day) - dateToDecimalYear(b.year, b.month, b.day));
+
+      return { civ, periods, events };
+    }
+
+    function computeCivFocusConfig(civ, baseCmPerYear) {
+      const cmPerYear = baseCmPerYear || 1.0;
+      const cStart = civ.year;
+      const cEnd = (civ.endYear !== undefined && civ.endYear !== null && civ.endYear !== "") ? civ.endYear : 2026;
+      const dur = Math.max(10, cEnd - cStart);
+      const pad = Math.max(4, Math.min(80, Math.round(dur * 0.06)));
+      const roundUnit = dur > 1000 ? 25 : (dur > 200 ? 10 : 5);
+      const startYear = Math.floor((cStart - pad) / roundUnit) * roundUnit;
+      const endYear = Math.ceil((cEnd + pad) / roundUnit) * roundUnit;
+      const totalCm = Math.max(20, (endYear - startYear) * cmPerYear);
+
+      let rowLengthCm, bendRadiusCm;
+      if (totalCm <= 70) {
+        rowLengthCm = Math.max(40, Math.ceil(totalCm + 12));
+        bendRadiusCm = Math.max(8, Math.round(rowLengthCm * 0.18));
+      } else if (totalCm <= 260) {
+        rowLengthCm = Math.max(50, Math.round(totalCm / 2.2));
+        bendRadiusCm = Math.max(12, Math.round(rowLengthCm * 0.17));
+      } else if (totalCm <= 1200) {
+        rowLengthCm = Math.max(90, Math.round(totalCm / 3.4));
+        bendRadiusCm = Math.max(18, Math.round(rowLengthCm * 0.17));
+      } else {
+        rowLengthCm = Math.max(240, Math.round(totalCm / 4.4));
+        bendRadiusCm = Math.max(30, Math.round(rowLengthCm * 0.17));
+      }
+
+      return {
+        startYear,
+        endYear,
+        cmPerYear,
+        rowLengthCm,
+        bendRadiusCm,
+        customBendYears: []
+      };
+    }
+
+    function renderCivFocusBanner() {
+      const banner = document.getElementById("civFocusBanner");
+      if (!banner) return;
+      if (!state.civFocusId || !state.civFocusData) {
+        banner.classList.add("hidden");
+        return;
+      }
+      const { civ, periods, events } = state.civFocusData;
+      const col = theme.catColors[civ.category] || theme.primary;
+      const cEnd = (civ.endYear !== undefined && civ.endYear !== null && civ.endYear !== "") ? civ.endYear : 2026;
+      const durYears = Math.max(1, cEnd - civ.year);
+      const cntMs = events.filter(isMilestoneRecord).length;
+      const cntWar = events.filter(isWarRecord).length;
+      const cntWork = events.filter(isWorkRecord).length;
+      const cntUp = events.filter(isUprisingRecord).length;
+      const cntRel = events.filter(isReligionRecord).length;
+      const hasTerritory = window.CIVILIZATION_TERRITORIES && Boolean(window.CIVILIZATION_TERRITORIES[civ.id]);
+
+      const layers = [
+        { key: "periods",    label: `📊 Dönemler (${periods.length})` },
+        { key: "milestones", label: `⭐ Olaylar (${cntMs})` },
+        { key: "wars",       label: `⚔ Savaşlar (${cntWar})` },
+        { key: "works",      label: `📜 Eserler (${cntWork})` },
+        { key: "uprisings",  label: `✊ İsyan (${cntUp})` },
+        { key: "religions",  label: `☯ Din (${cntRel})` }
+      ];
+
+      banner.classList.remove("hidden");
+      banner.innerHTML = `
+        <button id="btnExitCivFocus" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition cursor-pointer shrink-0 shadow-sm" title="Ana dünya tarih doğrusuna geri dön (Esc)">
+          <span>←</span>
+          <span>Ana Doğruya Dön</span>
+        </button>
+        <div class="flex items-center gap-2 min-w-0 shrink-0 pl-1">
+          <span class="w-3 h-3 rounded-full shrink-0" style="background:${col}"></span>
+          <span class="text-xs font-bold text-[var(--foreground)] whitespace-nowrap">${escapeHtml(civ.title)}</span>
+          <span class="text-[11px] font-mono text-[var(--muted-foreground)] whitespace-nowrap">${escapeHtml(formatYearLabel(civ.year))}–${civ.status === "ongoing" ? "Günümüz" : escapeHtml(formatYearLabel(cEnd))} · ${durYears.toLocaleString("tr-TR")} yıl (${formatCmLength(durYears * state.config.cmPerYear)})</span>
+        </div>
+        <span class="h-4 w-px bg-[var(--border)] shrink-0 mx-0.5"></span>
+        <div class="flex items-center gap-1 shrink-0">
+          ${layers.map(l => {
+            const on = Boolean(state.civFocusLayers[l.key]);
+            return `<button type="button" data-focus-layer="${l.key}" class="px-2 py-1 rounded-lg text-xs whitespace-nowrap border transition cursor-pointer ${
+              on ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent font-medium"
+                 : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] opacity-65 hover:opacity-100"
+            }">${l.label}</button>`;
+          }).join("")}
+        </div>
+        ${hasTerritory ? `<button id="btnCivFocusMap" type="button" class="ml-auto inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-600 text-white hover:bg-emerald-700 transition cursor-pointer shrink-0">🗺 Haritada Gör</button>` : ""}
+      `;
+
+      const exitBtn = document.getElementById("btnExitCivFocus");
+      if (exitBtn) exitBtn.addEventListener("click", () => exitCivilizationTimeline());
+      const mapBtn = document.getElementById("btnCivFocusMap");
+      if (mapBtn) mapBtn.addEventListener("click", () => openHistoryMap(civ.id));
+      banner.querySelectorAll("button[data-focus-layer]").forEach(btn => {
+        btn.addEventListener("click", () => toggleCivFocusLayer(btn.dataset.focusLayer));
+      });
+    }
+
+    function toggleCivFocusLayer(layerKey) {
+      if (!(layerKey in state.civFocusLayers)) return;
+      state.civFocusLayers[layerKey] = !state.civFocusLayers[layerKey];
+      renderCivFocusBanner();
+      renderCategoryFilters();
+      if (state.drawerOpen) { renderEventList(); renderDetailView(); }
+      requestRender();
+    }
+
+    function enterCivilizationTimeline(civId) {
+      const civ = state.events.find(e => e.id === civId);
+      if (!civ) return;
+      closeCivsDropdown();
+      closeWorksDropdown();
+      if (!state.savedWorldState) {
+        state.savedWorldState = {
+          config: { ...state.config },
+          cam: { ...state.cam },
+          filterCategory: state.filterCategory,
+          isolatedEventId: state.isolatedEventId,
+          selectedEventId: state.selectedEventId
+        };
+      }
+      state.civFocusId = civ.id;
+      state.isolatedEventId = null;
+      state.hoveredEventId = null;
+      state.selectedEventId = null;
+      state.civFocusLayers = { periods: true, milestones: true, wars: true, works: true, uprisings: true, religions: true };
+      state.civFocusData = buildCivFocusData(civ);
+      state.config = computeCivFocusConfig(civ, state.savedWorldState.config.cmPerYear);
+      rebuildGeometry();
+      updateCivToggleButtons();
+      renderCivsDropdownMenu();
+      renderRegionBar();
+      renderCivFocusBanner();
+      renderCategoryFilters();
+      if (state.drawerOpen) { renderEventList(); renderDetailView(); }
+      resizeCanvas();
+      fitAll(false);
+    }
+
+    function exitCivilizationTimeline(restoreCam = true) {
+      if (!state.civFocusId) return;
+      const saved = state.savedWorldState;
+      state.civFocusId = null;
+      state.civFocusData = null;
+      state.hoveredEventId = null;
+      if (saved) {
+        state.config = { ...saved.config };
+        state.filterCategory = saved.filterCategory;
+        state.isolatedEventId = saved.isolatedEventId;
+        state.selectedEventId = saved.selectedEventId;
+        state.savedWorldState = null;
+      }
+      rebuildGeometry();
+      updateCivToggleButtons();
+      renderCivsDropdownMenu();
+      renderCivFocusBanner();
+      renderRegionBar();
+      renderCategoryFilters();
+      if (state.drawerOpen) { renderEventList(); renderDetailView(); }
+      resizeCanvas();
+      if (restoreCam && saved && saved.cam) {
+        state.cam = { ...saved.cam };
+        state.targetCam = null;
+        requestRender();
+      } else {
+        fitAll(false);
+      }
+    }
+
     function updateWarToggleButtons() {
       const on = state.showWars;
       const hdrBtn = document.getElementById("btnToggleWarsHeader");
@@ -13252,6 +14228,7 @@
     }
 
     function openWorksDropdown(anchorId = "btnToggleWorksHeader") {
+      closeCivsDropdown();
       state.worksMenuOpen = true;
       state.worksMenuAnchorId = anchorId;
       renderWorksDropdownMenu();
@@ -13532,7 +14509,19 @@
     // =========================================================================
     function renderRegionBar() {
       const bar = document.getElementById("regionBar");
-      const civCount = state.events.filter(e => !isWarRecord(e) && !isWorkRecord(e) && !isUprisingRecord(e) && !isReligionRecord(e) && !isPrehistoryRecord(e)).length;
+      if (!bar) return;
+      if (state.civFocusId) {
+        bar.classList.add("hidden");
+        return;
+      }
+      bar.classList.remove("hidden");
+      const allCivs = state.events.filter(e => isCivilizationRecord(e));
+      const civCount = allCivs.length;
+      const enabledCivCats = getEnabledCivCategories();
+      const enabledCivCount = allCivs.filter(e => isCivCategoryEnabled(e)).length;
+      const civLabelCount = (enabledCivCats.length > 0 && enabledCivCats.length < CATEGORIES.length)
+        ? `${enabledCivCount}/${civCount}`
+        : `${civCount}`;
       const warCount = state.events.filter(e => isWarRecord(e)).length;
       const allWorks = state.events.filter(e => isWorkRecord(e));
       const workCount = allWorks.length;
@@ -13545,11 +14534,12 @@
         ? `${enabledWorkCount}/${workCount}`
         : `${workCount}`;
       const items = [
-        { id: "all", label: `Tüm Bölgeler (${civCount})`, color: null },
+        { id: "all", label: `Tümü (${civCount})`, color: null },
+        { id: "medeniyetler", label: `🏛 Sadece Medeniyetler (${civLabelCount})`, color: "#4f46e5" },
         { id: "tarih_oncesi", label: `🦴 Tarih Öncesi & İnsanlık (${preCount})`, color: PREHISTORY_DEFAULT_COLOR },
         ...CATEGORIES.map(c => ({
           id: c.id,
-          label: `${c.short} (${state.events.filter(e => !isWarRecord(e) && !isWorkRecord(e) && !isUprisingRecord(e) && !isReligionRecord(e) && !isPrehistoryRecord(e) && e.category === c.id).length})`,
+          label: `${c.short} (${allCivs.filter(e => e.category === c.id).length})`,
           color: theme.catColors[c.id] || c.fallback
         })),
         { id: "savas", label: `⚔ Sadece Savaşlar (${warCount})`, color: "#ef4444" },
@@ -13562,8 +14552,32 @@
       if (state.isolatedEventId) {
         const isoEv = state.events.find(e => e.id === state.isolatedEventId);
         if (isoEv) {
-          isolatedChipHtml = `<button id="btnClearIsolatedCiv" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs whitespace-nowrap border border-transparent bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition cursor-pointer" title="Tekil odaklamayı kapatıp tüm kayıtları göster">🎯 ${escapeHtml(isoEv.title)} <span class="opacity-90">✕</span></button>`;
+          const canEnter = isCivilizationRecord(isoEv) && isoEv.id.startsWith("civ-");
+          isolatedChipHtml = `<button id="btnClearIsolatedCiv" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs whitespace-nowrap border border-transparent bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition cursor-pointer" title="Tekil odaklamayı kapatıp tüm kayıtları göster">🎯 ${escapeHtml(isoEv.title)} <span class="opacity-90">✕</span></button>` +
+            (canEnter ? `<button id="btnEnterIsolatedCivTimeline" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs whitespace-nowrap border border-transparent bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition cursor-pointer shadow-sm" title="Bu medeniyetin kendi dönemleri, olayları, savaşları ve eserleri için doğrusuna gir">🔭 Doğrusuna Gir</button>` : "");
         }
+      }
+
+      let civSubBarHtml = "";
+      if (!state.isolatedEventId && state.filterCategory === "medeniyetler") {
+        const allOn = enabledCivCats.length === CATEGORIES.length;
+        civSubBarHtml = `<span class="mx-1 h-4 w-px bg-[var(--border)] shrink-0"></span>` +
+          `<button type="button" data-civ-sub="all" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs whitespace-nowrap border transition cursor-pointer ${
+            allOn ? "bg-indigo-600 text-white border-transparent font-medium"
+                  : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
+          }">Hepsi (${civCount})</button>` +
+          CATEGORIES.map(c => {
+            const cOn = Boolean(state.civCategoryFilters[c.id]);
+            const isSole = cOn && enabledCivCats.length === 1;
+            const col = theme.catColors[c.id] || c.fallback;
+            const cnt = allCivs.filter(e => e.category === c.id).length;
+            return `<button type="button" data-civ-sub="${c.id}" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs whitespace-nowrap border transition cursor-pointer ${
+              isSole
+                ? "text-white border-transparent font-medium"
+                : (cOn ? "bg-[var(--accent)] text-[var(--foreground)] border-[var(--border)] font-medium"
+                       : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] opacity-60 hover:opacity-100")
+            }" style="${isSole ? `background:${col};` : ""}" title="Sadece ${c.label} medeniyetlerini gör"><span class="w-2 h-2 rounded-full shrink-0" style="background:${isSole ? "#fff" : col}"></span><span>${c.short} (${cnt})</span></button>`;
+          }).join("");
       }
 
       let workSubBarHtml = "";
@@ -13588,7 +14602,7 @@
                 ? "text-white border-transparent font-medium"
                 : (gOn ? "bg-[var(--accent)] text-[var(--foreground)] border-[var(--border)] font-medium"
                        : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] opacity-60 hover:opacity-100")
-            }" style="${isSole ? `background:${g.main};` : ""}" title="${g.label}: ${g.desc} (Tıkla: aç/kapat · Çift tıkla: sadece bu grup)"><span class="w-2 h-2 rounded-full shrink-0" style="background:${isSole ? "#fff" : g.bright}"></span><span>${g.icon} ${g.label} (${groupCounts[g.id] || 0})</span></button>`;
+            }" style="${isSole ? `background:${g.main};` : ""}" title="${g.label}: ${g.desc}"><span class="w-2 h-2 rounded-full shrink-0" style="background:${isSole ? "#fff" : g.bright}"></span><span>${g.icon} ${g.label} (${groupCounts[g.id] || 0})</span></button>`;
           }).join("");
       }
 
@@ -13598,28 +14612,39 @@
         return `<button type="button" data-region="${item.id}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs whitespace-nowrap border transition cursor-pointer ${
           active ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent font-medium"
                  : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
-        }" title="${canToggleOff ? "Kapatıp tümünü göstermek için tekrar tıklayın" : (item.id === "all" ? "Tüm bölgeleri göster" : "Sadece bunu görmek için tıklayın")}">${item.color && item.id !== "savas" && item.id !== "eser" && item.id !== "isyan" && item.id !== "din" && item.id !== "tarih_oncesi" ? `<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${item.color}"></span>` : ""}<span>${item.label}</span>${canToggleOff ? `<span class="ml-0.5 opacity-85 font-bold">✕</span>` : ""}</button>`;
-      }).join("") + workSubBarHtml;
+        }" title="${canToggleOff ? "Kapatıp tümünü göstermek için tekrar tıklayın" : (item.id === "all" ? "Tüm bölgeleri göster" : "Sadece bunu görmek için tıklayın")}">${item.color && item.id !== "savas" && item.id !== "eser" && item.id !== "isyan" && item.id !== "din" && item.id !== "tarih_oncesi" && item.id !== "medeniyetler" ? `<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${item.color}"></span>` : ""}<span>${item.label}</span>${canToggleOff ? `<span class="ml-0.5 opacity-85 font-bold">✕</span>` : ""}</button>`;
+      }).join("") + civSubBarHtml + workSubBarHtml;
 
       const clearIsoBtn = document.getElementById("btnClearIsolatedCiv");
       if (clearIsoBtn) {
         clearIsoBtn.addEventListener("click", () => {
           state.isolatedEventId = null;
+          updateCivToggleButtons(); renderCivsDropdownMenu();
           renderRegionBar(); renderCategoryFilters();
           if (state.drawerOpen) { renderEventList(); renderDetailView(); }
           requestRender();
         });
       }
 
+      const enterIsoBtn = document.getElementById("btnEnterIsolatedCivTimeline");
+      if (enterIsoBtn && state.isolatedEventId) {
+        enterIsoBtn.addEventListener("click", () => enterCivilizationTimeline(state.isolatedEventId));
+      }
+
       bar.querySelectorAll("button[data-region]").forEach(btn => {
         btn.addEventListener("click", () => {
           const targetId = btn.dataset.region;
           state.isolatedEventId = null;
-          // Aynı medeniyet/kategori butonuna tekrar tıklanırsa filtre kapanır ve "all" moduna dönülür
           if (targetId !== "all" && state.filterCategory === targetId) {
             state.filterCategory = "all";
           } else {
             state.filterCategory = targetId;
+            if (state.filterCategory === "medeniyetler" || CATEGORY_MAP[state.filterCategory]) {
+              state.showCivs = true;
+              if (getEnabledCivCategories().length === 0) {
+                for (const c of CATEGORIES) state.civCategoryFilters[c.id] = true;
+              }
+            }
             if (state.filterCategory === "savas") state.showWars = true;
             if (state.filterCategory === "eser") {
               state.showWorks = true;
@@ -13631,6 +14656,8 @@
             if (state.filterCategory === "din") state.showReligions = true;
             if (state.filterCategory === "tarih_oncesi") state.showPrehistory = true;
           }
+          updateCivToggleButtons();
+          renderCivsDropdownMenu();
           updateWarToggleButtons();
           updateWorkToggleButtons();
           renderWorksDropdownMenu();
@@ -13643,14 +14670,19 @@
         });
       });
 
+      bar.querySelectorAll("button[data-civ-sub]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const sub = btn.dataset.civSub;
+          if (sub === "all") setAllCivCategories(true);
+          else isolateCivCategory(sub);
+        });
+      });
+
       bar.querySelectorAll("button[data-work-sub]").forEach(btn => {
         btn.addEventListener("click", () => {
           const sub = btn.dataset.workSub;
-          if (sub === "all") {
-            setAllWorkGroups(true);
-          } else {
-            isolateWorkGroup(sub);
-          }
+          if (sub === "all") setAllWorkGroups(true);
+          else isolateWorkGroup(sub);
         });
       });
     }
@@ -13659,8 +14691,14 @@
       const c = state.config;
       document.getElementById("scaleBadge").textContent = `${c.cmPerYear} cm = 1 yıl`;
       const totalCm = state.geom ? state.geom.totalCm : 0;
-      document.getElementById("rangeSubtitle").textContent = `${formatYearLabel(c.startYear)} – ${formatYearLabel(c.endYear)} · Toplam ${formatCmLength(totalCm)}`;
-      document.getElementById("eventCountBadge").textContent = String(state.events.length);
+      if (state.civFocusId && state.civFocusData) {
+        const civ = state.civFocusData.civ;
+        document.getElementById("rangeSubtitle").textContent = `🏛 ${civ.title} Doğrusu · ${formatYearLabel(c.startYear)} – ${formatYearLabel(c.endYear)} · Toplam ${formatCmLength(totalCm)}`;
+        document.getElementById("eventCountBadge").textContent = String(state.civFocusData.events.length);
+      } else {
+        document.getElementById("rangeSubtitle").textContent = `${formatYearLabel(c.startYear)} – ${formatYearLabel(c.endYear)} · Toplam ${formatCmLength(totalCm)}`;
+        document.getElementById("eventCountBadge").textContent = String(state.events.length);
+      }
     }
 
     function updateMeasureBanner() {
@@ -13696,7 +14734,7 @@
 
     function selectEvent(id, openDrawer = false) {
       state.selectedEventId = id;
-      const ev = state.events.find(e => e.id === id);
+      const ev = findEventById(id);
       if (ev && openDrawer) setDrawer(true, "detail");
       else if (state.drawerOpen) { renderEventList(); renderDetailView(); }
       requestRender();
@@ -13704,8 +14742,31 @@
 
     function renderCategoryFilters() {
       const wrap = document.getElementById("categoryFilters");
+      if (!wrap) return;
+      if (state.civFocusId && state.civFocusData) {
+        const layerItems = [
+          { key: "milestones", label: "⭐ Olaylar" },
+          { key: "wars",       label: "⚔ Savaşlar" },
+          { key: "works",      label: "📜 Eserler" },
+          { key: "uprisings",  label: "✊ İsyan" },
+          { key: "religions",  label: "☯ Din" }
+        ];
+        wrap.innerHTML = layerItems.map(it => {
+          const on = Boolean(state.civFocusLayers[it.key]);
+          return `<button type="button" data-civ-layer="${it.key}" class="px-2 py-1 rounded-md text-xs whitespace-nowrap cursor-pointer border transition ${
+            on ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent"
+               : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] opacity-65 hover:opacity-100"
+          }">${it.label}</button>`;
+        }).join("");
+        wrap.querySelectorAll("button[data-civ-layer]").forEach(btn => {
+          btn.addEventListener("click", () => toggleCivFocusLayer(btn.dataset.civLayer));
+        });
+        return;
+      }
+
       const items = [
         { id: "all", label: "Tümü" },
+        { id: "medeniyetler", label: "🏛 Medeniyetler" },
         { id: "tarih_oncesi", label: "🦴 Tarih Öncesi" },
         { id: "savas", label: "⚔ Savaşlar" },
         { id: "eser", label: "📜 Eserler" },
@@ -13725,6 +14786,12 @@
           const target = btn.dataset.cat;
           state.isolatedEventId = null;
           state.filterCategory = (target !== "all" && state.filterCategory === target) ? "all" : target;
+          if (state.filterCategory === "medeniyetler" || CATEGORY_MAP[state.filterCategory]) {
+            state.showCivs = true;
+            if (getEnabledCivCategories().length === 0) {
+              for (const c of CATEGORIES) state.civCategoryFilters[c.id] = true;
+            }
+          }
           if (state.filterCategory === "savas") state.showWars = true;
           if (state.filterCategory === "eser") {
             state.showWorks = true;
@@ -13735,6 +14802,7 @@
           if (state.filterCategory === "isyan") state.showUprisings = true;
           if (state.filterCategory === "din") state.showReligions = true;
           if (state.filterCategory === "tarih_oncesi") state.showPrehistory = true;
+          updateCivToggleButtons(); renderCivsDropdownMenu();
           updateWarToggleButtons(); updateWorkToggleButtons(); renderWorksDropdownMenu(); updateUprisingToggleButtons(); updateReligionToggleButtons(); updatePrehistoryToggleButtons();
           renderRegionBar(); renderCategoryFilters(); renderEventList(); requestRender();
         });
@@ -13744,17 +14812,21 @@
     function renderEventList() {
       const containerEl = document.getElementById("eventListContainer");
       const q = state.listSearch.trim().toLowerCase();
-      const filtered = [...state.events]
-        .filter(ev => {
-          if (state.isolatedEventId) return ev.id === state.isolatedEventId;
-          if (state.filterCategory === "savas") return isWarRecord(ev);
-          if (state.filterCategory === "eser") return isWorkRecord(ev) && isWorkGroupEnabled(ev);
-          if (state.filterCategory === "isyan") return isUprisingRecord(ev);
-          if (state.filterCategory === "din") return isReligionRecord(ev);
-          if (state.filterCategory === "tarih_oncesi") return isPrehistoryRecord(ev);
-          if (state.filterCategory === "all") return true;
-          return !isWarRecord(ev) && !isWorkRecord(ev) && !isUprisingRecord(ev) && !isReligionRecord(ev) && !isPrehistoryRecord(ev) && ev.category === state.filterCategory;
-        })
+      const basePool = state.civFocusId && state.civFocusData
+        ? getActiveEvents()
+        : [...state.events].filter(ev => {
+            if (state.isolatedEventId) return ev.id === state.isolatedEventId;
+            if (state.filterCategory === "medeniyetler") return isCivilizationRecord(ev) && isCivCategoryEnabled(ev);
+            if (state.filterCategory === "savas") return isWarRecord(ev);
+            if (state.filterCategory === "eser") return isWorkRecord(ev) && isWorkGroupEnabled(ev);
+            if (state.filterCategory === "isyan") return isUprisingRecord(ev);
+            if (state.filterCategory === "din") return isReligionRecord(ev);
+            if (state.filterCategory === "tarih_oncesi") return isPrehistoryRecord(ev);
+            if (state.filterCategory === "all") return true;
+            return isCivilizationRecord(ev) && ev.category === state.filterCategory;
+          });
+
+      const filtered = basePool
         .filter(ev => !q || ev.title.toLowerCase().includes(q) || (ev.note || "").toLowerCase().includes(q) || (ev.genre || "").toLowerCase().includes(q) || (isWorkRecord(ev) && getWorkGroupInfo(ev).label.toLowerCase().includes(q)) || (ev.transition || "").toLowerCase().includes(q) || String(ev.year).includes(q) || formatEventDate(ev).toLowerCase().includes(q))
         .sort((a, b) => dateToDecimalYear(a.year, a.month, a.day) - dateToDecimalYear(b.year, b.month, b.day));
 
@@ -13769,15 +14841,17 @@
         const isUp = isUprisingRecord(ev);
         const isRel = isReligionRecord(ev);
         const isPre = isPrehistoryRecord(ev);
+        const isMs = isMilestoneRecord(ev);
+        const isCiv = isCivilizationRecord(ev) && ev.id && ev.id.startsWith("civ-");
         const wg = isWork ? getWorkGroupInfo(ev) : null;
         const relSym = isRel ? getReligionSymbolChar(ev) : "";
         const preSym = isPre ? getPrehistorySymbolChar(ev) : "";
-        const col = isWar ? getWarColorInfo(ev).main : (isWork ? wg.bright : (isUp ? UPRISING_COLOR.main : (isRel ? getReligionColor(ev) : (isPre ? getPrehistoryColor(ev) : (theme.catColors[ev.category] || theme.primary)))));
+        const col = isWar ? getWarColorInfo(ev).main : (isWork ? wg.bright : (isUp ? UPRISING_COLOR.main : (isRel ? getReligionColor(ev) : (isPre ? getPrehistoryColor(ev) : (isMs ? MILESTONE_COLOR.bright : (theme.catColors[ev.category] || theme.primary))))));
         const active = ev.id === state.selectedEventId;
         const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
         const dateText = hasEnd ? `${formatEventDate(ev)} – ${formatEventDate(ev, true)}` : formatEventDate(ev);
-        const badgeSym = isSingleBattle(ev) ? "⚔" : (isOngoingWar(ev) ? "⚔━━" : (isWork ? `${wg.icon} ${wg.label}` : (isUp ? (hasEnd ? "✊━━" : "✊") : (isRel ? (hasEnd ? `${relSym}━━` : relSym) : (isPre ? (hasEnd ? `${preSym}━━` : preSym) : statusBadgeInfo(ev.status).symbol)))));
-        const genreColClass = isUp ? "text-fuchsia-600 dark:text-fuchsia-400" : (isRel ? "text-teal-600 dark:text-teal-400" : (isPre ? "text-orange-700 dark:text-orange-400" : ""));
+        const badgeSym = isSingleBattle(ev) ? "⚔" : (isOngoingWar(ev) ? "⚔━━" : (isWork ? `${wg.icon} ${wg.label}` : (isUp ? (hasEnd ? "✊━━" : "✊") : (isRel ? (hasEnd ? `${relSym}━━` : relSym) : (isPre ? (hasEnd ? `${preSym}━━` : preSym) : (isMs ? "⭐ Olay" : statusBadgeInfo(ev.status).symbol))))));
+        const genreColClass = isUp ? "text-fuchsia-600 dark:text-fuchsia-400" : (isRel ? "text-teal-600 dark:text-teal-400" : (isPre ? "text-orange-700 dark:text-orange-400" : (isMs ? "text-amber-600 dark:text-amber-400" : "")));
         return `
           <div class="p-2.5 rounded-xl border transition ${active ? "bg-[var(--accent)] border-[var(--primary)]" : "bg-[var(--background)] border-[var(--border)] hover:bg-[var(--accent)]"}">
             <div class="flex items-center justify-between gap-2 mb-0.5">
@@ -13787,11 +14861,12 @@
               </button>
               <div class="flex items-center gap-1.5 shrink-0">
                 <span class="text-xs font-mono text-[var(--muted-foreground)]">${badgeSym}</span>
+                ${!state.civFocusId && isCiv ? `<button type="button" data-enter-civ="${ev.id}" class="px-1.5 py-0.5 rounded text-[11px] font-medium bg-indigo-600/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 hover:bg-indigo-600 hover:text-white transition cursor-pointer" title="Bu medeniyetin kendi doğrusuna gir">🔭</button>` : ""}
                 ${ev.wiki ? `<a href="${escapeHtml(ev.wiki)}" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded text-xs font-mono font-semibold bg-[var(--accent)] text-[var(--primary)] border border-[var(--border)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition" title="Wikipedia (EN)">W ↗</a>` : ""}
               </div>
             </div>
             <button type="button" data-id="${ev.id}" class="w-full text-left cursor-pointer">
-              <div class="text-xs font-semibold text-[var(--foreground)]">${isWar ? "⚔ " : (isWork ? wg.icon + " " : (isUp ? "✊ " : (isRel ? relSym + " " : (isPre ? preSym + " " : ""))))}${escapeHtml(ev.title)}</div>
+              <div class="text-xs font-semibold text-[var(--foreground)]">${isWar ? "⚔ " : (isWork ? wg.icon + " " : (isUp ? "✊ " : (isRel ? relSym + " " : (isPre ? preSym + " " : (isMs ? "⭐ " : "")))))}${escapeHtml(ev.title)}</div>
               ${ev.genre ? `<div class="text-[11px] ${genreColClass} mt-0.5 font-medium" ${isWork ? `style="color:${wg.main}"` : ""}>${escapeHtml(ev.genre)}</div>` : ""}
               ${ev.transition ? `<p class="text-xs text-[var(--muted-foreground)] mt-1 line-clamp-2">${escapeHtml(ev.transition)}</p>` : (ev.note ? `<p class="text-xs text-[var(--muted-foreground)] mt-1 line-clamp-2">${escapeHtml(ev.note)}</p>` : "")}
             </button>
@@ -13800,11 +14875,18 @@
 
       containerEl.querySelectorAll("button[data-id]").forEach(btn => {
         btn.addEventListener("click", () => {
-          const ev = state.events.find(e => e.id === btn.dataset.id);
+          const ev = findEventById(btn.dataset.id);
           if (!ev) return;
           state.selectedEventId = ev.id;
           flyToYear(dateToDecimalYear(ev.year, ev.month, ev.day), ev.day ? getDayViewZoom() : Math.max(state.cam.zoom, 0.16));
           setDrawer(true, "detail");
+        });
+      });
+
+      containerEl.querySelectorAll("button[data-enter-civ]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          enterCivilizationTimeline(btn.dataset.enterCiv);
         });
       });
     }
@@ -14035,7 +15117,7 @@
 
     function renderDetailView() {
       const el = document.getElementById("drawerDetailView");
-      const ev = state.events.find(e => e.id === state.selectedEventId);
+      const ev = findEventById(state.selectedEventId);
       if (!ev) {
         el.innerHTML = `<div class="text-center py-12 text-xs text-[var(--muted-foreground)]">Detaylarını görmek için doğru üzerindeki bir şeride veya karta tıklayın.</div>`;
         return;
@@ -14045,24 +15127,28 @@
       const isUp = isUprisingRecord(ev);
       const isRel = isReligionRecord(ev);
       const isPre = isPrehistoryRecord(ev);
+      const isMs = isMilestoneRecord(ev);
+      const isCiv = isCivilizationRecord(ev);
+      const canEnterCivTimeline = isCiv && ev.id && ev.id.startsWith("civ-");
       const wg = isWork ? getWorkGroupInfo(ev) : null;
       const relSym = isRel ? getReligionSymbolChar(ev) : "";
       const preSym = isPre ? getPrehistorySymbolChar(ev) : "";
       const cat = isWar
         ? { label: isSingleBattle(ev) ? "Tekil Muharebe (Battle)" : "Süregelen Savaş (War)" }
-        : (isWork ? { label: ev.genre || `${wg.label} Eser` } : (isUp ? { label: ev.genre || "İsyan / Devrim / Halk Mücadelesi" } : (isRel ? { label: ev.genre || "Din / Peygamber / Dinsel Hareket" } : (isPre ? { label: ev.genre || "Tarih Öncesi / İnsanlık" } : (CATEGORY_MAP[ev.category] || CATEGORIES[0])))));
-      const col = isWar ? getWarColorInfo(ev).main : (isWork ? wg.bright : (isUp ? UPRISING_COLOR.main : (isRel ? getReligionColor(ev) : (isPre ? getPrehistoryColor(ev) : (theme.catColors[ev.category] || theme.primary)))));
+        : (isWork ? { label: ev.genre || `${wg.label} Eser` } : (isUp ? { label: ev.genre || "İsyan / Devrim / Halk Mücadelesi" } : (isRel ? { label: ev.genre || "Din / Peygamber / Dinsel Hareket" } : (isPre ? { label: ev.genre || "Tarih Öncesi / İnsanlık" } : (isMs ? { label: ev.genre || "Önemli Olay" } : (CATEGORY_MAP[ev.category] || CATEGORIES[0]))))));
+      const col = isWar ? getWarColorInfo(ev).main : (isWork ? wg.bright : (isUp ? UPRISING_COLOR.main : (isRel ? getReligionColor(ev) : (isPre ? getPrehistoryColor(ev) : (isMs ? MILESTONE_COLOR.bright : (theme.catColors[ev.category] || theme.primary))))));
       const badge = isWar
         ? (isSingleBattle(ev) ? { symbol: "⚔", text: "Muharebe" } : { symbol: "⚔━━", text: "Savaş Dönemi" })
-        : (isWork ? { symbol: wg.icon, text: wg.label } : (isUp ? { symbol: "✊", text: "İsyan & Devrim" } : (isRel ? { symbol: relSym, text: "Din & İnanç" } : (isPre ? { symbol: preSym, text: "Tarih Öncesi" } : statusBadgeInfo(ev.status)))));
+        : (isWork ? { symbol: wg.icon, text: wg.label } : (isUp ? { symbol: "✊", text: "İsyan & Devrim" } : (isRel ? { symbol: relSym, text: "Din & İnanç" } : (isPre ? { symbol: preSym, text: "Tarih Öncesi" } : (isMs ? { symbol: "⭐", text: "Önemli Olay" } : statusBadgeInfo(ev.status))))));
       const decStart = dateToDecimalYear(ev.year, ev.month, ev.day);
       const cmStart = yearToArcCm(decStart);
       const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
       const decEnd = hasEnd ? dateToDecimalYear(ev.endYear, ev.endMonth, ev.endDay) : null;
       const spanYears = hasEnd ? Math.abs(decEnd - decStart) : null;
       const spanCm = hasEnd ? spanYears * state.config.cmPerYear : null;
-      const hasTerritory = !isWar && !isWork && !isUp && !isRel && !isPre && window.CIVILIZATION_TERRITORIES && Boolean(window.CIVILIZATION_TERRITORIES[ev.id]);
-      const isIsolated = state.isolatedEventId === ev.id;
+      const hasTerritory = isCiv && window.CIVILIZATION_TERRITORIES && Boolean(window.CIVILIZATION_TERRITORIES[ev.id]);
+      const isIsolated = !state.civFocusId && state.isolatedEventId === ev.id;
+      const isEditable = state.events.some(x => x.id === ev.id);
 
       const sorted = [...getActiveEvents()].sort((a, b) => dateToDecimalYear(a.year, a.month, a.day) - dateToDecimalYear(b.year, b.month, b.day));
       const pos = sorted.findIndex(e => e.id === ev.id);
@@ -14070,6 +15156,14 @@
       const nextEv = pos < sorted.length - 1 ? sorted[pos + 1] : null;
 
       const hasVisual = Boolean(ev.image || ev.wiki);
+
+      let civTimelineMetaText = "";
+      if (canEnterCivTimeline) {
+        const tlSpec = window.CIVILIZATION_TIMELINES && window.CIVILIZATION_TIMELINES[ev.id];
+        if (tlSpec) {
+          civTimelineMetaText = ` (${(tlSpec.periods || []).length} dönem)`;
+        }
+      }
 
       el.innerHTML = `
         <div class="space-y-3.5">
@@ -14080,32 +15174,36 @@
               </span>
               <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs bg-[var(--accent)] text-[var(--foreground)]">${badge.symbol} ${escapeHtml(badge.text)}</span>
             </div>
-            <h3 class="text-base font-semibold leading-snug">${isWar ? "⚔ " : (isWork ? wg.icon + " " : (isUp ? "✊ " : (isRel ? relSym + " " : (isPre ? preSym + " " : ""))))}${escapeHtml(ev.title)}</h3>
+            <h3 class="text-base font-semibold leading-snug">${isWar ? "⚔ " : (isWork ? wg.icon + " " : (isUp ? "✊ " : (isRel ? relSym + " " : (isPre ? preSym + " " : (isMs ? "⭐ " : "")))))}${escapeHtml(ev.title)}</h3>
             <p class="text-xs font-mono text-[var(--muted-foreground)] mt-1">${escapeHtml(formatEventDate(ev))}${hasEnd ? " – " + escapeHtml(formatEventDate(ev, true)) : ""}</p>
             ${hasVisual ? `<div id="wikiVisualContainer" class="mt-2.5"><div class="h-28 rounded-xl border border-[var(--border)] bg-[var(--accent)]/60 animate-pulse flex items-center justify-center text-xs text-[var(--muted-foreground)]">Görsel yükleniyor...</div></div>` : ""}
             <div class="mt-2.5 flex flex-wrap items-center gap-1.5">
+              ${canEnterCivTimeline ? `<button id="btnEnterCivTimeline" type="button" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition cursor-pointer shadow-sm">
+                <span>🔭</span>
+                <span>${state.civFocusId === ev.id ? "← Ana Tarih Doğrusuna Dön" : `Medeniyet Doğrusuna Gir${civTimelineMetaText}`}</span>
+              </button>` : ""}
               ${hasTerritory ? `<button id="btnViewOnMap" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-medium hover:bg-emerald-700 transition cursor-pointer">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
                 <span>Haritada Gör</span>
               </button>` : ""}
-              <button id="btnIsolateSelected" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
+              ${!state.civFocusId ? `<button id="btnIsolateSelected" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
                 isIsolated ? "bg-emerald-600 text-white border-transparent hover:bg-emerald-700"
                            : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
-              }">${isIsolated ? "🎯 Tekil Görünüm: Açık ✕" : "🎯 Sadece Bunu Göster"}</button>
+              }">${isIsolated ? "🎯 Tekil Görünüm: Açık ✕" : "🎯 Sadece Bunu Göster"}</button>` : ""}
               ${ev.wiki ? `<a href="${escapeHtml(ev.wiki)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 transition">Wikipedia (EN) ↗</a>` : ""}
             </div>
           </div>
           ${ev.transition ? `<div class="p-3 rounded-xl bg-[var(--accent)] border border-[var(--border)] text-xs leading-relaxed"><div class="text-xs font-semibold text-[var(--primary)] mb-0.5">Tarihsel Geçiş / Dönüşüm</div><div>${escapeHtml(ev.transition)}</div></div>` : ""}
           <div class="grid grid-cols-2 gap-2 text-xs">
-            <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">${(isWork || isUp || isRel || isPre) ? "Tarih Konumu" : "Kuruluş Konumu"}</div><div class="font-mono font-semibold mt-0.5">${formatCmLength(cmStart)}</div></div>
+            <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">${(isWork || isUp || isRel || isPre || isMs) ? "Tarih Konumu" : "Kuruluş Konumu"}</div><div class="font-mono font-semibold mt-0.5">${formatCmLength(cmStart)}</div></div>
             <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">${hasEnd ? "Ömür / Şerit Uzunluğu" : "Başlangıçtan Fark"}</div><div class="font-mono font-semibold mt-0.5">${hasEnd ? `${formatCmLength(spanCm)}<div class="text-[var(--muted-foreground)] font-normal">${formatDurationYears(spanYears)}</div>` : formatDurationYears(decStart - state.config.startYear)}</div></div>
           </div>
           <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs leading-relaxed whitespace-pre-wrap min-h-20">${ev.note ? escapeHtml(ev.note) : '<span class="text-[var(--muted-foreground)] italic">Henüz not eklenmedi.</span>'}</div>
           <div class="flex flex-wrap items-center gap-1.5">
-            <button id="btnFocusStart" type="button" class="flex-1 px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">${(isWar || isUp || isRel || isPre) ? "Başlangıca Git" : (isWork ? "Esere Git" : "Kuruluşa Git")}</button>
-            ${hasEnd ? `<button id="btnFocusEnd" type="button" class="flex-1 px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">${(isWar || isUp || isRel || isPre) ? "Bitişe Git" : "Yıkılışa Git"}</button>` : ""}
+            <button id="btnFocusStart" type="button" class="flex-1 px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">${(isWar || isUp || isRel || isPre || isMs) ? "Başlangıca Git" : (isWork ? "Esere Git" : "Kuruluşa Git")}</button>
+            ${hasEnd ? `<button id="btnFocusEnd" type="button" class="flex-1 px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">${(isWar || isUp || isRel || isPre || isMs) ? "Bitişe Git" : "Yıkılışa Git"}</button>` : ""}
             <button id="btnFocusDaySelected" type="button" class="px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)] cursor-pointer">Gün</button>
-            <button id="btnEditSelected" type="button" class="px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 cursor-pointer">Düzenle</button>
+            ${isEditable ? `<button id="btnEditSelected" type="button" class="px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 cursor-pointer">Düzenle</button>` : ""}
           </div>
           <div class="pt-3 border-t border-[var(--border)] flex items-center justify-between gap-2 text-xs">
             <button id="btnPrevEv" type="button" ${!prevEv ? "disabled" : ""} class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] disabled:opacity-40 hover:bg-[var(--accent)] cursor-pointer truncate max-w-[48%]">← ${prevEv ? escapeHtml(prevEv.title) : "Önceki"}</button>
@@ -14133,6 +15231,14 @@
         }
       }
 
+      const enterCivBtn = document.getElementById("btnEnterCivTimeline");
+      if (enterCivBtn) {
+        enterCivBtn.addEventListener("click", () => {
+          if (state.civFocusId === ev.id) exitCivilizationTimeline();
+          else enterCivilizationTimeline(ev.id);
+        });
+      }
+
       const mapBtn = document.getElementById("btnViewOnMap");
       if (mapBtn) mapBtn.addEventListener("click", () => openHistoryMap(ev.id));
 
@@ -14140,6 +15246,7 @@
       if (isoBtn) {
         isoBtn.addEventListener("click", () => {
           state.isolatedEventId = (state.isolatedEventId === ev.id) ? null : ev.id;
+          updateCivToggleButtons(); renderCivsDropdownMenu();
           renderRegionBar(); renderCategoryFilters(); renderDetailView(); requestRender();
         });
       }
@@ -14147,7 +15254,8 @@
       document.getElementById("btnFocusStart").addEventListener("click", () => flyToYear(decStart, Math.max(state.cam.zoom, 0.2)));
       if (hasEnd) document.getElementById("btnFocusEnd").addEventListener("click", () => flyToYear(decEnd, Math.max(state.cam.zoom, 0.2)));
       document.getElementById("btnFocusDaySelected").addEventListener("click", () => flyToYear(decStart, getDayViewZoom()));
-      document.getElementById("btnEditSelected").addEventListener("click", () => openEventModal(ev.id));
+      const editBtn = document.getElementById("btnEditSelected");
+      if (editBtn) editBtn.addEventListener("click", () => openEventModal(ev.id));
       if (prevEv) document.getElementById("btnPrevEv").addEventListener("click", () => { selectEvent(prevEv.id, true); flyToYear(dateToDecimalYear(prevEv.year, prevEv.month, prevEv.day), Math.max(state.cam.zoom, 0.16)); });
       if (nextEv) document.getElementById("btnNextEv").addEventListener("click", () => { selectEvent(nextEv.id, true); flyToYear(dateToDecimalYear(nextEv.year, nextEv.month, nextEv.day), Math.max(state.cam.zoom, 0.16)); });
     }
@@ -14872,29 +15980,49 @@
       if (moMatch) { flyToYear(-Number(moMatch[1].replace(/\./g, "")), Math.max(state.cam.zoom, 0.04 / Math.max(0.25, state.config.cmPerYear))); return; }
       if (/^-?[\d.]+$/.test(raw)) { flyToYear(Number(raw.replace(/\./g, "")), Math.max(state.cam.zoom, 0.04 / Math.max(0.25, state.config.cmPerYear))); return; }
       const q = raw.toLowerCase();
-      const match = state.events.find(ev => ev.title.toLowerCase().includes(q) || (ev.transition || "").toLowerCase().includes(q) || (ev.note || "").toLowerCase().includes(q));
+      const searchPool = state.civFocusId && state.civFocusData ? state.civFocusData.events : state.events;
+      let match = searchPool.find(ev => ev.title.toLowerCase().includes(q) || (ev.transition || "").toLowerCase().includes(q) || (ev.note || "").toLowerCase().includes(q));
+      if (!match && state.civFocusId) {
+        const globalMatch = state.events.find(ev => ev.title.toLowerCase().includes(q) || (ev.transition || "").toLowerCase().includes(q) || (ev.note || "").toLowerCase().includes(q));
+        if (globalMatch) {
+          exitCivilizationTimeline(false);
+          match = globalMatch;
+        }
+      }
       if (match) {
-        if (isWarRecord(match) && !state.showWars) { state.showWars = true; updateWarToggleButtons(); }
-        if (isWorkRecord(match)) {
-          const wgId = getWorkGroupId(match);
-          if (!state.showWorks || !state.workGroupFilters[wgId]) {
-            state.showWorks = true;
-            state.workGroupFilters[wgId] = true;
-            updateWorkToggleButtons();
-            renderWorksDropdownMenu();
+        if (!state.civFocusId) {
+          if (isCivilizationRecord(match)) {
+            if (!state.showCivs || !state.civCategoryFilters[match.category]) {
+              state.showCivs = true;
+              if (state.civCategoryFilters[match.category] !== undefined) state.civCategoryFilters[match.category] = true;
+              updateCivToggleButtons();
+              renderCivsDropdownMenu();
+            }
+          }
+          if (isWarRecord(match) && !state.showWars) { state.showWars = true; updateWarToggleButtons(); }
+          if (isWorkRecord(match)) {
+            const wgId = getWorkGroupId(match);
+            if (!state.showWorks || !state.workGroupFilters[wgId]) {
+              state.showWorks = true;
+              state.workGroupFilters[wgId] = true;
+              updateWorkToggleButtons();
+              renderWorksDropdownMenu();
+            }
+          }
+          if (isUprisingRecord(match) && !state.showUprisings) { state.showUprisings = true; updateUprisingToggleButtons(); }
+          if (isReligionRecord(match) && !state.showReligions) { state.showReligions = true; updateReligionToggleButtons(); }
+          if (isPrehistoryRecord(match) && !state.showPrehistory) { state.showPrehistory = true; updatePrehistoryToggleButtons(); }
+          state.isolatedEventId = null;
+          if (state.filterCategory !== "all" && state.filterCategory !== match.category) {
+            state.filterCategory = "all"; renderRegionBar(); renderCategoryFilters();
           }
         }
-        if (isUprisingRecord(match) && !state.showUprisings) { state.showUprisings = true; updateUprisingToggleButtons(); }
-        if (isReligionRecord(match) && !state.showReligions) { state.showReligions = true; updateReligionToggleButtons(); }
-        if (isPrehistoryRecord(match) && !state.showPrehistory) { state.showPrehistory = true; updatePrehistoryToggleButtons(); }
-        state.isolatedEventId = null;
-        if (state.filterCategory !== "all" && state.filterCategory !== match.category) {
-          state.filterCategory = "all"; renderRegionBar(); renderCategoryFilters();
-        }
         selectEvent(match.id, true);
-        const targetZoom = isPrehistoryRecord(match)
-          ? Math.max(state.cam.zoom, 0.004 / Math.max(0.25, state.config.cmPerYear))
-          : Math.max(state.cam.zoom, 0.04 / Math.max(0.25, state.config.cmPerYear));
+        const targetZoom = state.civFocusId
+          ? Math.max(state.cam.zoom, 0.16 / Math.max(0.25, state.config.cmPerYear))
+          : (isPrehistoryRecord(match)
+            ? Math.max(state.cam.zoom, 0.004 / Math.max(0.25, state.config.cmPerYear))
+            : Math.max(state.cam.zoom, 0.04 / Math.max(0.25, state.config.cmPerYear)));
         flyToYear(dateToDecimalYear(match.year, match.month, match.day), targetZoom);
       } else {
         state.listSearch = raw; document.getElementById("listSearchInput").value = raw; setDrawer(true, "list");
@@ -14918,10 +16046,16 @@
 
     document.getElementById("btnZoomIn").addEventListener("click", () => zoomAround(canvasW / 2, canvasH / 2, 2.2, true, true));
     document.getElementById("btnZoomOut").addEventListener("click", () => zoomAround(canvasW / 2, canvasH / 2, 1 / 2.2, true, false));
-    document.getElementById("btnFocusPrehistory").addEventListener("click", () => flyToYear(-70000, 0.0022 / Math.max(0.25, state.config.cmPerYear)));
-    document.getElementById("btnFocusSumer").addEventListener("click", () => flyToYear(-2000, 0.012 / Math.max(0.25, state.config.cmPerYear)));
+    document.getElementById("btnFocusPrehistory").addEventListener("click", () => {
+      if (state.civFocusId) exitCivilizationTimeline(false);
+      flyToYear(-70000, 0.0022 / Math.max(0.25, state.config.cmPerYear));
+    });
+    document.getElementById("btnFocusSumer").addEventListener("click", () => {
+      if (state.civFocusId) exitCivilizationTimeline(false);
+      flyToYear(-2000, 0.012 / Math.max(0.25, state.config.cmPerYear));
+    });
     document.getElementById("btnZoomDay").addEventListener("click", () => {
-      const selEv = state.events.find(e => e.id === state.selectedEventId);
+      const selEv = findEventById(state.selectedEventId);
       if (selEv) flyToYear(dateToDecimalYear(selEv.year, selEv.month, selEv.day), getDayViewZoom());
       else {
         const w = screenToWorld(canvasW / 2, canvasH / 2);
@@ -14938,7 +16072,7 @@
 
     window.addEventListener("keydown", (e) => {
       if (e.target && ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) {
-        if (e.key === "Escape") { closeWorksDropdown(); closeEventModal(); closeSettingsModal(); closeHistoryMap(); }
+        if (e.key === "Escape") { closeCivsDropdown(); closeWorksDropdown(); closeEventModal(); closeSettingsModal(); closeHistoryMap(); }
         return;
       }
       if (e.key === "+" || e.key === "=") zoomAround(canvasW / 2, canvasH / 2, 2.0, true, true);
@@ -14949,6 +16083,7 @@
       else if (e.key === "f" || e.key === "F") toggleFullscreen();
       else if (e.key === "m" || e.key === "M") toggleMeasureMode();
       else if (e.key === "n" || e.key === "N") openEventModal();
+      else if (e.key === "c" || e.key === "C") toggleCivsVisibility();
       else if (e.key === "s" || e.key === "S") toggleWarsVisibility();
       else if (e.key === "y" || e.key === "Y") toggleWorksVisibility();
       else if (e.key === "d" || e.key === "D") toggleUprisingsVisibility();
@@ -14957,16 +16092,18 @@
       else if (e.key === "h" || e.key === "H") {
         if (mapState.open) closeHistoryMap();
         else {
-          const sel = state.events.find(ev => ev.id === state.selectedEventId && !isWarRecord(ev) && !isWorkRecord(ev) && !isUprisingRecord(ev) && !isReligionRecord(ev) && !isPrehistoryRecord(ev));
-          openHistoryMap(sel ? sel.id : null);
+          const targetId = state.civFocusId || (state.events.find(ev => ev.id === state.selectedEventId && isCivilizationRecord(ev))?.id || null);
+          openHistoryMap(targetId);
         }
       }
       else if (e.key === "Escape") {
+        if (state.civsMenuOpen) { closeCivsDropdown(); return; }
         if (state.worksMenuOpen) { closeWorksDropdown(); return; }
         closeEventModal(); closeSettingsModal();
         if (mapState.open) closeHistoryMap();
         else if (state.measureMode) toggleMeasureMode(false);
         else if (state.zenMode) toggleFullscreen(false);
+        else if (state.civFocusId) exitCivilizationTimeline();
       }
     });
 
@@ -14975,11 +16112,13 @@
       updateMapBasemapTheme();
       if (mapState.open) renderMapAtYear();
       renderRegionBar();
+      if (state.civFocusId) renderCivFocusBanner();
       if (state.drawerOpen) { renderEventList(); renderDetailView(); }
       requestRender();
     });
     window.addEventListener("resize", () => {
       resizeCanvas();
+      if (state.civsMenuOpen) positionCivsDropdown();
       if (state.worksMenuOpen) positionWorksDropdown();
     });
     new ResizeObserver(resizeCanvas).observe(container);
@@ -14994,6 +16133,7 @@
       updateMapBasemapTheme();
       if (mapState.open) renderMapAtYear();
       renderRegionBar();
+      if (state.civFocusId) renderCivFocusBanner();
       if (state.drawerOpen) { renderEventList(); renderDetailView(); }
       requestRender();
     }
@@ -15011,6 +16151,8 @@
     });
 
     rebuildGeometry();
+    updateCivToggleButtons();
+    renderCivsDropdownMenu();
     updateWarToggleButtons();
     updateWorkToggleButtons();
     renderWorksDropdownMenu();
@@ -15036,6 +16178,8 @@
           if (remote.config) state.config = { ...state.config, ...remote.config };
           state.events = remote.events;
           rebuildGeometry();
+          updateCivToggleButtons();
+          renderCivsDropdownMenu();
           updateWorkToggleButtons();
           renderWorksDropdownMenu();
           renderRegionBar();
