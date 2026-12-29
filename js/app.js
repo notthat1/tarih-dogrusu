@@ -66,9 +66,12 @@ function navigateToEvent(match) {
     if (isPrehistoryRecord(match) && !state.showPrehistory) { state.showPrehistory = true; updatePrehistoryToggleButtons(); }
     if (isFigureRecord(match)) {
       const fgId = match.figureGroup || "devrimci_teorisyen";
-      if (!state.showFigures || !state.figureGroupFilters[fgId]) {
+      const wasHidden = state.figureHiddenIds && state.figureHiddenIds[match.id];
+      if (!state.showFigures || !state.figureGroupFilters[fgId] || wasHidden) {
         state.showFigures = true;
         state.figureGroupFilters[fgId] = true;
+        if (state.figureHiddenIds) delete state.figureHiddenIds[match.id];
+        if (typeof recomputeFigureLanes === "function") recomputeFigureLanes();
         if (typeof updateFigureToggleButtons === "function") updateFigureToggleButtons();
         if (typeof renderFiguresDropdownMenu === "function") renderFiguresDropdownMenu();
       }

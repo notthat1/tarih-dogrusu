@@ -282,6 +282,8 @@ const state = {
     devlet_kurucu: true,
     peygamber_inanc: true
   },
+  figureHiddenIds: {},
+  figureMaxAbsSlot: 1,
   figuresMenuOpen: false,
   figuresMenuAnchorId: "btnToggleFiguresHeader",
   figurePickerSearch: "",
@@ -317,6 +319,11 @@ function isFigureGroupEnabled(ev) {
   const gid = ev.figureGroup || "devrimci_teorisyen";
   return Boolean(state.figureGroupFilters && state.figureGroupFilters[gid]);
 }
+function isFigureVisible(ev) {
+  if (!isFigureRecord(ev)) return true;
+  if (!isFigureGroupEnabled(ev)) return false;
+  return !(state.figureHiddenIds && state.figureHiddenIds[ev.id]);
+}
 function getEnabledFigureGroups() {
   const list = Array.isArray(window.FIGURE_GROUPS) ? window.FIGURE_GROUPS : [];
   return list.filter(g => state.figureGroupFilters && state.figureGroupFilters[g.id]);
@@ -339,7 +346,7 @@ function findEventById(id) {
   return state.events.find(e => e.id === id) || null;
 }
 function isRegionFilterActive() {
-  return state.filterCategory !== "all" && state.filterCategory !== "medeniyetler" && state.filterCategory !== "savas" && state.filterCategory !== "eser" && state.filterCategory !== "isyan" && state.filterCategory !== "din" && state.filterCategory !== "tarih_oncesi";
+  return state.filterCategory !== "all" && state.filterCategory !== "medeniyetler" && state.filterCategory !== "savas" && state.filterCategory !== "eser" && state.filterCategory !== "isyan" && state.filterCategory !== "figur" && state.filterCategory !== "din" && state.filterCategory !== "tarih_oncesi";
 }
 const MILESTONE_COLOR = { main: "#ca8a04", bright: "#eab308", light: "#fef9c3", dark: "#854d0e" };
 const WORK_COLOR = { main: "#b45309", bright: "#d97706", light: "#fef3c7", dark: "#78350f" };
@@ -752,33 +759,8 @@ function computeSubLanes() {
   }
   state.prehistoryLaneMeta = preMeta;
 
-  // Tarihi figürleri (👤) çakışmasız biyografi şeritlerine yerleştir (1, -1, 2, -2, 3, -3...)
-  const figMeta = {};
-  const figures = srcEvents
-    .filter(ev => isFigureRecord(ev))
-    .sort((a, b) => dateToDecimalYear(a.year, a.month, a.day) - dateToDecimalYear(b.year, b.month, b.day));
-  const figEnds = [];
-  const figPattern = [1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 7, -7, 8, -8];
-  const figGapY = 6;
-  for (const f of figures) {
-    const y0 = dateToDecimalYear(f.year, f.month, f.day);
-    const y1 = (f.endYear !== undefined && f.endYear !== null) ? dateToDecimalYear(f.endYear, f.endMonth, f.endDay) : y0 + 60;
-    let assigned = -1;
-    for (let i = 0; i < figEnds.length; i++) {
-      if (y0 >= figEnds[i] + figGapY) {
-        assigned = i;
-        figEnds[i] = y1;
-        break;
-      }
-    }
-    if (assigned === -1) {
-      assigned = figEnds.length;
-      figEnds.push(y1);
-    }
-    const slot = assigned < figPattern.length ? figPattern[assigned] : ((assigned % 2 === 0 ? 1 : -1) * Math.ceil((assigned + 1) / 2));
-    figMeta[f.id] = { slot };
-  }
-  state.figureLaneMeta = figMeta;
+  // Tarihi figürleri (👤) çakışmasız biyografi şeritlerine yerleştir
+  recomputeFigureLanes();
 
   // Medeniyet iç doğrusundaki önemli olayları (⭐) çakışmasız şeritlere diz
   const msMeta = {};
@@ -806,6 +788,40 @@ function computeSubLanes() {
     msMeta[m.id] = { slot };
   }
   state.milestoneLaneMeta = msMeta;
+}
+
+function recomputeFigureLanes() {
+  const figMeta = {};
+  const allFigs = (state.events || [])
+    .filter(ev => isFigureRecord(ev))
+    .sort((a, b) => dateToDecimalYear(a.year, a.month, a.day) - dateToDecimalYear(b.year, b.month, b.day));
+  const visibleFigs = allFigs.filter(ev => isFigureVisible(ev));
+  const packList = visibleFigs.length ? visibleFigs : allFigs;
+  const figEnds = [];
+  const figPattern = [1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 7, -7, 8, -8, 9, -9, 10, -10];
+  const figGapY = 6;
+  let maxAbs = 1;
+  for (const f of packList) {
+    const y0 = dateToDecimalYear(f.year, f.month, f.day);
+    const y1 = (f.endYear !== undefined && f.endYear !== null) ? dateToDecimalYear(f.endYear, f.endMonth, f.endDay) : y0 + 60;
+    let assigned = -1;
+    for (let i = 0; i < figEnds.length; i++) {
+      if (y0 >= figEnds[i] + figGapY) {
+        assigned = i;
+        figEnds[i] = y1;
+        break;
+      }
+    }
+    if (assigned === -1) {
+      assigned = figEnds.length;
+      figEnds.push(y1);
+    }
+    const slot = assigned < figPattern.length ? figPattern[assigned] : ((assigned % 2 === 0 ? 1 : -1) * Math.ceil((assigned + 1) / 2));
+    figMeta[f.id] = { slot };
+    if (Math.abs(slot) > maxAbs) maxAbs = Math.abs(slot);
+  }
+  state.figureLaneMeta = figMeta;
+  state.figureMaxAbsSlot = maxAbs;
 }
 
 function getWarLaneOffsetPx(ev) {
@@ -848,7 +864,10 @@ function getPrehistoryLaneOffsetPx(ev) {
 function getFigureLaneOffsetPx(ev) {
   const m = state.figureLaneMeta[ev.id];
   if (!m) return 0;
-  const step = Math.max(15, Math.min(26, getLaneStepPx() * 0.95));
+  const usableH = Math.max(360, canvasH - 110);
+  const maxAbs = Math.max(1, state.figureMaxAbsSlot || 1);
+  const fitStep = (usableH * 0.86) / (maxAbs * 2 + 1);
+  const step = Math.max(21, Math.min(28, fitStep));
   return m.slot * step;
 }
 

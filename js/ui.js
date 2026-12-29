@@ -1634,18 +1634,18 @@ document.addEventListener("pointerdown", (e) => {
 // =========================================================================
 function updateFigureToggleButtons() {
   const on = state.showFigures;
-  const groups = window.FIGURE_GROUPS || [];
-  const enabledGroups = getEnabledFigureGroups();
-  const isPartial = on && enabledGroups.length > 0 && enabledGroups.length < groups.length;
-  const labelSuffix = !on ? t("offLabel") : (isPartial ? `${enabledGroups.length}/${groups.length}` : t("onLabel"));
+  const allFigs = state.events.filter(isFigureRecord);
+  const visCount = on ? allFigs.filter(isFigureVisible).length : 0;
+  const isPartial = on && allFigs.length > 0 && visCount > 0 && visCount < allFigs.length;
+  const labelSuffix = (!on || visCount === 0) ? t("offLabel") : (isPartial ? `${visCount}/${allFigs.length}` : t("onLabel"));
   const hdrBtn = document.getElementById("btnToggleFiguresHeader");
   const hdrLbl = document.getElementById("btnToggleFiguresLabel");
   const arrowBtn = document.getElementById("btnFiguresMenuArrow");
-  const activeCls = on
+  const activeCls = (on && visCount > 0)
     ? "bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/40 hover:bg-rose-500/25"
     : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:bg-[var(--accent)] opacity-85";
   if (hdrBtn && hdrLbl) {
-    hdrBtn.setAttribute("aria-pressed", String(on));
+    hdrBtn.setAttribute("aria-pressed", String(on && visCount > 0));
     hdrLbl.textContent = `${t("figuresShort")}: ${labelSuffix}`;
     hdrBtn.className = `inline-flex items-center gap-1.5 pl-2.5 pr-2 py-1 rounded-l-lg text-xs font-medium border transition cursor-pointer ${activeCls}`;
   }
@@ -1657,7 +1657,7 @@ function updateFigureToggleButtons() {
   if (zenBtn) {
     zenBtn.textContent = `👤 ${t("figuresShort")}: ${labelSuffix}`;
     zenBtn.className = `px-2.5 py-1 rounded-lg border transition cursor-pointer ${
-      on
+      (on && visCount > 0)
         ? "border-rose-500/40 bg-rose-500/15 text-rose-600 dark:text-rose-400 font-medium hover:bg-rose-500/25"
         : "border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:bg-[var(--accent)]"
     }`;
@@ -1670,7 +1670,7 @@ function positionFiguresDropdown() {
   const anchor = document.getElementById(state.figuresMenuAnchorId || "btnToggleFiguresHeader") || document.getElementById("btnToggleFiguresHeader");
   if (!anchor || !anchor.getBoundingClientRect) return;
   const r = anchor.getBoundingClientRect();
-  const menuW = Math.min(384, Math.max(290, window.innerWidth - 16));
+  const menuW = Math.min(392, Math.max(300, window.innerWidth - 16));
   menu.style.width = `${menuW}px`;
   const left = Math.max(8, Math.min(window.innerWidth - menuW - 8, r.left));
   menu.style.left = `${Math.round(left)}px`;
@@ -1699,21 +1699,28 @@ function closeFiguresDropdown() {
 }
 
 function applyFigureFilterChange() {
+  if (typeof recomputeFigureLanes === "function") recomputeFigureLanes();
   updateFigureToggleButtons();
   renderFiguresDropdownMenu();
   renderRegionBar();
   renderCategoryFilters();
-  if (state.drawerOpen) renderEventList();
+  if (state.drawerOpen) { renderEventList(); renderDetailView(); }
   requestRender();
 }
 
 function toggleFiguresVisibility(force = null) {
   state.showFigures = force !== null ? Boolean(force) : !state.showFigures;
   const groups = window.FIGURE_GROUPS || [];
-  if (state.showFigures && getEnabledFigureGroups().length === 0) {
-    groups.forEach(g => { state.figureGroupFilters[g.id] = true; });
-  }
-  if (!state.showFigures && state.filterCategory === "figur") {
+  if (state.showFigures) {
+    if (getEnabledFigureGroups().length === 0) {
+      groups.forEach(g => { state.figureGroupFilters[g.id] = true; });
+    }
+    const anyVis = state.events.some(e => isFigureRecord(e) && isFigureVisible(e));
+    if (!anyVis) {
+      groups.forEach(g => { state.figureGroupFilters[g.id] = true; });
+      state.figureHiddenIds = {};
+    }
+  } else if (state.filterCategory === "figur") {
     state.filterCategory = "all";
   }
   applyFigureFilterChange();
@@ -1724,6 +1731,7 @@ function setAllFigureGroups(on) {
   state.showFigures = Boolean(on);
   if (on) {
     groups.forEach(g => { state.figureGroupFilters[g.id] = true; });
+    state.figureHiddenIds = {};
   } else if (state.filterCategory === "figur") {
     state.filterCategory = "all";
   }
@@ -1732,12 +1740,21 @@ function setAllFigureGroups(on) {
 
 function toggleFigureGroup(gid) {
   const groups = window.FIGURE_GROUPS || [];
+  const groupFigs = state.events.filter(e => isFigureRecord(e) && e.figureGroup === gid);
   if (!state.showFigures) {
     state.showFigures = true;
     groups.forEach(g => { state.figureGroupFilters[g.id] = (g.id === gid); });
+    groupFigs.forEach(f => { delete state.figureHiddenIds[f.id]; });
   } else {
-    state.figureGroupFilters[gid] = !state.figureGroupFilters[gid];
-    if (getEnabledFigureGroups().length === 0) state.showFigures = false;
+    const anyVisInGroup = groupFigs.some(f => isFigureVisible(f));
+    if (anyVisInGroup) {
+      state.figureGroupFilters[gid] = false;
+    } else {
+      state.figureGroupFilters[gid] = true;
+      groupFigs.forEach(f => { delete state.figureHiddenIds[f.id]; });
+    }
+    const anyVis = state.events.some(e => isFigureRecord(e) && isFigureVisible(e));
+    if (!anyVis) state.showFigures = false;
   }
   applyFigureFilterChange();
 }
@@ -1745,12 +1762,40 @@ function toggleFigureGroup(gid) {
 function isolateFigureGroup(gid) {
   const groups = window.FIGURE_GROUPS || [];
   const enabled = getEnabledFigureGroups();
-  const isAlreadySole = state.showFigures && enabled.length === 1 && enabled[0].id === gid;
+  const groupFigs = state.events.filter(e => isFigureRecord(e) && e.figureGroup === gid);
+  const allInGroupVis = groupFigs.every(f => isFigureVisible(f));
+  const isAlreadySole = state.showFigures && enabled.length === 1 && enabled[0].id === gid && allInGroupVis;
   state.showFigures = true;
+  state.figureHiddenIds = {};
   if (isAlreadySole) {
     groups.forEach(g => { state.figureGroupFilters[g.id] = true; });
   } else {
     groups.forEach(g => { state.figureGroupFilters[g.id] = (g.id === gid); });
+  }
+  applyFigureFilterChange();
+}
+
+function toggleIndividualFigure(figId) {
+  const fig = state.events.find(e => e.id === figId && isFigureRecord(e));
+  if (!fig) return;
+  state.isolatedEventId = null;
+  if (!state.figureHiddenIds) state.figureHiddenIds = {};
+  const currentlyOn = state.showFigures && isFigureVisible(fig);
+  if (!state.showFigures) {
+    // Katman kapalıyken tek bir kişiyi açarsak sadece o kişiyle katmanı aç
+    state.showFigures = true;
+    (window.FIGURE_GROUPS || []).forEach(g => { state.figureGroupFilters[g.id] = true; });
+    state.events.filter(isFigureRecord).forEach(f => {
+      if (f.id === fig.id) delete state.figureHiddenIds[f.id];
+      else state.figureHiddenIds[f.id] = true;
+    });
+  } else if (currentlyOn) {
+    state.figureHiddenIds[fig.id] = true;
+    const anyVis = state.events.some(e => isFigureRecord(e) && isFigureVisible(e));
+    if (!anyVis) state.showFigures = false;
+  } else {
+    if (fig.figureGroup) state.figureGroupFilters[fig.figureGroup] = true;
+    delete state.figureHiddenIds[fig.id];
   }
   applyFigureFilterChange();
 }
@@ -1761,8 +1806,10 @@ function selectSingleFigure(figId) {
   if (state.civFocusId) exitCivilizationTimeline(false);
   state.showFigures = true;
   if (fig.figureGroup) state.figureGroupFilters[fig.figureGroup] = true;
-  state.isolatedEventId = (state.isolatedEventId === fig.id) ? null : fig.id;
+  if (state.figureHiddenIds) delete state.figureHiddenIds[fig.id];
+  state.isolatedEventId = null;
   state.selectedEventId = fig.id;
+  if (typeof recomputeFigureLanes === "function") recomputeFigureLanes();
   closeFiguresDropdown();
   updateFigureToggleButtons();
   renderFiguresDropdownMenu();
@@ -1791,7 +1838,7 @@ function renderFigurePickerList() {
     });
   const filtered = q
     ? allFigs.filter(f => matchesSearchQuery(f, q) || getFigureGroupLabel(getFigureGroupInfo(f)).toLowerCase().includes(q))
-    : allFigs.filter(f => !state.showFigures || isFigureGroupEnabled(f));
+    : allFigs;
 
   if (filtered.length === 0) {
     listEl.innerHTML = `<div class="py-3 text-center text-[11px] text-[var(--muted-foreground)]">${escapeHtml(t("noMatch"))}</div>`;
@@ -1800,13 +1847,17 @@ function renderFigurePickerList() {
 
   listEl.innerHTML = filtered.map(f => {
     const fg = getFigureGroupInfo(f);
-    const isIso = state.isolatedEventId === f.id;
+    const isOn = state.showFigures && isFigureVisible(f);
     const isFoc = state.civFocusId === f.id;
+    const isSel = state.selectedEventId === f.id;
     const yrs = `${formatYearLabel(f.year)}–${formatYearLabel(f.endYear ?? f.year)}`;
     return `
       <div class="flex items-center gap-1 rounded-lg px-1.5 py-1 border transition ${
-        isFoc ? "bg-indigo-600/15 border-indigo-500/50" : (isIso ? "bg-rose-600/15 border-rose-500/50" : "border-transparent hover:bg-[var(--accent)]")
+        isFoc ? "bg-indigo-600/15 border-indigo-500/50" : (isSel ? "bg-rose-600/10 border-rose-500/40" : (isOn ? "border-transparent hover:bg-[var(--accent)]" : "border-transparent opacity-60 hover:opacity-100 hover:bg-[var(--accent)]"))
       }">
+        <button type="button" data-fig-toggle="${f.id}" class="w-4 h-4 rounded flex items-center justify-center text-[10px] font-bold shrink-0 border transition cursor-pointer" style="${
+          isOn ? `background:${fg.color};border-color:${fg.color};color:#fff;` : "border-color:var(--border);color:transparent;"
+        }" title="${escapeHtml(getLocalizedTitle(f))}">✓</button>
         <button type="button" data-fig-pick="${f.id}" class="flex-1 min-w-0 flex items-center gap-1.5 text-left cursor-pointer">
           <span class="text-xs leading-none shrink-0">${fg.icon}</span>
           <span class="truncate text-[11px] font-medium text-[var(--foreground)]">${escapeHtml(getLocalizedTitle(f))}</span>
@@ -1817,6 +1868,12 @@ function renderFigurePickerList() {
       </div>`;
   }).join("");
 
+  listEl.querySelectorAll("button[data-fig-toggle]").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleIndividualFigure(btn.dataset.figToggle);
+    });
+  });
   listEl.querySelectorAll("button[data-fig-pick]").forEach(btn => {
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -1845,8 +1902,8 @@ function renderFiguresDropdownMenu() {
   const groups = window.FIGURE_GROUPS || [];
   const allFigs = state.events.filter(isFigureRecord);
   const enabled = getEnabledFigureGroups();
-  const activeTotal = state.showFigures ? allFigs.filter(isFigureGroupEnabled).length : 0;
-  const allOn = state.showFigures && enabled.length === groups.length;
+  const activeTotal = state.showFigures ? allFigs.filter(isFigureVisible).length : 0;
+  const allOn = state.showFigures && activeTotal === allFigs.length;
   const onlyFiguresMode = !state.isolatedEventId && state.filterCategory === "figur";
 
   menu.innerHTML = `
@@ -1870,9 +1927,12 @@ function renderFiguresDropdownMenu() {
     </div>
     <div class="space-y-1 mb-2.5">
       ${groups.map(fg => {
-        const cnt = allFigs.filter(e => e.figureGroup === fg.id).length;
-        const checked = state.showFigures && Boolean(state.figureGroupFilters[fg.id]);
-        const isSole = checked && enabled.length === 1;
+        const gFigs = allFigs.filter(e => e.figureGroup === fg.id);
+        const cnt = gFigs.length;
+        const visCnt = state.showFigures ? gFigs.filter(isFigureVisible).length : 0;
+        const checked = visCnt > 0;
+        const isPartial = visCnt > 0 && visCnt < cnt;
+        const isSole = checked && enabled.length === 1 && visCnt === cnt;
         return `
           <div class="flex items-center gap-1.5 rounded-xl border px-2 py-1.5 transition ${
             checked ? "bg-[var(--accent)]/70 border-[var(--border)]" : "bg-[var(--background)] border-[var(--border)]/70 opacity-75 hover:opacity-100"
@@ -1880,11 +1940,11 @@ function renderFiguresDropdownMenu() {
             <button type="button" data-fg-toggle="${fg.id}" class="flex-1 min-w-0 flex items-center gap-2 text-left cursor-pointer">
               <span class="w-4 h-4 rounded flex items-center justify-center text-[10px] font-bold shrink-0 border transition" style="${
                 checked ? `background:${fg.color};border-color:${fg.color};color:#fff;` : "border-color:var(--border);color:transparent;"
-              }">✓</span>
+              }">${isPartial ? "–" : "✓"}</span>
               <span class="text-sm leading-none shrink-0">${fg.icon}</span>
               <span class="min-w-0 flex-1 flex items-center gap-1 text-xs font-semibold text-[var(--foreground)] truncate">
                 <span class="truncate">${escapeHtml(getFigureGroupLabel(fg))}</span>
-                <span class="font-mono text-[11px] font-normal text-[var(--muted-foreground)] shrink-0">(${cnt})</span>
+                <span class="font-mono text-[11px] font-normal text-[var(--muted-foreground)] shrink-0">(${isPartial ? `${visCnt}/${cnt}` : cnt})</span>
               </span>
             </button>
             <button type="button" data-fg-only="${fg.id}" class="shrink-0 px-2 py-0.5 rounded-md text-[10px] font-medium border transition cursor-pointer ${
@@ -1898,10 +1958,10 @@ function renderFiguresDropdownMenu() {
     <div class="pt-2 border-t border-[var(--border)]">
       <div class="flex items-center justify-between gap-2 mb-1.5">
         <span class="text-[11px] font-semibold text-[var(--foreground)]">👤 ${escapeHtml(t("figurePickerTitle"))}</span>
-        <span class="text-[10px] text-[var(--muted-foreground)]">🧭 ${escapeHtml(t("routeBtnShort"))} · 🔭 ${escapeHtml(t("timelineBtnShort"))}</span>
+        <span class="text-[10px] text-[var(--muted-foreground)]">✓ / 🧭 / 🔭</span>
       </div>
       <input id="figurePickerSearch" type="text" value="${escapeHtml(state.figurePickerSearch || "")}" placeholder="${escapeHtml(t("figureSearchPlaceholder"))}" class="w-full px-2.5 py-1.5 mb-1.5 text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-rose-500" />
-      <div id="figurePickerList" class="max-h-48 overflow-y-auto thin-scroll space-y-0.5 pr-0.5"></div>
+      <div id="figurePickerList" class="max-h-56 overflow-y-auto thin-scroll space-y-0.5 pr-0.5"></div>
     </div>
   `;
 
@@ -2174,9 +2234,9 @@ function renderRegionBar() {
   const allFigs = state.events.filter(e => isFigureRecord(e));
   const figCount = allFigs.length;
   const enabledFigGroups = getEnabledFigureGroups();
-  const enabledFigCount = allFigs.filter(e => isFigureGroupEnabled(e)).length;
+  const enabledFigCount = allFigs.filter(e => isFigureVisible(e)).length;
   const figGroups = window.FIGURE_GROUPS || [];
-  const figLabelCount = (enabledFigGroups.length > 0 && enabledFigGroups.length < figGroups.length)
+  const figLabelCount = (enabledFigCount > 0 && enabledFigCount < figCount)
     ? `${enabledFigCount}/${figCount}`
     : `${figCount}`;
   const workLabelCount = (enabledWorkGroups.length > 0 && enabledWorkGroups.length < WORK_GROUPS.length)
@@ -3009,6 +3069,11 @@ function renderDetailView() {
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
             <span>${escapeHtml(t("viewOnMap"))}</span>
           </button>` : ""}
+          ${!state.civFocusId && isFig ? `<button id="btnToggleFigureLine" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
+            (state.showFigures && isFigureVisible(ev))
+              ? "bg-rose-600/15 text-rose-600 dark:text-rose-400 border-rose-500/40 hover:bg-rose-600/25"
+              : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
+          }">${(state.showFigures && isFigureVisible(ev)) ? `👁 ${escapeHtml(t("onLabel"))}` : `👁 ${escapeHtml(t("offLabel"))}`}</button>` : ""}
           ${!state.civFocusId ? `<button id="btnIsolateSelected" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
             isIsolated ? "bg-emerald-600 text-white border-transparent hover:bg-emerald-700"
                        : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
@@ -3097,6 +3162,11 @@ function renderDetailView() {
 
   const mapBtn = document.getElementById("btnViewOnMap");
   if (mapBtn) mapBtn.addEventListener("click", () => openHistoryMap(ev.id));
+
+  const toggleFigLineBtn = document.getElementById("btnToggleFigureLine");
+  if (toggleFigLineBtn && isFig) {
+    toggleFigLineBtn.addEventListener("click", () => toggleIndividualFigure(ev.id));
+  }
 
   const isoBtn = document.getElementById("btnIsolateSelected");
   if (isoBtn) {

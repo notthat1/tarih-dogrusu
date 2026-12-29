@@ -328,7 +328,7 @@ function getActiveEvents() {
     return state.events.filter(ev => isPrehistoryRecord(ev));
   }
   if (state.filterCategory === "figur") {
-    return state.events.filter(ev => isFigureRecord(ev) && isFigureGroupEnabled(ev));
+    return state.events.filter(ev => isFigureRecord(ev) && isFigureVisible(ev));
   }
   if (isRegionFilterActive()) {
     // Yukarıdan bir medeniyet bölgesi seçildiğinde SADECE o bölge görünsün
@@ -340,7 +340,7 @@ function getActiveEvents() {
     if (isUprisingRecord(ev)) return state.showUprisings && isUprisingGroupEnabled(ev);
     if (isReligionRecord(ev)) return state.showReligions;
     if (isPrehistoryRecord(ev)) return state.showPrehistory;
-    if (isFigureRecord(ev)) return state.showFigures && isFigureGroupEnabled(ev);
+    if (isFigureRecord(ev)) return state.showFigures && isFigureVisible(ev);
     return state.showCivs && isCivCategoryEnabled(ev);
   });
 }
@@ -1868,13 +1868,21 @@ function drawFigures(visibleIntervals) {
     figs = [iso];
   } else {
     if (!state.showFigures && state.filterCategory !== "figur") return;
-    figs = state.events.filter(ev => isFigureRecord(ev) && isFigureGroupEnabled(ev));
+    figs = state.events.filter(ev => isFigureRecord(ev) && isFigureVisible(ev));
   }
   if (!figs.length) return;
+
+  // Seçili veya üzerine gelinen figür en üstte çizilsin
+  figs.sort((a, b) => {
+    const aHi = (a.id === state.selectedEventId || a.id === state.hoveredEventId) ? 1 : 0;
+    const bHi = (b.id === state.selectedEventId || b.id === state.hoveredEventId) ? 1 : 0;
+    return aHi - bHi;
+  });
 
   const k = PX_PER_CM * state.cam.zoom;
   const visMinS = visibleIntervals.length ? Math.min(...visibleIntervals.map(v => v.s0)) : 0;
   const visMaxS = visibleIntervals.length ? Math.max(...visibleIntervals.map(v => v.s1)) : state.geom.totalCm;
+  const lang = getLang();
 
   for (const ev of figs) {
     const decStart = dateToDecimalYear(ev.year, ev.month, ev.day);
@@ -1895,25 +1903,25 @@ function drawFigures(visibleIntervals) {
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
     if (isFocus) {
-      ctx.lineWidth = 12;
+      ctx.lineWidth = 11;
       ctx.strokeStyle = col;
-      ctx.globalAlpha = 0.25;
+      ctx.globalAlpha = 0.24;
       ctx.stroke();
     }
-    ctx.lineWidth = isFocus ? 5.2 : 3.8;
+    ctx.lineWidth = isFocus ? 4.8 : 3.4;
     ctx.strokeStyle = col;
-    ctx.globalAlpha = isFocus ? 1 : 0.9;
+    ctx.globalAlpha = isFocus ? 1 : 0.92;
     ctx.stroke();
 
     const ptStart = evalCurveAtCm(state.geom, s0);
     const spStart = worldToScreen(ptStart.x + ptStart.ty * (offsetPx / k), ptStart.y - ptStart.tx * (offsetPx / k));
     if (spStart.x >= -24 && spStart.x <= canvasW + 24 && spStart.y >= -24 && spStart.y <= canvasH + 24) {
       ctx.beginPath();
-      ctx.arc(spStart.x, spStart.y, isFocus ? 5.5 : 4.2, 0, Math.PI * 2);
+      ctx.arc(spStart.x, spStart.y, isFocus ? 5.2 : 3.8, 0, Math.PI * 2);
       ctx.fillStyle = col;
       ctx.globalAlpha = 1;
       ctx.fill();
-      ctx.lineWidth = 1.6;
+      ctx.lineWidth = 1.5;
       ctx.strokeStyle = "#ffffff";
       ctx.stroke();
     }
@@ -1922,11 +1930,11 @@ function drawFigures(visibleIntervals) {
     const spEnd = worldToScreen(ptEnd.x + ptEnd.ty * (offsetPx / k), ptEnd.y - ptEnd.tx * (offsetPx / k));
     if (spEnd.x >= -24 && spEnd.x <= canvasW + 24 && spEnd.y >= -24 && spEnd.y <= canvasH + 24) {
       ctx.beginPath();
-      ctx.arc(spEnd.x, spEnd.y, isFocus ? 5.5 : 4.0, 0, Math.PI * 2);
+      ctx.arc(spEnd.x, spEnd.y, isFocus ? 5.2 : 3.8, 0, Math.PI * 2);
       ctx.fillStyle = theme.card;
       ctx.globalAlpha = 1;
       ctx.fill();
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 1.9;
       ctx.strokeStyle = col;
       ctx.stroke();
     }
@@ -1935,7 +1943,14 @@ function drawFigures(visibleIntervals) {
     const visS1 = Math.min(s1, visMaxS);
     const visLenPx = Math.max(0, (visS1 - visS0) * k);
 
-    if (Array.isArray(ev.milestones) && visLenPx >= 45) {
+    const sMid = visLenPx > 8 ? (visS0 + visS1) / 2 : (s0 + s1) / 2;
+    const midPt = evalCurveAtCm(state.geom, sMid);
+    const spMid = worldToScreen(midPt.x + midPt.ty * (offsetPx / k), midPt.y - midPt.tx * (offsetPx / k));
+
+    // Durak elmasları (ve yeterince yakınlaştırıldığında / seçiliyse doğrudan şerit üzerinde mini durak etiketleri)
+    if (Array.isArray(ev.milestones) && (visLenPx >= 36 || isFocus)) {
+      let lastLblRight = -1e9;
+      const showInlineMsLabels = (visLenPx >= 260) || (isFocus && visLenPx >= 140);
       for (const ms of ev.milestones) {
         if (ms.kind === "birth" || ms.kind === "death") continue;
         const msS = yearToArcCm(dateToDecimalYear(ms.year, ms.month, ms.day));
@@ -1943,7 +1958,7 @@ function drawFigures(visibleIntervals) {
         const ptM = evalCurveAtCm(state.geom, msS);
         const spM = worldToScreen(ptM.x + ptM.ty * (offsetPx / k), ptM.y - ptM.tx * (offsetPx / k));
         if (spM.x < -12 || spM.x > canvasW + 12 || spM.y < -12 || spM.y > canvasH + 12) continue;
-        const r = isFocus ? 4.4 : 3.3;
+        const r = isFocus ? 4.4 : 3.2;
         ctx.beginPath();
         ctx.moveTo(spM.x, spM.y - r); ctx.lineTo(spM.x + r, spM.y);
         ctx.lineTo(spM.x, spM.y + r); ctx.lineTo(spM.x - r, spM.y);
@@ -1954,27 +1969,48 @@ function drawFigures(visibleIntervals) {
         ctx.lineWidth = 1.4;
         ctx.strokeStyle = col;
         ctx.stroke();
+
+        if (showInlineMsLabels && Math.abs(spM.x - spMid.x) > 78 && spM.x - 42 > lastLblRight) {
+          const mTitle = (ms.title && typeof ms.title === "object") ? (ms.title[lang] || ms.title.tr || "") : String(ms.title || "");
+          const shortMt = mTitle.length > 18 ? mTitle.slice(0, 17) + "…" : mTitle;
+          const tag = `${ms.year} ${shortMt}`;
+          ctx.font = "600 9.5px system-ui, -apple-system, sans-serif";
+          const twM = ctx.measureText(tag).width;
+          const bw = twM + 8;
+          const bx = spM.x - bw / 2;
+          const by = spM.y - 17;
+          ctx.fillStyle = theme.card;
+          ctx.globalAlpha = 0.92;
+          roundRect(ctx, bx, by, bw, 13, 4);
+          ctx.fill();
+          ctx.lineWidth = 0.9;
+          ctx.strokeStyle = col;
+          ctx.stroke();
+          ctx.fillStyle = theme.fg;
+          ctx.globalAlpha = 1;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(tag, spM.x, by + 6.8);
+          lastLblRight = bx + bw + 6;
+        }
       }
     }
 
-    const sMid = visLenPx > 8 ? (visS0 + visS1) / 2 : (s0 + s1) / 2;
-    const midPt = evalCurveAtCm(state.geom, sMid);
-    const spMid = worldToScreen(midPt.x + midPt.ty * (offsetPx / k), midPt.y - midPt.tx * (offsetPx / k));
     if (spMid.x >= -140 && spMid.x <= canvasW + 140 && spMid.y >= -30 && spMid.y <= canvasH + 30) {
       const locName = getLocalizedTitle(ev);
       const yrs = `(${formatYearLabel(ev.year)}–${formatYearLabel(ev.endYear)})`;
-      const fullLbl = visLenPx >= 100 || isFocus ? `${fg.icon} ${locName} ${yrs}` : `${fg.icon} ${locName}`;
-      ctx.font = `${isFocus ? 700 : 600} 11px system-ui, -apple-system, sans-serif`;
+      const fullLbl = visLenPx >= 110 || isFocus ? `${fg.icon} ${locName} ${yrs}` : `${fg.icon} ${locName}`;
+      ctx.font = `${isFocus ? 700 : 600} 10.5px system-ui, -apple-system, sans-serif`;
       const tw = ctx.measureText(fullLbl).width;
       const wikiW = ev.wiki ? 34 : 0;
       const pillW = tw + wikiW + 12;
-      const pillH = 18;
+      const pillH = 17;
       const px = spMid.x - pillW / 2;
       const py = spMid.y - pillH / 2;
 
       ctx.fillStyle = theme.card;
       ctx.globalAlpha = 0.96;
-      drawRoundedRect(px, py, pillW, pillH, 9);
+      roundRect(ctx, px, py, pillW, pillH, 8.5);
       ctx.fill();
       ctx.lineWidth = isFocus ? 2.0 : 1.25;
       ctx.strokeStyle = col;
@@ -1985,7 +2021,7 @@ function drawFigures(visibleIntervals) {
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
       ctx.fillText(fullLbl, px + 6, py + pillH / 2 + 0.5);
-      if (ev.wiki) drawWikiPill(px + tw + 9, py + 1, ev);
+      if (ev.wiki) drawWikiPill(px + tw + 9, py + 0.5, ev);
 
       state.hitTargets.push({ id: ev.id, box: { x: px, y: py, w: pillW, h: pillH }, dotX: spMid.x, dotY: spMid.y, dotR: 14 });
     }
@@ -2122,6 +2158,7 @@ function drawEvents(visibleIntervals) {
   }
 
   for (const ev of ordered) {
+    if (isFigureRecord(ev)) continue;
     const decStart = dateToDecimalYear(ev.year, ev.month, ev.day);
     const hasEnd = ev.endYear !== undefined && ev.endYear !== null && ev.endYear !== "";
     const decEnd = hasEnd ? dateToDecimalYear(ev.endYear, ev.endMonth, ev.endDay) : decStart;
