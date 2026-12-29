@@ -799,7 +799,7 @@ function recomputeFigureLanes() {
   const packList = visibleFigs.length ? visibleFigs : allFigs;
   const figEnds = [];
   const figPattern = [1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 7, -7, 8, -8, 9, -9, 10, -10];
-  const figGapY = 6;
+  const figGapY = 65;
   let maxAbs = 1;
   for (const f of packList) {
     const y0 = dateToDecimalYear(f.year, f.month, f.day);
@@ -866,8 +866,8 @@ function getFigureLaneOffsetPx(ev) {
   if (!m) return 0;
   const usableH = Math.max(360, canvasH - 110);
   const maxAbs = Math.max(1, state.figureMaxAbsSlot || 1);
-  const fitStep = (usableH * 0.86) / (maxAbs * 2 + 1);
-  const step = Math.max(21, Math.min(28, fitStep));
+  const fitStep = (usableH * 0.88) / (maxAbs * 2 + 1);
+  const step = Math.max(20, Math.min(27, fitStep));
   return m.slot * step;
 }
 
