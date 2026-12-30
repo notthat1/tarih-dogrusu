@@ -129,18 +129,18 @@ function getLodInfo() {
   const pxPerYear = state.config.cmPerYear * PX_PER_CM * state.cam.zoom;
   const pxPerMonth = pxPerYear / 12;
   const pxPerDay = pxPerYear / 365.25;
-  if (pxPerDay >= 22)      return { label: "Gün ölçeği (tüm günler)", pxPerYear, pxPerMonth, pxPerDay };
-  if (pxPerDay >= 11)      return { label: "Gün ölçeği (2 günde bir)", pxPerYear, pxPerMonth, pxPerDay };
-  if (pxPerDay >= 5)       return { label: "Gün ölçeği (5 günde bir)", pxPerYear, pxPerMonth, pxPerDay };
-  if (pxPerDay >= 2.2)     return { label: "Ay & Gün çizgileri", pxPerYear, pxPerMonth, pxPerDay };
-  if (pxPerMonth >= 26)    return { label: "Ay ölçeği", pxPerYear, pxPerMonth, pxPerDay };
-  if (pxPerYear >= 20)     return { label: "Yıl ölçeği", pxPerYear, pxPerMonth, pxPerDay };
-  if (pxPerYear >= 2.5)    return { label: "On yıl ölçeği", pxPerYear, pxPerMonth, pxPerDay };
-  if (pxPerYear >= 0.35)   return { label: "Yüzyıl ölçeği", pxPerYear, pxPerMonth, pxPerDay };
-  if (pxPerYear >= 0.04)   return { label: "Binyıl ölçeği", pxPerYear, pxPerMonth, pxPerDay };
-  if (pxPerYear >= 0.008)  return { label: "Onbinyıl ölçeği", pxPerYear, pxPerMonth, pxPerDay };
-  if (pxPerYear >= 0.0012) return { label: "Yüzbinyıl ölçeği", pxPerYear, pxPerMonth, pxPerDay };
-  return                          { label: "Milyon yıl ölçeği", pxPerYear, pxPerMonth, pxPerDay };
+  if (pxPerDay >= 22)      return { label: t("lodDayAll"), pxPerYear, pxPerMonth, pxPerDay };
+  if (pxPerDay >= 11)      return { label: t("lodDay2"), pxPerYear, pxPerMonth, pxPerDay };
+  if (pxPerDay >= 5)       return { label: t("lodDay5"), pxPerYear, pxPerMonth, pxPerDay };
+  if (pxPerDay >= 2.2)     return { label: t("lodMonthDay"), pxPerYear, pxPerMonth, pxPerDay };
+  if (pxPerMonth >= 26)    return { label: t("lodMonth"), pxPerYear, pxPerMonth, pxPerDay };
+  if (pxPerYear >= 20)     return { label: t("lodYear"), pxPerYear, pxPerMonth, pxPerDay };
+  if (pxPerYear >= 2.5)    return { label: t("lodDecade"), pxPerYear, pxPerMonth, pxPerDay };
+  if (pxPerYear >= 0.35)   return { label: t("lodCentury"), pxPerYear, pxPerMonth, pxPerDay };
+  if (pxPerYear >= 0.04)   return { label: t("lodMillennium"), pxPerYear, pxPerMonth, pxPerDay };
+  if (pxPerYear >= 0.008)  return { label: t("lod10k"), pxPerYear, pxPerMonth, pxPerDay };
+  if (pxPerYear >= 0.0012) return { label: t("lod100k"), pxPerYear, pxPerMonth, pxPerDay };
+  return                          { label: t("lodMillion"), pxPerYear, pxPerMonth, pxPerDay };
 }
 
 function drawTicks(visibleIntervals) {
@@ -439,6 +439,182 @@ function drawCivFocusPeriods(visibleIntervals) {
         ctx.globalAlpha = 1;
         ctx.fillText(shortLbl, bx + bw / 2, by + bh / 2 + 0.5);
       }
+    }
+    ctx.restore();
+  }
+}
+
+// Tarih öncesi (ve Holosen alt çağları) için ICS 2024 Jeolojik Dönem renkli arka plan fon bantlarını çizer
+function getGeologicalPeriodAtYear(year) {
+  const list = window.GEOLOGICAL_PERIODS;
+  if (!Array.isArray(list)) return null;
+  for (const gp of list) {
+    if (year >= gp.startYear && year <= gp.endYear) {
+      if (Array.isArray(gp.subAges)) {
+        for (const sub of gp.subAges) {
+          if (year >= sub.startYear && year <= sub.endYear) return { epoch: gp, sub };
+        }
+      }
+      return { epoch: gp, sub: null };
+    }
+  }
+  return null;
+}
+
+function formatCompactGeoYear(y) {
+  const lang = getLang();
+  const abs = Math.abs(Math.round(y));
+  const loc = getLocaleCode();
+  if (y >= 2026) return t("present");
+  if (y < 0) {
+    if (abs >= 1000000) {
+      const m = (abs / 1000000).toLocaleString(loc, { maximumFractionDigits: 2 });
+      return lang === "ru" ? `${m} млн до н.э.` : (lang === "en" ? `${m} Ma BC` : `MÖ ${m}M`);
+    }
+    if (abs >= 10000) {
+      const k = (abs / 1000).toLocaleString(loc, { maximumFractionDigits: 1 });
+      return lang === "ru" ? `${k} тыс. до н.э.` : (lang === "en" ? `${k}k BC` : `MÖ ${k}B`);
+    }
+  }
+  return formatYearLabel(y);
+}
+
+function drawGeologicalPeriods(visibleIntervals) {
+  if (state.civFocusId || state.isolatedEventId) return;
+  if (!state.showPrehistory && state.filterCategory !== "tarih_oncesi") return;
+  const periods = window.GEOLOGICAL_PERIODS;
+  if (!Array.isArray(periods) || !periods.length) return;
+  if (!visibleIntervals.length) return;
+
+  const k = PX_PER_CM * state.cam.zoom;
+  const rowSpacingPx = state.geom.R * 2 * k;
+  const bandW = Math.max(16, Math.min(54, rowSpacingPx * 0.54));
+  const halfBand = bandW / 2;
+  const lang = getLang();
+  const visMinS = Math.min(...visibleIntervals.map(v => v.s0));
+  const visMaxS = Math.max(...visibleIntervals.map(v => v.s1));
+  const isHistoricDeepZoom = (k > 0.35) && state.showCivs && state.filterCategory !== "tarih_oncesi";
+
+  // Holosen'de yakın zoomdayken ICS alt çağlarını (Grönlandiyen, Kuzeygrippiyen, Megalayen) çiz
+  const drawList = [];
+  for (const gp of periods) {
+    if (gp.id === "geo-holocene" && Array.isArray(gp.subAges) && (yearToArcCm(gp.endYear) - yearToArcCm(gp.startYear)) * k >= 320) {
+      for (const sub of gp.subAges) {
+        drawList.push({
+          id: sub.id,
+          startYear: sub.startYear,
+          endYear: sub.endYear,
+          color: sub.color || gp.color,
+          icon: gp.icon || "🌿",
+          title: sub.title,
+          isHolocene: true
+        });
+      }
+    } else {
+      drawList.push({
+        id: gp.id,
+        startYear: gp.startYear,
+        endYear: gp.endYear,
+        color: gp.color,
+        icon: gp.icon || "",
+        title: gp.title,
+        isHolocene: gp.id === "geo-holocene"
+      });
+    }
+  }
+
+  for (const p of drawList) {
+    const s0 = Math.max(0, yearToArcCm(p.startYear));
+    const s1 = Math.min(state.geom.totalCm, yearToArcCm(p.endYear));
+    if (s1 <= s0 || s1 < visMinS - 20 || s0 > visMaxS + 20) continue;
+    const col = p.color || "#64748b";
+    const fillAlpha = (p.isHolocene && isHistoricDeepZoom)
+      ? (theme.isLight ? 0.055 : 0.085)
+      : (theme.isLight ? 0.14 : 0.21);
+    const edgeAlpha = (p.isHolocene && isHistoricDeepZoom) ? 0.45 : 0.80;
+
+    ctx.save();
+    for (const iv of visibleIntervals) {
+      const a = Math.max(s0, iv.s0 - 8);
+      const b = Math.min(s1, iv.s1 + 8);
+      if (b <= a) continue;
+
+      // 1) Geniş saydam jeolojik dönem fon bandı
+      ctx.beginPath();
+      drawRibbonSubpath(a, b, 0, 10);
+      ctx.lineCap = "butt";
+      ctx.lineJoin = "round";
+      ctx.lineWidth = bandW;
+      ctx.strokeStyle = col;
+      ctx.globalAlpha = fillAlpha;
+      ctx.stroke();
+
+      // 2) Üst ince jeolojik sınır kılavuz çizgisi
+      ctx.beginPath();
+      drawRibbonSubpath(a, b, -halfBand, 10);
+      ctx.lineWidth = Math.max(1.8, Math.min(3.2, bandW * 0.07));
+      ctx.strokeStyle = col;
+      ctx.globalAlpha = edgeAlpha;
+      ctx.stroke();
+    }
+
+    // 3) Dönem başlangıç sınır çizgisi (ICS geçiş çizgisi)
+    if (s0 > 1 && s0 >= visMinS - 5 && s0 <= visMaxS + 5) {
+      const pe = evalCurveAtCm(state.geom, s0);
+      const tickHalf = halfBand + 4;
+      const spA = worldToScreen(pe.x + pe.ty * (-tickHalf / k), pe.y - pe.tx * (-tickHalf / k));
+      const spB = worldToScreen(pe.x + pe.ty * (tickHalf / k), pe.y - pe.tx * (tickHalf / k));
+      ctx.beginPath();
+      ctx.setLineDash([4, 3]);
+      ctx.moveTo(spA.x, spA.y);
+      ctx.lineTo(spB.x, spB.y);
+      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = col;
+      ctx.globalAlpha = 0.78;
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // 4) Görünür düz satırlarda jeolojik dönem etiket rozeti
+    const titleStr = (p.title && typeof p.title === "object") ? (p.title[lang] || p.title.tr || "") : String(p.title || "");
+    const fullLbl = `${p.icon ? p.icon + " " : ""}${titleStr} (${formatCompactGeoYear(p.startYear)}–${formatCompactGeoYear(p.endYear)})`;
+    const shortName = `${p.icon ? p.icon + " " : ""}${titleStr}`;
+
+    for (const iv of visibleIntervals) {
+      if (iv.seg.kind !== "straight") continue;
+      const a = Math.max(s0, iv.s0);
+      const b = Math.min(s1, iv.s1);
+      const segPx = (b - a) * k;
+      if (segPx < 54) continue;
+      const midS = (a + b) / 2;
+      const pt = evalCurveAtCm(state.geom, midS);
+      const lblOff = -(halfBand + 11);
+      const sp = worldToScreen(pt.x + pt.ty * (lblOff / k), pt.y - pt.tx * (lblOff / k));
+      if (sp.x < 20 || sp.x > canvasW - 20 || sp.y < 14 || sp.y > canvasH - 14) continue;
+
+      ctx.font = "700 10.5px system-ui, -apple-system, sans-serif";
+      const pickLbl = segPx >= 190 ? fullLbl : shortName;
+      const maxChars = Math.max(10, Math.floor((segPx - 14) / 6.2));
+      const drawnLbl = pickLbl.length > maxChars ? pickLbl.slice(0, maxChars - 1) + "…" : pickLbl;
+      const tw = ctx.measureText(drawnLbl).width;
+      const bw = tw + 12, bh = 17;
+      const bx = Math.max(6, Math.min(canvasW - bw - 6, sp.x - bw / 2));
+      const by = Math.max(6, Math.min(canvasH - bh - 6, sp.y - bh / 2));
+
+      roundRect(ctx, bx, by, bw, bh, 5);
+      ctx.fillStyle = theme.card;
+      ctx.globalAlpha = (p.isHolocene && isHistoricDeepZoom) ? 0.72 : 0.90;
+      ctx.fill();
+      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = col;
+      ctx.globalAlpha = (p.isHolocene && isHistoricDeepZoom) ? 0.60 : 0.88;
+      ctx.stroke();
+
+      ctx.fillStyle = col;
+      ctx.globalAlpha = (p.isHolocene && isHistoricDeepZoom) ? 0.82 : 1;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(drawnLbl, bx + bw / 2, by + bh / 2 + 0.5);
     }
     ctx.restore();
   }
@@ -1004,7 +1180,7 @@ function drawReligions(visibleIntervals) {
       const visLenPx = (visS1 - visS0) * k;
       if (visLenPx >= 115 && midPt.kind === "straight") {
         if (spMid.x >= 50 && spMid.x <= canvasW - 50 && spMid.y >= 38 && spMid.y <= canvasH - 24) {
-          const label = `${symChar} ${ev.title} (${formatYearLabel(ev.year)}–${ev.status === "ongoing" ? "Günümüz" : formatYearLabel(ev.endYear)})`;
+          const label = `${symChar} ${getLocalizedTitle(ev)} (${formatYearLabel(ev.year)}–${ev.status === "ongoing" ? t("present") : formatYearLabel(ev.endYear)})`;
           ctx.font = isFocus ? "700 12px system-ui, -apple-system, sans-serif" : "600 12px system-ui, -apple-system, sans-serif";
           const maxChars = Math.max(10, Math.floor((visLenPx - 54) / 7));
           const shortLbl = label.length > maxChars ? label.slice(0, maxChars - 1) + "…" : label;
@@ -2377,6 +2553,7 @@ function renderFrame() {
   state.hitTargets = [];
   state.wikiHitTargets = [];
   drawFullTrack(visibleIntervals);
+  drawGeologicalPeriods(visibleIntervals);
   drawCivFocusPeriods(visibleIntervals);
   drawSpans(visibleIntervals);
   drawSuccessionConnectors(visibleIntervals);

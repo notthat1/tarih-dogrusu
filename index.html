@@ -19,15 +19,16 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="./data/territories.js?v=21.2"></script>
-  <script src="./data/civ_timelines.js?v=21.2"></script>
-  <script src="./data/civ_beliefs.js?v=21.2"></script>
-  <script src="./data/i18n_titles.js?v=21.2"></script>
-  <script src="./data/event_coords.js?v=21.2"></script>
-  <script src="./data/evidence_meta.js?v=21.2"></script>
-  <script src="./data/readable_texts.js?v=21.2"></script>
-  <script src="./data/city_modern.js?v=21.2"></script>
-  <script src="./data/figures.js?v=21.2"></script>
+  <script src="./data/territories.js?v=22"></script>
+  <script src="./data/civ_timelines.js?v=22"></script>
+  <script src="./data/civ_beliefs.js?v=22"></script>
+  <script src="./data/i18n_titles.js?v=22"></script>
+  <script src="./data/event_coords.js?v=22"></script>
+  <script src="./data/evidence_meta.js?v=22"></script>
+  <script src="./data/readable_texts.js?v=22"></script>
+  <script src="./data/city_modern.js?v=22"></script>
+  <script src="./data/figures.js?v=22"></script>
+  <script src="./data/geological_periods.js?v=22"></script>
   <style>
     :root {
       --background: #f8fafc;
@@ -312,19 +313,19 @@
         <button id="btnZenReligions" type="button" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:bg-[var(--accent)] cursor-pointer">☯ Din &amp; İnanç: Kapalı</button>
         <button id="btnZenFigures" type="button" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:bg-[var(--accent)] cursor-pointer">👤 Figürler: Kapalı ▾</button>
         <button id="btnZenPrehistory" type="button" class="px-2.5 py-1 rounded-lg border border-orange-500/40 bg-orange-500/15 text-orange-700 dark:text-orange-400 font-medium hover:bg-orange-500/25 cursor-pointer">🦴 Tarih Öncesi: Açık</button>
-        <button id="btnZenRegions" type="button" class="px-2.5 py-1 rounded-lg hover:bg-[var(--accent)] text-[var(--foreground)] cursor-pointer">Kayıtlar</button>
-        <button id="btnZenAdd" type="button" class="px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">+ Not</button>
+        <button id="btnZenRegions" type="button" data-i18n="recordsBtn" class="px-2.5 py-1 rounded-lg hover:bg-[var(--accent)] text-[var(--foreground)] cursor-pointer">Kayıtlar</button>
+        <button id="btnZenAdd" type="button" data-i18n="addNoteShort" class="px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">+ Not</button>
         <button id="btnExitFullscreen" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[var(--border)] hover:bg-[var(--accent)] text-[var(--foreground)] cursor-pointer">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3" /></svg>
-          <span>Çık</span>
+          <span data-i18n="exitBtn">Çık</span>
         </button>
       </div>
 
       <!-- Ölçüm Modu Üst Bildirim Şeridi -->
       <div id="measureBanner" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-10 bg-[var(--card)] border border-[var(--border)] shadow-lg rounded-xl px-3.5 py-2 flex items-center gap-3 text-xs max-w-[92%]">
         <span class="w-2 h-2 rounded-full bg-[var(--primary)] shrink-0"></span>
-        <div id="measureText" class="text-[var(--foreground)] font-medium">Ölçüm modu: Doğru üzerinde başlangıç noktasını seçin.</div>
-        <button id="btnClearMeasure" type="button" class="text-xs px-2 py-0.5 rounded bg-[var(--accent)] text-[var(--foreground)] hover:opacity-80 cursor-pointer shrink-0">Kapat</button>
+        <div id="measureText" data-i18n="measurePromptStart" class="text-[var(--foreground)] font-medium">Ölçüm modu: Doğru üzerinde başlangıç noktasını seçin.</div>
+        <button id="btnClearMeasure" type="button" data-i18n="closeBtn" class="text-xs px-2 py-0.5 rounded bg-[var(--accent)] text-[var(--foreground)] hover:opacity-80 cursor-pointer shrink-0">Kapat</button>
       </div>
 
       <!-- Hover Medeniyet Bilgi Kartı -->
@@ -341,10 +342,11 @@
       <!-- Sol Alt: Fiziksel Ölçek Cetveli & Canlı İmleç Tarihi -->
       <div class="pointer-events-none absolute bottom-3 left-3 z-10 flex flex-col gap-1.5 max-w-[calc(100%-15rem)]">
         <div id="cursorReadout" class="hidden bg-[var(--card)]/95 backdrop-blur border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs shadow-sm">
-          <div class="flex items-center gap-2 font-mono">
+          <div class="flex items-center gap-2 font-mono flex-wrap">
             <span id="cursorDate" class="font-semibold text-[var(--foreground)]">—</span>
             <span class="text-[var(--muted-foreground)]">·</span>
             <span id="cursorCm" class="text-[var(--muted-foreground)]">0.00 cm</span>
+            <span id="cursorGeo" class="hidden font-sans font-semibold px-1.5 py-0.2 rounded text-[10.5px]"></span>
           </div>
         </div>
 
@@ -370,20 +372,20 @@
       <div class="absolute bottom-3 right-3 z-10 flex flex-col items-end gap-1.5">
         <div class="bg-[var(--card)]/95 backdrop-blur border border-[var(--border)] rounded-xl shadow-md px-2.5 py-2 flex flex-col gap-2">
           <div class="flex items-center gap-1">
-            <button id="btnZoomOut" type="button" class="w-7 h-7 rounded-lg flex items-center justify-center hover:bg-[var(--accent)] text-[var(--foreground)] transition cursor-pointer" title="Uzaklaştır (-)" aria-label="Uzaklaştır">
+            <button id="btnZoomOut" type="button" class="w-7 h-7 rounded-lg flex items-center justify-center hover:bg-[var(--accent)] text-[var(--foreground)] transition cursor-pointer" title="-" aria-label="-">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14" /></svg>
             </button>
-            <input id="zoomSlider" type="range" min="0" max="1000" step="1" value="200" title="Yakınlaştırma sürgüsü (Binyıl ↔ Gün)" class="w-28 sm:w-36 accent-[var(--primary)] cursor-pointer" />
-            <button id="btnZoomIn" type="button" class="w-7 h-7 rounded-lg flex items-center justify-center hover:bg-[var(--accent)] text-[var(--foreground)] transition cursor-pointer" title="Yakınlaştır (+)" aria-label="Yakınlaştır">
+            <input id="zoomSlider" type="range" min="0" max="1000" step="1" value="200" class="w-28 sm:w-36 accent-[var(--primary)] cursor-pointer" />
+            <button id="btnZoomIn" type="button" class="w-7 h-7 rounded-lg flex items-center justify-center hover:bg-[var(--accent)] text-[var(--foreground)] transition cursor-pointer" title="+" aria-label="+">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" /></svg>
             </button>
           </div>
           <div class="flex items-center justify-between gap-1 text-xs">
-            <button id="btnFitAll" type="button" class="px-2 py-1 rounded-md hover:bg-[var(--accent)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer" title="Tüm 7 Milyon Yıllık Evrimsel Doğruyu Sığdır (0)">👣 7M Tümü</button>
-            <button id="btnFocusSumer" type="button" class="px-2 py-1 rounded-md hover:bg-[var(--accent)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer font-medium" title="Medeniyetler Çağı Görünümü (MÖ 5.500 – Günümüz)">🏛 Medeniyetler</button>
-            <button id="btnFocusPrehistory" type="button" class="hidden sm:inline-flex px-2 py-1 rounded-md hover:bg-[var(--accent)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer" title="Erken Homininler (MÖ 7M – MÖ 300B)">🦴 Hominin</button>
-            <button id="btnZoomReal" type="button" class="px-2 py-1 rounded-md hover:bg-[var(--accent)] font-mono text-[var(--foreground)] border border-[var(--border)] cursor-pointer" title="Gerçek 1:1 ölçek (1)">1:1</button>
-            <button id="btnZoomDay" type="button" class="px-2 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 cursor-pointer" title="Gün numaraları ölçeği (G)">Gün</button>
+            <button id="btnFitAll" type="button" class="px-2 py-1 rounded-md hover:bg-[var(--accent)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer">👣 7M Tümü</button>
+            <button id="btnFocusSumer" type="button" class="px-2 py-1 rounded-md hover:bg-[var(--accent)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer font-medium">🏛 Medeniyetler</button>
+            <button id="btnFocusPrehistory" type="button" data-i18n="homininShortBtn" class="hidden sm:inline-flex px-2 py-1 rounded-md hover:bg-[var(--accent)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer">🦴 Hominin</button>
+            <button id="btnZoomReal" type="button" class="px-2 py-1 rounded-md hover:bg-[var(--accent)] font-mono text-[var(--foreground)] border border-[var(--border)] cursor-pointer">1:1</button>
+            <button id="btnZoomDay" type="button" class="px-2 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 cursor-pointer">Gün</button>
           </div>
         </div>
       </div>
@@ -396,7 +398,7 @@
           <button id="tabList" type="button" class="px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Tüm Kayıtlar</button>
           <button id="tabDetail" type="button" class="px-2.5 py-1 rounded-md text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Seçili Detay</button>
         </div>
-        <button id="btnCloseDrawer" type="button" class="p-1 rounded-lg hover:bg-[var(--accent)] text-[var(--muted-foreground)] cursor-pointer" aria-label="Paneli kapat">
+        <button id="btnCloseDrawer" type="button" class="p-1 rounded-lg hover:bg-[var(--accent)] text-[var(--muted-foreground)] cursor-pointer" aria-label="Close">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
       </div>
@@ -417,24 +419,24 @@
   <div id="eventModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-3">
     <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-2xl w-full max-w-md max-h-[92vh] overflow-y-auto thin-scroll">
       <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between">
-        <h2 id="eventModalTitle" class="text-sm font-semibold">Yeni Tarih / Medeniyet Ekle</h2>
-        <button id="btnCloseEventModal" type="button" class="p-1 rounded-lg hover:bg-[var(--accent)] text-[var(--muted-foreground)] cursor-pointer" aria-label="Kapat">
+        <h2 id="eventModalTitle" data-i18n="modalAddTitle" class="text-sm font-semibold">Yeni Tarih / Medeniyet Ekle</h2>
+        <button id="btnCloseEventModal" type="button" class="p-1 rounded-lg hover:bg-[var(--accent)] text-[var(--muted-foreground)] cursor-pointer" aria-label="Close">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
       <form id="eventForm" class="p-4 space-y-3.5 text-xs">
         <input type="hidden" id="evId" />
         <div>
-          <label for="evTitle" class="block font-medium mb-1">Başlık / Medeniyet Adı</label>
-          <input id="evTitle" type="text" required placeholder="Örn. Sümer Medeniyeti" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          <label for="evTitle" data-i18n="lblTitle" class="block font-medium mb-1">Başlık / Medeniyet Adı</label>
+          <input id="evTitle" type="text" required data-i18n-ph="phTitle" placeholder="Örn. Sümer Medeniyeti" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
         </div>
         <div class="grid grid-cols-3 gap-2">
           <div>
-            <label for="evYear" class="block font-medium mb-1">Başlangıç Yılı (MÖ -)</label>
+            <label for="evYear" data-i18n="lblStartYear" class="block font-medium mb-1">Başlangıç Yılı (MÖ -)</label>
             <input id="evYear" type="number" required step="1" placeholder="-4500" class="w-full px-2.5 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
           </div>
           <div>
-            <label for="evMonth" class="block font-medium mb-1">Ay (ops.)</label>
+            <label for="evMonth" data-i18n="lblMonthOpt" class="block font-medium mb-1">Ay (ops.)</label>
             <select id="evMonth" class="w-full px-2 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
               <option value="">—</option>
               <option value="1">Ocak</option><option value="2">Şubat</option><option value="3">Mart</option>
@@ -444,22 +446,22 @@
             </select>
           </div>
           <div>
-            <label for="evDay" class="block font-medium mb-1">Gün (ops.)</label>
+            <label for="evDay" data-i18n="lblDayOpt" class="block font-medium mb-1">Gün (ops.)</label>
             <input id="evDay" type="number" min="1" max="31" placeholder="—" class="w-full px-2.5 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
           </div>
         </div>
         <div class="pt-1 border-t border-[var(--border)]">
           <label class="inline-flex items-center gap-2 cursor-pointer">
             <input id="evIsSpan" type="checkbox" class="accent-[var(--primary)]" />
-            <span class="font-medium">Bitiş / Yıkılış tarihi ekle (dönem şeridi olarak çiz)</span>
+            <span data-i18n="lblAddEndDate" class="font-medium">Bitiş / Yıkılış tarihi ekle (dönem şeridi olarak çiz)</span>
           </label>
           <div id="evEndDateFields" class="hidden grid grid-cols-3 gap-2 mt-2">
             <div>
-              <label for="evEndYear" class="block text-[var(--muted-foreground)] mb-1">Bitiş Yılı</label>
+              <label for="evEndYear" data-i18n="lblEndYear" class="block text-[var(--muted-foreground)] mb-1">Bitiş Yılı</label>
               <input id="evEndYear" type="number" step="1" placeholder="-2004" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
             </div>
             <div>
-              <label for="evEndMonth" class="block text-[var(--muted-foreground)] mb-1">Ay</label>
+              <label for="evEndMonth" data-i18n="lblMonth" class="block text-[var(--muted-foreground)] mb-1">Ay</label>
               <select id="evEndMonth" class="w-full px-2 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
                 <option value="">—</option>
                 <option value="1">Ocak</option><option value="2">Şubat</option><option value="3">Mart</option>
@@ -469,58 +471,58 @@
               </select>
             </div>
             <div>
-              <label for="evEndDay" class="block text-[var(--muted-foreground)] mb-1">Gün</label>
+              <label for="evEndDay" data-i18n="lblDay" class="block text-[var(--muted-foreground)] mb-1">Gün</label>
               <input id="evEndDay" type="number" min="1" max="31" placeholder="—" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
             </div>
           </div>
         </div>
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label for="evCategory" class="block font-medium mb-1">Bölge / Kategori</label>
+            <label for="evCategory" data-i18n="lblRegionCat" class="block font-medium mb-1">Bölge / Kategori</label>
             <select id="evCategory" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]"></select>
           </div>
           <div>
-            <label for="evStatus" class="block font-medium mb-1">Sonuç Durumu</label>
+            <label for="evStatus" data-i18n="lblStatus" class="block font-medium mb-1">Sonuç Durumu</label>
             <select id="evStatus" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
-              <option value="transformed">Dönüştü (A yıkıldı → B kuruldu)</option>
-              <option value="collapsed">Yıkıldı / Sona Erdi</option>
-              <option value="ongoing">Devam Ediyor</option>
-              <option value="milestone">Tekil Dönüm Noktası</option>
+              <option value="transformed" data-i18n="optTransformed">Dönüştü (A yıkıldı → B kuruldu)</option>
+              <option value="collapsed" data-i18n="optCollapsed">Yıkıldı / Sona Erdi</option>
+              <option value="ongoing" data-i18n="optOngoing">Devam Ediyor</option>
+              <option value="milestone" data-i18n="optMilestone">Tekil Dönüm Noktası</option>
             </select>
           </div>
         </div>
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label for="evRecordType" class="block font-medium mb-1">Kayıt Türü</label>
+            <label for="evRecordType" data-i18n="lblRecordType" class="block font-medium mb-1">Kayıt Türü</label>
             <select id="evRecordType" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
-              <option value="civilization">Medeniyet / Tarih</option>
-              <option value="battle">⚔ Tekil Muharebe (Battle)</option>
-              <option value="war">⚔ Süregelen Savaş (War)</option>
-              <option value="work">📜 Yazılı Eser (Work)</option>
-              <option value="uprising">✊ İsyan / Devrim / Halk Mücadelesi</option>
-              <option value="religion">☯ Din / Peygamber / Dinsel Hareket</option>
-              <option value="prehistory">🦴 Tarih Öncesi</option>
-              <option value="figure">👤 Tarihi Figür</option>
+              <option value="civilization" data-i18n="recCiv">Medeniyet / Tarih</option>
+              <option value="battle" data-i18n="recBattle">⚔ Tekil Muharebe (Battle)</option>
+              <option value="war" data-i18n="recWar">⚔ Süregelen Savaş (War)</option>
+              <option value="work" data-i18n="recWork">📜 Yazılı Eser (Work)</option>
+              <option value="uprising" data-i18n="recUprising">✊ İsyan / Devrim / Halk Mücadelesi</option>
+              <option value="religion" data-i18n="recReligion">☯ Din / Peygamber / Dinsel Hareket</option>
+              <option value="prehistory" data-i18n="recPrehistory">🦴 Tarih Öncesi</option>
+              <option value="figure" data-i18n="recFigure">👤 Tarihi Figür</option>
             </select>
           </div>
           <div>
-            <label for="evWiki" class="block font-medium mb-1">Wikipedia (EN) Linki</label>
+            <label for="evWiki" data-i18n="lblWikiLink" class="block font-medium mb-1">Wikipedia Linki</label>
             <input id="evWiki" type="url" placeholder="https://en.wikipedia.org/wiki/..." class="w-full px-2.5 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
           </div>
         </div>
         <div>
-          <label for="evTransition" class="block font-medium mb-1">Dönüşüm / Geçiş Özeti (opsiyonel)</label>
-          <input id="evTransition" type="text" placeholder="Örn. Osmanlı yıkıldı → Türkiye Cumhuriyeti kuruldu" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          <label for="evTransition" data-i18n="lblTransitionOpt" class="block font-medium mb-1">Dönüşüm / Geçiş Özeti (opsiyonel)</label>
+          <input id="evTransition" type="text" data-i18n-ph="phTransition" placeholder="Örn. Osmanlı yıkıldı → Türkiye Cumhuriyeti kuruldu" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
         </div>
         <div>
-          <label for="evNote" class="block font-medium mb-1">Notlar</label>
-          <textarea id="evNote" rows="4" placeholder="Bu medeniyet veya tarihle ilgili detaylı notlarınız..." class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)] resize-y"></textarea>
+          <label for="evNote" data-i18n="lblNotes" class="block font-medium mb-1">Notlar</label>
+          <textarea id="evNote" rows="4" data-i18n-ph="phNotes" placeholder="Bu medeniyet veya tarihle ilgili detaylı notlarınız..." class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)] resize-y"></textarea>
         </div>
         <div class="flex items-center justify-between pt-2 border-t border-[var(--border)]">
-          <button id="btnDeleteEventModal" type="button" class="hidden px-3 py-1.5 rounded-lg text-xs font-medium text-[var(--error)] hover:bg-[var(--accent)] cursor-pointer">Sil</button>
+          <button id="btnDeleteEventModal" type="button" data-i18n="deleteBtn" class="hidden px-3 py-1.5 rounded-lg text-xs font-medium text-[var(--error)] hover:bg-[var(--accent)] cursor-pointer">Sil</button>
           <div class="flex items-center gap-2 ml-auto">
-            <button id="btnCancelEventModal" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--accent)] cursor-pointer">İptal</button>
-            <button type="submit" class="px-4 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">Kaydet</button>
+            <button id="btnCancelEventModal" type="button" data-i18n="cancelBtn" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--accent)] cursor-pointer">İptal</button>
+            <button type="submit" data-i18n="saveBtn" class="px-4 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">Kaydet</button>
           </div>
         </div>
       </form>
@@ -531,42 +533,42 @@
   <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-3">
     <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-2xl w-full max-w-md max-h-[92vh] overflow-y-auto thin-scroll">
       <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between">
-        <h2 class="text-sm font-semibold">Ölçek, S-Kıvrım &amp; Kişisel Not Senkronu</h2>
-        <button id="btnCloseSettings" type="button" class="p-1 rounded-lg hover:bg-[var(--accent)] text-[var(--muted-foreground)] cursor-pointer" aria-label="Kapat">
+        <h2 data-i18n="settingsModalTitle" class="text-sm font-semibold">Ölçek, S-Kıvrım &amp; Kişisel Not Senkronu</h2>
+        <button id="btnCloseSettings" type="button" class="p-1 rounded-lg hover:bg-[var(--accent)] text-[var(--muted-foreground)] cursor-pointer" aria-label="Close">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
       <form id="settingsForm" class="p-4 space-y-3.5 text-xs">
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label for="cfgStartYear" class="block font-medium mb-1">Başlangıç Yılı (MÖ -)</label>
+            <label for="cfgStartYear" data-i18n="lblStartYear" class="block font-medium mb-1">Başlangıç Yılı (MÖ -)</label>
             <input id="cfgStartYear" type="number" step="1" required class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
           </div>
           <div>
-            <label for="cfgEndYear" class="block font-medium mb-1">Bitiş Yılı</label>
+            <label for="cfgEndYear" data-i18n="lblEndYear" class="block font-medium mb-1">Bitiş Yılı</label>
             <input id="cfgEndYear" type="number" step="1" required class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
           </div>
         </div>
         <div>
-          <label for="cfgCmPerYear" class="block font-medium mb-1">Sabit Ölçek (Her yıl kaç cm?)</label>
+          <label for="cfgCmPerYear" data-i18n="lblCmPerYear" class="block font-medium mb-1">Sabit Ölçek (Her yıl kaç cm?)</label>
           <div class="flex items-center gap-2">
             <input id="cfgCmPerYear" type="number" step="0.05" min="0.05" max="100" required class="flex-1 px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
-            <span class="text-[var(--muted-foreground)] font-mono">cm / yıl</span>
+            <span data-i18n="cmPerYearUnit" class="text-[var(--muted-foreground)] font-mono">cm / yıl</span>
           </div>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label for="cfgRowLengthCm" class="block font-medium mb-1">Düz Satır Uzunluğu (cm)</label>
+            <label for="cfgRowLengthCm" data-i18n="lblRowLength" class="block font-medium mb-1">Düz Satır Uzunluğu (cm)</label>
             <input id="cfgRowLengthCm" type="number" step="100" min="10" max="200000" required class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
           </div>
           <div>
-            <label for="cfgBendRadiusCm" class="block font-medium mb-1">Satır Arası Kıvrım Yarıçapı (cm)</label>
+            <label for="cfgBendRadiusCm" data-i18n="lblBendRadius" class="block font-medium mb-1">Satır Arası Kıvrım Yarıçapı (cm)</label>
             <input id="cfgBendRadiusCm" type="number" step="50" min="4" max="10000" required class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
           </div>
         </div>
         <div>
-          <label for="cfgCustomBends" class="block font-medium mb-1">Özel Büküm Yılları (opsiyonel, virgülle ayırın)</label>
-          <input id="cfgCustomBends" type="text" placeholder="Boş bırakırsanız eşit aralıklarla bükülür" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
+          <label for="cfgCustomBends" data-i18n="lblCustomBends" class="block font-medium mb-1">Özel Büküm Yılları (opsiyonel, virgülle ayırın)</label>
+          <input id="cfgCustomBends" type="text" data-i18n-ph="phCustomBends" placeholder="Boş bırakırsanız eşit aralıklarla bükülür" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
         </div>
 
         <!-- Kişisel Notlar: Cihazlar Arası Taşınabilir Senkronizasyon -->
@@ -588,19 +590,19 @@
 
         <div class="pt-3 border-t border-[var(--border)] space-y-2">
           <div class="flex flex-wrap items-center gap-2">
-            <button id="btnExportJson" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--accent)] cursor-pointer">Tam JSON İndir</button>
+            <button id="btnExportJson" type="button" data-i18n="btnExportFullJson" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--accent)] cursor-pointer">Tam JSON İndir</button>
             <label class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--accent)] cursor-pointer">
-              Tam JSON İçe Aktar
+              <span data-i18n="btnImportFullJson">Tam JSON İçe Aktar</span>
               <input id="inputImportJson" type="file" accept="application/json" class="hidden" />
             </label>
-            <button id="btnDownloadHtml" type="button" class="px-2.5 py-1.5 rounded-lg bg-[var(--accent)] border border-[var(--border)] hover:opacity-85 font-medium cursor-pointer ml-auto">HTML İndir</button>
+            <button id="btnDownloadHtml" type="button" data-i18n="btnDownloadHtml" class="px-2.5 py-1.5 rounded-lg bg-[var(--accent)] border border-[var(--border)] hover:opacity-85 font-medium cursor-pointer ml-auto">HTML İndir</button>
           </div>
           <div id="exportFeedback" class="hidden p-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--muted-foreground)] leading-snug"></div>
         </div>
 
         <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--border)]">
-          <button id="btnCancelSettings" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--accent)] cursor-pointer">İptal</button>
-          <button type="submit" class="px-4 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">Uygula</button>
+          <button id="btnCancelSettings" type="button" data-i18n="cancelBtn" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--accent)] cursor-pointer">İptal</button>
+          <button type="submit" data-i18n="applyBtn" class="px-4 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">Uygula</button>
         </div>
       </form>
     </div>
@@ -614,26 +616,26 @@
           <img id="mapFocusFlag" src="" alt="" class="hidden h-7 w-auto max-w-[46px] rounded border border-[var(--border)] object-contain bg-[var(--background)] p-0.5 shrink-0" />
           <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <h2 id="mapModalTitle" class="text-sm font-semibold truncate">Tarihsel Dünya Haritası</h2>
+              <h2 id="mapModalTitle" data-i18n="mapTitle" class="text-sm font-semibold truncate">Tarihsel Dünya Haritası</h2>
               <span id="mapYearBadge" class="px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] whitespace-nowrap">MÖ 4500</span>
             </div>
-            <p id="mapStageCaption" class="text-xs text-[var(--muted-foreground)] truncate">Zaman kaydırıcısı ile herhangi bir yıldaki sınırları inceleyin.</p>
+            <p id="mapStageCaption" data-i18n="mapDefaultCaption" class="text-xs text-[var(--muted-foreground)] truncate">Zaman kaydırıcısı ile herhangi bir yıldaki sınırları inceleyin.</p>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-1.5 shrink-0">
           <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5 text-xs">
             <button id="btnMapRangeCiv" type="button" class="px-2.5 py-1 rounded-md font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer transition">Medeniyet Dönemi</button>
             <button id="btnMapRangeAll" type="button" class="px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer transition">Tüm Tarih</button>
-            <button id="btnMapRangePrehistory" type="button" class="px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer transition" title="MÖ 7.000.000 – MÖ 4.500 Hominin Fosilleri & Göç Rotaları">🦴 Hominin &amp; Göç</button>
+            <button id="btnMapRangePrehistory" type="button" class="px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer transition">🦴 Hominin &amp; Göç</button>
             <button id="btnMapRangeFigure" type="button" class="hidden px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer transition">🧭 Yaşam Rotası</button>
           </div>
           <div id="mapBasemapToggle" class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5 text-xs">
             <button id="btnMapBasemapAtlas" type="button" data-basemap="atlas" class="px-2 py-1 rounded-md font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer transition">🗺 Atlas</button>
             <button id="btnMapBasemapSatellite" type="button" data-basemap="satellite" class="px-2 py-1 rounded-md font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer transition">🛰 Uydu</button>
           </div>
-          <button id="btnMapModernLabels" type="button" class="px-2 py-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 text-xs font-medium hover:bg-emerald-500/20 cursor-pointer transition" title="Antik şehirlerin bugün denk düştüğü yerleri ve güncel harita etiketlerini aç/kapat">📍 Bugünkü Yerler</button>
+          <button id="btnMapModernLabels" type="button" class="px-2 py-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 text-xs font-medium hover:bg-emerald-500/20 cursor-pointer transition">📍 Bugünkü Yerler</button>
           <button id="btnMapJumpTimeline" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] text-xs font-medium cursor-pointer">Doğruda Bu Yıla Git</button>
-          <button id="btnCloseMapModal" type="button" class="p-1.5 rounded-lg hover:bg-[var(--accent)] text-[var(--muted-foreground)] cursor-pointer" aria-label="Haritayı Kapat" title="Kapat (Esc)">
+          <button id="btnCloseMapModal" type="button" class="p-1.5 rounded-lg hover:bg-[var(--accent)] text-[var(--muted-foreground)] cursor-pointer" aria-label="Close">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
         </div>
@@ -643,12 +645,12 @@
         <div id="historyMapContainer" class="w-full h-full"></div>
         <div id="mapOutsideNotice" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-[500] px-3 py-1.5 rounded-xl bg-[var(--card)]/95 border border-[var(--border)] shadow-lg text-xs flex items-center gap-2">
           <span id="mapOutsideText" class="text-[var(--muted-foreground)]"></span>
-          <button id="btnMapReturnFocus" type="button" class="px-2 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-medium cursor-pointer">Dönemine Dön</button>
+          <button id="btnMapReturnFocus" type="button" data-i18n="mapReturnFocus" class="px-2 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-medium cursor-pointer">Dönemine Dön</button>
         </div>
         <div id="mapYearEventsOverlay" class="hidden absolute bottom-3 left-3 z-[480] w-72 sm:w-80 max-w-[calc(100%-1.5rem)] rounded-xl bg-[var(--card)]/95 backdrop-blur border border-[var(--border)] shadow-xl p-2.5 text-xs"></div>
         <div class="hidden sm:flex absolute top-3 right-3 z-[450] flex-col gap-1 px-3 py-2 rounded-xl bg-[var(--card)]/92 backdrop-blur border border-[var(--border)] shadow text-xs pointer-events-none">
-          <div class="flex items-center gap-2"><span id="mapLegendFocusDot" class="w-3 h-3 rounded-sm border-2"></span><span>Seçili medeniyet hakimiyet alanı</span></div>
-          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm border border-dashed border-[var(--muted-foreground)] bg-[var(--muted-foreground)]/20"></span><span>Aynı yıldaki diğer medeniyetler</span></div>
+          <div class="flex items-center gap-2"><span id="mapLegendFocusDot" class="w-3 h-3 rounded-sm border-2"></span><span data-i18n="mapLegendFocus">Seçili medeniyet hakimiyet alanı</span></div>
+          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm border border-dashed border-[var(--muted-foreground)] bg-[var(--muted-foreground)]/20"></span><span data-i18n="mapLegendOther">Aynı yıldaki diğer medeniyetler</span></div>
         </div>
       </div>
 
@@ -725,12 +727,12 @@
   </div>
 
   <!-- Modüler Uygulama Betikleri (Tek Kaynak Veri: ./data/medeniyetler.json) -->
-  <script src="./js/i18n.js?v=21.2"></script>
-  <script src="./js/geometry.js?v=21.2"></script>
-  <script src="./js/renderer.js?v=21.2"></script>
-  <script src="./js/map.js?v=21.2"></script>
-  <script src="./js/belief_graph.js?v=21.2"></script>
-  <script src="./js/ui.js?v=21.2"></script>
-  <script src="./js/app.js?v=21.2"></script>
+  <script src="./js/i18n.js?v=22"></script>
+  <script src="./js/geometry.js?v=22"></script>
+  <script src="./js/renderer.js?v=22"></script>
+  <script src="./js/map.js?v=22"></script>
+  <script src="./js/belief_graph.js?v=22"></script>
+  <script src="./js/ui.js?v=22"></script>
+  <script src="./js/app.js?v=22"></script>
 </body>
 </html>

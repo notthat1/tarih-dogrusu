@@ -97,9 +97,10 @@ function matchesSearchQuery(ev, q) {
   if ((ev.title || "").toLowerCase().includes(q)) return true;
   if (ev.titleI18n && ((ev.titleI18n.en || "").toLowerCase().includes(q) || (ev.titleI18n.ru || "").toLowerCase().includes(q) || (ev.titleI18n.tr || "").toLowerCase().includes(q))) return true;
   if (i18n && ((i18n.en || "").toLowerCase().includes(q) || (i18n.ru || "").toLowerCase().includes(q))) return true;
-  if ((ev.genre || "").toLowerCase().includes(q)) return true;
-  if ((ev.transition || "").toLowerCase().includes(q)) return true;
-  if ((ev.note || "").toLowerCase().includes(q)) return true;
+  if (getLocalizedTitle(ev).toLowerCase().includes(q)) return true;
+  if ((ev.genre || "").toLowerCase().includes(q) || getLocalizedGenre(ev).toLowerCase().includes(q)) return true;
+  if ((ev.transition || "").toLowerCase().includes(q) || getLocalizedTransition(ev).toLowerCase().includes(q)) return true;
+  if ((ev.note || "").toLowerCase().includes(q) || getLocalizedNote(ev).toLowerCase().includes(q)) return true;
   if (String(ev.year).includes(q)) return true;
   return false;
 }
@@ -394,7 +395,7 @@ async function bootTimelineApp() {
   fitAll(false);
 
   try {
-    const res = await fetch("./data/medeniyetler.json", { cache: "no-cache" });
+    const res = await fetch("./data/medeniyetler.json?v=22", { cache: "no-cache" });
     if (res && res.ok) {
       const remote = await res.json();
       if (remote && Array.isArray(remote.events)) {

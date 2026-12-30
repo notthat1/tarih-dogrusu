@@ -523,7 +523,7 @@ function renderPrehistoryMapAtYear() {
     });
     const mk = L.marker([gc.lat, gc.lng], { icon }).addTo(mapState.eventsLayerGroup);
     mk.bindTooltip(
-      `<div class="font-bold">${pIcon} ${escapeHtml(locTitle)}</div><div class="text-[10.5px] font-semibold text-emerald-500">📍 ${escapeHtml(gc.place)}</div><div class="text-[11px] opacity-80">${escapeHtml(formatEventDate(ev))}${ev.endYear ? " – " + escapeHtml(formatEventDate(ev, true)) : ""}</div>${shortNote ? `<div class="text-[11px] mt-0.5 max-w-[240px] whitespace-normal">${escapeHtml(shortNote)}</div>` : ""}`,
+      `<div class="font-bold">${pIcon} ${escapeHtml(locTitle)}</div><div class="text-[10.5px] font-semibold text-emerald-500">📍 ${escapeHtml(getLocalizedPlace(gc.place))}</div><div class="text-[11px] opacity-80">${escapeHtml(formatEventDate(ev))}${ev.endYear ? " – " + escapeHtml(formatEventDate(ev, true)) : ""}</div>${shortNote ? `<div class="text-[11px] mt-0.5 max-w-[240px] whitespace-normal">${escapeHtml(shortNote)}</div>` : ""}`,
       { direction: "top", offset: [0, -8] }
     );
     mk.on("click", () => {
@@ -542,7 +542,7 @@ function renderPrehistoryMapAtYear() {
       eventsOverlay.innerHTML = `<div class="font-bold text-[11px] uppercase tracking-wide text-[var(--muted-foreground)] mb-1.5 flex items-center justify-between"><span>🦴 ${escapeHtml(formatYearLabel(Y))}</span><span>${preEvents.length}</span></div>` +
         `<div class="space-y-1 max-h-40 overflow-y-auto thin-scroll">${showList.map(ev => {
           const gc = window.EVENT_COORDS[ev.id];
-          return `<div class="p-1.5 rounded-lg bg-[var(--background)]/90 border border-[var(--border)] leading-snug"><div class="font-semibold text-[var(--foreground)]">${escapeHtml(getLocalizedTitle(ev))}</div><div class="text-[10px] text-[var(--muted-foreground)]">${escapeHtml(formatEventDate(ev))} · 📍 ${escapeHtml(gc.place)}</div></div>`;
+          return `<div class="p-1.5 rounded-lg bg-[var(--background)]/90 border border-[var(--border)] leading-snug"><div class="font-semibold text-[var(--foreground)]">${escapeHtml(getLocalizedTitle(ev))}</div><div class="text-[10px] text-[var(--muted-foreground)]">${escapeHtml(formatEventDate(ev))} · 📍 ${escapeHtml(getLocalizedPlace(gc.place))}</div></div>`;
         }).join("")}</div>`;
     } else {
       eventsOverlay.classList.add("hidden");
@@ -884,7 +884,7 @@ function renderMapAtYear() {
     if (!snap || !snap.rings || !snap.rings.length) continue;
     const col = theme.catColors[ev.category] || theme.muted;
     const locTitle = getLocalizedTitle(ev);
-    otherActiveCivs.push({ ev, col, label: snap.label, locTitle });
+    otherActiveCivs.push({ ev, col, label: getLocalizedStageLabel(snap.label), locTitle });
 
     for (const ring of snap.rings) {
       const poly = L.polygon(ring, {
@@ -924,8 +924,9 @@ function renderMapAtYear() {
     const snap = getTerritoryAtYear(focusTerr, clampedY);
 
     if (inLife && snap) {
+      const locStageLabel = getLocalizedStageLabel(snap.label);
       outsideNotice.classList.add("hidden");
-      stageCap.textContent = `${snap.label} (${formatYearLabel(focusEv.year)} – ${focusEv.status === "ongoing" ? t("present") : formatYearLabel(focusEv.endYear)})`;
+      stageCap.textContent = `${locStageLabel} (${formatYearLabel(focusEv.year)} – ${focusEv.status === "ongoing" ? t("present") : formatYearLabel(focusEv.endYear)})`;
       for (const ring of snap.rings) {
         const poly = L.polygon(ring, {
           color: focusCol,
@@ -938,7 +939,7 @@ function renderMapAtYear() {
           lineCap: "round"
         });
         poly.bindTooltip(
-          `<div class="font-bold">${escapeHtml(focusTitle)}</div><div class="text-[11px] opacity-80">${escapeHtml(snap.label)}</div>`,
+          `<div class="font-bold">${escapeHtml(focusTitle)}</div><div class="text-[11px] opacity-80">${escapeHtml(locStageLabel)}</div>`,
           { sticky: true, className: "map-civ-tooltip" }
         );
         poly.addTo(mapState.focusLayerGroup);
@@ -1046,7 +1047,7 @@ function renderMapAtYear() {
               const jitterAng = dupIdx * 2.15;
               lat = geo.lat + Math.sin(jitterAng) * jitterR;
               lng = geo.lng + Math.cos(jitterAng) * jitterR * 1.2;
-              placeLabel = geo.place || "";
+              placeLabel = getLocalizedPlace(geo.place || "");
             } else {
               const angle = (idx / Math.max(1, Math.min(8, activeTimedEvents.length))) * Math.PI * 2 + 0.5;
               const spread = activeCities.length > 1 ? 1.2 : 1.8;
@@ -1096,7 +1097,7 @@ function renderMapAtYear() {
                   <span class="mr-1">${ic}</span>
                   <span class="font-semibold text-[var(--foreground)]">${escapeHtml(locT)}</span>
                   <span class="ml-1 font-mono text-[10px] text-[var(--muted-foreground)]">(${escapeHtml(formatYearLabel(ev.year))}${ev.endYear ? "–" + escapeHtml(formatYearLabel(ev.endYear)) : ""})</span>
-                  ${geo && geo.place ? `<span class="ml-1 text-[10px] text-emerald-600 dark:text-emerald-400">📍${escapeHtml(geo.place)}</span>` : ""}
+                  ${geo && geo.place ? `<span class="ml-1 text-[10px] text-emerald-600 dark:text-emerald-400">📍${escapeHtml(getLocalizedPlace(geo.place))}</span>` : ""}
                 </div>
                 <div class="flex items-center gap-1 shrink-0">
                   ${isReadable ? `<button type="button" data-map-read="${ev.id}" class="px-1.5 py-0.2 rounded text-[10px] font-semibold bg-amber-600 text-white hover:bg-amber-700 cursor-pointer" title="${escapeHtml(t("readTextBtn"))}">📖</button>` : ""}
@@ -1131,7 +1132,7 @@ function renderMapAtYear() {
         return `<button type="button" data-ep-year="${st.year}" class="px-2 py-0.5 rounded-md border whitespace-nowrap cursor-pointer transition ${
           near ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent font-semibold"
                : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]"
-        }" title="${escapeHtml(st.label)}">${escapeHtml(formatYearLabel(st.year))}</button>`;
+        }" title="${escapeHtml(getLocalizedStageLabel(st.label))}">${escapeHtml(formatYearLabel(st.year))}</button>`;
       }).join("");
     epochBox.querySelectorAll("button[data-ep-year]").forEach(btn => {
       btn.addEventListener("click", () => {

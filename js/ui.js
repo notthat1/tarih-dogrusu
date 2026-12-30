@@ -66,11 +66,13 @@ function updateHoverTooltip(eventId) {
 
   document.getElementById("htDot").style.background = col;
   document.getElementById("htTitle").textContent = (isWar ? "⚔ " : (isWork ? wg.icon + " " : (isUp ? "✊ " : (isRel ? relSym + " " : (isPre ? preSym + " " : (isMs ? "⭐ " : (isFig ? fg.icon + " " : ""))))))) + getLocalizedTitle(ev);
+  const locGenre = getLocalizedGenre(ev);
   document.getElementById("htDates").textContent = hasEnd
-    ? `${isFig ? getFigureGroupLabel(fg) + " · " : ((isUp || isRel || isPre || isMs) && ev.genre ? ev.genre + " · " : "")}${formatEventDate(ev)} – ${formatEventDate(ev, true)} · ${formatCmLength(durYears * state.config.cmPerYear)}`
-    : `${isSingleBattle(ev) ? t("battleShort") + " · " : (isWork ? `${getWorkGroupLabel(wg)}${ev.genre ? " · " + ev.genre : ""} · ` : ((isUp || isRel || isPre || isMs) ? ((ev.genre || "") + " · ") : ""))}${formatEventDate(ev)}`;
+    ? `${isFig ? getFigureGroupLabel(fg) + " · " : ((isUp || isRel || isPre || isMs) && locGenre ? locGenre + " · " : "")}${formatEventDate(ev)} – ${formatEventDate(ev, true)} · ${formatCmLength(durYears * state.config.cmPerYear)}`
+    : `${isSingleBattle(ev) ? t("battleShort") + " · " : (isWork ? `${getWorkGroupLabel(wg)}${locGenre ? " · " + locGenre : ""} · ` : ((isUp || isRel || isPre || isMs) ? (locGenre ? locGenre + " · " : "") : ""))}${formatEventDate(ev)}`;
   const locNote = getLocalizedNote(ev);
-  document.getElementById("htTransition").textContent = ev.transition || (locNote ? locNote.slice(0, 125) + (locNote.length > 125 ? "…" : "") : "");
+  const locTrans = getLocalizedTransition(ev);
+  document.getElementById("htTransition").textContent = locTrans || (locNote ? locNote.slice(0, 125) + (locNote.length > 125 ? "…" : "") : "");
   const wikiHint = document.getElementById("htWikiHint");
   if (getWikiUrl(ev)) {
     wikiHint.classList.remove("hidden");
@@ -99,15 +101,38 @@ function updateHoverFromScreen(sx, sy) {
   updateHoverTooltip(hitId);
 
   const readout = document.getElementById("cursorReadout");
+  const geoEl = document.getElementById("cursorGeo");
   if (distPx <= maxBand || state.measureMode) {
     const yearDec = arcCmToYear(closest.s);
     state.hoverCurve = { s: closest.s, x: closest.x, y: closest.y, yearDec };
     readout.classList.remove("hidden");
     document.getElementById("cursorDate").textContent = formatFullDateFromDecimal(yearDec);
     document.getElementById("cursorCm").textContent = formatCmLength(closest.s);
+    if (geoEl) {
+      if (state.showPrehistory && !state.civFocusId && typeof getGeologicalPeriodAtYear === "function") {
+        const gp = getGeologicalPeriodAtYear(yearDec);
+        if (gp && gp.epoch) {
+          const lang = getLang();
+          const pTitle = (gp.epoch.title && (gp.epoch.title[lang] || gp.epoch.title.tr)) || "";
+          const subTitle = gp.sub && gp.sub.title ? (gp.sub.title[lang] || gp.sub.title.tr || "") : "";
+          const showSub = subTitle && state.cam.zoom >= 0.008;
+          const geoTxt = showSub ? (subTitle.startsWith(pTitle) ? subTitle : `${pTitle} · ${subTitle}`) : pTitle;
+          geoEl.textContent = `${gp.epoch.icon || "🪨"} ${geoTxt}`;
+          geoEl.style.background = `${gp.epoch.color}22`;
+          geoEl.style.color = gp.epoch.color;
+          geoEl.style.border = `1px solid ${gp.epoch.color}55`;
+          geoEl.classList.remove("hidden");
+        } else {
+          geoEl.classList.add("hidden");
+        }
+      } else {
+        geoEl.classList.add("hidden");
+      }
+    }
   } else {
     state.hoverCurve = null;
     readout.classList.add("hidden");
+    if (geoEl) geoEl.classList.add("hidden");
   }
 
   canvas.classList.toggle("pointer-mode", !isDragging && !state.measureMode && Boolean(hitId));
@@ -806,11 +831,16 @@ function buildCivFocusData(civ) {
   const spec = (window.CIVILIZATION_TIMELINES && window.CIVILIZATION_TIMELINES[civ.id]) || null;
   const civStart = civ.year;
   const civEnd = (civ.endYear !== undefined && civ.endYear !== null && civ.endYear !== "") ? civ.endYear : 2026;
+  const civTitleTr = civ.title || "";
+  const civI18n = (window.I18N_TITLES && window.I18N_TITLES[civ.id]) || null;
+  const civTitleEn = (civI18n && civI18n.en) || civTitleTr;
+  const civTitleRu = (civI18n && civI18n.ru) || civTitleEn;
+
   const periods = spec && Array.isArray(spec.periods) && spec.periods.length
     ? spec.periods
     : [{
         id: `${civ.id}-p1`,
-        title: `${civ.title} Dönemi`,
+        title: { tr: `${civTitleTr} Dönemi`, en: `${civTitleEn} Era`, ru: `${civTitleRu}` },
         startYear: civStart,
         endYear: civEnd,
         color: theme.catColors[civ.category] || theme.primary,
@@ -855,27 +885,35 @@ function buildCivFocusData(civ) {
     const kind = ms.kind || "event";
     let recordType = "milestone";
     let category = "olay";
-    let genre = `Önemli Olay · ${civ.title}`;
+    let genre = `Önemli Olay · ${civTitleTr}`;
+    let genreI18n = { tr: `Önemli Olay · ${civTitleTr}`, en: `Key Event · ${civTitleEn}`, ru: `Ключевое событие · ${civTitleRu}` };
     let extra = {};
     if (kind === "war") {
       recordType = (ms.endYear !== undefined && ms.endYear !== null) ? "war" : "battle";
       category = "savas";
-      genre = `Savaş / Muharebe · ${civ.title}`;
+      genre = `Savaş / Muharebe · ${civTitleTr}`;
+      genreI18n = { tr: genre, en: `War / Battle · ${civTitleEn}`, ru: `Война / Битва · ${civTitleRu}` };
     } else if (kind === "work") {
       recordType = "work";
       category = "eser";
       extra.workGroup = inferMilestoneWorkGroup(ms);
-      genre = `${WORK_GROUP_MAP[extra.workGroup]?.label || "Yazılı"} Eser · ${civ.title}`;
+      const wgTr = (I18N.tr.workGroups && I18N.tr.workGroups[extra.workGroup]) || "Yazılı";
+      const wgEn = (I18N.en.workGroups && I18N.en.workGroups[extra.workGroup]) || "Written";
+      const wgRu = (I18N.ru.workGroups && I18N.ru.workGroups[extra.workGroup]) || "Письменный";
+      genre = `${wgTr} Eser · ${civTitleTr}`;
+      genreI18n = { tr: genre, en: `${wgEn} Work · ${civTitleEn}`, ru: `${wgRu} · ${civTitleRu}` };
     } else if (kind === "uprising") {
       recordType = "uprising";
       category = "isyan";
-      genre = `İsyan / Devrim · ${civ.title}`;
+      genre = `İsyan / Devrim · ${civTitleTr}`;
+      genreI18n = { tr: genre, en: `Uprising / Revolution · ${civTitleEn}`, ru: `Восстание / Революция · ${civTitleRu}` };
     } else if (kind === "religion") {
       recordType = "religion";
       category = "din";
       extra.religionSymbol = "yinyang";
       extra.religionColor = RELIGION_DEFAULT_COLOR;
-      genre = `Din & İnanç · ${civ.title}`;
+      genre = `Din & İnanç · ${civTitleTr}`;
+      genreI18n = { tr: genre, en: `Religion & Belief · ${civTitleEn}`, ru: `Религия и вера · ${civTitleRu}` };
     }
 
     curatedEvents.push({
@@ -886,6 +924,7 @@ function buildCivFocusData(civ) {
       recordType,
       category,
       genre,
+      genreI18n,
       note: ms.note || "",
       wiki: ms.wiki || civ.wiki,
       priority: kind === "event" ? 9 : 8,
@@ -1352,7 +1391,7 @@ function renderWorksDropdownMenu() {
                   <span>${escapeHtml(getWorkGroupLabel(g))}</span>
                   <span class="font-mono text-[11px] font-normal text-[var(--muted-foreground)]">(${cnt})</span>
                 </span>
-                <span class="block text-[10px] text-[var(--muted-foreground)] truncate">${escapeHtml(g.desc)}</span>
+                <span class="block text-[10px] text-[var(--muted-foreground)] truncate">${escapeHtml(getWorkGroupDesc(g))}</span>
               </span>
             </button>
             <button type="button" data-wg-only="${g.id}" class="shrink-0 px-2 py-1 rounded-md text-[10px] font-medium border transition cursor-pointer ${
@@ -2177,12 +2216,39 @@ function applyLanguageToUI() {
   setText("btnImportMyNotesLabel", "importMyNotesBtn");
   setText("btnSyncLocalFile", "syncLocalFileBtn");
 
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.dataset.i18n;
+    if (k) el.textContent = t(k);
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+    const k = el.dataset.i18nPh;
+    if (k) el.placeholder = t(k);
+  });
+  const zenExitEl = document.getElementById("btnZenExitCivFocus");
+  if (zenExitEl) zenExitEl.textContent = `← ${t("backToWorld")}`;
+  const evCatSel = document.getElementById("evCategory");
+  if (evCatSel) {
+    const curVal = evCatSel.value || "mezopotamya";
+    evCatSel.innerHTML = CATEGORIES.map(c => `<option value="${c.id}">${escapeHtml(getCatLabel(c))}</option>`).join("");
+    evCatSel.value = curVal;
+  }
+  const months = getMonthsList();
+  for (const mId of ["evMonth", "evEndMonth"]) {
+    const mSel = document.getElementById(mId);
+    if (mSel) {
+      const curM = mSel.value || "";
+      mSel.innerHTML = `<option value="">—</option>` + months.map((mn, i) => `<option value="${i + 1}">${escapeHtml(mn)}</option>`).join("");
+      mSel.value = curM;
+    }
+  }
+
   const jumpInp = document.getElementById("jumpInput");
   if (jumpInp) jumpInp.placeholder = t("searchPlaceholder");
   const listInp = document.getElementById("listSearchInput");
   if (listInp) listInp.placeholder = t("listSearchPlaceholder");
 
   updateHeaderInfo();
+  if (typeof updateRulerUI === "function") updateRulerUI();
   updateCivToggleButtons();
   renderCivsDropdownMenu();
   updateWarToggleButtons();
@@ -2636,8 +2702,8 @@ function renderEventList() {
         </div>
         <button type="button" data-id="${ev.id}" class="w-full text-left cursor-pointer">
           <div class="text-xs font-semibold text-[var(--foreground)]">${isWar ? "⚔ " : (isWork ? wg.icon + " " : (isUp ? "✊ " : (isRel ? relSym + " " : (isPre ? preSym + " " : (isMs ? "⭐ " : (isFig ? fg.icon + " " : ""))))))}${escapeHtml(locTitle)}</div>
-          ${ev.genre ? `<div class="text-[11px] ${genreColClass} mt-0.5 font-medium" ${isWork ? `style="color:${wg.main}"` : ""}>${escapeHtml(ev.genre)}</div>` : ""}
-          ${ev.transition ? `<p class="text-xs text-[var(--muted-foreground)] mt-1 line-clamp-2">${escapeHtml(ev.transition)}</p>` : (locNote ? `<p class="text-xs text-[var(--muted-foreground)] mt-1 line-clamp-2">${escapeHtml(locNote)}</p>` : "")}
+          ${(() => { const lg = getLocalizedGenre(ev); return lg ? `<div class="text-[11px] ${genreColClass} mt-0.5 font-medium" ${isWork ? `style="color:${wg.main}"` : ""}>${escapeHtml(lg)}</div>` : ""; })()}
+          ${(() => { const lt = getLocalizedTransition(ev); return lt ? `<p class="text-xs text-[var(--muted-foreground)] mt-1 line-clamp-2">${escapeHtml(lt)}</p>` : (locNote ? `<p class="text-xs text-[var(--muted-foreground)] mt-1 line-clamp-2">${escapeHtml(locNote)}</p>` : ""); })()}
         </button>
       </div>`;
   }).join("");
@@ -2911,9 +2977,10 @@ function renderDetailView() {
   const fg = isFig ? getFigureGroupInfo(ev) : null;
   const relSym = isRel ? getReligionSymbolChar(ev) : "";
   const preSym = isPre ? getPrehistorySymbolChar(ev) : "";
+  const locGenreDet = getLocalizedGenre(ev);
   const cat = isWar
     ? { label: isSingleBattle(ev) ? t("singleBattle") : t("ongoingWar") }
-    : (isWork ? { label: ev.genre || getWorkGroupLabel(wg) } : (isUp ? { label: ev.genre || t("uprisingsShort") } : (isRel ? { label: ev.genre || t("religionsShort") } : (isPre ? { label: ev.genre || t("prehistoryShort") } : (isMs ? { label: ev.genre || t("eventShort") } : (isFig ? { label: getFigureGroupLabel(fg) } : { label: getCatLabel(CATEGORY_MAP[ev.category] || CATEGORIES[0]) }))))));
+    : (isWork ? { label: locGenreDet || getWorkGroupLabel(wg) } : (isUp ? { label: locGenreDet || t("uprisingsShort") } : (isRel ? { label: locGenreDet || t("religionsShort") } : (isPre ? { label: locGenreDet || t("prehistoryShort") } : (isMs ? { label: locGenreDet || t("eventShort") } : (isFig ? { label: getFigureGroupLabel(fg) } : { label: getCatLabel(CATEGORY_MAP[ev.category] || CATEGORIES[0]) }))))));
   const col = isWar ? getWarColorInfo(ev).main : (isWork ? wg.bright : (isUp ? UPRISING_COLOR.main : (isRel ? getReligionColor(ev) : (isPre ? getPrehistoryColor(ev) : (isMs ? MILESTONE_COLOR.bright : (isFig ? fg.color : (theme.catColors[ev.category] || theme.primary)))))));
   const ug = isUp ? UPRISING_GROUP_MAP[getUprisingGroupId(ev)] : null;
   const badge = isWar
@@ -3082,12 +3149,12 @@ function renderDetailView() {
         </div>
       </div>
       ${readablePreviewHtml}
-      ${ev.transition ? `<div class="p-3 rounded-xl bg-[var(--accent)] border border-[var(--border)] text-xs leading-relaxed"><div class="text-xs font-semibold text-[var(--primary)] mb-0.5">${escapeHtml(t("transitionTitle"))}</div><div>${escapeHtml(ev.transition)}</div></div>` : ""}
+      ${(() => { const lt = getLocalizedTransition(ev); return lt ? `<div class="p-3 rounded-xl bg-[var(--accent)] border border-[var(--border)] text-xs leading-relaxed"><div class="text-xs font-semibold text-[var(--primary)] mb-0.5">${escapeHtml(t("transitionTitle"))}</div><div>${escapeHtml(lt)}</div></div>` : ""; })()}
       <div class="grid grid-cols-2 gap-2 text-xs">
         <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">${(isWork || isUp || isRel || isPre || isMs || isFig) ? escapeHtml(t("datePosLabel")) : escapeHtml(t("foundingPosLabel"))}</div><div class="font-mono font-semibold mt-0.5">${formatCmLength(cmStart)}</div></div>
         <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">${hasEnd ? escapeHtml(t("spanLenLabel")) : escapeHtml(t("fromStartLabel"))}</div><div class="font-mono font-semibold mt-0.5">${hasEnd ? `${formatCmLength(spanCm)}<div class="text-[var(--muted-foreground)] font-normal">${formatDurationYears(spanYears)}</div>` : formatDurationYears(decStart - state.config.startYear)}</div></div>
       </div>
-      <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs leading-relaxed whitespace-pre-wrap min-h-20">${(() => { const g = window.EVENT_COORDS && window.EVENT_COORDS[ev.id]; const msPlace = ev.placeI18n ? (ev.placeI18n[getLang()] || ev.placeI18n.tr || "") : ""; const placeTxt = msPlace || (g && g.place) || ""; const n = getLocalizedNote(ev); return (placeTxt ? `<div class="mb-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25 font-medium text-[11px]">📍 ${escapeHtml(placeTxt)}</div><br/>` : "") + (n ? escapeHtml(n) : `<span class="text-[var(--muted-foreground)] italic">${escapeHtml(t("noNote"))}</span>`); })()}</div>
+      <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs leading-relaxed whitespace-pre-wrap min-h-20">${(() => { const g = window.EVENT_COORDS && window.EVENT_COORDS[ev.id]; const msPlace = ev.placeI18n ? (ev.placeI18n[getLang()] || ev.placeI18n.tr || "") : ""; const placeTxt = msPlace || (g && g.place ? getLocalizedPlace(g.place) : ""); const n = getLocalizedNote(ev); return (placeTxt ? `<div class="mb-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25 font-medium text-[11px]">📍 ${escapeHtml(placeTxt)}</div><br/>` : "") + (n ? escapeHtml(n) : `<span class="text-[var(--muted-foreground)] italic">${escapeHtml(t("noNote"))}</span>`); })()}</div>
       ${figureMilestonesHtml}
       ${evidenceCardHtml}
       <div class="flex flex-wrap items-center gap-1.5">
@@ -3307,7 +3374,7 @@ function escapeHtml(str) { return String(str).replace(/&/g, "&amp;").replace(/</
 // =========================================================================
 // 11. MODALLAR & DIŞA AKTARIM
 // =========================================================================
-document.getElementById("evCategory").innerHTML = CATEGORIES.map(c => `<option value="${c.id}">${c.label}</option>`).join("");
+document.getElementById("evCategory").innerHTML = CATEGORIES.map(c => `<option value="${c.id}">${escapeHtml(getCatLabel(c))}</option>`).join("");
 
 function openEventModal(editId = null, prefillDate = null) {
   const modal = document.getElementById("eventModal");
@@ -3319,7 +3386,7 @@ function openEventModal(editId = null, prefillDate = null) {
   if (editId) {
     const ev = state.events.find(e => e.id === editId);
     if (!ev) return;
-    titleEl.textContent = "Medeniyet / Tarih Notunu Düzenle";
+    titleEl.textContent = t("modalEditTitle");
     document.getElementById("evId").value = ev.id;
     document.getElementById("evTitle").value = ev.title;
     document.getElementById("evYear").value = ev.year;
@@ -3339,7 +3406,7 @@ function openEventModal(editId = null, prefillDate = null) {
     document.getElementById("evEndDay").value = ev.endDay || "";
     delBtn.classList.remove("hidden");
   } else {
-    titleEl.textContent = "Yeni Tarih / Medeniyet Ekle";
+    titleEl.textContent = t("modalAddTitle");
     document.getElementById("evId").value = "";
     document.getElementById("evTitle").value = "";
     document.getElementById("evYear").value = prefillDate ? prefillDate.year : 0;
@@ -3455,7 +3522,7 @@ document.getElementById("settingsForm").addEventListener("submit", (e) => {
   e.preventDefault();
   const sY = Number(document.getElementById("cfgStartYear").value);
   const eY = Number(document.getElementById("cfgEndYear").value);
-  if (eY <= sY) { alert("Bitiş yılı başlangıç yılından büyük olmalıdır."); return; }
+  if (eY <= sY) { alert(t("alertEndAfterStart")); return; }
   const bendsRaw = document.getElementById("cfgCustomBends").value.trim();
   const customBendYears = bendsRaw ? bendsRaw.split(",").map(x => Number(x.trim())).filter(Number.isFinite) : [];
   state.config = {
@@ -3469,7 +3536,7 @@ document.getElementById("settingsForm").addEventListener("submit", (e) => {
   if (state.drawerOpen) renderEventList();
 });
 
-async function exportOrCopyFile(content, filename, mimeType, labelTr) {
+async function exportOrCopyFile(content, filename, mimeType, labelTxt) {
   const fb = document.getElementById("exportFeedback");
   let copied = false;
   try {
@@ -3508,8 +3575,8 @@ async function exportOrCopyFile(content, filename, mimeType, labelTr) {
   if (fb) {
     fb.classList.remove("hidden");
     fb.textContent = copied
-      ? `${labelTr} indirme başlatıldı ve panoya kopyalandı ("${filename}").`
-      : `${labelTr} indirme tetiklendi ("${filename}").`;
+      ? `${labelTxt} — ${t("fbDownloadCopied")} ("${filename}").`
+      : `${labelTxt} — ${t("fbDownloadTriggered")} ("${filename}").`;
   }
 }
 
@@ -3597,7 +3664,7 @@ async function copyShareNotesLink() {
   } catch (_) {}
   if (fb) {
     fb.classList.remove("hidden");
-    fb.textContent = `${t("shareLinkCopied")} (${custom.length} kayıt)`;
+    fb.textContent = `${t("shareLinkCopied")} (${custom.length} ${t("fbRecordsCount")})`;
   }
 }
 
@@ -3613,11 +3680,11 @@ async function syncNotesWithLocalFile() {
       const writable = await handle.createWritable();
       await writable.write(payload);
       await writable.close();
-      if (fb) { fb.classList.remove("hidden"); fb.textContent = `✔ Kişisel notlar yerel dosyaya kaydedildi (${getCustomNotesDelta().length} kayıt).`; }
+      if (fb) { fb.classList.remove("hidden"); fb.textContent = `${t("fbSavedLocal")} (${getCustomNotesDelta().length} ${t("fbRecordsCount")}).`; }
       return;
     } catch (_) {}
   }
-  exportOrCopyFile(payload, "tarih-dogrusu-notlarim.json", "application/json", "Kişisel notlar (JSON)");
+  exportOrCopyFile(payload, "tarih-dogrusu-notlarim.json", "application/json", t("lblMyNotesJson"));
 }
 
 // =========================================================================
@@ -3651,7 +3718,7 @@ function renderEraMinimapBar() {
         </button>
       `).join("")}
     </div>
-    <div class="relative h-1.5 w-full rounded-full bg-[var(--accent)] overflow-hidden mt-1" title="1 cm = 1 yıl ölçekli canlı konum">
+    <div class="relative h-1.5 w-full rounded-full bg-[var(--accent)] overflow-hidden mt-1" title="${escapeHtml(t("eraMinimapTooltip"))}">
       <div class="absolute inset-0 flex">
         ${ERA_PRESETS.map(er => `<span class="flex-1 h-full opacity-30" style="background:${er.color}"></span>`).join("")}
       </div>
@@ -3700,7 +3767,7 @@ function updateEraMinimap() {
 
 document.getElementById("btnExportJson").addEventListener("click", () => {
   const jsonStr = JSON.stringify({ config: state.config, events: state.events }, null, 2);
-  exportOrCopyFile(jsonStr, "tarih-dogrusu-medeniyetler.json", "application/json", "JSON verisi");
+  exportOrCopyFile(jsonStr, "tarih-dogrusu-medeniyetler.json", "application/json", t("lblJsonData"));
 });
 
 const btnShareNotes = document.getElementById("btnShareNotesLink");
@@ -3716,7 +3783,7 @@ if (btnExportMyNotes) {
       return;
     }
     const jsonStr = JSON.stringify({ type: "tarih-dogrusu-notes", notes: custom }, null, 2);
-    exportOrCopyFile(jsonStr, "tarih-dogrusu-notlarim.json", "application/json", "Kişisel notlar (JSON)");
+    exportOrCopyFile(jsonStr, "tarih-dogrusu-notlarim.json", "application/json", t("lblMyNotesJson"));
   });
 }
 
@@ -3732,8 +3799,8 @@ if (inputImportMyNotes) {
         const arr = Array.isArray(parsed) ? parsed : (parsed.notes || parsed.events || []);
         const added = mergeCustomNotes(arr);
         const fb = document.getElementById("exportFeedback");
-        if (fb) { fb.classList.remove("hidden"); fb.textContent = `✔ ${added} kişisel not başarıyla içe aktarıldı.`; }
-      } catch (_) { alert("Geçerli bir not JSON dosyası seçin."); }
+        if (fb) { fb.classList.remove("hidden"); fb.textContent = `✔ ${added} ${t("fbImportedNotes")}`; }
+      } catch (_) { alert(t("alertInvalidNoteJson")); }
     };
     reader.readAsText(file);
     e.target.value = "";
@@ -3754,7 +3821,7 @@ document.getElementById("inputImportJson").addEventListener("change", (e) => {
       if (Array.isArray(parsed.events)) state.events = parsed.events;
       rebuildGeometry(); saveState(); renderRegionBar(); closeSettingsModal(); fitAll(true);
       if (state.drawerOpen) renderEventList();
-    } catch (_) { alert("Geçerli bir JSON dosyası seçin."); }
+    } catch (_) { alert(t("alertInvalidJson")); }
   };
   reader.readAsText(file);
   e.target.value = "";
@@ -3764,7 +3831,7 @@ const btnDownloadHtmlEl = document.getElementById("btnDownloadHtml");
 if (btnDownloadHtmlEl) {
   btnDownloadHtmlEl.addEventListener("click", () => {
     const htmlStr = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-    exportOrCopyFile(htmlStr, "tarih_dogrusu.html", "text/html;charset=utf-8", "HTML dosyası");
+    exportOrCopyFile(htmlStr, "tarih_dogrusu.html", "text/html;charset=utf-8", t("lblHtmlFile"));
   });
 }
 
