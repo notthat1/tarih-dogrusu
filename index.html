@@ -19,16 +19,17 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="./data/territories.js?v=22"></script>
-  <script src="./data/civ_timelines.js?v=22"></script>
-  <script src="./data/civ_beliefs.js?v=22"></script>
-  <script src="./data/i18n_titles.js?v=22"></script>
-  <script src="./data/event_coords.js?v=22"></script>
-  <script src="./data/evidence_meta.js?v=22"></script>
-  <script src="./data/readable_texts.js?v=22"></script>
-  <script src="./data/city_modern.js?v=22"></script>
-  <script src="./data/figures.js?v=22"></script>
-  <script src="./data/geological_periods.js?v=22"></script>
+  <script src="./data/territories.js?v=23"></script>
+  <script src="./data/civ_timelines.js?v=23"></script>
+  <script src="./data/civ_beliefs.js?v=23"></script>
+  <script src="./data/i18n_titles.js?v=23"></script>
+  <script src="./data/event_coords.js?v=23"></script>
+  <script src="./data/evidence_meta.js?v=23"></script>
+  <script src="./data/readable_texts.js?v=23"></script>
+  <script src="./data/readable_texts_egypt.js?v=23"></script>
+  <script src="./data/city_modern.js?v=23"></script>
+  <script src="./data/figures.js?v=23"></script>
+  <script src="./data/geological_periods.js?v=23"></script>
   <style>
     :root {
       --background: #f8fafc;
@@ -702,11 +703,11 @@
 
   <!-- Antik Yazılı Eser Okuyucu Modalı (TR / EN / RU) -->
   <div id="textReaderModal" class="hidden fixed inset-0 z-[55] bg-black/70 backdrop-blur-xs flex items-center justify-center p-3">
-    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-2xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
       <div class="shrink-0 px-4 py-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2 bg-[var(--card)]">
         <div class="min-w-0 flex-1">
           <div class="flex items-center gap-2 flex-wrap">
-            <span id="textReaderBadge" class="px-2 py-0.5 rounded-md text-[11px] font-semibold text-white bg-amber-600">📜 ETCSL</span>
+            <span id="textReaderBadge" class="px-2 py-0.5 rounded-md text-[11px] font-semibold text-white bg-amber-600">📜 TEXT</span>
             <h2 id="textReaderTitle" class="text-sm font-bold text-[var(--foreground)] truncate">Antik Metin Okuyucu</h2>
           </div>
           <p id="textReaderSubtitle" class="text-xs text-[var(--muted-foreground)] truncate mt-0.5"></p>
@@ -727,12 +728,12 @@
   </div>
 
   <!-- Modüler Uygulama Betikleri (Tek Kaynak Veri: ./data/medeniyetler.json) -->
-  <script src="./js/i18n.js?v=22"></script>
-  <script src="./js/geometry.js?v=22"></script>
-  <script src="./js/renderer.js?v=22"></script>
-  <script src="./js/map.js?v=22"></script>
-  <script src="./js/belief_graph.js?v=22"></script>
-  <script src="./js/ui.js?v=22"></script>
-  <script src="./js/app.js?v=22"></script>
+  <script src="./js/i18n.js?v=23"></script>
+  <script src="./js/geometry.js?v=23"></script>
+  <script src="./js/renderer.js?v=23"></script>
+  <script src="./js/map.js?v=23"></script>
+  <script src="./js/belief_graph.js?v=23"></script>
+  <script src="./js/ui.js?v=23"></script>
+  <script src="./js/app.js?v=23"></script>
 </body>
 </html>

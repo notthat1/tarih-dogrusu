@@ -1,7 +1,7 @@
 // =========================================================================
 // 1. KANONİK VERİ: TARIM DEVRİMİ + SÜMERLERDEN GÜNÜMÜZE TÜM MEDENİYETLER
 // =========================================================================
-const DATA_REVISION = "rev-2026-12-30-v22-geological-i18n";
+const DATA_REVISION = "rev-2026-12-30-v23-egypt-texts";
 
 const CATEGORIES = [
   { id: "mezopotamya", label: "Mezopotamya & Yakın Doğu",     short: "Mezopotamya",      cssVar: "--chart-1", fallback: "#3b82f6", lane: -2.5 },
@@ -75,7 +75,8 @@ const I18N = {
     shareLinkCopied: "Kişisel notlarınızı içeren paylaşım bağlantısı panoya kopyalandı! Bu linki herhangi bir cihazda açtığınızda notlarınız otomatik yüklenir.",
     noCustomNotesYet: "Henüz özel eklenmiş veya düzenlenmiş kişisel notunuz yok.",
     geocodedBadge: "Gerçek Konum", evidenceDirect: "Doğrudan Arkeolojik / Arşiv Kanıtı", evidenceDebated: "Aktif Bilimsel Tartışma", evidenceRevised: "Modern Antropolojide Güncellendi", evidenceSourcesLabel: "Hakemli Kaynaklar", uprisingGroups: { kole_koylu: "Köle, Köylü & Sömürge Karşıtı", isci_emek: "İşçi, Kadın & Ekoloji", komunal: "Komünal & Eşitlikçi Özyönetim", siyasi_devrim: "Siyasi & Ulusal Devrimler" },
-    readTextBtn: "📖 Metni Oku", openFullReaderBtn: "Tam Metni Okuyucuda Aç", primaryTextsTitle: "Okunabilir Sümer Metinleri", otherPrimaryTexts: "Diğer Sümer Metinleri",
+    readTextBtn: "📖 Metni Oku", openFullReaderBtn: "Tam Metni Okuyucuda Aç", primaryTextsTitle: "Okunabilir Antik Metinler", otherPrimaryTexts: "Diğer Antik Metinler",
+    textReaderSearchPh: "Metin içinde ara (örn. PT 273, Punt, Sneferu, Osiris)...", textReaderTocLabel: "Bölümler", textReaderClearSearch: "Temizle", textReaderMatchCount: "bölüm eşleşti", textReaderNoMatch: "Aramanızla eşleşen satır bulunamadı.",
     mapBasemapAtlas: "🗺 Atlas", mapBasemapSatellite: "🛰 Uydu", mapModernLabelsBtn: "📍 Bugünkü Yerler", modernLocationLabel: "Bugün",
     modalAddTitle: "Yeni Tarih / Medeniyet Ekle", modalEditTitle: "Medeniyet / Tarih Notunu Düzenle",
     lblTitle: "Başlık / Medeniyet Adı", phTitle: "Örn. Sümer Medeniyeti",
@@ -155,7 +156,8 @@ const I18N = {
     shareLinkCopied: "Shareable URL containing your personal notes was copied to clipboard! Open it on any device to restore your notes.",
     noCustomNotesYet: "You have no custom added or edited notes yet.",
     geocodedBadge: "Exact Site", evidenceDirect: "Direct Archaeological / Archival Evidence", evidenceDebated: "Active Scientific Debate", evidenceRevised: "Updated in Modern Anthropology", evidenceSourcesLabel: "Peer-Reviewed Sources", uprisingGroups: { kole_koylu: "Slave, Peasant & Anti-Colonial", isci_emek: "Labor, Women's & Ecological", komunal: "Communal & Egalitarian Self-Rule", siyasi_devrim: "Political & National Revolutions" },
-    readTextBtn: "📖 Read Text", openFullReaderBtn: "Open Full Text Reader", primaryTextsTitle: "Readable Sumerian Texts", otherPrimaryTexts: "Other Sumerian Texts",
+    readTextBtn: "📖 Read Text", openFullReaderBtn: "Open Full Text Reader", primaryTextsTitle: "Readable Ancient Texts", otherPrimaryTexts: "Other Ancient Texts",
+    textReaderSearchPh: "Search inside text (e.g. PT 273, Punt, Sneferu, Osiris)...", textReaderTocLabel: "Sections", textReaderClearSearch: "Clear", textReaderMatchCount: "matching sections", textReaderNoMatch: "No lines matched your search.",
     mapBasemapAtlas: "🗺 Atlas", mapBasemapSatellite: "🛰 Satellite", mapModernLabelsBtn: "📍 Modern Places", modernLocationLabel: "Today",
     modalAddTitle: "Add New Date / Civilization", modalEditTitle: "Edit Civilization / Historical Note",
     lblTitle: "Title / Civilization Name", phTitle: "e.g. Sumerian Civilization",
@@ -235,7 +237,8 @@ const I18N = {
     shareLinkCopied: "Ссылка с вашими личными заметками скопирована! Откройте её на любом устройстве для восстановления.",
     noCustomNotesYet: "У вас пока нет добавленных или изменённых личных заметок.",
     geocodedBadge: "Точное место", evidenceDirect: "Прямое археологическое / архивное свидетельство", evidenceDebated: "Активная научная дискуссия", evidenceRevised: "Обновлено современной антропологией", evidenceSourcesLabel: "Научные источники", uprisingGroups: { kole_koylu: "Восстания рабов, крестьян и колоний", isci_emek: "Рабочие, женские и эко-движения", komunal: "Коммуны и эгалитарное самоуправление", siyasi_devrim: "Политические и нац. революции" },
-    readTextBtn: "📖 Читать текст", openFullReaderBtn: "Открыть полный текст", primaryTextsTitle: "Шумерские тексты для чтения", otherPrimaryTexts: "Другие шумерские тексты",
+    readTextBtn: "📖 Читать текст", openFullReaderBtn: "Открыть полный текст", primaryTextsTitle: "Древние тексты для чтения", otherPrimaryTexts: "Другие древние тексты",
+    textReaderSearchPh: "Поиск в тексте (напр. PT 273, Пунт, Снофру, Осирис)...", textReaderTocLabel: "Разделы", textReaderClearSearch: "Сбросить", textReaderMatchCount: "совп. разделов", textReaderNoMatch: "Строки по вашему запросу не найдены.",
     mapBasemapAtlas: "🗺 Атлас", mapBasemapSatellite: "🛰 Спутник", mapModernLabelsBtn: "📍 Совр. места", modernLocationLabel: "Сегодня",
     modalAddTitle: "Добавить дату / цивилизацию", modalEditTitle: "Редактировать запись",
     lblTitle: "Название / Цивилизация", phTitle: "Напр. Шумерская цивилизация",
@@ -285,7 +288,7 @@ async function ensureLocaleLoaded(lang) {
   if (!lang || lang === "tr") return null;
   if (localeBundles[lang]) return localeBundles[lang];
   if (localeLoading[lang]) return localeLoading[lang];
-  localeLoading[lang] = fetch(`./locales/${lang}.json?v=22`)
+  localeLoading[lang] = fetch(`./locales/${lang}.json?v=23`)
     .then(r => (r && r.ok ? r.json() : null))
     .then(data => {
       if (data) localeBundles[lang] = data;

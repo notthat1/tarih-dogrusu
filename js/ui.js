@@ -3260,8 +3260,57 @@ function renderDetailView() {
 const textReaderState = {
   open: false,
   workId: null,
-  overrideLang: null
+  overrideLang: null,
+  searchQuery: ""
 };
+
+function highlightReaderMatch(text, query) {
+  const safe = escapeHtml(text);
+  if (!query) return safe;
+  const escapedQ = escapeHtml(query).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  if (!escapedQ) return safe;
+  try {
+    return safe.replace(new RegExp(`(${escapedQ})`, "gi"), `<mark class="px-0.5 rounded bg-amber-300/70 dark:bg-amber-500/40 text-inherit">$1</mark>`);
+  } catch {
+    return safe;
+  }
+}
+
+function buildTextReaderSectionsHtml(sections, query) {
+  const q = (query || "").trim().toLowerCase();
+  const rendered = [];
+  (sections || []).forEach((sec, idx) => {
+    const headingMatch = !q || (sec.heading || "").toLowerCase().includes(q);
+    const lines = sec.lines || [];
+    const matchedLines = !q || headingMatch
+      ? lines
+      : lines.filter(ln => (ln || "").toLowerCase().includes(q));
+    if (q && !headingMatch && matchedLines.length === 0) return;
+    rendered.push(`
+      <section id="textReaderSec-${idx}" class="scroll-mt-3 p-4 sm:p-5 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2.5">
+        <h3 class="text-xs font-bold uppercase tracking-wide text-[var(--foreground)] border-b border-[var(--border)] pb-2 flex items-center gap-2"><span class="w-1.5 h-4 rounded-full bg-[var(--primary)] shrink-0"></span><span>${highlightReaderMatch(sec.heading || "", q)}</span></h3>
+        <div class="space-y-1.5 text-[14px] leading-relaxed font-serif text-[var(--foreground)]">
+          ${matchedLines.map(ln => {
+            if (ln.startsWith("—")) {
+              return `<blockquote class="mt-2.5 pl-3.5 py-2 pr-3 rounded-r-lg border-l-[3px] border-[var(--primary)] bg-[var(--accent)]/75 text-[13.5px] font-medium not-italic text-[var(--foreground)] leading-relaxed">${highlightReaderMatch(ln.replace(/^—\s*/, ""), q)}</blockquote>`;
+            }
+            if (ln.startsWith("(")) {
+              return `<p class="pt-1.5 text-xs font-sans text-[var(--muted-foreground)]">${highlightReaderMatch(ln, q)}</p>`;
+            }
+            return `<p>${highlightReaderMatch(ln, q)}</p>`;
+          }).join("")}
+        </div>
+      </section>
+    `);
+  });
+  if (q && rendered.length === 0) {
+    return {
+      count: 0,
+      html: `<div class="p-6 rounded-xl border border-[var(--border)] bg-[var(--background)] text-center text-xs text-[var(--muted-foreground)]">${escapeHtml(t("textReaderNoMatch"))}</div>`
+    };
+  }
+  return { count: rendered.length, html: rendered.join("") };
+}
 
 function renderTextReaderModal() {
   const modal = document.getElementById("textReaderModal");
@@ -3271,13 +3320,15 @@ function renderTextReaderModal() {
 
   const activeLang = textReaderState.overrideLang || getLang();
   const loc = entry[activeLang] || entry.tr;
+  const sections = loc.sections || [];
+  const q = textReaderState.searchQuery || "";
 
   const titleEl = document.getElementById("textReaderTitle");
   if (titleEl) titleEl.textContent = loc.title;
   const subEl = document.getElementById("textReaderSubtitle");
   if (subEl) subEl.textContent = loc.subtitle || "";
   const badgeEl = document.getElementById("textReaderBadge");
-  if (badgeEl) badgeEl.textContent = `📜 ${entry.sourceCode || "ETCSL"}`;
+  if (badgeEl) badgeEl.textContent = `📜 ${entry.sourceCode || "TEXT"}`;
 
   document.querySelectorAll("#textReaderLangBar button[data-reader-lang]").forEach(btn => {
     const isAct = btn.dataset.readerLang === activeLang;
@@ -3288,32 +3339,37 @@ function renderTextReaderModal() {
 
   const others = Object.entries(window.READABLE_TEXTS)
     .filter(([id]) => id !== textReaderState.workId);
+  const built = buildTextReaderSectionsHtml(sections, q);
+  const showNav = sections.length > 4;
+  const srcBtnLabel = entry.sourceLinkLabel || entry.sourceCode || "Source";
 
   body.innerHTML = `
     <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--accent)]/65 text-xs leading-relaxed text-[var(--foreground)]">
       ${escapeHtml(loc.intro || "")}
     </div>
-    <div class="space-y-4">
-      ${(loc.sections || []).map(sec => `
-        <section class="p-4 sm:p-5 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2.5">
-          <h3 class="text-xs font-bold uppercase tracking-wide text-[var(--foreground)] border-b border-[var(--border)] pb-2 flex items-center gap-2"><span class="w-1.5 h-4 rounded-full bg-[var(--primary)] shrink-0"></span><span>${escapeHtml(sec.heading)}</span></h3>
-          <div class="space-y-1.5 text-[14px] leading-relaxed font-serif text-[var(--foreground)]">
-            ${(sec.lines || []).map(ln => {
-              if (ln.startsWith("—")) {
-                return `<blockquote class="mt-2.5 pl-3.5 py-2 pr-3 rounded-r-lg border-l-[3px] border-[var(--primary)] bg-[var(--accent)]/75 text-[13.5px] font-medium not-italic text-[var(--foreground)] leading-relaxed">${escapeHtml(ln.replace(/^—\s*/, ""))}</blockquote>`;
-              }
-              if (ln.startsWith("(")) {
-                return `<p class="pt-1.5 text-xs font-sans text-[var(--muted-foreground)]">${escapeHtml(ln)}</p>`;
-              }
-              return `<p>${escapeHtml(ln)}</p>`;
-            }).join("")}
+    ${showNav ? `
+      <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--card)] space-y-2.5 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative flex-1 min-w-[200px]">
+            <input id="textReaderSearchInput" type="text" value="${escapeHtml(q)}" placeholder="${escapeHtml(t("textReaderSearchPh"))}" class="w-full pl-3 pr-16 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40" />
+            <button id="textReaderClearBtn" type="button" class="${q ? "" : "hidden "}absolute right-1.5 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded bg-[var(--accent)] text-[11px] text-[var(--foreground)] hover:opacity-80 cursor-pointer">${escapeHtml(t("textReaderClearSearch"))}</button>
           </div>
-        </section>
-      `).join("")}
+          <span id="textReaderMatchBadge" class="${q ? "" : "hidden "}px-2 py-1 rounded-md bg-[var(--accent)] text-[11px] font-mono text-[var(--foreground)] whitespace-nowrap">${built.count} / ${sections.length} ${escapeHtml(t("textReaderMatchCount"))}</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 max-h-28 overflow-y-auto thin-scroll pt-0.5">
+          <span class="text-[11px] font-semibold text-[var(--muted-foreground)] mr-1">${escapeHtml(t("textReaderTocLabel"))} (${sections.length}):</span>
+          ${sections.map((sec, idx) => {
+            const shortH = (sec.heading || "").length > 44 ? `${(sec.heading || "").slice(0, 42)}…` : (sec.heading || "");
+            return `<button type="button" data-jump-sec="${idx}" title="${escapeHtml(sec.heading || "")}" class="px-2 py-0.5 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] hover:text-[var(--primary)] text-[11px] font-medium cursor-pointer transition text-left">${escapeHtml(shortH)}</button>`;
+          }).join("")}
+        </div>
+      </div>` : ""}
+    <div id="textReaderSectionsContainer" class="space-y-4">
+      ${built.html}
     </div>
     <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
       <span class="text-[var(--muted-foreground)]">${escapeHtml(loc.sourceLabel || "")}</span>
-      ${entry.sourceUrl ? `<a href="${escapeHtml(entry.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 transition">Oxford ETCSL ↗</a>` : ""}
+      ${entry.sourceUrl ? `<a href="${escapeHtml(entry.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 transition">${escapeHtml(srcBtnLabel)} ↗</a>` : ""}
     </div>
     ${others.length ? `
       <div class="pt-2 border-t border-[var(--border)] flex flex-wrap items-center gap-1.5 text-xs">
@@ -3325,9 +3381,46 @@ function renderTextReaderModal() {
       </div>` : ""}
   `;
 
+  const searchInput = body.querySelector("#textReaderSearchInput");
+  const clearBtn = body.querySelector("#textReaderClearBtn");
+  const matchBadge = body.querySelector("#textReaderMatchBadge");
+  const secContainer = body.querySelector("#textReaderSectionsContainer");
+  const applySearch = (val) => {
+    textReaderState.searchQuery = val;
+    const res = buildTextReaderSectionsHtml(sections, val);
+    if (secContainer) secContainer.innerHTML = res.html;
+    if (clearBtn) clearBtn.classList.toggle("hidden", !val);
+    if (matchBadge) {
+      matchBadge.classList.toggle("hidden", !val);
+      matchBadge.textContent = `${res.count} / ${sections.length} ${t("textReaderMatchCount")}`;
+    }
+  };
+  if (searchInput) {
+    searchInput.addEventListener("input", () => applySearch(searchInput.value));
+  }
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      if (searchInput) searchInput.value = "";
+      applySearch("");
+      if (searchInput) searchInput.focus();
+    });
+  }
+
+  body.querySelectorAll("button[data-jump-sec]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (textReaderState.searchQuery) {
+        if (searchInput) searchInput.value = "";
+        applySearch("");
+      }
+      const target = body.querySelector(`#textReaderSec-${btn.dataset.jumpSec}`);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
   body.querySelectorAll("button[data-switch-text]").forEach(btn => {
     btn.addEventListener("click", () => {
       textReaderState.workId = btn.dataset.switchText;
+      textReaderState.searchQuery = "";
       renderTextReaderModal();
       body.scrollTop = 0;
     });
@@ -3341,6 +3434,7 @@ function openTextReaderModal(workId) {
   textReaderState.open = true;
   textReaderState.workId = workId;
   textReaderState.overrideLang = null;
+  textReaderState.searchQuery = "";
   renderTextReaderModal();
   modal.classList.remove("hidden");
   const body = document.getElementById("textReaderBody");
