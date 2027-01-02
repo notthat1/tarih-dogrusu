@@ -1,7 +1,7 @@
 // =========================================================================
 // 1. KANONİK VERİ: TARIM DEVRİMİ + SÜMERLERDEN GÜNÜMÜZE TÜM MEDENİYETLER
 // =========================================================================
-const DATA_REVISION = "rev-2027-01-02-v27-urukagina-text";
+const DATA_REVISION = "rev-2027-01-02-v28-dedup-atrahasis";
 
 const CATEGORIES = [
   { id: "mezopotamya", label: "Mezopotamya & Yakın Doğu",     short: "Mezopotamya",      cssVar: "--chart-1", fallback: "#3b82f6", lane: -2.5 },
@@ -288,7 +288,7 @@ async function ensureLocaleLoaded(lang) {
   if (!lang || lang === "tr") return null;
   if (localeBundles[lang]) return localeBundles[lang];
   if (localeLoading[lang]) return localeLoading[lang];
-  localeLoading[lang] = fetch(`./locales/${lang}.json?v=27`)
+  localeLoading[lang] = fetch(`./locales/${lang}.json?v=28`)
     .then(r => (r && r.ok ? r.json() : null))
     .then(data => {
       if (data) localeBundles[lang] = data;

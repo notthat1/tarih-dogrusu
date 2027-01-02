@@ -1488,22 +1488,8 @@
       "priority": 9,
       "note": "İnsanlığın kilden yaratılışını, tanrıların gürültü nedeniyle gönderdiği büyük tufanı ve bilge Atra-Hasis'in gemiyle kurtuluşunu anlatan en eksiksiz Mezopotamya tufan metni.",
       "wiki": "https://en.wikipedia.org/wiki/Atra-Hasis",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Chaos_Monster_and_Sun_God.png/500px-Chaos_Monster_and_Sun_God.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "imageKind": "image"
-    },
-    {
-      "id": "work-atrahasis",
-      "title": "Atrahasis Destanı",
-      "year": -1700,
-      "recordType": "work",
-      "category": "eser",
-      "genre": "Kil Tablet · Destan",
-      "priority": 8,
-      "note": "İnsanın topraktan yaratılışı, nüfus artışı ve tanrıların gönderdiği Büyük Tufan'ı anlatan Eski Babil Akadca destanı.",
-      "wiki": "https://en.wikipedia.org/wiki/Atra-Hasis",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Chaos_Monster_and_Sun_God.png/500px-Chaos_Monster_and_Sun_God.png",
-      "imageKind": "image",
-      "workGroup": "edebi"
+      "imageKind": "image"
     },
     {
       "id": "work-ybc-7289",
