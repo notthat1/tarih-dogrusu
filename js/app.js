@@ -395,7 +395,7 @@ async function bootTimelineApp() {
   fitAll(false);
 
   try {
-    const res = await fetch("./data/medeniyetler.json?v=26", { cache: "no-cache" });
+    const res = await fetch("./data/medeniyetler.json?v=27", { cache: "no-cache" });
     if (res && res.ok) {
       const remote = await res.json();
       if (remote && Array.isArray(remote.events)) {

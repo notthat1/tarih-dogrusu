@@ -1059,3 +1059,311 @@ window.READABLE_TEXTS["work-hymn-to-enlil"] = {
     ]
   }
 };
+
+// -------------------------------------------------------------------------
+// 4. URUKAGİNA (URUİNİMGİNA) REFORM KONİ YAZITLARI (RIME 1.09.09.01 & 03) — TAM METİN (TR / EN / RU)
+// -------------------------------------------------------------------------
+window.READABLE_TEXTS["work-urukagina-reforms"] = {
+  "civId": "civ-sumer",
+  "year": -2350,
+  "sourceUrl": "https://cdli.earth/artifacts/431154",
+  "sourceCode": "RIME 1.09.09.01 · CDLI P431154",
+  "sourceLinkLabel": "CDLI P431154 (RIME 1.09.09.01)",
+  "tr": {
+    "title": "Urukagina (Uruinimgina) Reform Koni Yazıtları (Tam Metin)",
+    "shortTitle": "Urukagina Reform Konileri",
+    "subtitle": "MÖ ~2350 · Girsu / Lagaş (Sümer) · Koni B & C (334 Satır, RIME 1.09.09.01) + Oval Plaka Ek Hükümleri (İstanbul ES 1717)",
+    "intro": "Lagaş kent devletinin hükümdarı Urukagina (güncel Sümeroloji okuyuşuyla Uruinimgina) tarafından Girsu'da pişmiş kil koniler ve kil plakalar üzerine kazıtılan bu yazıtlar, insanlık tarihinde sosyal reformu, vergi ve harç indirimlerini, memur suiistimallerine karşı mülkiyet güvencesini ve borç affı anlamında ilk kez 'özgürlük' (Sümerce: ama-gi, kelime anlamıyla 'anaya dönüş') kavramını kayda geçiren en eski belgelerdir. Aşağıda Louvre Müzesi'ndeki Koni B ve C (AO 3278 & AO 3149, 334 satırın tamamı) ile İstanbul Eski Şark Eserleri Müzesi'ndeki Oval Plaka'nın (ES 1717) günümüze ulaşan hükümleri anlam bütünlüğünü koruyan eksiksiz çevirisiyle yer almaktadır.",
+    "sourceLabel": "Kaynak: CDLI P431154 (RIME 1.09.09.01 — D. Frayne 2008; J. Cooper 1986; S. N. Kramer 1963 karşılaştırmasıyla) & Oval Plaka CDLI P222610 (ES 1717)",
+    "sections": [
+      {
+        "heading": "I. Giriş ve İnşa Faaliyetleri (Koni B–C, Satır 1–26)",
+        "lines": [
+          "Enlil'in kahramanı Tanrı Ningirsu adına, Lagaş Kralı Urukagina, Tiraş Sarayı'nı inşa etti ve Antasura Tapınağı'nı inşa etti.",
+          "Tanrıça Baba için tapınağını inşa etti; düzenli adaklarının ve erzakının evi olan Bursag'ı (kutsal kileri) onun için yaptı; Kutsal Kent'teki (Uruku) koyun kırkım ağılını onun için inşa etti.",
+          "Tanrıça Nanşe için, sevgili kanalı olan 'Nigin'e Giden Kanal'ı kazdı ve bu kanalın ağzını denizin ortasına dek uzattı.",
+          "Efendisi Ningirsu adına Girsu kentinin surlarını inşa etti."
+        ]
+      },
+      {
+        "heading": "II. Eski Dönemin Suiistimalleri: Görevliler, Vergiler ve Tapınak Mülkleri (Satır 27–92)",
+        "lines": [
+          "Çok eski zamanlardan beri, yaşam tohumunun yeryüzüne ilk çıktığı günlerden bu yana, o günlerde düzen şöyle bozulmuştu:",
+          "Baş kayıkçı teknelere el koyuyordu; baş çoban eşeklere el koyuyordu; baş çoban koyunlara el koyuyordu; balıkçılık denetçisi balık ambarlarına el koyuyordu.",
+          "Arındırma rahipleri (gudu), Ambar bölgesinde aşırı tahıl vergileri ölçüp topluyordu.",
+          "Yün veren koyunların çobanları, kusursuz beyaz koyun yerine gümüş ödemek zorunda bırakılıyordu. Arazi ölçümcüsü, baş ağıtçı (gala-mah), kâhya (agrig), biracı ve bütün ustabaşılar (ugula), süt kuzusu yerine gümüş ödüyordu.",
+          "Tanrıların kutsal öküzleri, hükümdarın (ensi) sarımsak tarlalarını sürüyordu; tanrıların en verimli tarlalarının tam ortasında hükümdarın sarımsak ve salatalık bahçeleri kurulmuştu.",
+          "Koşum eşekleri ve kusursuz öküzler tapınak yöneticilerinin (sanga) hizmetine koşuluyor, buna karşılık tapınak yöneticilerinin arpası hükümdarın çalışma ekiplerine dağıtılıyordu.",
+          "Tapınak yöneticileri, 'il' vergisi (angarya ve haraç yükümlülüğü) karşılığı olarak saraya şu malları teslim etmek zorundaydı: firavunfaresi kulağı desenli kumaş, [...]-giysisi, [...]-tutan giysi, dış giysi, dökümlü keten örtü, işlenmemiş keten, ipli bağlanmış keten, tunç miğfer, tunç ok ucu, tunç [...], parlak işlenmiş deri, sarı karga kanadı (tüyleri), kimyon, [...] ve yapağılı bir keçi.",
+          "Hatta [...] yöneticisi yoksul bir annenin (fakir halkın) meyve bahçesine girip ağaçlarını kesiyor, meyve ve odunlarını kamış iplerle demetleyip götürüyordu."
+        ]
+      },
+      {
+        "heading": "III. Eski Dönemde Ağır Cenaze Harçları, Kraliyet Arazileri ve Görme Engelli İşçiler (Satır 93–146)",
+        "lines": [
+          "Bir cenaze mezara götürüldüğünde, ölü gömücü (uruh) şu ağır harcı alıyordu: 7 testi bira (yaklaşık 140 litre), 420 somun ekmek, 2 barig (yaklaşık 72 litre) hazi-arpası, 1 yün giysi, 1 önder keçi ve 1 yatak; [...] görevlisi ise ayrıca 1 barig (36 litre) arpa alıyordu.",
+          "Bir kişi (su/sazlık defin töreni için) 'Enki'nin Sazlıkları'na götürüldüğünde ise ölü gömücü yine 7 testi bira, 420 somun ekmek, 2 barig arpa, 1 yün giysi, 1 yatak ve 1 iskemle alıyor; [...] görevlisi buna ek olarak 1 barig arpa alıyordu.",
+          "Zanaatkârlar 'El Kaldırma' ayini ekmeğini alıyor; ikili işçiler (guruš-min) ise ana kapının (öte dünya geçişi) feribot harcını tahsil ediyordu.",
+          "Hükümdarın hanesi ile hükümdarın tarlaları, Kadınlar Evi'nin (kraliçenin) hanesi ile tarlaları ve kraliyet çocuklarının hanesi ile tarlaları, birbirine bitişik tek bir devasa mülk halinde yan yana uzanıp tüm tapınak arazilerini yutmuştu.",
+          "Ningirsu'nun sınır toprağından denizin sularına kadar her köşede vergi ve mahkeme denetçileri (maškim) kol geziyordu.",
+          "Kraliyet bağımlısı (šub-lugal) bir yurttaş, tarlasının dar kenarına kendi kuyusunu açtığında, görme engelli işçiler (igi-nu-du8) oraya zorla alıkonuluyor; tarla içindeki sulama kanalları için de görme engelli işçilere el konuluyordu.",
+          "— Özet: Eski zamanların töreleri ve düzeni işte böyleydi."
+        ]
+      },
+      {
+        "heading": "IV. Urukagina'nın Seçilişi ve Bürokratik Suiistimallerin Kaldırılması (Satır 147–204)",
+        "lines": [
+          "Enlil'in kahramanı Tanrı Ningirsu, Lagaş krallığını Urukagina'ya verdiğinde ve sayısız halkın (36.000 kişi) arasından onun elinden tuttuğunda, Urukagina eski zamanların kadim ve adil düzenini yeniden kurdu; efendisi Ningirsu'nun kendisine buyurduğu sözleri sıkıca kavrayıp uygulamaya koydu:",
+          "Baş kayıkçıyı teknelerin üzerinden uzaklaştırdı; baş çobanları eşeklerin ve koyunların üzerinden uzaklaştırdı; balıkçılık denetçisini balık ambarlarının üzerinden uzaklaştırdı.",
+          "Ambar gözetmenini arındırma rahiplerinin (gudu) tahıl vergilerinin başından aldı.",
+          "Kusursuz beyaz koyun ve süt kuzusu yerine gümüş vergisi toplayan memurları görevden aldı; tapınak yöneticilerinin saraya teslim ettiği 'il' vergilerinden sorumlu memurları görevden aldı.",
+          "Hükümdarın hanesi ile hükümdarın tarlalarının üzerine efendi olarak Tanrı Ningirsu'yu atadı.",
+          "Kadınlar Evi'nin hanesi ile tarlalarının üzerine hanım olarak Tanrıça Baba'yı atadı.",
+          "Kraliyet çocuklarının hanesi ile tarlalarının üzerine efendi olarak Tanrı Şulşagana'yı atadı.",
+          "Ningirsu'nun sınır toprağından denizin sularına kadar, artık hiç kimse (keyfî) denetçi (maškim) olarak görev yapmayacaktır!"
+        ]
+      },
+      {
+        "heading": "V. Cenaze Harçlarının İndirilmesi ve Görevli Tayınlarının Düzenlenmesi (Satır 205–271)",
+        "lines": [
+          "Bir cenaze mezara götürüldüğünde, alınacak bira 7 testiden 3 testiye (60 litre), ekmek ise 420 somundan 80 somuna indirildi. Ölü gömücü yalnızca 1 yatak ve 1 önder keçi alacak; [...] görevlisi ise 1 barig yerine yalnızca 3 ban (yaklaşık 18 litre) arpa alacaktır.",
+          "Bir kişi 'Enki'nin Sazlıkları'na götürüldüğünde, alınacak bira 4 testi, ekmek 240 somun olacaktır. Ölü gömücü 1 barig (36 litre) arpa, [...] görevlisi 3 ban (18 litre) arpa alacak; ereš-dingir rahibesi ise 1 kadın başlığı ve 1 sila (yaklaşık 1 litre) seçkin kokulu yağ alacaktır.",
+          "Resmî ekmek ve bira tayınları kesin sınırlara bağlandı: dinlendirilmiş 420 somun ekmek görev ekmeği, 40 somun sıcak ekmek yemeklik, 10 somun sıcak ekmek sofra ekmeği, 5 somun ekmek angarya sorumluları içindir. Girsu ağıtçılarına (gala) 2 mud ve 1 sadug ölçeği bira; Lagaş ağıtçılarına 490 somun ekmek, 2 mud ve 1 sadug bira; diğer ağıtçılara 406 somun ekmek, 1 mud ve 1 sadug bira verilecektir.",
+          "Yaşlı ağıtçı kadınlara 250 somun ekmek ve 1 mud bira; Nigin kentinin yaşlılarına 180 somun ekmek ve 1 mud bira ayrılacaktır.",
+          "[...] yerinde duran görme engelli çalışanın günlük ekmek hakkı güvenceye alındı: yemeklik 1 somun, gece yarısı 5 somun, öğleyin 1 somun ve akşamleyin 6 somun ekmek alacaktır.",
+          "Sagbur rahibi görevini yerine getirecek kişiye 60 somun ekmek, 1 mud bira ve 3 ban arpa verilecektir.",
+          "İkili işçilerin ana kapı feribot/geçiş harcını iptal etti; zanaatkârların El Kaldırma ayini ekmeğini iptal etti.",
+          "Artık [...] yöneticisi yoksulun meyve bahçesine girip ürününü ve ağaçlarını götüremeyecektir."
+        ]
+      },
+      {
+        "heading": "VI. Mülkiyet Güvencesi, Borç Affı ('Ama-gi' / Özgürlük) ve Yetim ile Dulun Korunması (Satır 272–318)",
+        "lines": [
+          "Kraliyet bağımlısı (šub-lugal) bir yurttaşın iyi cins bir eşeği doğduğunda ve ustabaşısı ona 'Bunu senden satın almak istiyorum!' dediğinde: eğer yurttaş satmayı kabul edip 'Gönlümü hoşnut edecek gümüşü bana öde!' derse adil bedeli ödenecektir; yok eğer satmak istemezse, ustabaşı öfkeye kapılıp ona asla vurmayacaktır!",
+          "Bir soylunun (büyük adam / lu2-gu-la) evi, kraliyet bağımlısı bir yurttaşın evine bitişik olduğunda ve o soylu 'Evini senden satın almak istiyorum!' dediğinde: eğer yurttaş satmayı kabul edip 'Gönlümü hoşnut edecek gümüşü bana öde!' ya da 'Evim büyük bir kazandır, onu benim için arpayla doldur!' derse bedeli ödenecektir; yok eğer satmak istemezse, o soylu öfkeye kapılıp o yurttaşa asla vurmayacaktır!",
+          "Urukagina bütün bunları kesin emir olarak ilan etti.",
+          "Lagaş yurttaşlarından borç yüzünden esarete/hapise düşenlerin, hatalı gur ölçüsü kullanmakla veya arpa eksiltmekle suçlananların, hırsızlık ve öldürme nedeniyle tutulanların zindanını boşalttı; yükümlülüklerini kaldırıp onlar için 'ama-gi'yi (özgürlüğü / anaya dönüşü ve borç affını) tesis etti.",
+          "— Kutsal Antlaşma: Yetimin ve dulun güçlünün boyunduruğu altına verilmeyeceğine dair, Urukagina Efendisi Tanrı Ningirsu ile bağlayıcı bir antlaşma (sözleşme) yaptı."
+        ]
+      },
+      {
+        "heading": "VII. Kapanış: Kutsal Kanalın Kazılması ve Nanşe'ye Dua (Satır 319–334)",
+        "lines": [
+          "Aynı yıl içinde, Girsu'nun sahip olduğu 'Küçük Kanal'ı Tanrı Ningirsu için yeniden kazdı ve ona eski adını geri verdi.",
+          "Urukagina bu kanala 'Ningirsu Nippur'dan Yetkilidir Kanalı' adını verdi ve onu 'Nigin'e Giden Kanal'a bağlayarak uzattı.",
+          "— Kapanış Duası: Kutsal olan ve suları berrak akan bu kanal, Tanrıça Nanşe'ye sonsuza dek coşkun ve temiz sular taşısın!"
+        ]
+      },
+      {
+        "heading": "VIII. Ek: Oval Plaka (İstanbul ES 1717 / RIME 1.09.09.03 — Günümüze Ulaşan Ek Hükümler)",
+        "lines": [
+          "(Tarihsel Not: Girsu'da bulunan ve bugün İstanbul Eski Şark Eserleri Müzesi'nde ES 1717 envanter numarasıyla korunan hasarlı Oval Plaka, RIME 1.09.09.03 olarak Urukagina reform korpusunda kataloglanır; kırık satırları arasında Umma hükümdarı Ur-Lumma ile savaş pasajı da geçtiğinden bazı araştırmacılar metnin ilk katmanını Urukagina'nın selefi Enmetena'ya bağlar. Aşağıda günümüze ulaşan ek hukuki hükümler yer almaktadır.)",
+          "Eski dönemde bir erkek karısını boşadığında, hükümdar 5 şekel gümüş, başvezir (sukkal-mah) ise 1 şekel gümüş harç alırdı. Bir kişi törensel koku/sürme (evlilik veya kutsama ayini) sürdüğünde, hükümdar 5 şekel, başvezir 1 şekel, bilge rahip (abgal) ise 1 şekel gümüş alırdı. — Reform hükmü: Artık hükümdar, başvezir ve bilge rahip bu gümüş harçlarını almayacaktır!",
+          "Eski dönemde görme engelli bir işçi tarla kanallarına götürüldüğünde, başındaki görevli ne kadar çalışırsa çalışsın ne ona ne de eşeklere içme suyu vermezdi.",
+          "Eski dönemde yoksul bir adam balık havuzunu teminat gösterip borç aldığında, alacaklı gelip havuzun balıklarına el koyar, yoksul adam çaresizce yalnızca 'Ey Güneş Tanrısı Utu!' diye adalet yakarışında bulunabilirdi. — Reform hükmü: Yoksul bir kişi balık havuzu karşılığında faizli borç alsa bile, hiç kimse onun balıklarına el koymayacaktır!",
+          "Çalıntı mallar için eski tazminat uygulaması terk edildi; bulunan kayıp eşyalar kentin ana kapısına asılarak sahibine duyurulacaktır.",
+          "Eğer bir kadın bir erkeğe haddini aşan [kırık metin — olasılıkla ağır iftira veya yalancı tanıklık] sözler söylerse, o kadının ağzına pişmiş tuğla ile vurulacak ve o tuğla kentin ana kapısına asılacaktır.",
+          "Eski zamanların kadınları ikişer koca alabiliyordu (poliandri); bugünün kadınları için ise bu gelenek/suç artık terk edilmiştir."
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "Reform Cones of Urukagina / Uruinimgina (Full Text)",
+    "shortTitle": "Urukagina Reform Cones",
+    "subtitle": "c. 2350 BCE · Girsu / Lagash (Sumer) · Cones B & C (All 334 Lines, RIME 1.09.09.01) + Oval Plaque Provisions (Istanbul ES 1717)",
+    "intro": "Inscribed on baked clay foundation cones and plaques at Girsu by Urukagina (modern Sumerological reading: Uruinimgina), king of Lagash, these texts constitute humanity's earliest surviving declaration of social and administrative reform—curbing bureaucratic extortion, slashing burial and divorce fees, protecting commoners' property against elites, and recording for the first time in history the Sumerian word for 'freedom' (ama-gi, literally 'return to the mother', denoting debt remission and liberation). Below is the complete, coherent translation of all 334 lines of Cones B & C (Louvre AO 3278 & AO 3149) together with the surviving legal clauses of the Oval Plaque (Istanbul Museum of the Ancient Orient ES 1717).",
+    "sourceLabel": "Source: CDLI P431154 (RIME 1.09.09.01 — D. Frayne 2008; J. Cooper 1986; S. N. Kramer 1963) & Oval Plaque CDLI P222610 (ES 1717)",
+    "sections": [
+      {
+        "heading": "I. Opening Dedication & Building Works (Cones B–C, Lines 1–26)",
+        "lines": [
+          "For Ningirsu, the warrior of Enlil, Urukagina, king of Lagash, built the Palace of Tirash and built the Antasura temple.",
+          "For the goddess Baba he built her temple; he built for her the Bursag, her house of regular provisions; and he built for her the sheep-plucking shed of the Holy City (Uruku).",
+          "For the goddess Nanshe he dug her beloved canal, the Canal Going to Nigin, and extended its outlet into the midst of the sea.",
+          "For Ningirsu he built the city wall of Girsu."
+        ]
+      },
+      {
+        "heading": "II. Abuses of Former Times: Officials, Taxes & Temple Property (Lines 27–92)",
+        "lines": [
+          "From distant times, from when the seed of life first came forth, in those days the order of things stood thus:",
+          "The chief boatman appropriated the boats; the head herdsman appropriated the donkeys; the head herdsman appropriated the sheep; and the fisheries inspector appropriated the fish stores.",
+          "The lustration priests (gudu) measured out excessive grain taxes in the district of Ambar.",
+          "The shepherds of wool-bearing sheep had to pay silver in place of a flawless white sheep; and the land surveyor, chief lamentation singer (gala-mah), steward (agrig), brewer, and all the foremen (ugula) had to pay silver in place of a young lamb.",
+          "The oxen of the gods plowed the garlic plots of the ruler (ensi), and the ruler's garlic and cucumber plots were laid out right in the finest fields of the gods.",
+          "Team donkeys and unblemished oxen were harnessed for the temple administrators (sanga), while the barley of the temple administrators was distributed to the labor teams of the ruler.",
+          "As payment for the 'il'-tax (corvée tribute), the temple administrators had to deliver to the palace: a mongoose-ear garment, a [...]-garment, a [...]-holding garment, an outer garment, a draped linen cloth, raw flax, corded flax, a bronze helmet, a bronze arrowhead, a bronze [...], gleaming leather, feathers of a yellow crow, cumin, [...], and a goat with its fleece.",
+          "Moreover, the [...] administrator entered the orchard of a poor mother (commoner), cut down its fruit trees, and bound them in bundles with reed twine to carry away."
+        ]
+      },
+      {
+        "heading": "III. Former Burial Fees, Royal Estates & Blind Laborers (Lines 93–146)",
+        "lines": [
+          "When a corpse was brought to the grave, the undertaker (uruh) exacted 7 jugs of beer (c. 140 liters), 420 loaves of bread, 2 barig (c. 72 liters) of hazi-barley, 1 woolen garment, 1 lead goat, and 1 bed; and the [...] attendant took away an additional 1 barig (36 liters) of barley.",
+          "When a person was brought to the 'Reeds of Enki' (marsh/water burial), the undertaker likewise exacted 7 jugs of beer, 420 loaves of bread, 2 barig of barley, 1 woolen garment, 1 bed, and 1 chair; and the [...] attendant took 1 barig of barley.",
+          "The craftsmen received the bread of the 'Raised Hand' ritual, while paired-workmen (guruš-min) collected the ferry toll for the main gate (of the netherworld).",
+          "The household and fields of the ruler, the household and fields of the Woman's House (queen), and the household and fields of the royal children were all joined side by side, swallowing the temple estates.",
+          "From the border territory of Ningirsu all the way to the sea, court and tax officers (maškim) were stationed everywhere.",
+          "When a royal subordinate (šub-lugal) dug a well on the narrow edge of his field, blind laborers (igi-nu-du8) were conscripted for it; and blind laborers were likewise appropriated for the irrigation channels inside the field.",
+          "— Summary: Such were the customs of former times."
+        ]
+      },
+      {
+        "heading": "IV. Election of Urukagina & Abolition of Bureaucratic Extortion (Lines 147–204)",
+        "lines": [
+          "When Ningirsu, warrior of Enlil, granted the kingship of Lagash to Urukagina and grasped his hand from among the myriad people (36,000), Urukagina restored the righteous ordinances of former times and firmly carried out the command his lord Ningirsu had spoken to him:",
+          "He removed the chief boatman from control over the boats; he removed the head herdsmen from control over the donkeys and sheep; he removed the fisheries inspector from control over the fish stores.",
+          "He removed the granary supervisor from control over the grain taxes of the lustration priests.",
+          "He dismissed the officers collecting silver in lieu of white sheep and young lambs, and he dismissed the officers responsible for collecting the 'il'-taxes delivered by temple administrators to the palace.",
+          "Over the household and fields of the ruler, he installed the god Ningirsu as their master.",
+          "Over the household and fields of the Woman's House, he installed the goddess Baba as their mistress.",
+          "Over the household and fields of the royal children, he installed the god Shulshagana as their master.",
+          "From the border territory of Ningirsu to the waters of the sea, no person shall serve as an arbitrary officer (maškim)!"
+        ]
+      },
+      {
+        "heading": "V. Reduction of Burial Fees & Regulated Rations (Lines 205–271)",
+        "lines": [
+          "When a corpse is brought to the grave, the beer is reduced from 7 jugs to 3 jugs (60 liters), and the bread from 420 loaves to 80 loaves. The undertaker shall take only 1 bed and 1 lead goat, and the [...] attendant shall take only 3 ban (c. 18 liters) of barley.",
+          "When a person is brought to the 'Reeds of Enki', the beer shall be 4 jugs and the bread 240 loaves. The undertaker shall take 1 barig (36 liters) of barley, the [...] attendant 3 ban (18 liters) of barley, and the ereš-dingir priestess 1 woman's headband and 1 sila (c. 1 liter) of princely perfume.",
+          "Official bread and beer rations were fixed: 420 rested loaves as bread duty, 40 warm loaves for eating, 10 warm loaves for the table, and 5 loaves for the levy overseers. The lamentation singers (gala) of Girsu receive 2 mud vessels and 1 sadug vessel of beer; those of Lagash receive 490 loaves of bread, 2 mud vessels, and 1 sadug vessel of beer; other lamentation singers receive 406 loaves, 1 mud vessel, and 1 sadug vessel of beer.",
+          "The elder wailing women receive 250 loaves of bread and 1 mud vessel of beer; the elders of Nigin receive 180 loaves of bread and 1 mud vessel of beer.",
+          "For the blind worker standing at [...], his daily bread rations were guaranteed: 1 loaf for eating, 5 loaves at midnight, 1 loaf at midday, and 6 loaves in the evening.",
+          "For the person officiating as sagbur-priest: 60 loaves of bread, 1 mud vessel of beer, and 3 ban of barley.",
+          "He revoked the paired-workmen's ferry toll at the main gate, and revoked the craftsmen's bread for the Raised Hand ritual.",
+          "No longer may the [...] administrator plunder the orchard of the poor."
+        ]
+      },
+      {
+        "heading": "VI. Property Rights, Debt Amnesty ('Ama-gi' / Freedom) & Covenant for the Weak (Lines 272–318)",
+        "lines": [
+          "When a fine donkey is born to a royal subordinate (šub-lugal) and his foreman says to him, 'I want to buy it from you!': if the owner agrees to sell and says, 'Pay me the silver that satisfies my heart!', he shall be paid fairly; and if he refuses to sell, the foreman must never strike him in anger!",
+          "When the house of an aristocrat (lu2-gu-la) adjoins the house of a royal subordinate and that aristocrat says, 'I want to buy it from you!': if the subordinate agrees to sell and says, 'Pay me the silver that satisfies my heart!' or 'My house is a great cauldron—fill it with barley for me!', he shall be paid; and if he refuses to sell, that aristocrat must never strike the royal subordinate in anger!",
+          "All these decrees Urukagina solemnly commanded.",
+          "As for the citizens of Lagash—those living in debt, those held over a false gur-measure or barley shortfall, the thief, and the manslayer—he cleared out their prison and established their 'ama-gi' (remission of obligations, debt cancellation, and freedom—literally 'return to the mother').",
+          "— Sacred Covenant: That the orphan and the widow shall never be subjugated to the powerful, Urukagina made a binding covenant with his lord Ningirsu."
+        ]
+      },
+      {
+        "heading": "VII. Epilogue: Digging the Sacred Canal & Blessing for Nanshe (Lines 319–334)",
+        "lines": [
+          "In that very year, he dug for Ningirsu the 'Little Canal Which Girsu Had Gotten' and restored its former name.",
+          "Urukagina named it 'Canal Ningirsu Has Authority from Nippur' and extended it to join the 'Canal Going to Nigin'.",
+          "— Closing Prayer: May this holy canal, whose waters flow crystal clear, forever bring abundant flowing water to the goddess Nanshe!"
+        ]
+      },
+      {
+        "heading": "VIII. Appendix: The Oval Plaque (Istanbul ES 1717 / RIME 1.09.09.03 — Surviving Clauses)",
+        "lines": [
+          "(Historical Note: Excavated at Girsu and housed in the Museum of the Ancient Orient in Istanbul as ES 1717, this damaged clay plaque is catalogued as RIME 1.09.09.03 in the Urukagina corpus; because the royal name is broken and a border-war column mentions Ur-Lumma of Umma, some scholars attribute its prototype to Urukagina's predecessor Enmetena. Its surviving legal provisions follow.)",
+          "Formerly, when a man divorced his wife, the ruler took 5 shekels of silver and the grand vizier (sukkal-mah) took 1 shekel of silver. When a person performed the ritual anointing with perfume/kohl (marriage/blessing rite), the ruler took 5 shekels, the grand vizier 1 shekel, and the sage-priest (abgal) 1 shekel. — Reform decree: Neither the ruler, nor the vizier, nor the sage shall take any of this silver!",
+          "Formerly, when a blind worker was conscripted to dig field canals, no matter how hard he labored, the overseer gave neither him nor the donkeys drinking water.",
+          "Formerly, when a poor man took a loan against his fishpond, the creditor seized its fish, and the poor man could only cry out in helplessness, 'O Sun-God Utu!' — Reform decree: Even when a poor man takes an interest-bearing loan against his fishpond, no one shall seize its fish!",
+          "The former indemnity on stolen property was abandoned; lost property found in the city shall be hung at the main gate so its owner may reclaim it.",
+          "If a woman speaks [damaged text—likely slander or grave insult] exceeding proper bounds to a man, a baked brick shall be struck against her mouth and that brick hung at the main gate.",
+          "Women of former times used to marry two husbands each (polyandry); for the women of today, that former practice/offense has been abolished."
+        ]
+      }
+    ]
+  },
+  "ru": {
+    "title": "Реформенные конусы Урукагины / Уруинимгины (Полный текст)",
+    "shortTitle": "Реформенные конусы Урукагины",
+    "subtitle": "ок. 2350 г. до н.э. · Гирсу / Лагаш (Шумер) · Конусы B и C (все 334 строки, RIME 1.09.09.01) + Овальная пластинка (Стамбул ES 1717)",
+    "intro": "Высеченные на обожжённых глиняных конусах и пластинках в Гирсу по приказу царя Лагаша Урукагины (в современном чтении — Уруинимгины), эти надписи являются древнейшим в истории человечества памятником социальных реформ: они ограничивают произвол чиновников, снижают поборы на похороны и разводы, защищают имущество рядовых граждан от знати и впервые в мировой письменности употребляют шумерское слово «свобода» (ама-ги — букв. «возвращение к матери», освобождение от долговой кабалы). Ниже приведён полный связный перевод всех 334 строк Конусов B и C (Лувр AO 3278 и AO 3149) и сохранившихся правовых статей Овальной пластинки (Стамбульский музей Древнего Востока ES 1717).",
+    "sourceLabel": "Источник: CDLI P431154 (RIME 1.09.09.01 — D. Frayne 2008; J. Cooper 1986; С. Крамер 1963) и Овальная пластинка CDLI P222610 (ES 1717)",
+    "sections": [
+      {
+        "heading": "I. Вступление и строительные деяния (Конусы B–C, строки 1–26)",
+        "lines": [
+          "Для бога Нингирсу, доблестного воина Энлиля, Урукагина, царь Лагаша, построил дворец Тираш и возвёл храм Антасура.",
+          "Для богини Бабы он построил её храм, возвёл для неё Бурсаг — дом её постоянных приношений, и устроил для неё загон для стрижки овец в Священном городе (Уруку).",
+          "Для богини Нанше он прорыл её возлюбленный канал — «Канал, идущий к Нигину» — и довёл его устье до самой середины моря.",
+          "Для Нингирсу он воздвиг городскую стену Гирсу."
+        ]
+      },
+      {
+        "heading": "II. Злоупотребления прежних времён: чиновники, налоги и храмовые земли (строки 27–92)",
+        "lines": [
+          "С незапамятных времён, с тех пор как впервые проросло семя жизни, в те дни царили такие порядки:",
+          "Старшина лодочников присваивал лодки; старший пастух присваивал ослов; старший пастух присваивал овец; смотритель рыболовства присваивал рыбные садки и запасы.",
+          "Жрецы очищения (гуду) отмеряли чрезмерные зерновые подати в области Амбар.",
+          "Пастухи шерстистых овец вынуждены были платить серебром вместо безупречной белой овцы; землемер, верховный певец плачей (гала-мах), домоправитель (агриг), пивовар и все десятники (угула) платили серебром вместо молодого ягнёнка.",
+          "Священные быки богов пахали чесночные грядки правителя (энси), а на лучших полях богов располагались чесночные и огуречные огороды правителя.",
+          "Упряжные ослы и отборные быки запрягались для храмовых управителей (санга), а ячмень храмовых управителей раздавался рабочим отрядам правителя.",
+          "В уплату подати «иль» храмовые управители обязаны были доставлять во дворец: одежду с узором «ухо мангуста», одежду [...], верхнее одеяние, льняное покрывало, необработанный лён и лён в связках, бронзовый шлем, бронзовый наконечник стрелы, бронзовое [...], выделанную блестящую кожу, перья жёлтой вороны, тмин, [...] и козла с шерстью.",
+          "Более того, [...] управитель входил в плодовый сад бедняка, срубал деревья и, связав их тростниковыми верёвками, уносил прочь."
+        ]
+      },
+      {
+        "heading": "III. Прежние похоронные поборы, царские владения и слепые работники (строки 93–146)",
+        "lines": [
+          "Когда умершего приносили к могиле, жрец-могильщик (урух) забирал 7 кувшинов пива (ок. 140 л), 420 хлебов, 2 барига (ок. 72 л) ячменя хази, 1 шерстяную одежду, 1 козла-вожака и 1 кровать; а [...] служитель забирал ещё 1 бариг (36 л) ячменя.",
+          "Когда же человека приносили для погребения в «Тростники Энки», могильщик также забирал 7 кувшинов пива, 420 хлебов, 2 барига ячменя, 1 шерстяную одежду, 1 кровать и 1 стул; а [...] служитель брал ещё 1 бариг ячменя.",
+          "Ремесленники забирали хлеб обряда «Поднятой руки», а парные работники (гуруш-мин) взимали плату за переправу у главных ворот (загробного мира).",
+          "Дом и поля правителя, дом и поля «Женского дома» (царицы) и дом и поля царских детей тянулись вплотную друг к другу, поглотив владения храмов.",
+          "От пограничной земли Нингирсу до самых вод моря повсюду стояли сборщики и судебные надзиратели (машкимы).",
+          "Когда царский подданный (шуб-лугаль) выкапывал колодец у края своего поля, туда сгоняли слепых работников (иги-ну-ду), и для оросительных каналов на поле также забирали слепых работников.",
+          "— Итог: Таковы были обычаи прежних времён."
+        ]
+      },
+      {
+        "heading": "IV. Избрание Урукагины и упразднение чиновничьего произвола (строки 147–204)",
+        "lines": [
+          "Когда Нингирсу, воин Энлиля, даровал Урукагине царскую власть над Лагашем и взял его за руку из числа бесчисленных людей (36 000 человек), он восстановил древний праведный порядок и твёрдо исполнил веление, которое произнёс ему владыка его Нингирсу:",
+          "Он отстранил старшину лодочников от власти над лодками; отстранил старших пастухов от власти над ослами и овцами; отстранил смотрителя рыболовства от власти над рыбными запасами.",
+          "Он отстранил смотрителя амбаров от сбора зерновых податей жрецов очищения.",
+          "Он упразднил чиновников, собиравших серебро вместо белых овец и молодых ягнят, и упразднил чиновников, взимавших с храмовых управителей подати «иль» в пользу дворца.",
+          "Над домом правителя и полями правителя он поставил владыкой бога Нингирсу.",
+          "Над «Женским домом» и его полями он поставил владычицей богиню Бабу.",
+          "Над домом царских детей и их полями он поставил владыкой бога Шульшагану.",
+          "От пограничных пределов Нингирсу до самых вод моря никто не будет больше служить (произвольным) надзирателем-машкимом!"
+        ]
+      },
+      {
+        "heading": "V. Снижение похоронных поборов и упорядочение довольствия (строки 205–271)",
+        "lines": [
+          "Когда умершего приносят к могиле, плата снижена с 7 до 3 кувшинов пива (60 л) и с 420 до 80 хлебов. Могильщик возьмёт лишь 1 кровать и 1 козла-вожака, а [...] служитель возьмёт лишь 3 бана (ок. 18 л) ячменя.",
+          "Когда человека приносят в «Тростники Энки», положено 4 кувшина пива и 240 хлебов; могильщик возьмёт 1 бариг (36 л) ячменя, [...] служитель — 3 бана (18 л) ячменя, а верховная жрица эреш-дингир — 1 женскую головную повязку и 1 силу (ок. 1 л) благовонного масла.",
+          "Установлены точные нормы выдачи хлеба и пива: 420 выдержанных хлебов — основная доля, 40 тёплых хлебов — на еду, 10 тёплых хлебов — к столу, 5 хлебов — ответственным за сборы. Певцам плачей (гала) Гирсу — 2 сосуда муд и 1 сосуд садуг пива; певцам плачей Лагаша — 490 хлебов, 2 муд и 1 садуг пива; прочим певцам плачей — 406 хлебов, 1 муд и 1 садуг пива.",
+          "Старым плакальщицам — 250 хлебов и 1 сосуд муд пива; старейшинам Нигина — 180 хлебов и 1 сосуд муд пива.",
+          "Для слепого работника, стоящего в [...], закреплён суточный паёк: 1 хлеб на еду, 5 хлебов в полночь, 1 хлеб в полдень и 6 хлебов вечером.",
+          "Исполняющему обязанности жреца сагбур — 60 хлебов, 1 сосуд муд пива и 3 бана ячменя.",
+          "Он отменил плату за переправу у главных ворот для парных работников и отменил хлеб обряда «Поднятой руки» для ремесленников.",
+          "Отныне [...] управитель не разоряет плодовый сад бедняка."
+        ]
+      },
+      {
+        "heading": "VI. Защита собственности, освобождение от долгов («ама-ги») и обет в защиту слабых (строки 272–318)",
+        "lines": [
+          "Если у царского подданного (шуб-лугаль) родился хороший осёл, и его десятник сказал ему: «Я хочу купить его у тебя!», то, согласится ли хозяин продать, сказав: «Заплати мне серебро, угодное моему сердцу!», или же откажется продавать, — десятник не смеет в гневе ударить его!",
+          "Если дом знатного человека (лу-гула) граничит с домом царского подданного, и знатный сказал ему: «Я хочу купить его у тебя!», то, согласится ли подданный продать, сказав: «Заплати мне серебро, угодное моему сердцу!» или «Дом мой — большой котёл, наполни его для меня ячменём!», или же откажется продавать, — знатный человек не смеет в гневе ударить подданного!",
+          "Всё это Урукагина повелел исполнять неукоснительно.",
+          "Что же до граждан Лагаша — живших в долговой кабале, обвинявшихся в ложной мере гур и недовесе ячменя, в краже или убийстве, — он очистил их темницу и установил для них «ама-ги» (освобождение от обязательств и свободу — букв. «возвращение к матери»).",
+          "— Священный договор: В том, что сирота и вдова не будут отданы во власть сильного, Урукагина заключил нерушимый договор с владыкой своим Нингирсу."
+        ]
+      },
+      {
+        "heading": "VII. Эпилог: прорытие священного канала и благословение Нанше (строки 319–334)",
+        "lines": [
+          "В тот самый год он прорыл для Нингирсу «Малый канал, которым владел Гирсу», и вернул ему прежнее имя.",
+          "Урукагина нарёк его «Канал: Нингирсу имеет власть от Ниппура» и продлил его, соединив с «Каналом, идущим к Нигину».",
+          "— Заключительная молитва: Сей священный канал, чьи воды чисты и прозрачны, да приносит богине Нанше неиссякаемый поток вовеки!"
+        ]
+      },
+      {
+        "heading": "VIII. Приложение: Овальная пластинка (Стамбул ES 1717 / RIME 1.09.09.03 — сохранившиеся статьи)",
+        "lines": [
+          "(Историческое примечание: найденная в Гирсу и хранящаяся в Стамбульском музее Древнего Востока под номером ES 1717 повреждённая глиняная пластинка включена в корпус Урукагины как RIME 1.09.09.03; поскольку имя царя утрачено, а один из столбцов упоминает войну с Ур-Луммой из Уммы, часть шумерологов связывает её прототип с предшественником Урукагины — Энметеной. Ниже приведены сохранившиеся правовые нормы.)",
+          "Прежде, когда муж разводился с женой, правитель забирал 5 сиклей серебра, а великий визирь (суккаль-мах) — 1 сикль. Когда человек совершал обряд умащения благовониями (брачный или очистительный обряд), правитель брал 5 сиклей, великий визирь — 1 сикль, а жрец-мудрец (абгаль) — 1 сикль. — Указ реформы: Отныне ни правитель, ни визирь, ни жрец-мудрец не будут брать этого серебра!",
+          "Прежде, когда слепого работника сгоняли на полевые каналы, сколько бы он ни трудился, надсмотрщик не давал питьевой воды ни ему, ни ослам.",
+          "Прежде, когда бедняк брал ссуду под залог своего рыбного пруда, кредитор забирал рыбу, и бедняку оставалось лишь взывать: «О бог солнца Уту!» — Указ реформы: Даже если бедняк взял ссуду под проценты под залог рыбного пруда, никто не смеет забирать его рыбу!",
+          "Прежнее возмещение за краденое отменено; найденное потерянное имущество должно вывешиваться у главных городских ворот для возврата владельцу.",
+          "Если женщина произнесёт в адрес мужчины [утраченный текст — вероятно, клевету или тяжкое оскорбление], переходящее дозволенные пределы, в рот её ударят обожжённым кирпичом, а этот кирпич повесят у главных ворот.",
+          "Женщины прежних времён брали по два мужа каждая (полиандрия); для женщин нынешних этот прежний обычай/проступок упразднён."
+        ]
+      }
+    ]
+  }
+};
