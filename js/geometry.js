@@ -864,11 +864,22 @@ function getPrehistoryLaneOffsetPx(ev) {
 function getFigureLaneOffsetPx(ev) {
   const m = state.figureLaneMeta[ev.id];
   if (!m) return 0;
-  const usableH = Math.max(360, canvasH - 110);
+  const usableH = Math.max(400, canvasH - 100);
   const maxAbs = Math.max(1, state.figureMaxAbsSlot || 1);
-  const fitStep = (usableH * 0.88) / (maxAbs * 2 + 1);
-  const step = Math.max(20, Math.min(27, fitStep));
-  return m.slot * step;
+  const fitStep = (usableH * 0.92) / (maxAbs * 2 + 1);
+  // Yakınlaştırdıkça figür çizgileri daha da ferahlasın (38px -> 56px); etiketler ve duraklar çakışmasın
+  const zoomBoost = state.cam.zoom > 0.02
+    ? Math.min(1, Math.log10(state.cam.zoom / 0.02) / 1.3)
+    : 0;
+  const baseStep = Math.max(38, Math.min(48, fitStep * 1.45));
+  const targetStep = Math.min(56, baseStep + zoomBoost * 12);
+  const rowSpacingPx = state.geom ? (state.geom.R * 2 * PX_PER_CM * state.cam.zoom) : 99999;
+  const rowCap = (rowSpacingPx * 0.84) / (maxAbs * 2 + 1);
+  const step = Math.max(10, Math.min(targetStep, rowCap));
+  const sign = m.slot >= 0 ? 1 : -1;
+  // Ana tarih omurgasındaki yıl etiketlerinden temiz ayrışma tamponu
+  const spinePad = Math.min(14, step * 0.28);
+  return m.slot * step + sign * spinePad;
 }
 
 function getMilestoneLaneOffsetPx(ev) {
